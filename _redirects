@@ -1,0 +1,2 @@
+/images/* /dog-match-app/images/:splat 200
+/sounds/* /dog-match-app/sounds/:splat 200
