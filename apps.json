@@ -1,0 +1,15 @@
+[
+  {
+    "id": "dog-match-app",
+    "title": "나에게 맞는 반려견 찾기",
+    "description": "나의 주거 환경, 생활 리듬, 활동량과 성향을 분석해 평생 함께할 찰떡궁합 견종을 추천해 드립니다.",
+    "category": "curation",
+    "categoryLabel": "✨ 취향·라이프 큐레이션",
+    "duration": "1분",
+    "tag": "반려견매칭",
+    "emoji": "🐶",
+    "accentBg": "#fef3c7",
+    "path": "./dog-match-app/",
+    "featured": true
+  }
+]
