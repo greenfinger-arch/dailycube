@@ -191,5 +191,31 @@
 
     loadApps();
   </script>
+
+  <!-- DailyCube 공통 홈 복귀 플로팅 버튼 -->
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
 </body>
 </html>

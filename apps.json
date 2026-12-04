@@ -24,5 +24,18 @@
     "accentBg": "#fce7f3",
     "path": "./cat-match-app/",
     "featured": false
+  },
+  {
+    "id": "plant-mbti",
+    "title": "나의 성향으로 알아보는 반려식물·꽃 MBTI",
+    "description": "일상 속 선택과 취향 질문을 통해 나의 숨겨진 성향을 분석하고 나와 찰떡궁합인 반려식물 유형을 찾아드립니다.",
+    "category": "mind",
+    "categoryLabel": "🧠 심리·성향 진단",
+    "duration": "1분",
+    "tag": "식물MBTI",
+    "emoji": "🌿",
+    "accentBg": "#dcfce7",
+    "path": "./plant-mbti/",
+    "featured": false
   }
 ]
