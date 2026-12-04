@@ -24,18 +24,5 @@
     "accentBg": "#fce7f3",
     "path": "./cat-match-app/",
     "featured": false
-  },
-  {
-    "id": "flower-mbti",
-    "title": "나의 성향으로 알아보는 탄생화·꽃 MBTI",
-    "description": "12가지 일상 질문으로 나의 숨겨진 연애·대인관계 성향을 분석하고 찰떡궁합 꽃 유형을 알려드립니다.",
-    "category": "mind",
-    "categoryLabel": "🧠 심리·성향 진단",
-    "duration": "1분",
-    "tag": "꽃MBTI",
-    "emoji": "🌷",
-    "accentBg": "#ede9fe",
-    "path": "./plant-mbti/",
-    "featured": false
   }
 ]
