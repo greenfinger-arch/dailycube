@@ -11,5 +11,18 @@
     "accentBg": "#fef3c7",
     "path": "./dog-match-app/",
     "featured": true
+  },
+  {
+    "id": "cat-match-app",
+    "title": "나에게 맞는 반려묘 찾기",
+    "description": "나의 집콕 지수, 애정 표현 방식, 라이프스타일을 진단해 나와 가장 잘 맞는 묘종을 매칭해 드립니다.",
+    "category": "curation",
+    "categoryLabel": "✨ 취향·라이프 큐레이션",
+    "duration": "1분",
+    "tag": "반려묘매칭",
+    "emoji": "🐱",
+    "accentBg": "#fce7f3",
+    "path": "./cat-match-app/",
+    "featured": false
   }
 ]
