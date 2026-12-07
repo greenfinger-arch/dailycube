@@ -115,5 +115,18 @@
     "accentBg": "#fef3c7",
     "path": "./instinct-detector/",
     "featured": false
+  },
+    {
+    "id": "scent-atelier",
+    "title": "나만의 시그니처 향수 & 퍼스널 무드 진단",
+    "description": "공간 취향, 계절의 온도, 잔향의 여운까지 8가지 감각적 질문으로 당신만의 조향 레시피와 탑·미들·베이스 노트를 처방해 드립니다.",
+    "category": "curation",
+    "categoryLabel": "✨ 취향·라이프 큐레이션",
+    "duration": "1분",
+    "tag": "향수큐레이션",
+    "emoji": "🧴",
+    "accentBg": "#f5efea",
+    "path": "./scent-atelier/",
+    "featured": false
   }
 ]
