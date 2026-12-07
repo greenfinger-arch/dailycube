@@ -63,5 +63,18 @@
     "accentBg": "#fee2e2",
     "path": "./fortune-2026/",
     "featured": false
+  },
+    {
+    "id": "desk-interior-test",
+    "title": "나에게 딱 맞는 데스크테리어 스타일 찾기",
+    "description": "나의 업무 몰입 스타일과 공간 취향을 분석해 집중력을 높여주는 찰떡궁합 책상 인테리어 유형을 추천해 드립니다.",
+    "category": "curation",
+    "categoryLabel": "✨ 취향·라이프 큐레이션",
+    "duration": "1분",
+    "tag": "데스크테리어",
+    "emoji": "🖥️",
+    "accentBg": "#e0f2fe",
+    "path": "./desk-interior-test/",
+    "featured": false
   }
 ]
