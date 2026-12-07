@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/guardian-angel/static/css/main.e6c13ad2.css",
+    "main.js": "/guardian-angel/static/js/main.8051a2d3.js",
+    "static/js/453.67cfecd7.chunk.js": "/guardian-angel/static/js/453.67cfecd7.chunk.js",
+    "index.html": "/guardian-angel/index.html",
+    "main.e6c13ad2.css.map": "/guardian-angel/static/css/main.e6c13ad2.css.map",
+    "main.8051a2d3.js.map": "/guardian-angel/static/js/main.8051a2d3.js.map",
+    "453.67cfecd7.chunk.js.map": "/guardian-angel/static/js/453.67cfecd7.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.e6c13ad2.css",
+    "static/js/main.8051a2d3.js"
+  ]
+}
