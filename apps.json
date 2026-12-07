@@ -89,5 +89,18 @@
     "accentBg": "#fef9c3",
     "path": "./guardian-angel/",
     "featured": false
+  },
+    {
+    "id": "fantasy-hero-test",
+    "title": "나와 닮은 판타지 세계관 영웅 찾기",
+    "description": "위기의 순간 내가 내리는 선택을 분석해 판타지 세계관 속 나의 히어로 클래스와 숨겨진 능력을 진단해 드립니다.",
+    "category": "mind",
+    "categoryLabel": "🧠 심리·성향 진단",
+    "duration": "1분",
+    "tag": "판타지영웅",
+    "emoji": "⚔️",
+    "accentBg": "#e0e7ff",
+    "path": "./fantasy-hero-test/",
+    "featured": false
   }
 ]

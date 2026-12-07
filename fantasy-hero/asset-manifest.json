@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/fantasy-hero-test/static/css/main.e9937c99.css",
+    "main.js": "/fantasy-hero-test/static/js/main.0164f225.js",
+    "static/js/453.6c55c30f.chunk.js": "/fantasy-hero-test/static/js/453.6c55c30f.chunk.js",
+    "index.html": "/fantasy-hero-test/index.html",
+    "main.e9937c99.css.map": "/fantasy-hero-test/static/css/main.e9937c99.css.map",
+    "main.0164f225.js.map": "/fantasy-hero-test/static/js/main.0164f225.js.map",
+    "453.6c55c30f.chunk.js.map": "/fantasy-hero-test/static/js/453.6c55c30f.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.e9937c99.css",
+    "static/js/main.0164f225.js"
+  ]
+}
