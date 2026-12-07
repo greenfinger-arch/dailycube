@@ -1,0 +1,1 @@
+{"version":3,"file":"static/css/main.8258b707.css","mappings":"AACA,KAIE,wBAAyB,CADzB,qBAAsB,CAFtB,QAAS,CACT,SAGF,CAEA,MACE,gBACF","sources":["index.css"],"sourcesContent":["/* 기본 여백 제거 및 배경색 설정 */\nbody {\n  margin: 0;\n  padding: 0;\n  box-sizing: border-box;\n  background-color: #001f3f; /* 우리가 정한 남색 배경 */\n}\n\n#root {\n  min-height: 100vh;\n}"],"names":[],"sourceRoot":""}

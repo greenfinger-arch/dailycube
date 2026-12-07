@@ -102,5 +102,18 @@
     "accentBg": "#e0e7ff",
     "path": "./fantasy-hero-test/",
     "featured": false
+  },
+    {
+    "id": "instinct-detector",
+    "title": "나를 지배하는 원초적 본능·야성 감지기",
+    "description": "위기와 본능의 갈림길에서 내가 내리는 직관적 선택을 분석해 내면에 잠든 야성 유형과 생존 본능을 측정해 드립니다.",
+    "category": "mind",
+    "categoryLabel": "🧠 심리·성향 진단",
+    "duration": "1분",
+    "tag": "본능감지기",
+    "emoji": "🐺",
+    "accentBg": "#fef3c7",
+    "path": "./instinct-detector/",
+    "featured": false
   }
 ]

@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/instinct-detector/static/css/main.8258b707.css",
+    "main.js": "/instinct-detector/static/js/main.030af666.js",
+    "static/js/885.1f50ef81.chunk.js": "/instinct-detector/static/js/885.1f50ef81.chunk.js",
+    "index.html": "/instinct-detector/index.html",
+    "main.8258b707.css.map": "/instinct-detector/static/css/main.8258b707.css.map",
+    "main.030af666.js.map": "/instinct-detector/static/js/main.030af666.js.map",
+    "885.1f50ef81.chunk.js.map": "/instinct-detector/static/js/885.1f50ef81.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.8258b707.css",
+    "static/js/main.030af666.js"
+  ]
+}
