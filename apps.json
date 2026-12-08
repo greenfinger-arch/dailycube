@@ -167,5 +167,18 @@
     "accentBg": "#ffe4e6",
     "path": "./crush-radar/",
     "featured": false
+  },
+    {
+    "id": "past-life",
+    "title": "나의 엉뚱 전생 & 전생 유물 판독기 (12유형)",
+    "description": "아침 알람 끄는 습관부터 단톡방 생존 방식까지 12가지 일상 행동 속에 숨어 있는 12가지 유쾌한 전생 캐릭터와 전생 유물을 판독해 드립니다.",
+    "category": "mind",
+    "categoryLabel": "🧠 심리·성향 진단",
+    "duration": "1분",
+    "tag": "전생테스트",
+    "emoji": "🔮",
+    "accentBg": "#fef3c7",
+    "path": "./past-life/",
+    "featured": false
   }
 ]

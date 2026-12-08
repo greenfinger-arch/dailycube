@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나의 엉뚱 전생 &amp; 전생 유물 판독기 (12유형) · Past Life Lab | DailyCube</title>
+  <meta name="description" content="아침 알람 끄는 습관부터 단톡방 포지션까지 12가지 일상 행동으로 12가지 전생 캐릭터와 전생 유물을 유쾌하게 판독해 드립니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --card: #FFFFFF;
+      --text: #1C1917;
+      --sub: #57534E;
+      --muted: #A8A29E;
+      --border: #E7E5E4;
+      --primary: #D97706;
+      --primary-soft: #FEF3C7;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 68px 16px 40px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px -15px rgba(28, 25, 23, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 5px;
+      background: #FEF3C7;
+      display: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.35s ease;
+    }
+
+    .screen {
+      display: none;
+      padding: 38px 26px 34px;
+      animation: fadeUp 0.4s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--primary);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.68rem;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.32;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.93rem;
+      color: var(--sub);
+      text-align: center;
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .archive-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      border: 1px solid #FDE68A;
+      margin-bottom: 16px;
+      font-size: 0.8rem;
+    }
+
+    .archive-strip span {
+      font-weight: 800;
+      color: #B45309;
+      flex-shrink: 0;
+    }
+
+    .archive-strip strong {
+      font-weight: 700;
+      color: var(--text);
+      text-align: right;
+      word-break: keep-all;
+    }
+
+    .crystal-hero {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FEF3C7 0%, #FFFBEB 65%, transparent 72%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    .pill-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--sub);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .shuffle-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .shuffle-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--sub);
+      cursor: pointer;
+    }
+
+    .shuffle-toggle input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .btn-main {
+      width: 100%;
+      padding: 17px 22px;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 16px;
+      font-family: var(--font-ko);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-main:hover {
+      background: #B45309;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px 16px;
+      background: transparent;
+      color: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .dex-panel {
+      display: none;
+      margin-top: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .dex-panel.open {
+      display: block;
+    }
+
+    .dex-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .dex-filter-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dex-filter-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--sub);
+      font-family: var(--font-ko);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .dex-filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-dex-reset {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid #FECACA;
+      background: #FEF2F2;
+      color: #B91C1C;
+      font-family: var(--font-ko);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-dex-reset:hover {
+      background: #DC2626;
+      color: #FFFFFF;
+    }
+
+    .dex-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .dex-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      word-break: keep-all;
+    }
+
+    .dex-item.unlocked {
+      border-color: #FDE68A;
+      background: #FFFBEB;
+      font-weight: 700;
+    }
+
+    .dex-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 18px 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+    }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .q-step {
+      font-family: var(--font-en);
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .btn-back {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-family: var(--font-ko);
+      cursor: pointer;
+    }
+
+    .btn-back:hover {
+      color: var(--text);
+    }
+
+    .q-title {
+      font-size: 1.26rem;
+      font-weight: 800;
+      line-height: 1.42;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .q-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+      word-break: keep-all;
+    }
+
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 16px 18px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .opt-btn:hover {
+      background: #FFFFFF;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .opt-icon {
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .opt-text {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .loading-box {
+      text-align: center;
+      padding: 62px 20px;
+    }
+
+    .spin-orb {
+      font-size: 3rem;
+      display: inline-block;
+      margin-bottom: 18px;
+      animation: wobble 1s infinite ease-in-out;
+    }
+
+    .loading-box h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .loading-box p {
+      font-size: 0.88rem;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: rotate(-10deg) scale(1); }
+      50% { transform: rotate(10deg) scale(1.1); }
+    }
+
+    #scrResult {
+      padding: 0;
+    }
+
+    .res-header {
+      padding: 34px 24px 28px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .res-era {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      word-break: keep-all;
+    }
+
+    .res-emoji {
+      font-size: 3.4rem;
+      margin-bottom: 8px;
+      line-height: 1.15;
+    }
+
+    .res-title {
+      font-size: 1.52rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .res-sub {
+      font-size: 0.9rem;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    .res-body {
+      padding: 26px 24px 34px;
+    }
+
+    .hybrid-banner {
+      display: none;
+      background: #FFFBEB;
+      border: 1.5px solid #F59E0B;
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .hybrid-banner.show {
+      display: block;
+    }
+
+    .hybrid-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .hybrid-top strong {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #B45309;
+    }
+
+    .btn-restore-primary {
+      display: none;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid #F59E0B;
+      background: #FFFFFF;
+      color: #B45309;
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-restore-primary.show {
+      display: inline-block;
+    }
+
+    .hybrid-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .hybrid-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid #FDE68A;
+      background: #FFFFFF;
+      color: var(--text);
+      font-family: var(--font-ko);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      word-break: keep-all;
+    }
+
+    .hybrid-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .relic-box {
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 12px 15px;
+      margin-bottom: 16px;
+      text-align: center;
+      word-break: keep-all;
+    }
+
+    .relic-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .relic-desc {
+      font-size: 0.8rem;
+      color: var(--sub);
+      line-height: 1.5;
+    }
+
+    .desc-card {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 18px;
+      font-size: 0.9rem;
+      color: var(--sub);
+      line-height: 1.72;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .habit-card {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .chemistry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .chem-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      word-break: keep-all;
+    }
+
+    .chem-box span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .chem-box strong {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-sub {
+      flex: 1;
+      padding: 15px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .btn-sub:hover {
+      border-color: var(--primary);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100000;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 420px) {
+      .screen {
+        padding: 30px 18px 28px;
+      }
+      .res-body {
+        padding: 22px 18px 28px;
+      }
+      h1 {
+        font-size: 1.48rem;
+      }
+      .dex-grid,
+      .chemistry-grid {
+        grid-template-columns: 1fr;
+      }
+      .btn-group {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DailyCube 공통 홈 복귀 플로팅 버튼 -->
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="shell">
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- 인트로 -->
+    <section class="screen active" id="scrIntro">
+      <div class="eyebrow">PAST LIFE ARCHIVE · 12 TYPES</div>
+      <h1>나의 엉뚱 전생 &amp;<br />전생 유물 판독기</h1>
+      <p class="lead">아침 알람 끄는 습관부터 단톡방 포지션까지 12가지 일상 행동으로<br />12가지 전생 캐릭터와 전생 유물을 유쾌하게 판독해 드립니다!</p>
+
+      <div class="archive-strip">
+        <span id="dexCountLabel">🏺 전생 도감 0 / 12</span>
+        <strong id="lastLifeText">아직 판독 기록 없음</strong>
+      </div>
+
+      <div class="crystal-hero">🔮</div>
+      <div class="pill-row">
+        <span class="pill">⏱ 소요시간 1분</span>
+        <span class="pill">🏺 12가지 전생 캐릭터</span>
+        <span class="pill">✨ 동점 비교 &amp; 도감 수집</span>
+      </div>
+
+      <div class="shuffle-box">
+        <label class="shuffle-toggle" for="chkShuffleOptions">
+          <span>🔀 선택지 순서 랜덤 섞기</span>
+          <input type="checkbox" id="chkShuffleOptions" checked />
+        </label>
+        <label class="shuffle-toggle" for="chkShuffleQuestions">
+          <span>🎲 12개 질문 순서도 랜덤 섞기</span>
+          <input type="checkbox" id="chkShuffleQuestions" />
+        </label>
+      </div>
+
+      <button type="button" class="btn-main" id="btnStart">전생 기억 스캔하기</button>
+      <button type="button" class="btn-ghost" id="btnToggleDex">📖 12가지 전생 도감 보기</button>
+
+      <div class="dex-panel" id="dexPanel">
+        <div class="dex-toolbar">
+          <div class="dex-filter-group" id="dexFilterGroup">
+            <button type="button" class="dex-filter-btn active" data-filter="all">전체 보기</button>
+            <button type="button" class="dex-filter-btn" data-filter="unlocked">발견한 전생만</button>
+          </div>
+          <button type="button" class="btn-dex-reset" id="btnDexReset">기록 초기화</button>
+        </div>
+        <div class="dex-grid" id="dexGrid"></div>
+      </div>
+    </section>
+
+    <!-- 질문 -->
+    <section class="screen" id="scrQuiz">
+      <div class="q-top">
+        <span class="q-step" id="qStep">ARCHIVE 01 / 12</span>
+        <button type="button" class="btn-back" id="btnPrev">← 이전 질문</button>
+      </div>
+      <h2 class="q-title" id="qTitle">질문</h2>
+      <p class="q-sub" id="qSub">설명</p>
+      <div class="opt-list" id="optList"></div>
+    </section>
+
+    <!-- 로딩 -->
+    <section class="screen" id="scrLoading">
+      <div class="loading-box">
+        <div class="spin-orb">⏳</div>
+        <h2>시공간의 먼지를 털어내는 중...</h2>
+        <p>12개 시대의 호적등본과 유물 창고를 조회하고 있습니다.</p>
+      </div>
+    </section>
+
+    <!-- 결과 -->
+    <section class="screen" id="scrResult">
+      <div class="res-header" id="resHeader">
+        <span class="res-era" id="resEra">조선시대 한양 북촌</span>
+        <div class="res-emoji" id="resEmoji">🐈</div>
+        <h2 class="res-title" id="resTitle">전생 캐릭터</h2>
+        <p class="res-sub" id="resSub">한줄 요약</p>
+      </div>
+
+      <div class="res-body">
+        <div class="hybrid-banner" id="hybridBanner">
+          <div class="hybrid-top">
+            <strong>🧬 복수 전생 혼혈 시그널 감지!</strong>
+            <button type="button" class="btn-restore-primary" id="btnRestorePrimary">1위 전생 보기</button>
+          </div>
+          <p id="hybridText"></p>
+          <div class="hybrid-chips" id="hybridChips"></div>
+        </div>
+
+        <div class="relic-box">
+          <div class="relic-title" id="resRelic">전생 유물</div>
+          <p class="relic-desc" id="resRelicDesc"></p>
+        </div>
+
+        <div class="desc-card" id="resDesc"></div>
+        <div class="habit-card" id="resHabit"></div>
+
+        <div class="chemistry-grid">
+          <div class="chem-box">
+            <span>💞 찰떡 궁합 전생</span>
+            <strong id="resBestMatch">-</strong>
+          </div>
+          <div class="chem-box">
+            <span>⚡ 텐션 주의 전생</span>
+            <strong id="resClashMatch">-</strong>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn-sub" id="btnCopy">🔗 전생 결과 공유</button>
+          <button type="button" class="btn-main" id="btnRetry">다시 판독하기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data/pastLifeData.js"></script>
+  <script>
+    const STORAGE_KEY = "dailycube_pastlife_unlocked_v1";
+
+    const FALLBACK_PAST_LIFE_DATA = {
+      questions: [
+        {
+          title: "아침 알람이 울릴 때, 당신의 첫 번째 생존 본능은?",
+          sub: "잠에서 깨어나는 태도에 전생의 신분이 고스란히 남아 있습니다.",
+          options: [
+            { icon: "⏰", text: "5분 간격 알람 7개를 다 끄고 기적의 3분 컷 외출 준비", scores: { ninja: 3, pirate: 1 } },
+            { icon: "👑", text: "'짐은 아직 피곤하다...' 이불 속에서 20분간 멍때리며 기지개", scores: { royal: 3, panda: 2 } },
+            { icon: "📜", text: "알람 울리기 1분 전에 눈이 번쩍 뜨여 오늘 할 일부터 체크", scores: { scholar: 3, knight: 1 } },
+            { icon: "🎸", text: "신나는 노래 틀어놓고 콧노래 부르며 씻으러 들어감", scores: { bard: 3, chef: 1 } }
+          ]
+        }
+      ],
+      results: {
+        cat: {
+          era: "조선시대 한양 북촌 기와집",
+          title: "대감댁 안방 아랫목 지박령 고양이",
+          subtitle: "아무것도 안 하고 누워만 있어도 귀여움으로 끼니를 해결하던 능력자",
+          emoji: "🐈",
+          accent: "#D97706",
+          bg: "linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%)",
+          relic: "전생 유물: 햇볕 잘 드는 툇마루 방석",
+          relicDesc: "올라앉는 순간 체온이 오르고 느긋한 낮잠 모드로 전환되는 방석입니다.",
+          bestMatch: "panda",
+          clashMatch: "knight",
+          desc: "전생에 당신은 낮잠과 간식으로 하루를 보내던 상팔자 고양이였습니다.",
+          habit: "현생에 남은 흔적: 주말에 12시간 자고 일어나서 또 졸림"
+        },
+        panda: {
+          era: "고대 쓰촨성 대나무 숲 영지",
+          title: "하루 16시간 먹방 찍던 대나무 숲 대왕 판다",
+          subtitle: "세상 풍파 다 비켜가는 무해한 힐링과 먹성의 아이콘",
+          emoji: "🐼",
+          accent: "#0D9488",
+          bg: "linear-gradient(135deg, #F0FDFA 0%, #CCFBF1 100%)",
+          relic: "전생 유물: 껍질 까기 편한 특급 죽순",
+          relicDesc: "한 입 먹으면 스트레스가 풀리고 다음 간식 아이디어가 떠오릅니다.",
+          bestMatch: "cat",
+          clashMatch: "scholar",
+          desc: "전생에 당신은 태평하게 대나무를 뜯어 먹던 평화주의자 판다였습니다.",
+          habit: "현생에 남은 흔적: 밥 먹으면서 '다음 끼니 뭐 먹지?' 고민함"
+        },
+        knight: {
+          era: "중세 아서왕의 원탁 기사단",
+          title: "약속과 의리 하나는 목숨처럼 지키던 열혈 기사",
+          subtitle: "'내 뒤로 숨어라!' 불의를 보면 참지 못하던 든든한 의리파",
+          emoji: "⚔️",
+          accent: "#DC2626",
+          bg: "linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%)",
+          relic: "전생 유물: 흠집 하나 없는 은빛 방패",
+          relicDesc: "약속과 의리를 지킬 때 흔들리지 않는 단단한 집중력을 줍니다.",
+          bestMatch: "fortune",
+          clashMatch: "cat",
+          desc: "전생에 당신은 내 사람과 약속을 지키던 강직한 기사였습니다.",
+          habit: "현생에 남은 흔적: 친구가 억울한 일 당하면 내 일처럼 더 화냄"
+        },
+        scholar: {
+          era: "조선시대 성균관 장서각",
+          title: "밤새 촛불 켜고 논쟁하던 깐깐한 선비",
+          subtitle: "'그건 사실과 다르옵니다!' 팩트 체크 없이는 잠들지 못하는 원칙주의자",
+          emoji: "📜",
+          accent: "#2563EB",
+          bg: "linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%)",
+          relic: "전생 유물: 빨간 줄 그어진 고전 서적",
+          relicDesc: "핵심 근거와 논리의 빈틈을 빠르게 짚어내는 분석 감각을 깨웁니다.",
+          bestMatch: "merchant",
+          clashMatch: "panda",
+          desc: "전생에 당신은 세상의 모든 이치를 기록하던 학자였습니다.",
+          habit: "현생에 남은 흔적: 여행 가기 전 메모장에 분 단위 일정표 작성"
+        },
+        merchant: {
+          era: "고려 시대 개성 벽란도",
+          title: "전설의 거상 · 1원 단위까지 꿰뚫는 보부상",
+          subtitle: "모래사막에서도 얼음을 팔아 엽전을 쓸어 담던 협상의 달인",
+          emoji: "🪙",
+          accent: "#059669",
+          bg: "linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%)",
+          relic: "전생 유물: 닳아 반질반질해진 황동 주판",
+          relicDesc: "할인율, 적립금, 배송비 효율을 한눈에 계산하는 감각을 살려 줍니다.",
+          bestMatch: "scholar",
+          clashMatch: "royal",
+          desc: "전생에 당신은 흥정과 계산에 능했던 전설의 상인이었습니다.",
+          habit: "현생에 남은 흔적: 무료배송 기준 금액 100원 단위로 정확히 맞춤"
+        },
+        royal: {
+          era: "신라 시대 경주 월성",
+          title: "사치와 풍류를 즐기던 철부지 막내 왕족",
+          subtitle: "'여봐라, 오늘 저녁은 고기반찬이렸다!' 타고난 욜로(YOLO) DNA",
+          emoji: "👑",
+          accent: "#7C3AED",
+          bg: "linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%)",
+          relic: "전생 유물: 비단 부채와 황금 찻잔",
+          relicDesc: "오늘 하루의 기분과 낭만을 가장 우선시하게 만드는 왕실 소품입니다.",
+          bestMatch: "bard",
+          clashMatch: "merchant",
+          desc: "전생에 당신은 풍류와 연회를 즐기던 귀족이었습니다.",
+          habit: "현생에 남은 흔적: 스트레스 받으면 배달 앱 VIP 등급 달성"
+        },
+        bard: {
+          era: "중세 유럽 어느 광장 선술집",
+          title: "동네 잔치마다 빠지지 않던 흥부자 음유시인",
+          subtitle: "악기 하나 둘러메고 세상 모든 가십과 노래를 전파하던 인싸",
+          emoji: "🪕",
+          accent: "#E11D48",
+          bg: "linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%)",
+          relic: "전생 유물: 줄 하나 끊어진 만능 류트",
+          relicDesc: "어색한 순간에도 웃음과 대화를 끌어내는 유쾌한 리듬을 만들어 줍니다.",
+          bestMatch: "pirate",
+          clashMatch: "ninja",
+          desc: "전생에 당신은 노래와 이야기로 웃음을 주던 예술가였습니다.",
+          habit: "현생에 남은 흔적: 샤워할 때 혼자 내적 콘서트 개최함"
+        },
+        pirate: {
+          era: "대항해시대 카리브해 망망대해",
+          title: "보물지도 들고 낭만을 쫓던 자유영혼 해적 선장",
+          subtitle: "'출항하라!' 답답한 육지를 벗어나 새로운 모험을 즐기던 스릴 마니아",
+          emoji: "🏴‍☠️",
+          accent: "#0284C7",
+          bg: "linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%)",
+          relic: "전생 유물: 바늘이 춤추는 황동 나침반",
+          relicDesc: "익숙한 루틴을 벗어나 새로운 골목과 모험으로 이끄는 나침반입니다.",
+          bestMatch: "bard",
+          clashMatch: "cat",
+          desc: "전생에 당신은 자유롭게 바다를 누비던 모험가였습니다.",
+          habit: "현생에 남은 흔적: 주말에 집에 가만히 있으면 몸이 근질거림"
+        },
+        ninja: {
+          era: "전국시대 안개 낀 산속 마을",
+          title: "퇴근 시간만 기다리던 은신술 마스터 닌자",
+          subtitle: "존재감 0%로 임무 완수 후 바람처럼 사라지는 칼퇴의 화신",
+          emoji: "🥷",
+          accent: "#334155",
+          bg: "linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 100%)",
+          relic: "전생 유물: 연막탄 대신 쓰던 팥고물 떡",
+          relicDesc: "조용히 할 일을 마치고 나만의 휴식 시간으로 빠르게 전환하게 돕습니다.",
+          bestMatch: "fortune",
+          clashMatch: "bard",
+          desc: "전생에 당신은 조용히 임무를 끝내고 퇴근하던 닌자였습니다.",
+          habit: "현생에 남은 흔적: 엘리베이터 닫힘 버튼 누르는 속도가 빛보다 빠름"
+        },
+        chef: {
+          era: "조선시대 궁중 수라간",
+          title: "임금님 입맛도 사로잡던 미식가 대령숙수",
+          subtitle: "'간이 딱 맞구나!' 맛있는 한 끼를 위해서라면 물불 가리지 않던 미식 장인",
+          emoji: "🍲",
+          accent: "#EA580C",
+          bg: "linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%)",
+          relic: "전생 유물: 백 년 묵은 씨간장 항아리",
+          relicDesc: "음식의 간과 조합을 단번에 알아차리는 미식가 직관을 살려 줍니다.",
+          bestMatch: "alchemist",
+          clashMatch: "ninja",
+          desc: "전생에 당신은 수라상을 차려내던 최고의 요리사였습니다.",
+          habit: "현생에 남은 흔적: 식당 들어가자마자 1초 만에 맛집인지 감이 옴"
+        },
+        alchemist: {
+          era: "르네상스 시대 비밀 지하 연구실",
+          title: "엉뚱한 실험으로 밤새우던 괴짜 연금술사",
+          subtitle: "'이거 두 개 섞으면 대박 날 것 같은데?' 호기심 천국 아이디어 뱅크",
+          emoji: "⚗️",
+          accent: "#9333EA",
+          bg: "linear-gradient(135deg, #FAF5FF 0%, #F3E8FF 100%)",
+          relic: "전생 유물: 황금 대신 마시멜로를 만든 플라스크",
+          relicDesc: "남들이 생각지 못한 조합으로 새로운 재미를 끌어내는 실험 정신을 줍니다.",
+          bestMatch: "chef",
+          clashMatch: "knight",
+          desc: "전생에 당신은 기발한 조합을 실험하던 괴짜 연금술사였습니다.",
+          habit: "현생에 남은 흔적: 편의점·카페에서 남들 안 먹는 커스텀 메뉴 제조함"
+        },
+        fortune: {
+          era: "고대 바빌론 천문대 신전",
+          title: "별자리와 꿈 해몽으로 운명을 읽던 신비로운 점성술사",
+          subtitle: "'왠지 오늘 느낌이 좋더라니!' 소름 돋는 직감과 촉의 소유자",
+          emoji: "🔮",
+          accent: "#4F46E5",
+          bg: "linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%)",
+          relic: "전생 유물: 달빛을 머금은 자수정 구슬",
+          relicDesc: "예감과 직관의 신호를 또렷하게 포착하도록 돕는 자수정 구슬입니다.",
+          bestMatch: "knight",
+          clashMatch: "merchant",
+          desc: "전생에 당신은 직감과 별자리로 앞날을 읽던 점성술사였습니다.",
+          habit: "현생에 남은 흔적: '왠지 그럴 것 같더라'는 예감이 90% 적중함"
+        }
+      }
+    };
+
+    const rawData = window.PAST_LIFE_DATA || {};
+    const DATA = {
+      questions:
+        Array.isArray(rawData.questions) && rawData.questions.length > 0
+          ? rawData.questions
+          : FALLBACK_PAST_LIFE_DATA.questions,
+      results:
+        rawData.results && Object.keys(rawData.results).length > 0
+          ? rawData.results
+          : FALLBACK_PAST_LIFE_DATA.results
+    };
+
+    let activeQuestions = [];
+    let idx = 0;
+    let history = [];
+    let currentDexFilter = "all";
+    let primaryResultKey = null;
+    let tiedResultKeys = [];
+    let finishTimer = null;
+
+    const scrIntro = document.getElementById('scrIntro');
+    const scrQuiz = document.getElementById('scrQuiz');
+    const scrLoading = document.getElementById('scrLoading');
+    const scrResult = document.getElementById('scrResult');
+    const progressWrap = document.getElementById('progressWrap');
+    const progressBar = document.getElementById('progressBar');
+    const chkShuffleOptions = document.getElementById('chkShuffleOptions');
+    const chkShuffleQuestions = document.getElementById('chkShuffleQuestions');
+    const dexPanel = document.getElementById('dexPanel');
+    const dexGrid = document.getElementById('dexGrid');
+    const dexFilterBtns = document.querySelectorAll('#dexFilterGroup .dex-filter-btn');
+    const hybridChipsEl = document.getElementById('hybridChips');
+    const btnRestorePrimary = document.getElementById('btnRestorePrimary');
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2200);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildSessionQuestions() {
+      const prepared = DATA.questions.map((q) => ({
+        ...q,
+        shuffledOptions: chkShuffleOptions.checked ? shuffleArray(q.options) : [...q.options]
+      }));
+      return chkShuffleQuestions.checked ? shuffleArray(prepared) : prepared;
+    }
+
+    function loadArchive() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { unlocked: [], lastKey: null };
+        const parsed = JSON.parse(raw);
+        return {
+          unlocked: Array.isArray(parsed.unlocked) ? parsed.unlocked : [],
+          lastKey: parsed.lastKey || null
+        };
+      } catch (err) {
+        return { unlocked: [], lastKey: null };
+      }
+    }
+
+    function saveArchive(next) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch (err) {
+        // 스토리지 제한 환경에서는 무시
+      }
+    }
+
+    function recordUnlocked(key) {
+      const current = loadArchive();
+      const set = new Set(current.unlocked);
+      if (key) set.add(key);
+      const next = {
+        unlocked: [...set],
+        lastKey: key || current.lastKey
+      };
+      saveArchive(next);
+      return next;
+    }
+
+    function resetArchive() {
+      const empty = { unlocked: [], lastKey: null };
+      saveArchive(empty);
+      renderArchiveUI();
+      showToast('전생 도감과 판독 기록이 초기화되었습니다.');
+    }
+
+    function renderArchiveUI() {
+      const archive = loadArchive();
+      const allKeys = Object.keys(DATA.results);
+      document.getElementById('dexCountLabel').textContent =
+        `🏺 전생 도감 ${archive.unlocked.length} / ${allKeys.length}`;
+
+      const lastItem = archive.lastKey ? DATA.results[archive.lastKey] : null;
+      document.getElementById('lastLifeText').textContent = lastItem
+        ? `${lastItem.emoji} ${lastItem.title}`
+        : "아직 판독 기록 없음";
+
+      dexGrid.innerHTML = '';
+
+      const keysToRender =
+        currentDexFilter === "unlocked"
+          ? allKeys.filter((k) => archive.unlocked.includes(k))
+          : allKeys;
+
+      if (keysToRender.length === 0) {
+        const emptyDiv = document.createElement('div');
+        emptyDiv.className = 'dex-empty';
+        emptyDiv.textContent = "아직 발견한 전생이 없습니다. 전생 기억 스캔을 진행해 보세요!";
+        dexGrid.appendChild(emptyDiv);
+        return;
+      }
+
+      keysToRender.forEach((key) => {
+        const item = DATA.results[key];
+        const isUnlocked = archive.unlocked.includes(key);
+        const div = document.createElement('div');
+        div.className = isUnlocked ? 'dex-item unlocked' : 'dex-item';
+        div.textContent = isUnlocked
+          ? `${item.emoji} ${item.title}`
+          : `❓ 미발견 전생 (${item.era.split(' ')[0]})`;
+        dexGrid.appendChild(div);
+      });
+    }
+
+    renderArchiveUI();
+
+    dexFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentDexFilter = btn.getAttribute('data-filter') || 'all';
+        dexFilterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        renderArchiveUI();
+      });
+    });
+
+    document.getElementById('btnDexReset').addEventListener('click', resetArchive);
+
+    document.getElementById('btnToggleDex').addEventListener('click', () => {
+      dexPanel.classList.toggle('open');
+    });
+
+    function show(target) {
+      [scrIntro, scrQuiz, scrLoading, scrResult].forEach((s) => s.classList.remove('active'));
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('btnStart').addEventListener('click', () => {
+      clearTimeout(finishTimer);
+      activeQuestions = buildSessionQuestions();
+      idx = 0;
+      history = [];
+      progressWrap.style.display = 'block';
+      renderQ();
+      show(scrQuiz);
+    });
+
+    document.getElementById('btnPrev').addEventListener('click', () => {
+      if (idx > 0) {
+        idx--;
+        history.pop();
+        renderQ();
+      } else {
+        progressWrap.style.display = 'none';
+        show(scrIntro);
+      }
+    });
+
+    function renderQ() {
+      const q = activeQuestions[idx];
+      const total = activeQuestions.length;
+      document.getElementById('qStep').textContent =
+        `ARCHIVE ${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      document.getElementById('qTitle').textContent = q.title;
+      document.getElementById('qSub').textContent = q.sub;
+      progressBar.style.width = `${((idx + 1) / total) * 100}%`;
+
+      const list = document.getElementById('optList');
+      list.innerHTML = '';
+
+      q.shuffledOptions.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'opt-icon';
+        iconSpan.textContent = opt.icon;
+
+        const textSpan = document.createElement('span');
+        textSpan.className = 'opt-text';
+        textSpan.textContent = opt.text;
+
+        btn.append(iconSpan, textSpan);
+        btn.addEventListener('click', () => {
+          history.push(opt.scores || {});
+          if (idx < total - 1) {
+            idx++;
+            renderQ();
+          } else {
+            finish();
+          }
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function formatMatchLabel(targetKey) {
+      const target = targetKey && DATA.results[targetKey];
+      if (!target) return "미지의 전생";
+      return `${target.emoji} ${target.title}`;
+    }
+
+    function applyResultView(key, isComparingTie = false) {
+      const res = DATA.results[key] || Object.values(DATA.results)[0];
+      if (!res) return;
+
+      const header = document.getElementById('resHeader');
+      header.style.background = res.bg;
+
+      const eraEl = document.getElementById('resEra');
+      eraEl.textContent = res.era;
+      eraEl.style.color = res.accent;
+
+      document.getElementById('resEmoji').textContent = res.emoji;
+      document.getElementById('resTitle').textContent = res.title;
+      document.getElementById('resSub').textContent = res.subtitle;
+
+      const relicEl = document.getElementById('resRelic');
+      relicEl.textContent = res.relic;
+      relicEl.style.color = res.accent;
+      document.getElementById('resRelicDesc').textContent = res.relicDesc || '';
+
+      document.getElementById('resDesc').textContent = res.desc;
+      document.getElementById('resHabit').textContent = res.habit;
+
+      document.getElementById('resBestMatch').textContent = formatMatchLabel(res.bestMatch);
+      document.getElementById('resClashMatch').textContent = formatMatchLabel(res.clashMatch);
+
+      if (tiedResultKeys.length > 1) {
+        btnRestorePrimary.classList.toggle('show', isComparingTie && key !== primaryResultKey);
+        hybridChipsEl.querySelectorAll('.hybrid-chip').forEach((chip) => {
+          chip.classList.toggle('active', chip.getAttribute('data-key') === key);
+        });
+      }
+    }
+
+    function renderHybridChips(keys) {
+      hybridChipsEl.innerHTML = '';
+      keys.forEach((k, index) => {
+        const item = DATA.results[k];
+        if (!item) return;
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = index === 0 ? 'hybrid-chip active' : 'hybrid-chip';
+        chip.setAttribute('data-key', k);
+        chip.textContent = `${item.emoji} ${item.title}`;
+        chip.addEventListener('click', () => {
+          applyResultView(k, true);
+          showToast(`${item.title} 전생으로 전환했습니다.`);
+        });
+        hybridChipsEl.appendChild(chip);
+      });
+    }
+
+    btnRestorePrimary.addEventListener('click', () => {
+      if (!primaryResultKey) return;
+      applyResultView(primaryResultKey, false);
+      showToast('메인 1위 전생 결과로 돌아왔습니다.');
+    });
+
+    function finish() {
+      clearTimeout(finishTimer);
+      progressWrap.style.display = 'none';
+      show(scrLoading);
+
+      const totals = {};
+      Object.keys(DATA.results).forEach((k) => {
+        totals[k] = 0;
+      });
+
+      history.forEach((sc) => {
+        Object.keys(sc).forEach((k) => {
+          totals[k] = (totals[k] || 0) + Number(sc[k] || 0);
+        });
+      });
+
+      const keys = Object.keys(totals);
+      const maxScore = keys.length > 0 ? Math.max(...keys.map((k) => totals[k])) : 0;
+      tiedResultKeys = keys.filter((k) => totals[k] === maxScore);
+      primaryResultKey = tiedResultKeys[0] || Object.keys(DATA.results)[0];
+
+      finishTimer = setTimeout(() => {
+        const hybridBanner = document.getElementById('hybridBanner');
+        const hybridText = document.getElementById('hybridText');
+
+        if (tiedResultKeys.length > 1) {
+          const tiedNames = tiedResultKeys
+            .map((k) => DATA.results[k])
+            .filter(Boolean)
+            .map((item) => `${item.emoji} ${item.title}`)
+            .join(', ');
+          hybridText.textContent =
+            `동점(${maxScore}점) 유형이 함께 잡혀 '복수 전생 혼혈'로 판독되었습니다: ${tiedNames}. 아래 칩을 눌러 전생별 상세 결과를 비교해 보세요!`;
+          renderHybridChips(tiedResultKeys);
+          hybridBanner.classList.add('show');
+        } else {
+          hybridText.textContent = '';
+          hybridChipsEl.innerHTML = '';
+          btnRestorePrimary.classList.remove('show');
+          hybridBanner.classList.remove('show');
+        }
+
+        applyResultView(primaryResultKey, false);
+        recordUnlocked(primaryResultKey);
+        renderArchiveUI();
+
+        show(scrResult);
+      }, 1200);
+    }
+
+    document.getElementById('btnCopy').addEventListener('click', async () => {
+      const title = document.getElementById('resTitle').textContent;
+      const relic = document.getElementById('resRelic').textContent;
+      const hybridNote =
+        tiedResultKeys.length > 1
+          ? ` (복수 전생 혼혈 동점 유형: ${tiedResultKeys
+              .map((k) => DATA.results[k] && DATA.results[k].title)
+              .filter(Boolean)
+              .join(', ')})`
+          : '';
+      const text = `[DailyCube 엉뚱 전생 판독기] 나의 전생은 '${title}' (${relic})!${hybridNote} 🔮 너의 전생도 확인해 봐!\n${window.location.href}`;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('전생 판독 결과와 링크가 복사되었습니다.');
+      } catch (err) {
+        showToast('복사 권한을 확인해 주세요.');
+      }
+    });
+
+    document.getElementById('btnRetry').addEventListener('click', () => {
+      clearTimeout(finishTimer);
+      show(scrIntro);
+    });
+  </script>
+</body>
+</html>
