@@ -1,13 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>나의 멘탈 배터리 잔량 &amp; 맞춤 회복 처방전 | DailyCube</title>
-  <meta name="description" content="최근 나의 수면, 집중력, 감정 소모 패턴 10가지 질문으로 현재 멘탈 배터리 잔량(%)과 번아웃 위험도, 맞춤형 회복 루틴과 단계별 회복 타이머를 처방해 드립니다." />
+  <meta name="description"
+    content="최근 나의 수면, 집중력, 감정 소모 패턴 10가지 질문으로 현재 멘탈 배터리 잔량(%)과 번아웃 위험도, 맞춤형 회복 루틴과 단계별 회복 타이머·배경음을 처방해 드립니다." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
       --bg: #F4F7F6;
@@ -22,7 +26,9 @@
       --font-en: 'Plus Jakarta Sans', sans-serif;
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -78,8 +84,15 @@
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .eyebrow {
@@ -171,13 +184,31 @@
       animation: pulseCell 1.6s infinite ease-in-out;
     }
 
-    .bat-cell:nth-child(2) { animation-delay: 0.25s; background: #34D399; }
-    .bat-cell:nth-child(3) { animation-delay: 0.5s; background: #FBBF24; }
-    .bat-cell:nth-child(4) { animation-delay: 0.75s; background: #E2E8F0; }
+    .bat-cell:nth-child(2) {
+      animation-delay: 0.25s;
+      background: #34D399;
+    }
+
+    .bat-cell:nth-child(3) {
+      animation-delay: 0.5s;
+      background: #FBBF24;
+    }
+
+    .bat-cell:nth-child(4) {
+      animation-delay: 0.75s;
+      background: #E2E8F0;
+    }
 
     @keyframes pulseCell {
-      0%, 100% { opacity: 0.75; }
-      50% { opacity: 1; }
+
+      0%,
+      100% {
+        opacity: 0.75;
+      }
+
+      50% {
+        opacity: 1;
+      }
     }
 
     .pill-row {
@@ -440,8 +471,15 @@
     }
 
     @keyframes pulseBolt {
-      from { transform: scale(0.9); opacity: 0.7; }
-      to { transform: scale(1.12); opacity: 1; }
+      from {
+        transform: scale(0.9);
+        opacity: 0.7;
+      }
+
+      to {
+        transform: scale(1.12);
+        opacity: 1;
+      }
     }
 
     #scrResult {
@@ -662,12 +700,12 @@
       border-radius: 999px;
       border: 1px solid #CBD5E1;
       background: #FFFFFF;
-      color: var(--text);
+      color: var(--sub);
       font-family: var(--font-ko);
       font-size: 0.72rem;
       font-weight: 800;
       cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     }
 
     .sound-toggle-btn.active {
@@ -700,6 +738,78 @@
       background: var(--primary);
       border-color: var(--primary);
       color: #FFFFFF;
+    }
+
+    .ambient-panel {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+    }
+
+    .ambient-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .ambient-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .ambient-mode-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .ambient-mode-btn {
+      padding: 7px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--sub);
+      font-family: var(--font-ko);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ambient-mode-btn.active {
+      background: #F0FDFA;
+      border-color: var(--primary);
+      color: #0F766E;
+    }
+
+    .volume-row {
+      display: grid;
+      grid-template-columns: 52px 1fr 38px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--sub);
+    }
+
+    .volume-slider {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .volume-pct {
+      font-family: var(--font-en);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text);
+      text-align: right;
     }
 
     .timer-display-box {
@@ -963,18 +1073,22 @@
       .screen {
         padding: 30px 18px 28px;
       }
+
       .res-body {
         padding: 22px 18px 28px;
       }
+
       h1 {
         font-size: 1.46rem;
       }
+
       .btn-group {
         flex-direction: column;
       }
     }
   </style>
 </head>
+
 <body>
 
   <!-- DailyCube 공통 홈 복귀 플로팅 버튼 -->
@@ -1028,7 +1142,7 @@
       <div class="pill-row">
         <span class="pill">⏱ 소요시간 1분</span>
         <span class="pill">🔋 0~100% 정밀 잔량 측정</span>
-        <span class="pill">⏳ 단계별 회복 타이머</span>
+        <span class="pill">🌧️ 릴렉스 배경음·타이머</span>
       </div>
 
       <div class="option-card">
@@ -1104,17 +1218,23 @@
           <h3>영역별 컨디션 지수</h3>
           <div class="domain-row">
             <span>수면·신체</span>
-            <div class="domain-track"><div class="domain-fill" id="barSleep"></div></div>
+            <div class="domain-track">
+              <div class="domain-fill" id="barSleep"></div>
+            </div>
             <span id="valSleep">0%</span>
           </div>
           <div class="domain-row">
             <span>집중·활력</span>
-            <div class="domain-track"><div class="domain-fill" id="barFocus"></div></div>
+            <div class="domain-track">
+              <div class="domain-fill" id="barFocus"></div>
+            </div>
             <span id="valFocus">0%</span>
           </div>
           <div class="domain-row">
             <span>정서·여유</span>
-            <div class="domain-track"><div class="domain-fill" id="barEmotion"></div></div>
+            <div class="domain-track">
+              <div class="domain-fill" id="barEmotion"></div>
+            </div>
             <span id="valEmotion">0%</span>
           </div>
         </div>
@@ -1124,19 +1244,41 @@
             <h3>⏳ 영역 맞춤형 단계별 회복 타이머</h3>
             <div class="timer-controls-right">
               <span class="timer-focus-tag" id="timerFocusBadge">집중 충전 영역: 수면·신체</span>
-              <button type="button" class="sound-toggle-btn active" id="btnSoundToggle" aria-pressed="true">🔔 완료음 ON</button>
+              <button type="button" class="sound-toggle-btn active" id="btnSoundToggle" aria-pressed="true">🔔 완료음
+                ON</button>
             </div>
           </div>
+
           <div class="timer-preset-row" id="timerPresets">
             <button type="button" class="preset-btn active" data-minutes="5">5분 급속 충전</button>
             <button type="button" class="preset-btn" data-minutes="15">15분 리셋 충전</button>
             <button type="button" class="preset-btn" data-minutes="30">30분 심층 충전</button>
           </div>
+
+          <div class="ambient-panel">
+            <div class="ambient-top">
+              <span class="ambient-label">🎧 릴렉스 배경음</span>
+              <button type="button" class="sound-toggle-btn active" id="btnAmbientToggle" aria-pressed="true">🎵 배경음
+                ON</button>
+            </div>
+            <div class="ambient-mode-group" id="ambientModes">
+              <button type="button" class="ambient-mode-btn active" data-mode="rain">🌧️ 잔잔한 빗소리</button>
+              <button type="button" class="ambient-mode-btn" data-mode="pad">🌌 앰비언트 패드</button>
+            </div>
+            <div class="volume-row">
+              <label for="ambientVolumeSlider">볼륨</label>
+              <input type="range" id="ambientVolumeSlider" class="volume-slider" min="0" max="100" value="35" />
+              <span class="volume-pct" id="ambientVolumePct">35%</span>
+            </div>
+          </div>
+
           <div class="timer-display-box">
             <div class="timer-clock" id="timerClock">05:00</div>
             <p class="timer-guide-text" id="timerGuideText">타이머 버튼을 눌러 단계별 회복 루틴을 시작해 보세요.</p>
           </div>
+
           <ul class="step-guide-list" id="stepGuideList"></ul>
+
           <div class="timer-actions">
             <button type="button" class="btn-timer-start" id="btnTimerToggle">▶ 타이머 시작</button>
             <button type="button" class="btn-timer-reset" id="btnTimerReset">초기화</button>
@@ -1163,6 +1305,200 @@
   <script src="./data/batteryData.js"></script>
   <script>
     const STORAGE_KEY = "dailycube_mental_battery_logs_v1";
+
+    class RelaxAmbientEngine {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.nodes = [];
+        this.mode = "rain";
+        this.isPlaying = false;
+        this.stopCleanupTimer = null;
+      }
+
+      async ensureContext() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!this.ctx) {
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = 0.0001;
+          this.masterGain.connect(this.ctx.destination);
+        }
+        if (this.ctx.state === "suspended") {
+          try {
+            await this.ctx.resume();
+          } catch (err) {
+            // 제스처 정책 제한 시 무시
+          }
+        }
+        return this.ctx;
+      }
+
+      createPinkNoiseBuffer(ctx, seconds = 3) {
+        const length = ctx.sampleRate * seconds;
+        const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+
+        for (let i = 0; i < length; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+          b6 = white * 0.115926;
+        }
+        return buffer;
+      }
+
+      buildRainGraph(ctx) {
+        const noise = ctx.createBufferSource();
+        noise.buffer = this.createPinkNoiseBuffer(ctx, 3);
+        noise.loop = true;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = 850;
+        filter.Q.value = 0.65;
+
+        const rainGain = ctx.createGain();
+        rainGain.gain.value = 0.38;
+
+        const lfo = ctx.createOscillator();
+        lfo.type = "sine";
+        lfo.frequency.value = 0.15;
+
+        const lfoDepth = ctx.createGain();
+        lfoDepth.gain.value = 0.08;
+
+        lfo.connect(lfoDepth);
+        lfoDepth.connect(rainGain.gain);
+
+        noise.connect(filter);
+        filter.connect(rainGain);
+        rainGain.connect(this.masterGain);
+
+        noise.start();
+        lfo.start();
+        this.nodes.push(noise, lfo);
+      }
+
+      buildPadGraph(ctx) {
+        const freqs = [130.81, 196.0, 246.94, 293.66];
+        const lpFilter = ctx.createBiquadFilter();
+        lpFilter.type = "lowpass";
+        lpFilter.frequency.value = 620;
+        lpFilter.Q.value = 0.5;
+
+        const padBus = ctx.createGain();
+        padBus.gain.value = 0.14;
+
+        lpFilter.connect(padBus);
+        padBus.connect(this.masterGain);
+
+        freqs.forEach((freq, i) => {
+          const oscA = ctx.createOscillator();
+          const oscB = ctx.createOscillator();
+          oscA.type = "sine";
+          oscB.type = "triangle";
+
+          oscA.frequency.value = freq;
+          oscB.frequency.value = freq;
+          oscA.detune.value = -5 - i;
+          oscB.detune.value = 5 + i;
+
+          const voiceGain = ctx.createGain();
+          voiceGain.gain.value = 0.22;
+
+          oscA.connect(voiceGain);
+          oscB.connect(voiceGain);
+          voiceGain.connect(lpFilter);
+
+          oscA.start();
+          oscB.start();
+          this.nodes.push(oscA, oscB);
+        });
+      }
+
+      clearNodesNow(list) {
+        list.forEach((node) => {
+          try {
+            node.stop();
+            node.disconnect();
+          } catch (err) {
+            // 이미 정지된 노드 무시
+          }
+        });
+      }
+
+      async start(mode = this.mode, targetGain = 0.2) {
+        const ctx = await this.ensureContext();
+        if (!ctx || !this.masterGain) return;
+
+        if (this.stopCleanupTimer) {
+          clearTimeout(this.stopCleanupTimer);
+          this.stopCleanupTimer = null;
+        }
+        this.clearNodesNow(this.nodes);
+        this.nodes = [];
+        this.mode = mode;
+
+        if (mode === "pad") {
+          this.buildPadGraph(ctx);
+        } else {
+          this.buildRainGraph(ctx);
+        }
+
+        const now = ctx.currentTime;
+        const clamped = Math.max(0.0001, targetGain);
+        this.masterGain.gain.cancelScheduledValues(now);
+        this.masterGain.gain.setValueAtTime(Math.max(0.0001, this.masterGain.gain.value), now);
+        this.masterGain.gain.exponentialRampToValueAtTime(clamped, now + 0.7);
+        this.isPlaying = true;
+      }
+
+      setVolume(targetGain, immediate = false) {
+        if (!this.ctx || !this.masterGain) return;
+        const now = this.ctx.currentTime;
+        const clamped = Math.max(0.0001, targetGain);
+        this.masterGain.gain.cancelScheduledValues(now);
+        if (immediate) {
+          this.masterGain.gain.setValueAtTime(clamped, now);
+        } else {
+          this.masterGain.gain.setValueAtTime(Math.max(0.0001, this.masterGain.gain.value), now);
+          this.masterGain.gain.exponentialRampToValueAtTime(clamped, now + 0.15);
+        }
+      }
+
+      stop(fadeSeconds = 0.45) {
+        if (this.stopCleanupTimer) {
+          clearTimeout(this.stopCleanupTimer);
+          this.stopCleanupTimer = null;
+        }
+        if (!this.ctx || !this.masterGain) {
+          this.clearNodesNow(this.nodes);
+          this.nodes = [];
+          this.isPlaying = false;
+          return;
+        }
+
+        const now = this.ctx.currentTime;
+        this.masterGain.gain.cancelScheduledValues(now);
+        this.masterGain.gain.setValueAtTime(Math.max(0.0001, this.masterGain.gain.value), now);
+        this.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + fadeSeconds);
+        this.isPlaying = false;
+
+        const targetNodes = [...this.nodes];
+        this.nodes = [];
+        this.stopCleanupTimer = setTimeout(() => {
+          this.clearNodesNow(targetNodes);
+        }, fadeSeconds * 1000 + 80);
+      }
+    }
 
     const DOMAIN_META = {
       sleep: {
@@ -1406,8 +1742,13 @@
     let remainingSeconds = 5 * 60;
     let timerInterval = null;
     let isTimerRunning = false;
+
     let soundEnabled = true;
+    let ambientEnabled = true;
+    let ambientMode = "rain";
+    let ambientVolumePct = 35;
     let audioCtx = null;
+    const ambientEngine = new RelaxAmbientEngine();
 
     const scrIntro = document.getElementById('scrIntro');
     const scrQuiz = document.getElementById('scrQuiz');
@@ -1424,7 +1765,11 @@
     const timerFocusBadgeEl = document.getElementById('timerFocusBadge');
     const btnTimerToggle = document.getElementById('btnTimerToggle');
     const btnSoundToggle = document.getElementById('btnSoundToggle');
+    const btnAmbientToggle = document.getElementById('btnAmbientToggle');
+    const ambientVolumeSlider = document.getElementById('ambientVolumeSlider');
+    const ambientVolumePctEl = document.getElementById('ambientVolumePct');
     const presetButtons = document.querySelectorAll('#timerPresets .preset-btn');
+    const ambientModeButtons = document.querySelectorAll('#ambientModes .ambient-mode-btn');
     const toastEl = document.getElementById('toast');
     let toastTimer = null;
 
@@ -1437,34 +1782,48 @@
       }, 2200);
     }
 
-    function playGentleChime() {
+    function getAmbientGainValue() {
+      return (Math.max(0, Math.min(100, ambientVolumePct)) / 100) * 0.55;
+    }
+
+    async function ensureAudioReady() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return null;
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        try {
+          await audioCtx.resume();
+        } catch (err) {
+          // 제스처 제한 시 무시
+        }
+      }
+      return audioCtx;
+    }
+
+    async function playGentleChime() {
       if (!soundEnabled) return;
       try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        if (!audioCtx) {
-          audioCtx = new AudioContextClass();
-        }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
+        const ctx = await ensureAudioReady();
+        if (!ctx) return;
 
-        const now = audioCtx.currentTime;
+        const now = ctx.currentTime + 0.03;
         const notes = [523.25, 659.25, 783.99];
         notes.forEach((freq, i) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now + i * 0.24);
+          osc.frequency.setValueAtTime(freq, now + i * 0.25);
 
-          gain.gain.setValueAtTime(0.0001, now + i * 0.24);
-          gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.24 + 0.04);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.24 + 0.75);
+          gain.gain.setValueAtTime(0.0001, now + i * 0.25);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.25 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.25 + 0.8);
 
           osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now + i * 0.24);
-          osc.stop(now + i * 0.24 + 0.8);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.25);
+          osc.stop(now + i * 0.25 + 0.85);
         });
       } catch (err) {
         // 오디오 차단 환경에서는 무시
@@ -1477,14 +1836,61 @@
       btnSoundToggle.textContent = soundEnabled ? "🔔 완료음 ON" : "🔕 완료음 OFF";
     }
 
-    btnSoundToggle.addEventListener('click', () => {
+    function updateAmbientUI() {
+      btnAmbientToggle.classList.toggle('active', ambientEnabled);
+      btnAmbientToggle.setAttribute('aria-pressed', String(ambientEnabled));
+      btnAmbientToggle.textContent = ambientEnabled ? "🎵 배경음 ON" : "🔇 배경음 OFF";
+
+      ambientModeButtons.forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-mode') === ambientMode);
+      });
+
+      ambientVolumeSlider.value = String(ambientVolumePct);
+      ambientVolumePctEl.textContent = `${ambientVolumePct}%`;
+    }
+
+    btnSoundToggle.addEventListener('click', async () => {
       soundEnabled = !soundEnabled;
       updateSoundToggleUI();
       if (soundEnabled) {
-        playGentleChime();
+        await playGentleChime();
         showToast('타이머 완료 잔잔한 안내음을 켰습니다.');
       } else {
         showToast('타이머 완료 안내음을 껐습니다.');
+      }
+    });
+
+    btnAmbientToggle.addEventListener('click', async () => {
+      ambientEnabled = !ambientEnabled;
+      updateAmbientUI();
+
+      if (ambientEnabled && isTimerRunning) {
+        await ambientEngine.start(ambientMode, getAmbientGainValue());
+        showToast('릴렉스 배경음을 재생합니다.');
+      } else {
+        ambientEngine.stop(0.45);
+        showToast(ambientEnabled ? '타이머 시작 시 배경음이 함께 재생됩니다.' : '배경음을 껐습니다.');
+      }
+    });
+
+    ambientModeButtons.forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const nextMode = btn.getAttribute('data-mode') === 'pad' ? 'pad' : 'rain';
+        ambientMode = nextMode;
+        updateAmbientUI();
+
+        if (ambientEnabled && isTimerRunning) {
+          await ambientEngine.start(ambientMode, getAmbientGainValue());
+        }
+        showToast(nextMode === 'pad' ? '앰비언트 패드로 전환했습니다.' : '잔잔한 빗소리로 전환했습니다.');
+      });
+    });
+
+    ambientVolumeSlider.addEventListener('input', () => {
+      ambientVolumePct = Number(ambientVolumeSlider.value) || 0;
+      ambientVolumePctEl.textContent = `${ambientVolumePct}%`;
+      if (ambientEnabled && ambientEngine.isPlaying) {
+        ambientEngine.setVolume(getAmbientGainValue(), false);
       }
     });
 
@@ -1524,17 +1930,20 @@
       btnTimerToggle.textContent = isTimerRunning ? "⏸ 일시정지" : "▶ 타이머 시작";
     }
 
-    function stopTimer() {
+    function stopTimer(stopAmbientAudio = true) {
       if (timerInterval) {
         clearInterval(timerInterval);
         timerInterval = null;
       }
       isTimerRunning = false;
+      if (stopAmbientAudio) {
+        ambientEngine.stop(0.45);
+      }
       updateTimerUI();
     }
 
     function selectTimerMinutes(mins) {
-      stopTimer();
+      stopTimer(true);
       selectedMinutes = mins;
       remainingSeconds = mins * 60;
       presetButtons.forEach((btn) => {
@@ -1550,11 +1959,15 @@
       });
     });
 
-    btnTimerToggle.addEventListener('click', () => {
+    btnTimerToggle.addEventListener('click', async () => {
       if (isTimerRunning) {
-        stopTimer();
-        showToast('회복 타이머를 일시정지했습니다.');
+        stopTimer(true);
+        showToast('회복 타이머와 배경음을 일시정지했습니다.');
         return;
+      }
+
+      if (soundEnabled || ambientEnabled) {
+        await ensureAudioReady();
       }
 
       if (remainingSeconds <= 0) {
@@ -1563,14 +1976,21 @@
 
       isTimerRunning = true;
       updateTimerUI();
+
+      if (ambientEnabled) {
+        await ambientEngine.start(ambientMode, getAmbientGainValue());
+      }
+
       showToast(`${selectedMinutes}분 회복 타이머를 시작합니다.`);
 
-      timerInterval = setInterval(() => {
+      timerInterval = setInterval(async () => {
         remainingSeconds -= 1;
         if (remainingSeconds <= 0) {
           remainingSeconds = 0;
-          stopTimer();
-          playGentleChime();
+          stopTimer(true);
+          setTimeout(async () => {
+            await playGentleChime();
+          }, 350);
           showToast(`${selectedMinutes}분 회복 루틴이 완료되었습니다! 수고하셨어요.`);
           return;
         }
@@ -1579,7 +1999,7 @@
     });
 
     document.getElementById('btnTimerReset').addEventListener('click', () => {
-      stopTimer();
+      stopTimer(true);
       remainingSeconds = selectedMinutes * 60;
       updateTimerUI();
       showToast(`${selectedMinutes}분 타이머를 초기화했습니다.`);
@@ -1651,6 +2071,7 @@
 
     renderLogsUI();
     updateSoundToggleUI();
+    updateAmbientUI();
 
     document.getElementById('btnToggleHistory').addEventListener('click', () => {
       historyPanel.classList.toggle('open');
@@ -1668,7 +2089,7 @@
 
     function show(target) {
       if (target !== scrResult) {
-        stopTimer();
+        stopTimer(true);
       }
       [scrIntro, scrQuiz, scrLoading, scrResult].forEach((s) => s.classList.remove('active'));
       target.classList.add('active');
@@ -1677,7 +2098,7 @@
 
     document.getElementById('btnStart').addEventListener('click', () => {
       clearTimeout(finishTimer);
-      stopTimer();
+      stopTimer(true);
       activeQuestions = DATA.questions.map((q) => ({
         ...q,
         shuffledOptions: chkShuffleOptions.checked ? shuffleArray(q.options) : [...q.options]
@@ -1759,7 +2180,7 @@
 
     function finish() {
       clearTimeout(finishTimer);
-      stopTimer();
+      stopTimer(true);
       progressWrap.style.display = 'none';
       show(scrLoading);
 
@@ -1899,7 +2320,8 @@
       const pct = document.getElementById('gaugePct').textContent;
       const title = document.getElementById('resTitle').textContent;
       const weakLabel = (DOMAIN_META[lowestDomain] && DOMAIN_META[lowestDomain].label) || '수면·신체';
-      const shareText = `[DailyCube 멘탈 배터리 측정기] 현재 내 멘탈 배터리 잔량은 ${pct} (${title})! 집중 충전 영역: ${weakLabel}, 추천 타이머 ${selectedMinutes}분 🔋`;
+      const ambientLabel = ambientMode === 'pad' ? '앰비언트 패드' : '잔잔한 빗소리';
+      const shareText = `[DailyCube 멘탈 배터리 측정기] 현재 내 멘탈 배터리 잔량은 ${pct} (${title})! 집중 충전 영역: ${weakLabel}, 타이머 ${selectedMinutes}분 · ${ambientLabel} 🔋`;
       const fullClipboardText = `${shareText}\n${window.location.href}`;
 
       if (navigator.share) {
@@ -1926,10 +2348,11 @@
 
     document.getElementById('btnRetry').addEventListener('click', () => {
       clearTimeout(finishTimer);
-      stopTimer();
+      stopTimer(true);
       document.getElementById('gaugeFill').style.width = '0%';
       show(scrIntro);
     });
   </script>
 </body>
+
 </html>
