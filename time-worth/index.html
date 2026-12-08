@@ -723,7 +723,7 @@
   <script>
     const FALLBACK_TOOL_DATA = {
       affiliate: {
-        baseSearchUrl: "https://www.coupang.com/np/search",
+        baseSearchUrl: "https://link.coupang.com/a/ji0N75jgvQ",
         searchQueryKey: "q",
         extraParams: {
           lptag: "",
@@ -732,12 +732,12 @@
         noticeText: "※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
       },
       presets: [
-        { icon: "☕", name: "프랜차이즈 아메리카노", price: 4500, keyword: "아메리카노 기프티콘", url: "" },
-        { icon: "🍗", name: "치킨 + 배달비 한 마리", price: 25000, keyword: "치킨 기프티콘", url: "" },
-        { icon: "🎧", name: "프리미엄 무선 이어폰", price: 320000, keyword: "무선 이어폰", url: "" },
-        { icon: "📱", name: "최신 플래그십 스마트폰", price: 1550000, keyword: "자급제 스마트폰", url: "" },
-        { icon: "✈️", name: "일본 3박 4일 자유여행", price: 1200000, keyword: "일본 여행 캐리어", url: "" },
-        { icon: "💻", name: "고성능 노트북", price: 2200000, keyword: "노트북", url: "" }
+        { icon: "☕", name: "프랜차이즈 아메리카노", price: 4500, keyword: "아메리카노 기프티콘", url: "https://link.coupang.com/a/ji0jygARgq" },
+        { icon: "🍗", name: "치킨 + 배달비 한 마리", price: 25000, keyword: "치킨 기프티콘", url: "https://link.coupang.com/a/ji0oDdZIiq" },
+        { icon: "🎧", name: "프리미엄 무선 이어폰", price: 320000, keyword: "무선 이어폰", url: "https://link.coupang.com/a/ji0ukuke2S" },
+        { icon: "📱", name: "최신 플래그십 스마트폰", price: 1550000, keyword: "자급제 스마트폰", url: "https://link.coupang.com/a/ji0AI1vciG" },
+        { icon: "✈️", name: "일본 3박 4일 자유여행", price: 1200000, keyword: "일본 여행 캐리어", url: "https://link.coupang.com/a/ji0FHh4EUu" },
+        { icon: "💻", name: "고성능 노트북", price: 2200000, keyword: "노트북", url: "https://link.coupang.com/a/ji0J4rlf3I" }
       ],
       verdicts: [
         {
@@ -862,7 +862,7 @@
         return String(customUrl).trim();
       }
       const aff = DATA.affiliate || {};
-      const url = new URL(aff.baseSearchUrl || "https://www.coupang.com/np/search");
+      const url = new URL(aff.baseSearchUrl || "https://link.coupang.com/a/ji0N75jgvQ");
       url.searchParams.set(aff.searchQueryKey || "q", keyword || "추천 아이템");
 
       Object.entries(aff.extraParams || {}).forEach(([key, value]) => {
