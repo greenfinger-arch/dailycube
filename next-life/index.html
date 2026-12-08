@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나의 엉뚱 환생 &amp; 다음 생 스펙 판독기 (12유형) · Next Life Lab | DailyCube</title>
+  <meta name="description" content="현생의 소소한 습관과 취향 12가지 질문으로 다음 생에 내가 태어날 12가지 환생 캐릭터와 패시브 스킬을 유쾌하게 예언해 드립니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F7FB;
+      --card: #FFFFFF;
+      --text: #1E1B4B;
+      --sub: #4B5563;
+      --muted: #9CA3AF;
+      --border: #E5E7EB;
+      --primary: #4F46E5;
+      --primary-soft: #EEF2FF;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 68px 16px 40px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px -15px rgba(79, 70, 229, 0.12);
+      overflow: hidden;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 5px;
+      background: #E0E7FF;
+      display: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.35s ease;
+    }
+
+    .screen {
+      display: none;
+      padding: 38px 26px 34px;
+      animation: fadeUp 0.4s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--primary);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.66rem;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.32;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.93rem;
+      color: var(--sub);
+      text-align: center;
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .archive-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      border: 1px solid #C7D2FE;
+      margin-bottom: 16px;
+      font-size: 0.8rem;
+    }
+
+    .archive-strip span {
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .archive-strip strong {
+      font-weight: 700;
+      color: var(--text);
+      text-align: right;
+      word-break: keep-all;
+    }
+
+    .portal-hero {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #E0E7FF 0%, #EEF2FF 65%, transparent 72%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    .pill-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--sub);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .shuffle-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .shuffle-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--sub);
+      cursor: pointer;
+    }
+
+    .shuffle-toggle input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .btn-main {
+      width: 100%;
+      padding: 17px 22px;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 16px;
+      font-family: var(--font-ko);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-main:hover {
+      background: #4338CA;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px 16px;
+      background: transparent;
+      color: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .dex-panel {
+      display: none;
+      margin-top: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .dex-panel.open {
+      display: block;
+    }
+
+    .dex-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .dex-filter-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dex-filter-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--sub);
+      font-family: var(--font-ko);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .dex-filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-dex-reset {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid #FECACA;
+      background: #FEF2F2;
+      color: #B91C1C;
+      font-family: var(--font-ko);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-dex-reset:hover {
+      background: #DC2626;
+      color: #FFFFFF;
+    }
+
+    .dex-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .dex-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      word-break: keep-all;
+    }
+
+    .dex-item.unlocked {
+      border-color: #C7D2FE;
+      background: #EEF2FF;
+      font-weight: 700;
+    }
+
+    .dex-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 18px 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+    }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .q-step {
+      font-family: var(--font-en);
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .btn-back {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-family: var(--font-ko);
+      cursor: pointer;
+    }
+
+    .btn-back:hover {
+      color: var(--text);
+    }
+
+    .q-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      line-height: 1.42;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .q-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+      word-break: keep-all;
+    }
+
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 15px 18px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .opt-btn:hover {
+      background: #FFFFFF;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .opt-icon {
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .opt-text {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .loading-box {
+      text-align: center;
+      padding: 62px 20px;
+    }
+
+    .spin-orb {
+      font-size: 3rem;
+      display: inline-block;
+      margin-bottom: 18px;
+      animation: floatOrb 1s infinite ease-in-out alternate;
+    }
+
+    .loading-box h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .loading-box p {
+      font-size: 0.88rem;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    @keyframes floatOrb {
+      from { transform: translateY(-6px) scale(0.95); }
+      to { transform: translateY(6px) scale(1.08); }
+    }
+
+    #scrResult {
+      padding: 0;
+    }
+
+    .res-header {
+      padding: 34px 24px 28px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .res-world {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      word-break: keep-all;
+    }
+
+    .res-emoji {
+      font-size: 3.4rem;
+      margin-bottom: 8px;
+      line-height: 1.15;
+    }
+
+    .res-title {
+      font-size: 1.54rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .res-sub {
+      font-size: 0.9rem;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    .res-body {
+      padding: 26px 24px 34px;
+    }
+
+    .hybrid-banner {
+      display: none;
+      background: var(--primary-soft);
+      border: 1.5px solid var(--primary);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .hybrid-banner.show {
+      display: block;
+    }
+
+    .hybrid-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .hybrid-top strong {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .btn-restore-primary {
+      display: none;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--primary);
+      background: #FFFFFF;
+      color: var(--primary);
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-restore-primary.show {
+      display: inline-block;
+    }
+
+    .hybrid-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .hybrid-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid #C7D2FE;
+      background: #FFFFFF;
+      color: var(--text);
+      font-family: var(--font-ko);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      word-break: keep-all;
+    }
+
+    .hybrid-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .perk-pill {
+      text-align: center;
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .desc-card {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 18px;
+      font-size: 0.9rem;
+      color: var(--sub);
+      line-height: 1.72;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .warning-card {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .quest-card {
+      background: #EEF2FF;
+      border: 1px solid #C7D2FE;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 22px;
+      word-break: keep-all;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-sub {
+      flex: 1;
+      padding: 15px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .btn-sub:hover {
+      border-color: var(--primary);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100000;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 420px) {
+      .screen {
+        padding: 30px 18px 28px;
+      }
+      .res-body {
+        padding: 22px 18px 28px;
+      }
+      h1 {
+        font-size: 1.46rem;
+      }
+      .dex-grid {
+        grid-template-columns: 1fr;
+      }
+      .btn-group {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DailyCube 공통 홈 복귀 플로팅 버튼 -->
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="shell">
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- 인트로 -->
+    <section class="screen active" id="scrIntro">
+      <div class="eyebrow">NEXT LIFE PORTAL · 12 TYPES</div>
+      <h1>나의 엉뚱 환생 &amp;<br />다음 생 스펙 판독기</h1>
+      <p class="lead">전생에 이어 이번엔 다음 생이다! 현생의 소소한 습관 12가지로<br />다음 생에 내가 환생할 12가지 캐릭터와 패시브 스킬을 예언합니다.</p>
+
+      <div class="archive-strip">
+        <span id="dexCountLabel">🌌 환생 도감 0 / 12</span>
+        <strong id="lastLifeText">아직 조회 기록 없음</strong>
+      </div>
+
+      <div class="portal-hero">🌌</div>
+      <div class="pill-row">
+        <span class="pill">⏱ 소요시간 1분</span>
+        <span class="pill">✨ 12문항 정밀 스캔</span>
+        <span class="pill">🎲 동점 비교 &amp; 도감 수집</span>
+      </div>
+
+      <div class="shuffle-box">
+        <label class="shuffle-toggle" for="chkShuffleOptions">
+          <span>🔀 선택지 순서 랜덤 섞기</span>
+          <input type="checkbox" id="chkShuffleOptions" checked />
+        </label>
+        <label class="shuffle-toggle" for="chkShuffleQuestions">
+          <span>🎲 12개 질문 순서도 랜덤 섞기</span>
+          <input type="checkbox" id="chkShuffleQuestions" />
+        </label>
+      </div>
+
+      <button type="button" class="btn-main" id="btnStart">환생 예약 조회하기</button>
+      <button type="button" class="btn-ghost" id="btnToggleDex">📖 12가지 환생 도감 보기</button>
+
+      <div class="dex-panel" id="dexPanel">
+        <div class="dex-toolbar">
+          <div class="dex-filter-group" id="dexFilterGroup">
+            <button type="button" class="dex-filter-btn active" data-filter="all">전체 보기</button>
+            <button type="button" class="dex-filter-btn" data-filter="unlocked">발견한 환생만</button>
+          </div>
+          <button type="button" class="btn-dex-reset" id="btnDexReset">기록 초기화</button>
+        </div>
+        <div class="dex-grid" id="dexGrid"></div>
+      </div>
+    </section>
+
+    <!-- 질문 -->
+    <section class="screen" id="scrQuiz">
+      <div class="q-top">
+        <span class="q-step" id="qStep">NEXT LIFE 01 / 12</span>
+        <button type="button" class="btn-back" id="btnPrev">← 이전 질문</button>
+      </div>
+      <h2 class="q-title" id="qTitle">질문</h2>
+      <p class="q-sub" id="qSub">설명</p>
+      <div class="opt-list" id="optList"></div>
+    </section>
+
+    <!-- 로딩 -->
+    <section class="screen" id="scrLoading">
+      <div class="loading-box">
+        <div class="spin-orb">🛸</div>
+        <h2>환생 대기열 명부를 조회하는 중...</h2>
+        <p>현생 마일리지를 정산해 최적의 다음 생 세계관을 배정하고 있습니다.</p>
+      </div>
+    </section>
+
+    <!-- 결과 -->
+    <section class="screen" id="scrResult">
+      <div class="res-header" id="resHeader">
+        <span class="res-world" id="resWorld">2095년 서울 한강뷰 펜트하우스</span>
+        <div class="res-emoji" id="resEmoji">💎</div>
+        <h2 class="res-title" id="resTitle">환생 캐릭터</h2>
+        <p class="res-sub" id="resSub">한줄 요약</p>
+      </div>
+
+      <div class="res-body">
+        <div class="hybrid-banner" id="hybridBanner">
+          <div class="hybrid-top">
+            <strong>🧬 복수 환생 혼혈 시그널 감지!</strong>
+            <button type="button" class="btn-restore-primary" id="btnRestorePrimary">1위 환생 보기</button>
+          </div>
+          <p id="hybridText"></p>
+          <div class="hybrid-chips" id="hybridChips"></div>
+        </div>
+
+        <div class="perk-pill" id="resPerk">환생 특전</div>
+        <div class="desc-card" id="resDesc"></div>
+        <div class="warning-card" id="resWarning"></div>
+        <div class="quest-card" id="resMission"></div>
+
+        <div class="btn-group">
+          <button type="button" class="btn-sub" id="btnCopy">🔗 환생 결과 공유</button>
+          <button type="button" class="btn-main" id="btnRetry">다시 조회하기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data/nextLifeData.js"></script>
+  <script>
+    const STORAGE_KEY = "dailycube_nextlife_archive_v1";
+
+    const FALLBACK_NEXT_LIFE_DATA = {
+      questions: [
+        {
+          title: "다음 생에 눈을 떴을 때, 가장 먼저 선택하고 싶은 '태생 스펙'은?",
+          sub: "환생 관리국에서 1인당 1개씩 무료로 지급하는 초기 옵션입니다.",
+          options: [
+            { icon: "💸", text: "숨만 쉬어도 통장에 이자가 꽂히는 건물주 3세 재력", scores: { tycoon: 3, sloth: 1 } },
+            { icon: "🧠", text: "한 번 본 책은 통째로 외워버리는 천재적 두뇌", scores: { cyborg: 3, wizard: 1 } },
+            { icon: "✨", text: "길만 걸어도 캐스팅 명함이 쏟아지는 압도적 비주얼", scores: { idol: 3, dolphin: 1 } },
+            { icon: "🛌", text: "아무 근심 걱정 없이 하루 18시간 자도 칭찬받는 팔자", scores: { sloth: 3, alien: 1 } }
+          ]
+        }
+      ],
+      results: {
+        tycoon: {
+          world: "2095년 서울 한강뷰 스카이 펜트하우스",
+          title: "숨만 쉬어도 배당금 들어오는 글로벌 재벌 3세",
+          subtitle: "'일하는 게 뭐죠?' 자본주의의 정점에서 우아하게 욜로를 즐기는 환생",
+          emoji: "💎",
+          accent: "#059669",
+          bg: "linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%)",
+          perk: "환생 특전: 손대는 투자마다 상한가 치는 황금 촉",
+          desc: "다음 생에 폭발적인 재물운과 여유로운 라이프스타일을 누리게 됩니다.",
+          warning: "주의사항: 돈 쓰는 것마저 느긋하게 고민하게 될 수 있음",
+          mission: "현생 환생 미션: 오늘 지출 내역을 가볍게 점검하고 나에게 작은 보상 챙기기"
+        },
+        sloth: {
+          world: "코스타리카 열대우림 최고급 트리하우스",
+          title: "국가 천연기념물로 지정된 VIP 귀족 나무늘보",
+          subtitle: "누워서 하품만 해도 관광객들이 환호하며 특급 과일을 바치는 팔자",
+          emoji: "🦥",
+          accent: "#D97706",
+          bg: "linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%)",
+          perk: "환생 특전: 하루 20시간 숙면 보장 + 스트레스 제로 면역력",
+          desc: "느긋한 휴식과 평화로운 일상이 보장되는 최고의 안식처로 환생합니다.",
+          warning: "주의사항: 이동 속도가 느려 약속 잡기가 쉽지 않음",
+          mission: "현생 환생 미션: 오늘은 알람 없는 20분 멍때리기·스트레칭 휴식 타임 확보하기"
+        },
+        astronaut: {
+          world: "2180년 은하계 횡단 우주 정거장",
+          title: "토성 고리 위를 누비는 은하계 최연소 우주 탐험가",
+          subtitle: "'지구 밖은 처음이지?' 낯선 행성을 개척하며 낭만을 즐기는 모험가",
+          emoji: "🚀",
+          accent: "#2563EB",
+          bg: "linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%)",
+          perk: "환생 특전: 무중력 멀미 제로 + 외계 생명체 친화력 MAX",
+          desc: "새로운 행성과 우주를 무대로 자유롭게 탐험하는 모험가가 됩니다.",
+          warning: "주의사항: 지구로 돌아오려면 웜홀 환승 절차가 필요함",
+          mission: "현생 환생 미션: 평소 안 가본 산책길이나 새 동네 골목 15분 탐험해 보기"
+        },
+        idol: {
+          world: "2088년 네오 서울 글로벌 홀로그램 돔",
+          title: "숨만 쉬어도 실시간 트렌드 1위 찍는 우주 대스타",
+          subtitle: "전 세계 팬들의 환호와 스포트라이트를 한 몸에 받는 타고난 슈퍼스타",
+          emoji: "🎤",
+          accent: "#E11D48",
+          bg: "linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%)",
+          perk: "환생 특전: 자고 일어나도 부기 없는 완전체 비주얼 + 절대음감",
+          desc: "무대와 팬들의 사랑 속에서 빛나는 글로벌 슈퍼스타로 환생합니다.",
+          warning: "주의사항: 외출할 때 스타일링과 시선 관리가 필요함",
+          mission: "현생 환생 미션: 좋아하는 음악을 틀고 나만의 무대처럼 3분간 기분 전환하기"
+        },
+        wizard: {
+          world: "구름 위 부유섬 아카데미 대도서관",
+          title: "손가락 까딱으로 기적을 일으키는 9서클 대마법사",
+          subtitle: "'귀찮은 일은 마법으로 해결하지!' 지혜와 신비로움을 겸비한 능력자",
+          emoji: "🧙",
+          accent: "#7C3AED",
+          bg: "linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%)",
+          perk: "환생 특전: 청소·설거지 자동화 주문 + 날씨 조종 능력",
+          desc: "마법과 지혜를 활용해 일상을 스마트하게 풀어나가는 대마법사가 됩니다.",
+          warning: "주의사항: 주문 발음이 틀리면 엉뚱한 효과가 날 수 있음",
+          mission: "현생 환생 미션: 반복되는 귀찮은 일 하나를 단축키·자동화 루틴으로 줄여 보기"
+        },
+        cyborg: {
+          world: "2210년 사이버펑크 메가시티 연구소",
+          title: "0.001초 만에 모든 난제를 풀고 칼퇴하는 천재 사이보그",
+          subtitle: "인간의 감성과 슈퍼컴퓨터의 연산력을 동시에 탑재한 하이브리드 브레인",
+          emoji: "🤖",
+          accent: "#0284C7",
+          bg: "linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%)",
+          perk: "환생 특전: 3분 충전으로 72시간 풀가동 + 5개 국어 동시 패치",
+          desc: "초고속 연산력과 여유로운 개인 시간을 모두 갖춘 천재 사이보그로 태어납니다.",
+          warning: "주의사항: 감정 표현이 가끔 데이터 로그처럼 건조해질 수 있음",
+          mission: "현생 환생 미션: 미뤄 둔 핵심 할 일 한 가지를 25분 집중 타이머로 빠르게 끝내기"
+        },
+        baker: {
+          world: "지중해 햇살이 내리쬐는 해안 마을 골목",
+          title: "줄 서서 먹는 전설의 1인 베이커리 마스터 셰프",
+          subtitle: "'갓 구운 크루아상 나왔습니다!' 고소한 버터 향으로 세상을 치유하는 힐러",
+          emoji: "🥐",
+          accent: "#EA580C",
+          bg: "linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%)",
+          perk: "환생 특전: 아무리 먹어도 살찌지 않는 축복받은 신진대사",
+          desc: "따뜻한 빵과 디저트로 사람들에게 행복을 전하는 미식 장인이 됩니다.",
+          warning: "주의사항: 맛있는 빵이 금방 품절돼 재고 관리가 바쁨",
+          mission: "현생 환생 미션: 오늘 가장 먹고 싶었던 따뜻한 음료나 간식 한 가지를 죄책감 없이 즐기기"
+        },
+        dolphin: {
+          world: "몰디브 산호초 에메랄드빛 심해 왕국",
+          title: "파도타기와 수중 파티를 즐기는 인싸 큰돌고래",
+          subtitle: "'인생은 즐기는 거야!' 바다의 모든 생물과 친구가 되는 자유로운 영혼",
+          emoji: "🐬",
+          accent: "#0D9488",
+          bg: "linear-gradient(135deg, #F0FDFA 0%, #CCFBF1 100%)",
+          perk: "환생 특전: 시속 50km 아쿠아 부스터 + 초음파 노래 실력",
+          desc: "넓고 투명한 바다에서 자유와 활기를 누리는 큰돌고래로 환생합니다.",
+          warning: "주의사항: 수면 위로 점프할 때마다 주변 시선이 쏠릴 수 있음",
+          mission: "현생 환생 미션: 주변 사람에게 밝은 안부 메시지나 칭찬 한마디 가볍게 보내기"
+        },
+        dragon: {
+          world: "황금빛 수정 동굴이 있는 천공의 산맥",
+          title: "보물 산 위에서 낮잠 자는 위풍당당 황금 드래곤",
+          subtitle: "'내 구역 건드리지 마라!' 압도적 포스와 반전 귀여움을 가진 최강자",
+          emoji: "🐲",
+          accent: "#DC2626",
+          bg: "linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%)",
+          perk: "환생 특전: 만병통치 브레스 + 반짝이는 보물 자동 수집 능력",
+          desc: "단단한 카리스마와 보물 같은 여유를 지닌 황금 드래곤으로 태어납니다.",
+          warning: "주의사항: 불꽃 화력 조절에 유의해야 함",
+          mission: "현생 환생 미션: 나만의 핵심 목표 하나를 정하고 오늘 할 수 있는 첫 단계 실행하기"
+        },
+        detective: {
+          world: "안개 낀 19세기 런던 베이커가 명탐정 사무소",
+          title: "단서 하나만 보고 범인을 지목하는 전설의 명탐정",
+          subtitle: "'진실은 언제나 하나!' 예리한 관찰력으로 모든 비밀을 푸는 두뇌파",
+          emoji: "🕵️",
+          accent: "#334155",
+          bg: "linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 100%)",
+          perk: "환생 특전: 거짓말 탐지 레이더 + 소름 돋는 직관력",
+          desc: "날카로운 관찰력과 추리로 난제를 풀어내는 명탐정이 됩니다.",
+          warning: "주의사항: 서프라이즈 이벤트도 미리 눈치챌 수 있음",
+          mission: "현생 환생 미션: 헷갈리던 고민이나 정보의 핵심 팩트를 3줄로 정리해 보기"
+        },
+        alien: {
+          world: "안드로메다 은하계 무지개빛 젤리 행성",
+          title: "지구 문화를 연구하러 온 4차원 외계 왕족",
+          subtitle: "'지구인들은 참 흥미롭군!' 남들과 다른 독창적 시선으로 세상을 즐기는 존재",
+          emoji: "👽",
+          accent: "#9333EA",
+          bg: "linear-gradient(135deg, #FAF5FF 0%, #F3E8FF 100%)",
+          perk: "환생 특전: 텔레파시 소통 + 중력 무시 공중부양 산책",
+          desc: "독창적인 감각과 자유로운 호기심으로 우주를 누비는 외계 왕족이 됩니다.",
+          warning: "주의사항: 지구 간식 생각이 나서 종종 방문하고 싶어짐",
+          mission: "현생 환생 미션: 평소와 다른 엉뚱한 아이디어 한 가지를 메모장에 자유롭게 적어 보기"
+        },
+        knight: {
+          world: "장미꽃이 만발한 성채의 근위 기사단",
+          title: "의리와 낭만으로 무장한 왕국 최고의 수호 기사",
+          subtitle: "'내가 반드시 지켜주겠소!' 신뢰와 카리스마로 모두의 존경을 받는 리더",
+          emoji: "⚔️",
+          accent: "#4F46E5",
+          bg: "linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%)",
+          perk: "환생 특전: 강철 체력 + 어떤 위기에서도 흔들리지 않는 강심장",
+          desc: "약속과 의리를 지키며 주변 사람들에게 믿음을 주는 수호 기사가 됩니다.",
+          warning: "주의사항: 도움이 필요한 이들을 그냥 지나치기 어려움",
+          mission: "현생 환생 미션: 소중한 사람과의 작은 약속 한 가지를 지키고 컨디션 스트레칭하기"
+        }
+      }
+    };
+
+    const rawData = window.NEXT_LIFE_DATA || {};
+    const DATA = {
+      questions:
+        Array.isArray(rawData.questions) && rawData.questions.length > 0
+          ? rawData.questions
+          : FALLBACK_NEXT_LIFE_DATA.questions,
+      results:
+        rawData.results && Object.keys(rawData.results).length > 0
+          ? rawData.results
+          : FALLBACK_NEXT_LIFE_DATA.results
+    };
+
+    let activeQuestions = [];
+    let idx = 0;
+    let history = [];
+    let currentDexFilter = "all";
+    let primaryResultKey = null;
+    let tiedResultKeys = [];
+    let finishTimer = null;
+
+    const scrIntro = document.getElementById('scrIntro');
+    const scrQuiz = document.getElementById('scrQuiz');
+    const scrLoading = document.getElementById('scrLoading');
+    const scrResult = document.getElementById('scrResult');
+    const progressWrap = document.getElementById('progressWrap');
+    const progressBar = document.getElementById('progressBar');
+    const chkShuffleOptions = document.getElementById('chkShuffleOptions');
+    const chkShuffleQuestions = document.getElementById('chkShuffleQuestions');
+    const dexPanel = document.getElementById('dexPanel');
+    const dexGrid = document.getElementById('dexGrid');
+    const dexFilterBtns = document.querySelectorAll('#dexFilterGroup .dex-filter-btn');
+    const hybridChipsEl = document.getElementById('hybridChips');
+    const btnRestorePrimary = document.getElementById('btnRestorePrimary');
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2200);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildSessionQuestions() {
+      const prepared = DATA.questions.map((q) => ({
+        ...q,
+        shuffledOptions: chkShuffleOptions.checked ? shuffleArray(q.options) : [...q.options]
+      }));
+      return chkShuffleQuestions.checked ? shuffleArray(prepared) : prepared;
+    }
+
+    function loadArchive() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { unlocked: [], lastKey: null };
+        const parsed = JSON.parse(raw);
+        return {
+          unlocked: Array.isArray(parsed.unlocked) ? parsed.unlocked : [],
+          lastKey: parsed.lastKey || null
+        };
+      } catch (err) {
+        return { unlocked: [], lastKey: null };
+      }
+    }
+
+    function saveArchive(next) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch (err) {
+        // 스토리지 제한 환경에서는 무시
+      }
+    }
+
+    function recordUnlocked(key) {
+      const current = loadArchive();
+      const set = new Set(current.unlocked);
+      if (key) set.add(key);
+      const next = {
+        unlocked: [...set],
+        lastKey: key || current.lastKey
+      };
+      saveArchive(next);
+      return next;
+    }
+
+    function resetArchive() {
+      const empty = { unlocked: [], lastKey: null };
+      saveArchive(empty);
+      renderArchiveUI();
+      showToast('환생 도감과 조회 기록이 초기화되었습니다.');
+    }
+
+    function renderArchiveUI() {
+      const archive = loadArchive();
+      const allKeys = Object.keys(DATA.results);
+      document.getElementById('dexCountLabel').textContent =
+        `🌌 환생 도감 ${archive.unlocked.length} / ${allKeys.length}`;
+
+      const lastItem = archive.lastKey ? DATA.results[archive.lastKey] : null;
+      document.getElementById('lastLifeText').textContent = lastItem
+        ? `${lastItem.emoji} ${lastItem.title}`
+        : "아직 조회 기록 없음";
+
+      dexGrid.innerHTML = '';
+
+      const keysToRender =
+        currentDexFilter === "unlocked"
+          ? allKeys.filter((k) => archive.unlocked.includes(k))
+          : allKeys;
+
+      if (keysToRender.length === 0) {
+        const emptyDiv = document.createElement('div');
+        emptyDiv.className = 'dex-empty';
+        emptyDiv.textContent = "아직 발견한 환생 유형이 없습니다. 환생 예약을 조회해 보세요!";
+        dexGrid.appendChild(emptyDiv);
+        return;
+      }
+
+      keysToRender.forEach((key) => {
+        const item = DATA.results[key];
+        const isUnlocked = archive.unlocked.includes(key);
+        const div = document.createElement('div');
+        div.className = isUnlocked ? 'dex-item unlocked' : 'dex-item';
+        div.textContent = isUnlocked
+          ? `${item.emoji} ${item.title}`
+          : `❓ 미발견 환생 (${item.world.split(' ')[0]})`;
+        dexGrid.appendChild(div);
+      });
+    }
+
+    renderArchiveUI();
+
+    dexFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentDexFilter = btn.getAttribute('data-filter') || 'all';
+        dexFilterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        renderArchiveUI();
+      });
+    });
+
+    document.getElementById('btnDexReset').addEventListener('click', resetArchive);
+
+    document.getElementById('btnToggleDex').addEventListener('click', () => {
+      dexPanel.classList.toggle('open');
+    });
+
+    function show(target) {
+      [scrIntro, scrQuiz, scrLoading, scrResult].forEach((s) => s.classList.remove('active'));
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('btnStart').addEventListener('click', () => {
+      clearTimeout(finishTimer);
+      activeQuestions = buildSessionQuestions();
+      idx = 0;
+      history = [];
+      progressWrap.style.display = 'block';
+      renderQ();
+      show(scrQuiz);
+    });
+
+    document.getElementById('btnPrev').addEventListener('click', () => {
+      if (idx > 0) {
+        idx--;
+        history.pop();
+        renderQ();
+      } else {
+        progressWrap.style.display = 'none';
+        show(scrIntro);
+      }
+    });
+
+    function renderQ() {
+      const q = activeQuestions[idx];
+      const total = activeQuestions.length;
+      document.getElementById('qStep').textContent =
+        `NEXT LIFE ${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      document.getElementById('qTitle').textContent = q.title;
+      document.getElementById('qSub').textContent = q.sub;
+      progressBar.style.width = `${((idx + 1) / total) * 100}%`;
+
+      const list = document.getElementById('optList');
+      list.innerHTML = '';
+
+      q.shuffledOptions.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'opt-icon';
+        iconSpan.textContent = opt.icon;
+
+        const textSpan = document.createElement('span');
+        textSpan.className = 'opt-text';
+        textSpan.textContent = opt.text;
+
+        btn.append(iconSpan, textSpan);
+        btn.addEventListener('click', () => {
+          history.push(opt.scores || {});
+          if (idx < total - 1) {
+            idx++;
+            renderQ();
+          } else {
+            finish();
+          }
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function applyResultView(key, isComparingTie = false) {
+      const res = DATA.results[key] || Object.values(DATA.results)[0];
+      if (!res) return;
+
+      const header = document.getElementById('resHeader');
+      header.style.background = res.bg;
+
+      const worldEl = document.getElementById('resWorld');
+      worldEl.textContent = res.world;
+      worldEl.style.color = res.accent;
+
+      document.getElementById('resEmoji').textContent = res.emoji;
+      document.getElementById('resTitle').textContent = res.title;
+      document.getElementById('resSub').textContent = res.subtitle;
+
+      const perkEl = document.getElementById('resPerk');
+      perkEl.textContent = res.perk || '';
+      perkEl.style.color = res.accent;
+
+      document.getElementById('resDesc').textContent = res.desc;
+      document.getElementById('resWarning').textContent = res.warning || '';
+      document.getElementById('resMission').textContent = res.mission || '';
+
+      if (tiedResultKeys.length > 1) {
+        btnRestorePrimary.classList.toggle('show', isComparingTie && key !== primaryResultKey);
+        hybridChipsEl.querySelectorAll('.hybrid-chip').forEach((chip) => {
+          chip.classList.toggle('active', chip.getAttribute('data-key') === key);
+        });
+      }
+    }
+
+    function renderHybridChips(keys) {
+      hybridChipsEl.innerHTML = '';
+      keys.forEach((k, index) => {
+        const item = DATA.results[k];
+        if (!item) return;
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = index === 0 ? 'hybrid-chip active' : 'hybrid-chip';
+        chip.setAttribute('data-key', k);
+        chip.textContent = `${item.emoji} ${item.title}`;
+        chip.addEventListener('click', () => {
+          applyResultView(k, true);
+          showToast(`${item.title} 환생 결과로 전환했습니다.`);
+        });
+        hybridChipsEl.appendChild(chip);
+      });
+    }
+
+    btnRestorePrimary.addEventListener('click', () => {
+      if (!primaryResultKey) return;
+      applyResultView(primaryResultKey, false);
+      showToast('1위 환생 결과로 돌아왔습니다.');
+    });
+
+    function finish() {
+      clearTimeout(finishTimer);
+      progressWrap.style.display = 'none';
+      show(scrLoading);
+
+      const totals = {};
+      Object.keys(DATA.results).forEach((k) => {
+        totals[k] = 0;
+      });
+
+      history.forEach((sc) => {
+        Object.keys(sc).forEach((k) => {
+          totals[k] = (totals[k] || 0) + Number(sc[k] || 0);
+        });
+      });
+
+      const keys = Object.keys(totals);
+      const maxScore = keys.length > 0 ? Math.max(...keys.map((k) => totals[k])) : 0;
+      tiedResultKeys = keys.filter((k) => totals[k] === maxScore);
+      primaryResultKey = tiedResultKeys[0] || Object.keys(DATA.results)[0];
+
+      finishTimer = setTimeout(() => {
+        const hybridBanner = document.getElementById('hybridBanner');
+        const hybridText = document.getElementById('hybridText');
+
+        if (tiedResultKeys.length > 1) {
+          const tiedNames = tiedResultKeys
+            .map((k) => DATA.results[k])
+            .filter(Boolean)
+            .map((item) => `${item.emoji} ${item.title}`)
+            .join(', ');
+          hybridText.textContent =
+            `동점(${maxScore}점) 유형이 함께 잡혀 '복수 환생 혼혈'로 판독되었습니다: ${tiedNames}. 아래 칩을 눌러 각 환생 결과를 비교해 보세요!`;
+          renderHybridChips(tiedResultKeys);
+          hybridBanner.classList.add('show');
+        } else {
+          hybridText.textContent = '';
+          hybridChipsEl.innerHTML = '';
+          btnRestorePrimary.classList.remove('show');
+          hybridBanner.classList.remove('show');
+        }
+
+        applyResultView(primaryResultKey, false);
+        recordUnlocked(primaryResultKey);
+        renderArchiveUI();
+
+        show(scrResult);
+      }, 1200);
+    }
+
+    document.getElementById('btnCopy').addEventListener('click', async () => {
+      const title = document.getElementById('resTitle').textContent;
+      const perk = document.getElementById('resPerk').textContent;
+      const hybridNote =
+        tiedResultKeys.length > 1
+          ? ` (복수 환생 혼혈 동점 유형: ${tiedResultKeys
+              .map((k) => DATA.results[k] && DATA.results[k].title)
+              .filter(Boolean)
+              .join(', ')})`
+          : '';
+      const shareText = `[DailyCube 엉뚱 환생 판독기] 다음 생 나의 환생 캐릭터는 '${title}' (${perk})!${hybridNote} 🌌 너의 다음 생도 조회해 봐!`;
+      const fullClipboardText = `${shareText}\n${window.location.href}`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: document.title,
+            text: shareText,
+            url: window.location.href
+          });
+          showToast('환생 결과를 공유했습니다.');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(fullClipboardText);
+        showToast('환생 판독 결과와 링크가 복사되었습니다.');
+      } catch (err) {
+        showToast('복사 권한을 확인해 주세요.');
+      }
+    });
+
+    document.getElementById('btnRetry').addEventListener('click', () => {
+      clearTimeout(finishTimer);
+      show(scrIntro);
+    });
+  </script>
+</body>
+</html>

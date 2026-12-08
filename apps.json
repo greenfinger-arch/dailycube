@@ -180,5 +180,18 @@
     "accentBg": "#fef3c7",
     "path": "./past-life/",
     "featured": false
+  },
+    {
+    "id": "next-life",
+    "title": "나의 엉뚱 환생 & 다음 생 스펙 판독기 (12유형)",
+    "description": "현생의 소소한 습관과 취향 12가지 질문으로 다음 생에 내가 환생할 12가지 캐릭터와 패시브 스킬을 유쾌하게 예언해 드립니다.",
+    "category": "mind",
+    "categoryLabel": "🧠 심리·성향 진단",
+    "duration": "1분",
+    "tag": "환생테스트",
+    "emoji": "🌌",
+    "accentBg": "#e0e7ff",
+    "path": "./next-life/",
+    "featured": false
   }
 ]
