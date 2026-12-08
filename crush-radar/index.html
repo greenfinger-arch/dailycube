@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나의 이성 호감도 &amp; 썸 시그널 측정기 · Crush Radar | DailyCube</title>
+  <meta name="description" content="일상 속 대화, 연락 템포, 배려 습관 10가지 질문으로 내가 이성에게 어필하는 호감도 지수와 성향별 실전 썸 멘트까지 확인해 보세요." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFF9FA;
+      --card: #FFFFFF;
+      --text: #1E1B1E;
+      --sub: #57535E;
+      --muted: #9CA3AF;
+      --border: #F3E8EE;
+      --primary: #E11D48;
+      --primary-soft: #FFF1F2;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 68px 16px 40px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px -15px rgba(225, 29, 72, 0.1);
+      overflow: hidden;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 5px;
+      background: #FCE7F3;
+      display: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.35s ease;
+    }
+
+    .screen {
+      display: none;
+      padding: 38px 26px 34px;
+      animation: fadeUp 0.4s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--primary);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.68rem;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.32;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.93rem;
+      color: var(--sub);
+      text-align: center;
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .best-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      border: 1px solid #FECDD3;
+      margin-bottom: 16px;
+      font-size: 0.8rem;
+    }
+
+    .best-strip span {
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .best-strip strong {
+      font-weight: 800;
+      color: var(--text);
+      text-align: right;
+      word-break: keep-all;
+    }
+
+    .shuffle-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .shuffle-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--sub);
+      cursor: pointer;
+    }
+
+    .shuffle-toggle input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .radar-visual {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFE4E6 0%, #FFF1F2 65%, transparent 72%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+    }
+
+    .pill-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--sub);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .btn-main {
+      width: 100%;
+      padding: 17px 22px;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 16px;
+      font-family: var(--font-ko);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-main:hover {
+      background: #BE123C;
+      transform: translateY(-2px);
+    }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .q-step {
+      font-family: var(--font-en);
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .btn-back {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-family: var(--font-ko);
+      cursor: pointer;
+    }
+
+    .btn-back:hover {
+      color: var(--text);
+    }
+
+    .q-title {
+      font-size: 1.26rem;
+      font-weight: 800;
+      line-height: 1.42;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .q-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+      word-break: keep-all;
+    }
+
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 16px 18px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .opt-btn:hover {
+      background: #FFFFFF;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .opt-icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .opt-text {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .loading-box {
+      text-align: center;
+      padding: 56px 20px;
+    }
+
+    .heart-pulse {
+      font-size: 3rem;
+      display: inline-block;
+      margin-bottom: 18px;
+      animation: pulse 0.9s infinite alternate;
+    }
+
+    .loading-box h2 {
+      font-size: 1.24rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .loading-box p {
+      font-size: 0.88rem;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(0.92); }
+      to { transform: scale(1.14); }
+    }
+
+    #scrResult {
+      padding: 0;
+    }
+
+    .res-header {
+      padding: 34px 24px 28px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .res-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      word-break: keep-all;
+    }
+
+    .score-circle {
+      font-family: var(--font-en);
+      font-size: 2.7rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .score-circle span {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .res-title {
+      font-size: 1.52rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .res-sub {
+      font-size: 0.9rem;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    .res-body {
+      padding: 26px 24px 34px;
+    }
+
+    .trait-row {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .trait-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pillar-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .pillar-card span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .pillar-card strong {
+      font-family: var(--font-en);
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .weak-coaching {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .summary-card {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 18px;
+      font-size: 0.9rem;
+      color: var(--sub);
+      line-height: 1.72;
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .tip-card {
+      background: #FFF1F2;
+      border: 1px solid #FECDD3;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .tip-card strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    .tip-card p {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    .script-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 22px;
+    }
+
+    .script-heading {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .style-filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .style-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--sub);
+      font-family: var(--font-ko);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .style-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .script-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .script-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .script-item.priority {
+      background: #FFF1F2;
+      border-color: #FDA4AF;
+    }
+
+    .script-text-wrap span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .script-text-wrap p {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .btn-mini-copy {
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid #FECDD3;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: var(--font-ko);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-mini-copy:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-sub {
+      flex: 1;
+      padding: 15px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .btn-sub:hover {
+      border-color: var(--primary);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100000;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 420px) {
+      .screen {
+        padding: 30px 18px 28px;
+      }
+      .res-body {
+        padding: 22px 18px 28px;
+      }
+      h1 {
+        font-size: 1.48rem;
+      }
+      .pillar-grid {
+        grid-template-columns: 1fr;
+      }
+      .btn-group {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DailyCube 공통 홈 복귀 플로팅 버튼 -->
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="shell">
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- 인트로 -->
+    <section class="screen active" id="scrIntro">
+      <div class="eyebrow">CRUSH RADAR · ATTRACTION INDEX</div>
+      <h1>나의 이성 호감도 &amp;<br />썸 시그널 정밀 측정기</h1>
+      <p class="lead">대화 리액션, 연락 템포, 배려 습관 10가지 시그널로<br />나의 실제 이성 호감도 점수와 성향별 썸 멘트를 확인합니다.</p>
+      <div class="best-strip">
+        <span>💘 내 최고 기록</span>
+        <strong id="introBestText">아직 기록 없음</strong>
+      </div>
+      <div class="radar-visual">💘</div>
+      <div class="pill-row">
+        <span class="pill">⏱ 소요시간 1분</span>
+        <span class="pill">📊 100점 만점 호감 지수</span>
+        <span class="pill">💬 성향별 실전 멘트 복사</span>
+      </div>
+
+      <div class="shuffle-box">
+        <label class="shuffle-toggle" for="chkShuffleOptions">
+          <span>🔀 매 문항 선택지 순서 랜덤 섞기</span>
+          <input type="checkbox" id="chkShuffleOptions" checked />
+        </label>
+        <label class="shuffle-toggle" for="chkShuffleQuestions">
+          <span>🎲 10개 질문 순서도 랜덤 섞기</span>
+          <input type="checkbox" id="chkShuffleQuestions" />
+        </label>
+      </div>
+
+      <button type="button" class="btn-main" id="btnStart">호감도 측정 시작하기</button>
+    </section>
+
+    <!-- 질문 -->
+    <section class="screen" id="scrQuiz">
+      <div class="q-top">
+        <span class="q-step" id="qStep">SIGNAL 01 / 10</span>
+        <button type="button" class="btn-back" id="btnPrev">← 이전 질문</button>
+      </div>
+      <h2 class="q-title" id="qTitle">질문</h2>
+      <p class="q-sub" id="qSub">설명</p>
+      <div class="opt-list" id="optList"></div>
+    </section>
+
+    <!-- 로딩 -->
+    <section class="screen" id="scrLoading">
+      <div class="loading-box">
+        <span class="heart-pulse">💓</span>
+        <h2>당신의 호감 시그널을 분석 중입니다...</h2>
+        <p>비언어 표현, 대화 공감 온도, 연락·애프터 센스를 종합하고 있습니다.</p>
+      </div>
+    </section>
+
+    <!-- 결과 -->
+    <section class="screen" id="scrResult">
+      <div class="res-header" id="resHeader">
+        <div class="res-badge" id="resBadge">상위 3% · S등급</div>
+        <div class="score-circle" id="resScore">94<span>점</span></div>
+        <h2 class="res-title" id="resTitle">호감 시그널 분석 결과</h2>
+        <p class="res-sub" id="resSub">나만의 매력 포인트와 썸 공략 인사이트입니다.</p>
+      </div>
+
+      <div class="res-body">
+        <div class="trait-row" id="resTraits"></div>
+
+        <div class="pillar-grid">
+          <div class="pillar-card">
+            <span>시선·호감 표현</span>
+            <strong id="pilExpress">-</strong>
+          </div>
+          <div class="pillar-card">
+            <span>대화·배려 온도</span>
+            <strong id="pilEmpathy">-</strong>
+          </div>
+          <div class="pillar-card">
+            <span>연락·애프터 센스</span>
+            <strong id="pilContact">-</strong>
+          </div>
+        </div>
+
+        <div class="weak-coaching" id="weakCoachingText">1줄 맞춤 코칭 영역</div>
+
+        <div class="summary-card" id="resSummary"></div>
+
+        <div class="tip-card">
+          <strong>💡 호감도를 200% 끌어올리는 실전 액션 팁</strong>
+          <p id="resTip"></p>
+        </div>
+
+        <div class="script-card">
+          <div class="script-heading">💌 약점 맞춤 &amp; 연애 성향별 실전 멘트</div>
+          <div class="style-filter-row" id="styleFilterRow">
+            <button type="button" class="style-chip active" data-style="all">전체 보기</button>
+            <button type="button" class="style-chip" data-style="sweet">다정 스윗</button>
+            <button type="button" class="style-chip" data-style="cool">쿨 담백</button>
+            <button type="button" class="style-chip" data-style="witty">센스 위트</button>
+          </div>
+          <div class="script-list" id="scriptList"></div>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn-sub" id="btnCopy">🔗 결과 공유하기</button>
+          <button type="button" class="btn-main" id="btnRetry">다시 측정하기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data/crushData.js"></script>
+  <script>
+    const STORAGE_KEY = "dailycube_crush_best_v1";
+
+    const PILLAR_COACHING = {
+      express: {
+        label: "시선·호감 표현",
+        line: "1줄 코칭: 대화할 때 눈맞춤과 미소를 반 박자만 더 길게 유지하고, 호감 신호를 숨기지 말고 가볍게 드러내 보세요."
+      },
+      empathy: {
+        label: "대화·배려 온도",
+        line: "1줄 코칭: 해결책보다 상대 감정에 먼저 맞장구쳐 주고, 이동·메뉴 선택에서 상대의 취향을 한 번 더 물어보세요."
+      },
+      contact: {
+        label: "연락·애프터 센스",
+        line: "1줄 코칭: 만남 뒤에는 오늘 좋았던 포인트를 한 줄 남기고, 대화가 끊기기 전에 다음 접점 제안을 자연스럽게 던져 보세요."
+      }
+    };
+
+    const FALLBACK_SCRIPTS = {
+      weaknessPriority: {
+        express: {
+          style: "sweet",
+          situation: "시선·호감 표현 집중 · 은근한 호감 시그널",
+          text: "오늘 이야기 나누면서 유독 눈이 자주 마주쳤는데, 같이 있을 때 마음이 참 편하네요."
+        },
+        empathy: {
+          style: "sweet",
+          situation: "대화·배려 온도 집중 · 공감과 취향 챙기기",
+          text: "아까 말씀하신 부분 신경 쓰였을 텐데, 저는 그 마음 충분히 이해돼요. 좋아하는 음료나 메뉴도 알려주세요!"
+        },
+        contact: {
+          style: "cool",
+          situation: "연락·애프터 센스 집중 · 가벼운 여운과 접점 만들기",
+          text: "오늘 대화 편하고 좋았어요. 다음 주에 시간 맞을 때 근처 조용한 곳에서 커피 한잔할까요?"
+        }
+      },
+      items: [
+        {
+          id: "sweet-1",
+          style: "sweet",
+          situation: "다정 스윗형 · 첫 연락 & 안부",
+          text: "오늘 날씨가 살짝 쌀쌀하던데, 감기 안 걸리게 따뜻하게 입고 다니셨어요?"
+        },
+        {
+          id: "cool-1",
+          style: "cool",
+          situation: "쿨 담백형 · 부담 없는 약속 제안",
+          text: "이번 주 목요일이나 금요일 저녁쯤 시간 괜찮으세요? 간단히 저녁이나 한잔하죠."
+        },
+        {
+          id: "witty-1",
+          style: "witty",
+          situation: "센스 위트형 · 자연스러운 대화 시작",
+          text: "방금 지나가다가 그 얘기 딱 떠오르는 장면 봤는데, 이거 제보해야 하나 싶어서요 😄"
+        }
+      ]
+    };
+
+    const FALLBACK_CRUSH_DATA = {
+      questions: [
+        {
+          title: "호감 있는 이성과 단둘이 마주 앉았을 때, 나의 시선과 표정은?",
+          sub: "비언어적 시그널은 호감도를 결정짓는 가장 강력한 첫인상입니다.",
+          options: [
+            { icon: "✨", text: "눈을 자연스럽게 맞추며 미소 짓고 고개를 끄덕인다", score: 10 },
+            { icon: "😊", text: "이야기할 땐 눈을 맞추지만, 가끔 부끄러워 시선을 피한다", score: 8 },
+            { icon: "📱", text: "어색함을 피하려고 주변 소품이나 메뉴판을 자주 본다", score: 5 },
+            { icon: "😐", text: "긴장해서 표정이 굳거나 무표정하게 듣는 편이다", score: 3 }
+          ]
+        },
+        {
+          title: "상대방이 나에게 사소한 일상 이야기나 고민을 털어놓았을 때 반응은?",
+          sub: "대화에서의 공감 온도가 호감의 깊이를 좌우합니다.",
+          options: [
+            { icon: "💬", text: "감정에 깊이 공감해 주고 꼬리를 무는 질문을 건넨다", score: 10 },
+            { icon: "💡", text: "진심으로 걱정하며 현실적인 해결책이나 조언을 해준다", score: 7 },
+            { icon: "👍", text: "고개를 끄덕이며 '그렇구나, 힘들었겠다' 정도로 반응한다", score: 5 },
+            { icon: "🔄", text: "듣고 난 뒤 자연스럽게 내 경험이나 화제로 넘어간다", score: 3 }
+          ]
+        },
+        {
+          title: "평소 메신저(카톡·DM) 연락 스타일은 어떤 편인가요?",
+          sub: "연락의 템포와 성의는 상대에게 호감의 척도로 읽힙니다.",
+          options: [
+            { icon: "💌", text: "답장 속도가 일정하고, 대화가 이어질 만한 질문을 곁들인다", score: 10 },
+            { icon: "⏰", text: "바쁠 땐 늦어지지만 확인하면 정성스럽게 길게 답장한다", score: 8 },
+            { icon: "⚡", text: "답장은 빠르지만 'ㅋㅋ', '응응'처럼 단답이 많은 편이다", score: 5 },
+            { icon: "🌙", text: "용건이 없으면 먼저 연락하지 않고 읽씹·안읽씹도 잦다", score: 2 }
+          ]
+        },
+        {
+          title: "상대가 내 작은 변화(헤어스타일, 옷차림, 컨디션)를 보였을 때 나는?",
+          sub: "세심한 관찰력은 상대에게 '특별한 사람'이라는 느낌을 줍니다.",
+          options: [
+            { icon: "👀", text: "바로 알아차리고 구체적인 칭찬이나 안부를 건넨다", score: 10 },
+            { icon: "🙂", text: "속으로 알아차리고 타이밍을 보다가 슬쩍 언급한다", score: 8 },
+            { icon: "🤔", text: "분위기가 달라진 건 느끼지만 쑥스러워서 말을 못 꺼낸다", score: 5 },
+            { icon: "😶", text: "거의 눈치채지 못하고 평소와 똑같이 대한다", score: 2 }
+          ]
+        },
+        {
+          title: "함께 식사하거나 이동할 때 나의 배려 방식은?",
+          sub: "자연스러운 매너는 이성적 매력을 급상승시킵니다.",
+          options: [
+            { icon: "🌿", text: "상대의 취향·걸음 속도를 자연스럽게 살피며 미리 챙긴다", score: 10 },
+            { icon: "🍽️", text: "메뉴 선택이나 동선을 리드하며 의견을 물어본다", score: 8 },
+            { icon: "🤝", text: "상대가 원하는 대로 다 맞춰주며 따라가는 편이다", score: 6 },
+            { icon: "🚶", text: "내 페이스대로 움직이며 각자 편한 대로 하는 게 좋다", score: 3 }
+          ]
+        },
+        {
+          title: "이성과의 대화에서 유머와 티키타카는 어느 정도인가요?",
+          sub: "함께 웃는 빈도는 호감도와 비례합니다.",
+          options: [
+            { icon: "😆", text: "상대의 농담을 센스 있게 받아치고 가벼운 장난도 잘 친다", score: 10 },
+            { icon: "🌷", text: "웃음이 많은 편이라 상대의 말에 리액션이 매우 좋다", score: 8 },
+            { icon: "📚", text: "진지하고 진솔한 대화에는 강하지만 농담은 조금 어렵다", score: 6 },
+            { icon: "🧊", text: "유머 코드가 맞지 않으면 대화가 금방 조용해진다", score: 3 }
+          ]
+        },
+        {
+          title: "마음에 드는 사람에게 호감을 표현하는 나만의 방식은?",
+          sub: "적절한 호감 신호가 있어야 상대도 확신을 가집니다.",
+          options: [
+            { icon: "🎯", text: "'너랑 있을 때 제일 편하고 재밌어'처럼 은근한 확신을 준다", score: 10 },
+            { icon: "☕", text: "다음 만남 약속을 자연스럽게 제안하며 접점을 만든다", score: 8 },
+            { icon: "🎁", text: "작은 간식이나 필요한 걸 챙겨주며 행동으로 표현한다", score: 7 },
+            { icon: "🙈", text: "티 나지 않게 숨기며 상대가 먼저 다가와 주길 기다린다", score: 3 }
+          ]
+        },
+        {
+          title: "약속을 잡거나 데이트 코스를 정할 때 나의 태도는?",
+          sub: "주도성과 유연함의 균형을 확인합니다.",
+          options: [
+            { icon: "🗺️", text: "상대 취향을 반영한 2~3가지 선택지를 센스 있게 제안한다", score: 10 },
+            { icon: "✨", text: "맛집이나 핫플레이스를 적극 찾아보고 먼저 공유한다", score: 8 },
+            { icon: "🤷", text: "'아무거나 다 좋아, 네가 정해'라며 상대에게 맡긴다", score: 5 },
+            { icon: "📅", text: "일정 조율에 소극적이라 약속이 흐지부지될 때가 많다", score: 2 }
+          ]
+        },
+        {
+          title: "상대와 의견이 다르거나 사소한 오해가 생겼을 때 나는?",
+          sub: "관계의 안정감과 성숙한 매력을 보여주는 결정적 순간입니다.",
+          options: [
+            { icon: "🕊️", text: "감정적으로 굴지 않고 차분히 내 생각을 말하며 상대 입장을 듣는다", score: 10 },
+            { icon: "🤗", text: "분위기가 어색해지는 게 싫어 먼저 한발 양보하고 풀어준다", score: 8 },
+            { icon: "💭", text: "혼자 속으로 삭이며 시간이 지나길 기다린다", score: 5 },
+            { icon: "⚡", text: "내 논리가 맞다는 걸 끝까지 설명하거나 표정이 바로 드러난다", score: 3 }
+          ]
+        },
+        {
+          title: "헤어지고 집에 돌아간 뒤, 나의 애프터 액션은?",
+          sub: "만남의 여운을 이어가는 마무리 센스입니다.",
+          options: [
+            { icon: "🌃", text: "잘 들어갔는지 안부를 묻고 오늘 즐거웠던 포인트를 짚어준다", score: 10 },
+            { icon: "📸", text: "함께 찍은 사진이나 대화 중 나온 링크를 보내며 대화를 잇는다", score: 9 },
+            { icon: "👋", text: "'오늘 재밌었어, 잘 자!' 정도로 깔끔하게 인사한다", score: 6 },
+            { icon: "💤", text: "별다른 연락 없이 다음 연락이 올 때까지 기다린다", score: 3 }
+          ]
+        }
+      ],
+      results: [
+        {
+          minScore: 90,
+          badge: "상위 3% · S등급 마그네틱 매력을 지닌 연애 치트키",
+          title: "숨만 쉬어도 호감이 쌓이는 천생연분 메이커",
+          subtitle: "따뜻한 공감과 세련된 센스, 적절한 설렘까지 완벽히 갖춘 타입입니다.",
+          accent: "#E11D48",
+          bg: "linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%)",
+          traits: ["눈맞춤과 미소의 온도", "섬세한 기억력", "부담 없는 대화 리드"],
+          summary: "당신은 상대방이 함께 있을 때 '존중받고 있다'는 안정감과 '설렌다'는 긴장감을 동시에 느끼게 만드는 탁월한 매력을 지녔습니다.",
+          tip: "이미 충분히 매력적이니, 마음에 드는 상대가 있다면 가벼운 1:1 만남 제안으로 결정적인 한 걸음만 먼저 내디뎌 보세요!"
+        },
+        {
+          minScore: 75,
+          badge: "상위 15% · A등급 호감 유발 스윗 밸런서",
+          title: "알면 알수록 빠져드는 진국형 매력 소유자",
+          subtitle: "진정성 있는 태도와 편안한 배려로 신뢰와 호감을 쌓는 타입입니다.",
+          accent: "#DB2777",
+          bg: "linear-gradient(135deg, #FDF2F8 0%, #FCE7F3 100%)",
+          traits: ["진정성 있는 경청", "따뜻한 배려심", "안정적인 연락 템포"],
+          summary: "가벼운 밀당보다 진심 어린 대화와 배려로 상대의 마음을 서서히 여는 스타일입니다.",
+          tip: "편안함 속에 한 스푼의 이성적 설렘을 더해보세요. 평소보다 조금 더 솔직한 칭찬 한마디가 결정적 계기가 됩니다."
+        },
+        {
+          minScore: 55,
+          badge: "상위 42% · B등급 수줍은 시그널의 잠재력 타입",
+          title: "매력은 충분하지만 시그널이 조금 수줍은 원석",
+          subtitle: "좋은 사람이라는 인상은 주지만, 이성적 텐션이 살짝 부족할 수 있습니다.",
+          accent: "#7C3AED",
+          bg: "linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%)",
+          traits: ["선하고 무해한 인상", "배려 깊은 태도", "신중한 관계 접근"],
+          summary: "상대방에게 '착하고 괜찮은 사람'이라는 좋은 평가를 받지만, 호감을 숨기거나 조심스러워하는 탓에 신호가 덜 전달될 수 있습니다.",
+          tip: "상대의 말에 리액션을 1.5배만 키워보고, 대화 끝에 '다음에 같이 가보자'는 작은 여지를 남겨보세요."
+        },
+        {
+          minScore: 0,
+          badge: "C등급 · 철벽 방어막을 두른 마이웨이 타입",
+          title: "혼자만의 세계가 단단한 쿨한 독립주의자",
+          subtitle: "호감이 있어도 겉으로 드러나지 않아 상대가 다가가기 어려워하는 타입입니다.",
+          accent: "#475569",
+          bg: "linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%)",
+          traits: ["독립적인 라이프스타일", "담백한 의사표현", "높은 감정 방어선"],
+          summary: "자기 주관이 뚜렷한 멋진 사람이지만, 이성 앞에서는 무뚝뚝하거나 관심이 없는 것처럼 보일 수 있습니다.",
+          tip: "호감 있는 상대 앞에서는 표정과 맞장구만 조금 더 부드럽게 열어주어도 호감도가 수직 상승할 것입니다!"
+        }
+      ],
+      scripts: FALLBACK_SCRIPTS
+    };
+
+    const rawCrushData = window.CRUSH_DATA || {};
+    const DATA = {
+      questions:
+        Array.isArray(rawCrushData.questions) && rawCrushData.questions.length > 0
+          ? rawCrushData.questions
+          : FALLBACK_CRUSH_DATA.questions,
+      results:
+        Array.isArray(rawCrushData.results) && rawCrushData.results.length > 0
+          ? rawCrushData.results
+          : FALLBACK_CRUSH_DATA.results,
+      scripts: {
+        weaknessPriority: {
+          ...FALLBACK_SCRIPTS.weaknessPriority,
+          ...((rawCrushData.scripts && rawCrushData.scripts.weaknessPriority) || {})
+        },
+        items:
+          Array.isArray(rawCrushData.scripts && rawCrushData.scripts.items) &&
+          rawCrushData.scripts.items.length > 0
+            ? rawCrushData.scripts.items
+            : FALLBACK_SCRIPTS.items
+      }
+    };
+
+    let activeQuestions = [];
+    let idx = 0;
+    let pickedAnswers = [];
+    let currentWeakestKey = "express";
+    let currentStyleFilter = "all";
+    let finishTimer = null;
+
+    const scrIntro = document.getElementById('scrIntro');
+    const scrQuiz = document.getElementById('scrQuiz');
+    const scrLoading = document.getElementById('scrLoading');
+    const scrResult = document.getElementById('scrResult');
+    const progressWrap = document.getElementById('progressWrap');
+    const progressBar = document.getElementById('progressBar');
+    const chkShuffleOptions = document.getElementById('chkShuffleOptions');
+    const chkShuffleQuestions = document.getElementById('chkShuffleQuestions');
+    const styleFilterChips = document.querySelectorAll('#styleFilterRow .style-chip');
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2200);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildSessionQuestions() {
+      const tagged = DATA.questions.map((q, originIndex) => ({
+        ...q,
+        originIndex,
+        shuffledOptions: chkShuffleOptions.checked ? shuffleArray(q.options) : [...q.options]
+      }));
+      return chkShuffleQuestions.checked ? shuffleArray(tagged) : tagged;
+    }
+
+    function loadBest() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed.bestScore !== 'number') return null;
+        return parsed;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function saveBest(score, title) {
+      const prev = loadBest();
+      const updated =
+        prev && prev.bestScore > score
+          ? prev
+          : { bestScore: score, bestTitle: title, updatedAt: new Date().toISOString() };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      } catch (err) {
+        // 스토리지 제한 환경에서는 무시
+      }
+      return updated;
+    }
+
+    function updateBestDisplay(record) {
+      const el = document.getElementById('introBestText');
+      if (!record) {
+        el.textContent = "아직 기록 없음";
+        return;
+      }
+      el.textContent = `${record.bestScore}점 · ${record.bestTitle}`;
+    }
+
+    updateBestDisplay(loadBest());
+
+    function show(target) {
+      [scrIntro, scrQuiz, scrLoading, scrResult].forEach((s) => s.classList.remove('active'));
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('btnStart').addEventListener('click', () => {
+      clearTimeout(finishTimer);
+      activeQuestions = buildSessionQuestions();
+      idx = 0;
+      pickedAnswers = [];
+      progressWrap.style.display = 'block';
+      renderQ();
+      show(scrQuiz);
+    });
+
+    document.getElementById('btnPrev').addEventListener('click', () => {
+      if (idx > 0) {
+        idx--;
+        pickedAnswers.pop();
+        renderQ();
+      } else {
+        progressWrap.style.display = 'none';
+        show(scrIntro);
+      }
+    });
+
+    function renderQ() {
+      const q = activeQuestions[idx];
+      const total = activeQuestions.length;
+      document.getElementById('qStep').textContent =
+        `SIGNAL ${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      document.getElementById('qTitle').textContent = q.title;
+      document.getElementById('qSub').textContent = q.sub;
+      progressBar.style.width = `${((idx + 1) / total) * 100}%`;
+
+      const list = document.getElementById('optList');
+      list.innerHTML = '';
+
+      q.shuffledOptions.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'opt-icon';
+        iconSpan.textContent = opt.icon;
+
+        const textSpan = document.createElement('span');
+        textSpan.className = 'opt-text';
+        textSpan.textContent = opt.text;
+
+        btn.append(iconSpan, textSpan);
+        btn.addEventListener('click', () => {
+          pickedAnswers.push({
+            originIndex: q.originIndex,
+            score: Number(opt.score) || 0
+          });
+          if (idx < total - 1) {
+            idx++;
+            renderQ();
+          } else {
+            finish();
+          }
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function getPillarStats() {
+      const groups = {
+        express: [0, 3, 6],
+        empathy: [1, 4, 5, 8],
+        contact: [2, 7, 9]
+      };
+
+      const result = {};
+      Object.entries(groups).forEach(([key, originIndices]) => {
+        const matchedScores = pickedAnswers
+          .filter((item) => originIndices.includes(item.originIndex))
+          .map((item) => item.score);
+        const avgNum =
+          matchedScores.length > 0
+            ? matchedScores.reduce((a, b) => a + b, 0) / matchedScores.length
+            : 0;
+        result[key] = {
+          avgNum,
+          display: matchedScores.length > 0 ? `${avgNum.toFixed(1)} / 10` : '-'
+        };
+      });
+      return result;
+    }
+
+    function renderScripts() {
+      const listEl = document.getElementById('scriptList');
+      listEl.innerHTML = '';
+
+      const priorityItem =
+        DATA.scripts.weaknessPriority[currentWeakestKey] ||
+        DATA.scripts.weaknessPriority.express;
+
+      const combinedList = [
+        {
+          ...priorityItem,
+          id: "priority-top",
+          isPriority: true
+        },
+        ...DATA.scripts.items.map((item) => ({
+          ...item,
+          isPriority: false
+        }))
+      ];
+
+      const filtered =
+        currentStyleFilter === "all"
+          ? combinedList
+          : combinedList.filter((item) => item.isPriority || item.style === currentStyleFilter);
+
+      filtered.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = item.isPriority ? 'script-item priority' : 'script-item';
+
+        const textWrap = document.createElement('div');
+        textWrap.className = 'script-text-wrap';
+
+        const labelSpan = document.createElement('span');
+        labelSpan.textContent = item.isPriority
+          ? `★ 약점 집중 추천 · ${item.situation}`
+          : item.situation;
+
+        const msgP = document.createElement('p');
+        msgP.textContent = `"${item.text}"`;
+
+        textWrap.append(labelSpan, msgP);
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'btn-mini-copy';
+        copyBtn.textContent = '복사';
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(item.text);
+            showToast('추천 멘트가 복사되었습니다.');
+          } catch (err) {
+            showToast('복사 권한을 확인해 주세요.');
+          }
+        });
+
+        row.append(textWrap, copyBtn);
+        listEl.appendChild(row);
+      });
+    }
+
+    styleFilterChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        currentStyleFilter = chip.getAttribute('data-style') || 'all';
+        styleFilterChips.forEach((c) => c.classList.toggle('active', c === chip));
+        renderScripts();
+      });
+    });
+
+    function finish() {
+      clearTimeout(finishTimer);
+      progressWrap.style.display = 'none';
+      show(scrLoading);
+
+      const totalScore = pickedAnswers.reduce((sum, item) => sum + item.score, 0);
+      const sortedResults = [...DATA.results].sort((a, b) => b.minScore - a.minScore);
+      const matched = sortedResults.find((r) => totalScore >= r.minScore) || sortedResults[sortedResults.length - 1];
+
+      finishTimer = setTimeout(() => {
+        const header = document.getElementById('resHeader');
+        header.style.background = matched.bg;
+
+        const badge = document.getElementById('resBadge');
+        badge.textContent = matched.badge;
+        badge.style.color = matched.accent;
+
+        const scoreEl = document.getElementById('resScore');
+        scoreEl.style.color = matched.accent;
+        scoreEl.innerHTML = `${totalScore}<span>점</span>`;
+
+        document.getElementById('resTitle').textContent = matched.title;
+        document.getElementById('resSub').textContent = matched.subtitle;
+
+        const traitsEl = document.getElementById('resTraits');
+        traitsEl.innerHTML = '';
+        (matched.traits || []).forEach((t) => {
+          const chip = document.createElement('span');
+          chip.className = 'trait-chip';
+          chip.style.color = matched.accent;
+          chip.textContent = `#${t}`;
+          traitsEl.appendChild(chip);
+        });
+
+        const stats = getPillarStats();
+        document.getElementById('pilExpress').textContent = stats.express.display;
+        document.getElementById('pilEmpathy').textContent = stats.empathy.display;
+        document.getElementById('pilContact').textContent = stats.contact.display;
+
+        currentWeakestKey = ['express', 'empathy', 'contact'].reduce((lowestKey, currentKey) =>
+          stats[currentKey].avgNum < stats[lowestKey].avgNum ? currentKey : lowestKey
+        );
+        document.getElementById('weakCoachingText').textContent = PILLAR_COACHING[currentWeakestKey].line;
+
+        document.getElementById('resSummary').textContent = matched.summary;
+        document.getElementById('resTip').textContent = matched.tip;
+
+        currentStyleFilter = 'all';
+        styleFilterChips.forEach((c) => c.classList.toggle('active', c.getAttribute('data-style') === 'all'));
+        renderScripts();
+
+        const savedBest = saveBest(totalScore, matched.title);
+        updateBestDisplay(savedBest);
+
+        show(scrResult);
+      }, 1200);
+    }
+
+    document.getElementById('btnCopy').addEventListener('click', async () => {
+      const scoreText = document.getElementById('resScore').textContent;
+      const titleText = document.getElementById('resTitle').textContent;
+      const coachingText = document.getElementById('weakCoachingText').textContent;
+      const text = `[DailyCube 이성 호감도 측정기] 나의 매력 점수는 ${scoreText} (${titleText}) | ${coachingText} 💘\n${window.location.href}`;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('호감도 측정 결과와 링크가 복사되었습니다.');
+      } catch (err) {
+        showToast('복사 권한을 확인해 주세요.');
+      }
+    });
+
+    document.getElementById('btnRetry').addEventListener('click', () => {
+      clearTimeout(finishTimer);
+      show(scrIntro);
+    });
+  </script>
+</body>
+</html>
