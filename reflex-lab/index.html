@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>순간 반응속도 &amp; 두뇌 순발력 측정기 · Reflex Lab | DailyCube</title>
+  <meta name="description" content="시신경 반응속도(ms), 색상 인지 순발력, 순간 작업 기억력까지 3단계 테스트로 나의 두뇌 컨디션과 상위 퍼센트를 측정해 보세요." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --sub: #475569;
+      --muted: #94A3B8;
+      --border: #E2E8F0;
+      --primary: #2563EB;
+      --primary-soft: #EFF6FF;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 68px 16px 40px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 500px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      padding: 36px 26px 34px;
+      animation: popIn 0.35s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-family: var(--font-en);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--primary);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.68rem;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.32;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.93rem;
+      color: var(--sub);
+      text-align: center;
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .best-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 15px;
+      background: var(--primary-soft);
+      border: 1px solid #BFDBFE;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      font-size: 0.82rem;
+    }
+
+    .best-banner-label {
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .best-banner-value {
+      font-weight: 800;
+      color: var(--text);
+      text-align: right;
+      word-break: keep-all;
+    }
+
+    .stage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .stage-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .stage-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: var(--font-en);
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stage-item strong {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    .stage-item span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    .btn-main {
+      width: 100%;
+      padding: 16px 20px;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 15px;
+      font-family: var(--font-ko);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-main:hover {
+      background: #1D4ED8;
+      transform: translateY(-1px);
+    }
+
+    .round-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--sub);
+    }
+
+    .round-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-family: var(--font-en);
+    }
+
+    .reflex-pad {
+      width: 100%;
+      height: 270px;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
+      color: #FFFFFF;
+      transition: background-color 0.15s ease;
+    }
+
+    .pad-wait { background: #EF4444; }
+    .pad-go { background: #10B981; }
+    .pad-info { background: #1E293B; }
+
+    .reflex-pad h2 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .reflex-pad p {
+      font-size: 0.9rem;
+      opacity: 0.92;
+      word-break: keep-all;
+    }
+
+    .stroop-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 20px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .stroop-guide {
+      font-size: 0.84rem;
+      color: var(--sub);
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .stroop-word {
+      font-size: 2.8rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .color-btn {
+      padding: 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      font-family: var(--font-ko);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .color-btn:hover {
+      border-color: var(--text);
+      transform: translateY(-2px);
+    }
+
+    .memory-box {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 40px 20px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .memory-guide {
+      font-size: 0.86rem;
+      color: #94A3B8;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .memory-digits {
+      font-family: var(--font-en);
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+    }
+
+    .memory-input {
+      width: 100%;
+      padding: 16px;
+      font-family: var(--font-en);
+      font-size: 1.5rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.16em;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      user-select: text;
+      color: var(--text);
+    }
+
+    .memory-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .result-head {
+      text-align: center;
+    }
+
+    .tier-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.84rem;
+      margin-bottom: 10px;
+    }
+
+    .result-title {
+      font-size: 1.65rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .result-sub {
+      font-size: 0.92rem;
+      color: var(--sub);
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .metric-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 8px;
+      text-align: center;
+    }
+
+    .metric-card span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-card strong {
+      font-family: var(--font-en);
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .analysis-box {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-size: 0.9rem;
+      color: var(--sub);
+      line-height: 1.7;
+      margin-bottom: 18px;
+      text-align: left;
+      word-break: keep-all;
+    }
+
+    .curation-card {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      background: #FFFFFF;
+      margin-bottom: 20px;
+    }
+
+    .curation-heading {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .curation-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .curation-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--bg);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      transition: background-color 0.2s ease;
+    }
+
+    .curation-link:hover {
+      background: var(--primary-soft);
+    }
+
+    .curation-link div strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    .curation-link div span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    .curation-arrow {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .curation-notice {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 10px;
+      word-break: keep-all;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-sub {
+      flex: 1;
+      padding: 15px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .btn-sub:hover {
+      border-color: var(--text);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100000;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 420px) {
+      .screen {
+        padding: 30px 20px 28px;
+      }
+      h1 {
+        font-size: 1.46rem;
+      }
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+      .btn-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DailyCube 공통 홈 복귀 플로팅 버튼 -->
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="shell">
+    <!-- 인트로 -->
+    <section class="screen active" id="scrIntro">
+      <div class="eyebrow">REFLEX &amp; COGNITION LAB</div>
+      <h1>순간 반응속도 &amp;<br />두뇌 순발력 측정기</h1>
+      <p class="lead">시신경 반사속도부터 인지 전환, 순간 기억력까지<br />3단계 테스트로 나의 실제 두뇌 컨디션을 확인하세요.</p>
+      <div class="best-banner" id="introBestBanner">
+        <span class="best-banner-label">🏆 내 최고 기록</span>
+        <span class="best-banner-value" id="introBestText">아직 기록 없음</span>
+      </div>
+      <div class="stage-list" id="stageList"></div>
+      <button type="button" class="btn-main" id="btnStart">측정 시작하기 (약 45초)</button>
+    </section>
+
+    <!-- 라운드 1: 반응속도 -->
+    <section class="screen" id="scrRound1">
+      <div class="round-top">
+        <span class="round-pill">ROUND 1 / 3 · 반사속도</span>
+        <span id="r1Attempt">시도 1 / 3</span>
+      </div>
+      <div class="reflex-pad pad-wait" id="reflexPad">
+        <h2 id="padTitle">초록색이 되면 터치!</h2>
+        <p id="padSub">지금 누르면 부정출발입니다. 집중하세요...</p>
+      </div>
+    </section>
+
+    <!-- 라운드 2: 스트룹 색상 인지 -->
+    <section class="screen" id="scrRound2">
+      <div class="round-top">
+        <span class="round-pill">ROUND 2 / 3 · 인지순발력</span>
+        <span id="r2Count">1 / 5</span>
+      </div>
+      <div class="stroop-card">
+        <p class="stroop-guide">글자 뜻이 아닌 <strong>'글자의 실제 색깔'</strong>을 누르세요!</p>
+        <div class="stroop-word" id="stroopWord">파랑</div>
+      </div>
+      <div class="color-grid" id="colorGrid"></div>
+    </section>
+
+    <!-- 라운드 3: 순간 기억력 -->
+    <section class="screen" id="scrRound3">
+      <div class="round-top">
+        <span class="round-pill">ROUND 3 / 3 · 순간기억력</span>
+        <span id="r3Level">5자리 숫자</span>
+      </div>
+      <div class="memory-box">
+        <p class="memory-guide" id="memGuide">1.8초 동안 숫자를 기억하세요!</p>
+        <div class="memory-digits" id="memDigits">48291</div>
+      </div>
+      <div id="memInputArea" style="display: none;">
+        <input
+          type="text"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          class="memory-input"
+          id="memInput"
+          placeholder="숫자 입력"
+          autocomplete="off"
+        />
+        <button type="button" class="btn-main" id="btnMemSubmit">확인</button>
+      </div>
+    </section>
+
+    <!-- 결과 -->
+    <section class="screen" id="scrResult">
+      <div class="result-head">
+        <div class="tier-badge" id="resRank">상위 3% · S등급 하이퍼 브레인</div>
+        <h2 class="result-title" id="resTitle">초고속 신경망의 파일럿 타입</h2>
+        <p class="result-sub" id="resSub">시각 인지부터 판단·기억 인출까지 오차가 거의 없는 최상위 순발력입니다.</p>
+      </div>
+
+      <div class="best-banner">
+        <span class="best-banner-label">🏆 저장된 최고 기록</span>
+        <span class="best-banner-value" id="resBestText">-</span>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span>평균 반응속도</span>
+          <strong id="metReflex">218 ms</strong>
+        </div>
+        <div class="metric-card">
+          <span>인지 정확도</span>
+          <strong id="metStroop">5 / 5</strong>
+        </div>
+        <div class="metric-card">
+          <span>순간 기억력</span>
+          <strong id="metMemory">최대 7자리</strong>
+        </div>
+      </div>
+
+      <div class="analysis-box" id="resDesc"></div>
+
+      <div class="curation-card">
+        <p class="curation-heading">Brain Condition Curation · 두뇌 컨디션 케어</p>
+        <div class="curation-list" id="resCurations"></div>
+        <p class="curation-notice" id="curationNotice">※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-sub" id="btnShare">🔗 기록 공유하기</button>
+        <button type="button" class="btn-main" id="btnRetry">다시 도전하기</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data/quizData.js"></script>
+  <script>
+    const STORAGE_KEY = "dailycube_reflex_best_v1";
+
+    const FALLBACK_REFLEX_DATA = {
+      stages: [
+        {
+          num: "01",
+          title: "시신경 반사속도 (3회 평균 ms)",
+          desc: "화면이 초록색으로 바뀌는 순간 가장 빠르게 터치"
+        },
+        {
+          num: "02",
+          title: "스트룹 색상 인지 순발력 (5문제)",
+          desc: "글자 뜻에 속지 않고 실제 '글자 색깔'을 빠르게 선택"
+        },
+        {
+          num: "03",
+          title: "순간 작업 기억력 (3단계 숫자)",
+          desc: "잠깐 나타났다 사라지는 숫자 배열을 정확히 입력"
+        }
+      ],
+      colors: [
+        { name: "빨강", hex: "#EF4444" },
+        { name: "파랑", hex: "#2563EB" },
+        { name: "초록", hex: "#10B981" },
+        { name: "노랑", hex: "#D97706" }
+      ],
+      stroopRounds: 5,
+      memoryLengths: [5, 6, 7],
+      memoryShowMs: 1800,
+      results: [
+        {
+          minScore: 85,
+          rank: "상위 3% · S등급 하이퍼 브레인",
+          title: "초고속 신경망의 파일럿 타입",
+          sub: "시각 인지부터 판단·기억 인출까지 오차가 거의 없는 최상위 순발력입니다.",
+          descTemplate: "평균 반응속도 {ms}ms는 일반 성인 평균(약 280~310ms)을 크게 앞서는 수치입니다. 낯선 자극이 들어왔을 때 불필요한 망설임 없이 핵심만 포착하는 전두엽 집중력이 매우 뛰어납니다."
+        },
+        {
+          minScore: 65,
+          rank: "상위 18% · A등급 스마트 밸런서",
+          title: "안정적이고 민첩한 올라운더 브레인",
+          sub: "속도와 정확도의 균형이 잘 잡힌 건강한 두뇌 컨디션입니다.",
+          descTemplate: "평균 반응속도 {ms}ms와 함께 인지 전환 과제에서도 흔들림 없는 집중력을 보여주었습니다. 피로도가 쌓이기 전 짧은 스트레칭이나 수분 섭취를 곁들이면 S등급 기록도 충분히 노려볼 수 있습니다."
+        },
+        {
+          minScore: 0,
+          rank: "상위 45% · B등급 신중파 사색가",
+          title: "돌다리도 두드려보는 신중형 브레인",
+          sub: "단순 반사속도보다 깊이 있는 사고와 분석에 강점이 있는 타입입니다.",
+          descTemplate: "현재 평균 반응속도는 {ms}ms로, 수면 부족이나 눈의 피로가 누적되었을 때 수치가 일시적으로 느려질 수 있습니다. 가벼운 휴식 후 다시 측정해 컨디션 변화를 비교해 보세요!"
+        }
+      ],
+      affiliate: {
+        baseSearchUrl: "https://www.coupang.com/np/search",
+        searchQueryKey: "q",
+        extraParams: {
+          lptag: "",
+          subid: "dailycube_reflex"
+        },
+        noticeText: "※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+      },
+      curations: [
+        {
+          title: "눈 피로 회복 온열 안대 & 루테인 케어",
+          desc: "장시간 화면 응시 후 시신경 휴식 아이템 검색",
+          keyword: "눈 피로 온열 안대",
+          url: ""
+        },
+        {
+          title: "집중력 & 두뇌 컨디션 오메가3·테아닌",
+          desc: "업무·학습 집중 루틴을 돕는 컨디션 아이템 검색",
+          keyword: "집중력 테아닌 오메가3",
+          url: ""
+        }
+      ]
+    };
+
+    const DATA = {
+      ...FALLBACK_REFLEX_DATA,
+      ...(window.REFLEX_DATA || {}),
+      memoryLengths:
+        Array.isArray(window.REFLEX_DATA && window.REFLEX_DATA.memoryLengths) &&
+        window.REFLEX_DATA.memoryLengths.length > 0
+          ? window.REFLEX_DATA.memoryLengths
+          : FALLBACK_REFLEX_DATA.memoryLengths,
+      affiliate: {
+        ...FALLBACK_REFLEX_DATA.affiliate,
+        ...((window.REFLEX_DATA && window.REFLEX_DATA.affiliate) || {}),
+        extraParams: {
+          ...FALLBACK_REFLEX_DATA.affiliate.extraParams,
+          ...((window.REFLEX_DATA &&
+            window.REFLEX_DATA.affiliate &&
+            window.REFLEX_DATA.affiliate.extraParams) || {})
+        }
+      },
+      curations:
+        Array.isArray(window.REFLEX_DATA && window.REFLEX_DATA.curations) &&
+        window.REFLEX_DATA.curations.length > 0
+          ? window.REFLEX_DATA.curations
+          : FALLBACK_REFLEX_DATA.curations
+    };
+
+    const screens = {
+      intro: document.getElementById('scrIntro'),
+      r1: document.getElementById('scrRound1'),
+      r2: document.getElementById('scrRound2'),
+      r3: document.getElementById('scrRound3'),
+      res: document.getElementById('scrResult')
+    };
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2200);
+    }
+
+    function loadBestRecord() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed.bestScore !== 'number') return null;
+        return parsed;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function saveBestRecord(newRecord) {
+      const prev = loadBestRecord();
+      let updated = newRecord;
+
+      if (prev) {
+        const bestScore = Math.max(prev.bestScore, newRecord.bestScore);
+        const bestReflexMs =
+          typeof prev.bestReflexMs === 'number'
+            ? Math.min(prev.bestReflexMs, newRecord.bestReflexMs)
+            : newRecord.bestReflexMs;
+
+        const isNewHighScore = newRecord.bestScore >= prev.bestScore;
+        updated = {
+          bestScore,
+          bestReflexMs,
+          bestRank: isNewHighScore ? newRecord.bestRank : prev.bestRank,
+          updatedAt: new Date().toISOString()
+        };
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      } catch (err) {
+        // 스토리지 제한 환경에서는 무시
+      }
+      return updated;
+    }
+
+    function formatBestSummary(record) {
+      if (!record) return "아직 기록 없음";
+      const rankShort = (record.bestRank || "").split("·")[0].trim() || `${record.bestScore}점`;
+      return `${record.bestReflexMs}ms · ${rankShort}`;
+    }
+
+    function updateBestDisplays(record) {
+      const summary = formatBestSummary(record);
+      document.getElementById('introBestText').textContent = summary;
+      document.getElementById('resBestText').textContent = summary;
+    }
+
+    function buildCurationUrl(item) {
+      if (item.url && String(item.url).trim() !== "") {
+        return String(item.url).trim();
+      }
+      const aff = DATA.affiliate || {};
+      const url = new URL(aff.baseSearchUrl || "https://www.coupang.com/np/search");
+      url.searchParams.set(aff.searchQueryKey || "q", item.keyword || item.title);
+
+      Object.entries(aff.extraParams || {}).forEach(([key, value]) => {
+        if (value && String(value).trim() !== "") {
+          url.searchParams.set(key, String(value).trim());
+        }
+      });
+      return url.toString();
+    }
+
+    function renderCurations() {
+      const listEl = document.getElementById('resCurations');
+      listEl.innerHTML = '';
+      document.getElementById('curationNotice').textContent =
+        (DATA.affiliate && DATA.affiliate.noticeText) || FALLBACK_REFLEX_DATA.affiliate.noticeText;
+
+      DATA.curations.forEach((item) => {
+        const anchor = document.createElement('a');
+        anchor.className = 'curation-link';
+        anchor.href = buildCurationUrl(item);
+        anchor.target = '_blank';
+        anchor.rel = 'noopener noreferrer sponsored';
+
+        const info = document.createElement('div');
+        const title = document.createElement('strong');
+        title.textContent = item.title;
+        const desc = document.createElement('span');
+        desc.textContent = item.desc;
+        info.append(title, desc);
+
+        const arrow = document.createElement('span');
+        arrow.className = 'curation-arrow';
+        arrow.textContent = '검색 →';
+
+        anchor.append(info, arrow);
+        listEl.appendChild(anchor);
+      });
+    }
+
+    const stageListEl = document.getElementById('stageList');
+    stageListEl.innerHTML = '';
+    DATA.stages.forEach((st) => {
+      const item = document.createElement('div');
+      item.className = 'stage-item';
+
+      const badge = document.createElement('div');
+      badge.className = 'stage-badge';
+      badge.textContent = st.num;
+
+      const textWrap = document.createElement('div');
+      const strong = document.createElement('strong');
+      strong.textContent = st.title;
+      const span = document.createElement('span');
+      span.textContent = st.desc;
+
+      textWrap.append(strong, span);
+      item.append(badge, textWrap);
+      stageListEl.appendChild(item);
+    });
+
+    updateBestDisplays(loadBestRecord());
+    renderCurations();
+
+    function show(name) {
+      Object.values(screens).forEach((el) => el.classList.remove('active'));
+      screens[name].classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- ROUND 1: 반응속도 ---
+    let r1Times = [];
+    let r1State = 'waiting';
+    let r1Timer = null;
+    let r1StartTime = 0;
+
+    const pad = document.getElementById('reflexPad');
+    const padTitle = document.getElementById('padTitle');
+    const padSub = document.getElementById('padSub');
+
+    function startRound1() {
+      clearTimeout(r1Timer);
+      r1Times = [];
+      show('r1');
+      nextR1Attempt();
+    }
+
+    function nextR1Attempt() {
+      clearTimeout(r1Timer);
+      document.getElementById('r1Attempt').textContent = `시도 ${r1Times.length + 1} / 3`;
+      r1State = 'waiting';
+      pad.className = 'reflex-pad pad-wait';
+      padTitle.textContent = '초록색이 되면 터치!';
+      padSub.textContent = '준비가 되면 곧 신호가 바뀝니다...';
+
+      const delay = 1400 + Math.random() * 2200;
+      r1Timer = setTimeout(() => {
+        r1State = 'ready';
+        r1StartTime = performance.now();
+        pad.className = 'reflex-pad pad-go';
+        padTitle.textContent = '지금 터치하세요!';
+        padSub.textContent = '최대한 빠르게 화면을 누르세요!';
+      }, delay);
+    }
+
+    pad.addEventListener('pointerdown', () => {
+      if (r1State === 'waiting') {
+        clearTimeout(r1Timer);
+        r1State = 'false_start';
+        pad.className = 'reflex-pad pad-info';
+        padTitle.textContent = '너무 빨랐습니다! 😅';
+        padSub.textContent = '화면이 초록색으로 바뀐 뒤 눌러주세요. (터치하여 재시도)';
+      } else if (r1State === 'false_start') {
+        nextR1Attempt();
+      } else if (r1State === 'ready') {
+        const diff = Math.max(1, Math.round(performance.now() - r1StartTime));
+        r1Times.push(diff);
+        r1State = 'result';
+        pad.className = 'reflex-pad pad-info';
+        padTitle.textContent = `${diff} ms`;
+        padSub.textContent =
+          r1Times.length < 3
+            ? '터치하면 다음 시도로 넘어갑니다.'
+            : '1단계 완료! 터치하면 2단계로 이동합니다.';
+      } else if (r1State === 'result') {
+        if (r1Times.length < 3) {
+          nextR1Attempt();
+        } else {
+          startRound2();
+        }
+      }
+    });
+
+    // --- ROUND 2: 스트룹 테스트 ---
+    let r2Step = 0;
+    let r2Correct = 0;
+    let currentTargetColor = '';
+
+    function startRound2() {
+      r2Step = 0;
+      r2Correct = 0;
+      show('r2');
+
+      const grid = document.getElementById('colorGrid');
+      grid.innerHTML = '';
+
+      DATA.colors.forEach((c) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'color-btn';
+        btn.textContent = c.name;
+        btn.style.color = c.hex;
+        btn.addEventListener('click', () => handleStroopChoice(c.name));
+        grid.appendChild(btn);
+      });
+
+      nextStroop();
+    }
+
+    function nextStroop() {
+      if (r2Step >= DATA.stroopRounds) {
+        startRound3();
+        return;
+      }
+
+      document.getElementById('r2Count').textContent = `${r2Step + 1} / ${DATA.stroopRounds}`;
+
+      const wordObj = DATA.colors[Math.floor(Math.random() * DATA.colors.length)];
+      let colorObj = DATA.colors[Math.floor(Math.random() * DATA.colors.length)];
+      if (DATA.colors.length > 1) {
+        while (colorObj.name === wordObj.name) {
+          colorObj = DATA.colors[Math.floor(Math.random() * DATA.colors.length)];
+        }
+      }
+
+      currentTargetColor = colorObj.name;
+      const wordEl = document.getElementById('stroopWord');
+      wordEl.textContent = wordObj.name;
+      wordEl.style.color = colorObj.hex;
+    }
+
+    function handleStroopChoice(chosenName) {
+      if (chosenName === currentTargetColor) {
+        r2Correct++;
+      }
+      r2Step++;
+      nextStroop();
+    }
+
+    // --- ROUND 3: 순간 기억력 ---
+    let r3Idx = 0;
+    let r3MaxDigits = 0;
+    let currentNumber = '';
+    let r3Timer = null;
+    let r3InputReady = false;
+
+    function startRound3() {
+      clearTimeout(r3Timer);
+      r3Idx = 0;
+      r3MaxDigits = 0;
+      show('r3');
+      nextMemoryRound();
+    }
+
+    function nextMemoryRound() {
+      clearTimeout(r3Timer);
+      r3InputReady = false;
+
+      if (r3Idx >= DATA.memoryLengths.length) {
+        finishAll();
+        return;
+      }
+
+      const len = DATA.memoryLengths[r3Idx];
+      document.getElementById('r3Level').textContent = `${len}자리 숫자`;
+      document.getElementById('memGuide').textContent = `${(DATA.memoryShowMs / 1000).toFixed(1)}초 동안 숫자를 기억하세요!`;
+      document.getElementById('memInputArea').style.display = 'none';
+
+      let num = '';
+      for (let i = 0; i < len; i++) {
+        num += Math.floor(Math.random() * 10);
+      }
+      currentNumber = num;
+
+      const digitsEl = document.getElementById('memDigits');
+      digitsEl.textContent = num;
+
+      r3Timer = setTimeout(() => {
+        digitsEl.textContent = '•'.repeat(len);
+        document.getElementById('memGuide').textContent = '방금 본 숫자를 입력하세요';
+        const inputArea = document.getElementById('memInputArea');
+        const inputEl = document.getElementById('memInput');
+        inputArea.style.display = 'block';
+        inputEl.value = '';
+        r3InputReady = true;
+        inputEl.focus();
+      }, DATA.memoryShowMs);
+    }
+
+    function submitMemory() {
+      if (!r3InputReady) return;
+      const inputEl = document.getElementById('memInput');
+      const val = inputEl.value.trim();
+      if (!val) {
+        showToast('기억한 숫자를 입력해 주세요.');
+        return;
+      }
+      if (val === currentNumber) {
+        r3MaxDigits = Math.max(r3MaxDigits, DATA.memoryLengths[r3Idx]);
+      }
+      r3Idx++;
+      nextMemoryRound();
+    }
+
+    document.getElementById('btnMemSubmit').addEventListener('click', submitMemory);
+    document.getElementById('memInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitMemory();
+      }
+    });
+
+    // --- 최종 결과 산출 ---
+    function finishAll() {
+      clearTimeout(r1Timer);
+      clearTimeout(r3Timer);
+
+      const avgReflex =
+        r1Times.length > 0
+          ? Math.round(r1Times.reduce((a, b) => a + b, 0) / r1Times.length)
+          : 320;
+
+      document.getElementById('metReflex').textContent = `${avgReflex} ms`;
+      document.getElementById('metStroop').textContent = `${r2Correct} / ${DATA.stroopRounds}`;
+      document.getElementById('metMemory').textContent =
+        r3MaxDigits > 0 ? `최대 ${r3MaxDigits}자리` : '성공 기록 없음';
+
+      let totalScore = 0;
+      if (avgReflex < 240) totalScore += 40;
+      else if (avgReflex < 290) totalScore += 30;
+      else if (avgReflex < 350) totalScore += 20;
+      else totalScore += 10;
+
+      const stroopRatio = DATA.stroopRounds > 0 ? r2Correct / DATA.stroopRounds : 0;
+      totalScore += Math.round(stroopRatio * 30);
+
+      if (r3MaxDigits >= 7) totalScore += 30;
+      else if (r3MaxDigits === 6) totalScore += 22;
+      else if (r3MaxDigits === 5) totalScore += 14;
+      else totalScore += 5;
+
+      const sortedResults = [...DATA.results].sort((a, b) => b.minScore - a.minScore);
+      const matched = sortedResults.find((r) => totalScore >= r.minScore) || sortedResults[sortedResults.length - 1];
+
+      const savedBest = saveBestRecord({
+        bestScore: totalScore,
+        bestReflexMs: avgReflex,
+        bestRank: matched.rank
+      });
+      updateBestDisplays(savedBest);
+
+      document.getElementById('resRank').textContent = matched.rank;
+      document.getElementById('resTitle').textContent = matched.title;
+      document.getElementById('resSub').textContent = matched.sub;
+      document.getElementById('resDesc').textContent = matched.descTemplate.replace('{ms}', avgReflex);
+
+      renderCurations();
+      show('res');
+    }
+
+    document.getElementById('btnStart').addEventListener('click', startRound1);
+    document.getElementById('btnRetry').addEventListener('click', startRound1);
+
+    document.getElementById('btnShare').addEventListener('click', async () => {
+      const rank = document.getElementById('resRank').textContent;
+      const reflex = document.getElementById('metReflex').textContent;
+      const stroop = document.getElementById('metStroop').textContent;
+      const memory = document.getElementById('metMemory').textContent;
+      const best = document.getElementById('resBestText').textContent;
+      const text = `[DailyCube 두뇌 순발력 측정기] 반사 ${reflex} · 인지 ${stroop} · 기억 ${memory} (${rank}) | 최고기록: ${best} ⚡\n${window.location.href}`;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('측정 기록과 링크가 복사되었습니다.');
+      } catch (err) {
+        showToast('복사 권한을 확인해 주세요.');
+      }
+    });
+  </script>
+</body>
+</html>
