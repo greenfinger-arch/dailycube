@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수면 동물 유형 &amp; 최적의 기상 루틴 진단 · Sleep Lab | DailyCube</title>
+  <meta name="description" content="나의 기상 시간, 집중력 피크, 잠드는 패턴 10가지 질문으로 사자·곰·늑대·돌고래 중 나의 수면 동물 유형과 하루 골든 타임테이블을 처방해 드립니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F6FA;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --sub: #475569;
+      --muted: #94A3B8;
+      --border: #E2E8F0;
+      --primary: #3730A3;
+      --primary-soft: #EEF2FF;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 68px 16px 40px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px -15px rgba(55, 48, 163, 0.1);
+      overflow: hidden;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 5px;
+      background: #E0E7FF;
+      display: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.35s ease;
+    }
+
+    .screen {
+      display: none;
+      padding: 38px 26px 34px;
+      animation: fadeUp 0.4s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--primary);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.66rem;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.32;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.93rem;
+      color: var(--sub);
+      text-align: center;
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .log-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      border: 1px solid #C7D2FE;
+      margin-bottom: 16px;
+      font-size: 0.8rem;
+    }
+
+    .log-strip span {
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .log-strip strong {
+      font-weight: 700;
+      color: var(--text);
+      text-align: right;
+      word-break: keep-all;
+    }
+
+    .animal-preview {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .animal-chip {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: var(--primary-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    .pill-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--sub);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .option-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .shuffle-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--sub);
+      cursor: pointer;
+    }
+
+    .shuffle-toggle input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .btn-main {
+      width: 100%;
+      padding: 17px 22px;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 16px;
+      font-family: var(--font-ko);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-main:hover {
+      background: #312E81;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px 16px;
+      background: transparent;
+      color: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .history-panel {
+      display: none;
+      margin-top: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .history-panel.open {
+      display: block;
+    }
+
+    .history-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .btn-clear-log {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #FECACA;
+      background: #FEF2F2;
+      color: #B91C1C;
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+    }
+
+    .history-item strong {
+      font-family: var(--font-en);
+      font-size: 0.84rem;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .history-empty {
+      text-align: center;
+      padding: 14px 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+    }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .q-step {
+      font-family: var(--font-en);
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .btn-back {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-family: var(--font-ko);
+      cursor: pointer;
+    }
+
+    .btn-back:hover {
+      color: var(--text);
+    }
+
+    .q-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      line-height: 1.42;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .q-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+      word-break: keep-all;
+    }
+
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 15px 18px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .opt-btn:hover {
+      background: #FFFFFF;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .opt-icon {
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .opt-text {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .loading-box {
+      text-align: center;
+      padding: 62px 20px;
+    }
+
+    .moon-pulse {
+      font-size: 3rem;
+      display: inline-block;
+      margin-bottom: 18px;
+      animation: floatMoon 1s infinite alternate ease-in-out;
+    }
+
+    .loading-box h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .loading-box p {
+      font-size: 0.88rem;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    @keyframes floatMoon {
+      from { transform: translateY(-5px); }
+      to { transform: translateY(6px); }
+    }
+
+    #scrResult {
+      padding: 0;
+    }
+
+    .res-header {
+      padding: 34px 24px 28px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .res-badge {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      word-break: keep-all;
+    }
+
+    .res-emoji {
+      font-size: 3.4rem;
+      margin-bottom: 8px;
+    }
+
+    .res-title {
+      font-size: 1.54rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .res-sub {
+      font-size: 0.9rem;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    .res-body {
+      padding: 26px 24px 34px;
+    }
+
+    .sub-type-banner {
+      display: none;
+      background: var(--primary-soft);
+      border: 1px solid #C7D2FE;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .sub-type-banner.show {
+      display: block;
+    }
+
+    .score-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+
+    .score-card h3 {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--sub);
+      margin-bottom: 10px;
+    }
+
+    .score-row {
+      display: grid;
+      grid-template-columns: 74px 1fr 44px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .score-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .score-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+
+    .score-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--primary);
+      transition: width 0.8s ease;
+    }
+
+    .wake-calc-card,
+    .jetlag-card,
+    .guide-card,
+    .morning-timer-card {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 18px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+
+    .wake-calc-card h3,
+    .jetlag-card h3,
+    .guide-card h3 {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .mt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .mt-top h3 {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .chime-toggle-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--sub);
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .chime-toggle-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .mt-preset-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .mt-preset-btn {
+      padding: 7px 6px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--sub);
+      font-family: var(--font-ko);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mt-preset-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .mt-clock-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .mt-clock {
+      font-family: var(--font-en);
+      font-size: 1.68rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .mt-summary {
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    .mt-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .mt-step-item {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 11px;
+      padding: 8px 10px;
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 8px;
+      align-items: start;
+      font-size: 0.76rem;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .mt-badge {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-radius: 7px;
+      padding: 2px 5px;
+      text-align: center;
+    }
+
+    .mt-actions {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-mt-start {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-family: var(--font-ko);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-mt-start:hover {
+      background: #312E81;
+    }
+
+    .btn-mt-reset {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--sub);
+      font-family: var(--font-ko);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .wake-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .wake-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--sub);
+    }
+
+    .wake-field input,
+    .wake-field select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-family: var(--font-ko);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .wake-result-box,
+    .jetlag-result-box {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--text);
+      font-weight: 700;
+      line-height: 1.52;
+      word-break: keep-all;
+    }
+
+    .jetlag-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .jetlag-badge.good {
+      background: #DCFCE7;
+      color: #166534;
+    }
+
+    .jetlag-badge.caution {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .jetlag-badge.alert {
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+
+    .jetlag-tip {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--sub);
+      margin-top: 4px;
+    }
+
+    .guide-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .guide-item {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.79rem;
+      line-height: 1.5;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .guide-item strong {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .desc-card {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 18px;
+      font-size: 0.9rem;
+      color: var(--sub);
+      line-height: 1.72;
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .timetable-card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .tt-head {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 12px 16px;
+    }
+
+    .tt-row-btn {
+      width: 100%;
+      text-align: left;
+      background: #FFFFFF;
+      border: none;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+      gap: 12px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .tt-row-btn:hover {
+      background: #F8FAFC;
+    }
+
+    .tt-row-btn.done {
+      background: #F0FDF4;
+    }
+
+    .tt-time {
+      width: 96px;
+      font-family: var(--font-en);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .tt-act {
+      flex: 1;
+      font-family: var(--font-ko);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .tt-row-btn.done .tt-act {
+      text-decoration: line-through;
+      color: var(--sub);
+    }
+
+    .tt-check {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .tt-row-btn.done .tt-check {
+      color: #059669;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-sub {
+      flex: 1;
+      padding: 15px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .btn-sub:hover {
+      border-color: var(--primary);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100000;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 420px) {
+      .screen {
+        padding: 30px 18px 28px;
+      }
+      .res-body {
+        padding: 22px 18px 28px;
+      }
+      h1 {
+        font-size: 1.46rem;
+      }
+      .wake-controls,
+      .btn-group {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DailyCube 공통 홈 복귀 플로팅 버튼 -->
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="shell">
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- 인트로 -->
+    <section class="screen active" id="scrIntro">
+      <div class="eyebrow">SLEEP CHRONOTYPE LAB · WELLNESS</div>
+      <h1>수면 동물 유형 &amp;<br />최적의 기상 루틴 진단</h1>
+      <p class="lead">나의 자연 기상 시간, 에너지 피크, 취침 습관 10가지로<br />사자·곰·늑대·돌고래 중 나의 수면 동물과 하루 골든 타임을 찾아드립니다.</p>
+
+      <div class="log-strip">
+        <span>🌙 최근 진단</span>
+        <strong id="lastSleepText">진단 기록 없음</strong>
+      </div>
+
+      <div class="animal-preview" aria-hidden="true">
+        <div class="animal-chip">🦁</div>
+        <div class="animal-chip">🐻</div>
+        <div class="animal-chip">🐺</div>
+        <div class="animal-chip">🐬</div>
+      </div>
+
+      <div class="pill-row">
+        <span class="pill">⏱ 소요시간 1분</span>
+        <span class="pill">🌙 4대 수면 크로노타입</span>
+        <span class="pill">☀️ 기상 리셋 타이머·안내음</span>
+      </div>
+
+      <div class="option-card">
+        <label class="shuffle-toggle" for="chkShuffleOptions">
+          <span>🔀 선택지 순서 랜덤 섞기</span>
+          <input type="checkbox" id="chkShuffleOptions" checked />
+        </label>
+      </div>
+
+      <button type="button" class="btn-main" id="btnStart">수면 리듬 진단 시작하기</button>
+      <button type="button" class="btn-ghost" id="btnToggleHistory">📊 최근 수면 진단 기록 보기</button>
+
+      <div class="history-panel" id="historyPanel">
+        <div class="history-head">
+          <span>최근 진단 이력 (최대 5회)</span>
+          <button type="button" class="btn-clear-log" id="btnClearHistory">기록 삭제</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- 질문 -->
+    <section class="screen" id="scrQuiz">
+      <div class="q-top">
+        <span class="q-step" id="qStep">RHYTHM 01 / 10</span>
+        <button type="button" class="btn-back" id="btnPrev">← 이전 질문</button>
+      </div>
+      <h2 class="q-title" id="qTitle">질문</h2>
+      <p class="q-sub" id="qSub">설명</p>
+      <div class="opt-list" id="optList"></div>
+    </section>
+
+    <!-- 로딩 -->
+    <section class="screen" id="scrLoading">
+      <div class="loading-box">
+        <div class="moon-pulse">🌙</div>
+        <h2>생체 시계 주파수를 분석 중입니다...</h2>
+        <p>멜라토닌 분비 리듬과 최적의 집중 시간대를 계산하고 있습니다.</p>
+      </div>
+    </section>
+
+    <!-- 결과 -->
+    <section class="screen" id="scrResult">
+      <div class="res-header" id="resHeader">
+        <span class="res-badge" id="resBadge">크로노타입 진단</span>
+        <div class="res-emoji" id="resEmoji">🦁</div>
+        <h2 class="res-title" id="resTitle">사자형</h2>
+        <p class="res-sub" id="resSub">한줄 요약</p>
+      </div>
+
+      <div class="res-body">
+        <div class="sub-type-banner" id="subTypeBanner"></div>
+
+        <div class="score-card">
+          <h3>4대 수면 동물 적합도</h3>
+          <div class="score-row">
+            <span>🦁 사자형</span>
+            <div class="score-track"><div class="score-fill" id="barLion"></div></div>
+            <span id="valLion">0%</span>
+          </div>
+          <div class="score-row">
+            <span>🐻 곰형</span>
+            <div class="score-track"><div class="score-fill" id="barBear"></div></div>
+            <span id="valBear">0%</span>
+          </div>
+          <div class="score-row">
+            <span>🐺 늑대형</span>
+            <div class="score-track"><div class="score-fill" id="barWolf"></div></div>
+            <span id="valWolf">0%</span>
+          </div>
+          <div class="score-row">
+            <span>🐬 돌고래형</span>
+            <div class="score-track"><div class="score-fill" id="barDolphin"></div></div>
+            <span id="valDolphin">0%</span>
+          </div>
+        </div>
+
+        <div class="morning-timer-card">
+          <div class="mt-top">
+            <h3>☀️ 기상 직후 햇빛·스트레칭 리셋 타이머</h3>
+            <button type="button" class="chime-toggle-btn active" id="btnChimeToggle" aria-pressed="true">🔔 안내음 ON</button>
+          </div>
+
+          <div class="mt-preset-row" id="morningTimerPresets">
+            <button type="button" class="mt-preset-btn" data-mins="10">10분 라이트</button>
+            <button type="button" class="mt-preset-btn active" data-mins="15">15분 스탠다드</button>
+            <button type="button" class="mt-preset-btn" data-mins="20">20분 딥 리셋</button>
+          </div>
+
+          <div class="mt-clock-box">
+            <div class="mt-clock" id="mtClock">15:00</div>
+            <p class="mt-summary" id="mtSummary">기상 직후 빛과 가벼운 움직임으로 생체 시계를 깨웁니다.</p>
+          </div>
+
+          <ul class="mt-steps" id="mtStepsList"></ul>
+
+          <div class="mt-actions">
+            <button type="button" class="btn-mt-start" id="btnMtToggle">▶ 리셋 시작</button>
+            <button type="button" class="btn-mt-reset" id="btnMtReset">초기화</button>
+          </div>
+        </div>
+
+        <div class="jetlag-card">
+          <h3>🧭 평일·주말 사회적 시차(Social Jetlag) 점검</h3>
+          <div class="wake-controls">
+            <label class="wake-field" for="weekdayWakeInput">
+              <span>평일 기상 시각</span>
+              <input type="time" id="weekdayWakeInput" value="07:00" />
+            </label>
+            <label class="wake-field" for="weekendWakeInput">
+              <span>주말 기상 시각</span>
+              <input type="time" id="weekendWakeInput" value="08:30" />
+            </label>
+          </div>
+          <div class="jetlag-result-box" id="jetlagResultBox"></div>
+        </div>
+
+        <div class="wake-calc-card">
+          <h3>⏰ 기상 기준 추천 취침 시간 계산기</h3>
+          <div class="wake-controls">
+            <label class="wake-field" for="wakeTimeInput">
+              <span>목표 기상 시각</span>
+              <input type="time" id="wakeTimeInput" value="07:00" />
+            </label>
+            <label class="wake-field" for="cycleSelect">
+              <span>수면 사이클 (90분 단위)</span>
+              <select id="cycleSelect">
+                <option value="5">5사이클 (7시간 30분)</option>
+                <option value="6" selected>6사이클 (9시간)</option>
+                <option value="4">4사이클 (6시간)</option>
+              </select>
+            </label>
+          </div>
+          <div class="wake-result-box" id="wakeResultBox"></div>
+        </div>
+
+        <div class="guide-card">
+          <h3>☀️ 유형별 아침 햇볕 · 카페인 · 저녁 조명 가이드</h3>
+          <ul class="guide-list" id="rhythmGuideList"></ul>
+        </div>
+
+        <div class="desc-card" id="resDesc"></div>
+
+        <div class="timetable-card">
+          <div class="tt-head">⏰ 당신의 생체리듬 맞춤 하루 골든 타임테이블 (탭해서 완료 체크)</div>
+          <div id="resTimetable"></div>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn-sub" id="btnCopy">🔗 수면 유형 공유</button>
+          <button type="button" class="btn-main" id="btnRetry">다시 진단하기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data/sleepData.js"></script>
+  <script>
+    const STORAGE_KEY = "dailycube_sleep_chronotype_logs_v1";
+
+    const MORNING_RESET_PLANS = {
+      lion: {
+        defaultMins: 15,
+        summary: "이른 아침 햇빛과 가벼운 움직임으로 사자형의 빠른 오전 집중력을 여는 루틴입니다.",
+        steps: [
+          { slot: "0~5분", text: "커튼을 열거나 창가로 다가가 아침 자연광·실내 밝은 빛을 쐬며 미지근한 물을 마십니다." },
+          { slot: "5~11분", text: "목·어깨·허리 스트레칭과 가벼운 제자리 움직임으로 체온을 천천히 끌어올립니다." },
+          { slot: "11~15분", text: "오늘 가장 먼저 끝낼 핵심 과제 1가지를 정하고 호흡을 고릅니다." }
+        ]
+      },
+      bear: {
+        defaultMins: 15,
+        summary: "햇빛 노출과 스트레칭으로 곰형의 안정적인 낮 컨디션을 만드는 루틴입니다.",
+        steps: [
+          { slot: "0~6분", text: "창가 햇빛이나 발코니·현관 근처 자연광을 쬐며 생체 시계 신호를 맞춥니다." },
+          { slot: "6~12분", text: "기지개, 어깨 돌리기, 고관절·등 스트레칭으로 밤사이 굳은 몸을 풉니다." },
+          { slot: "12~15분", text: "가벼운 아침 식사나 수분 섭취로 대사 리듬을 깨웁니다." }
+        ]
+      },
+      wolf: {
+        defaultMins: 20,
+        summary: "아침 빛과 워밍업 움직임으로 늑대형의 무거운 오전 졸음을 부드럽게 걷어내는 루틴입니다.",
+        steps: [
+          { slot: "0~8분", text: "실내 조명을 밝게 켜고 창밖 빛을 쬐며 물 한 잔으로 밤사이 수분을 보충합니다." },
+          { slot: "8~15분", text: "전신 스트레칭과 가벼운 맨몸 움직임으로 체온과 혈류를 올립니다." },
+          { slot: "15~20분", text: "가벼운 워밍업 할 일만 고르고, 첫 카페인은 기상 60~90분 뒤로 미뤄 둡니다." }
+        ]
+      },
+      dolphin: {
+        defaultMins: 10,
+        summary: "부드러운 빛과 짧은 스트레칭으로 예민한 돌고래형의 신경계를 차분히 깨우는 루틴입니다.",
+        steps: [
+          { slot: "0~4분", text: "눈부신 직사광선 대신 부드러운 아침 빛과 함께 4초 흡기·6초 호기 호흡을 3회 합니다." },
+          { slot: "4~8분", text: "턱·어깨·목 주변의 긴장을 풀어 주는 짧은 스트레칭을 진행합니다." },
+          { slot: "8~10분", text: "오늘 급하지 않은 일은 덜어 내고 차분한 속도로 하루를 시작합니다." }
+        ]
+      }
+    };
+
+    const FALLBACK_SLEEP_DATA = {
+      questions: [
+        {
+          title: "알람이 전혀 없는 주말이나 휴가 아침, 저절로 눈이 떠지는 시간은?",
+          sub: "가장 자연스러운 본래의 생체 기상 시계를 확인합니다.",
+          options: [
+            { icon: "🌅", text: "오전 6시~7시 사이, 해가 뜨면 알람 없이도 개운하게 눈이 떠진다", scores: { lion: 3, bear: 1 } },
+            { icon: "☀️", text: "오전 7시 30분~9시 사이, 적당히 자고 일어나 아침을 맞이한다", scores: { bear: 3 } },
+            { icon: "🕛", text: "오전 10시~정오 무렵, 오전 내내 잠이 쏟아지고 오후에야 정신이 든다", scores: { wolf: 3 } },
+            { icon: "⏰", text: "일정하지 않다. 5시간 자고 깨거나 밤새 뒤척이다 선잠을 자곤 한다", scores: { dolphin: 3 } }
+          ]
+        }
+      ],
+      results: {
+        lion: {
+          badge: "상위 15% · 새벽을 여는 부지런한 개척자",
+          emoji: "🦁",
+          title: "아침 햇살과 함께 깨어나는 사자형",
+          subtitle: "오전 집중력이 압도적인 타고난 얼리버드 크로노타입입니다.",
+          accent: "#D97706",
+          bg: "linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%)",
+          defaultWakeTime: "06:30",
+          defaultWeekendWakeTime: "07:00",
+          desc: "오전 시간에 가장 맑은 집중력을 발휘하는 아침형 리듬입니다.",
+          rhythmGuide: {
+            sunlight: "기상 직후 10~15분 자연광·밝은 빛으로 각성 리듬을 여세요.",
+            caffeine: "오전 7:30~10:30 사이 1잔만 권장하며, 오후 1시 이후 카페인은 피하세요.",
+            evening: "밤 9시 이후 조명을 낮추고 22:00~22:30 취침 준비를 시작하세요."
+          },
+          timetable: [
+            { time: "06:00 - 07:00", act: "자연 기상 · 물 한 잔과 가벼운 스트레칭" },
+            { time: "08:00 - 11:30", act: "최고 집중 골든타임 · 핵심 과제 처리" },
+            { time: "22:00 - 22:30", act: "조명을 낮추고 취침 준비" }
+          ]
+        },
+        bear: {
+          badge: "전체의 55% · 태양과 함께 움직이는 안정형",
+          emoji: "🐻",
+          title: "낮의 에너지를 온전히 쓰는 곰형",
+          subtitle: "해가 뜨고 지는 주기와 생체 시계가 가장 이상적으로 맞물린 타입입니다.",
+          accent: "#059669",
+          bg: "linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%)",
+          defaultWakeTime: "07:30",
+          defaultWeekendWakeTime: "08:30",
+          desc: "낮 시간대 전반에 안정적인 생산성과 수면 리듬을 보이는 표준형입니다.",
+          rhythmGuide: {
+            sunlight: "기상 후 15~20분 햇볕을 쬐며 생체 시계를 고정하세요.",
+            caffeine: "기상 60~90분 후 첫 섭취, 오후 2시 이후에는 카페인을 줄이세요.",
+            evening: "취침 1시간 전 화면 밝기를 낮추고 23:00~23:30 수면을 노리세요."
+          },
+          timetable: [
+            { time: "07:30 - 08:30", act: "기상 후 햇볕 쬐기 · 가벼운 아침 식사" },
+            { time: "10:00 - 13:30", act: "핵심 몰입 골든타임 · 기획 및 집중 작업" },
+            { time: "23:00 - 23:30", act: "스마트폰을 멀리하고 취침 준비" }
+          ]
+        },
+        wolf: {
+          badge: "전체의 15~20% · 밤에 깨어나는 창의적 올빼미",
+          emoji: "🐺",
+          title: "밤이 깊을수록 빛나는 늑대형",
+          subtitle: "오후 늦게부터 밤까지 창의력과 몰입도가 폭발하는 저녁형 타입입니다.",
+          accent: "#4F46E5",
+          bg: "linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%)",
+          defaultWakeTime: "08:30",
+          defaultWeekendWakeTime: "09:30",
+          desc: "오후 늦게부터 밤 시간대에 집중력과 창의력이 높아지는 저녁형 리듬입니다.",
+          rhythmGuide: {
+            sunlight: "기상 후 20~30분 아침 빛을 쬐어 늦은 취침 리듬을 완만히 잡아 주세요.",
+            caffeine: "기상 90분 후 첫 카페인, 오후 3~4시 이후에는 카페인을 중단하세요.",
+            evening: "밤 11시 이후 푸른빛을 줄여 멜라토닌 분비를 보호하세요."
+          },
+          timetable: [
+            { time: "08:30 - 09:30", act: "기상 직후 물 마시기 · 가벼운 워밍업" },
+            { time: "17:00 - 21:00", act: "1차 몰입 골든타임 · 핵심 업무·학습" },
+            { time: "00:30 - 01:00", act: "체온을 낮춘 뒤 취침 준비" }
+          ]
+        },
+        dolphin: {
+          badge: "전체의 10% · 섬세하고 예민한 고지능 사색가",
+          emoji: "🐬",
+          title: "한쪽 뇌는 깨어 자는 예민한 돌고래형",
+          subtitle: "주변 자극에 민감하고 완벽주의 성향이 강한 섬세한 크로노타입입니다.",
+          accent: "#0284C7",
+          bg: "linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%)",
+          defaultWakeTime: "07:00",
+          defaultWeekendWakeTime: "07:30",
+          desc: "빛·소리·생각에 민감한 섬세한 수면 리듬을 지닌 사색가형입니다.",
+          rhythmGuide: {
+            sunlight: "기상 직후 10~15분 부드러운 아침 빛으로 차분하게 하루를 시작하세요.",
+            caffeine: "소량만 섭취하고 정오(12:00) 이후에는 카페인을 피하세요.",
+            evening: "취침 1시간 전 따뜻한 조명과 메모 정리로 생각을 가라앉히세요."
+          },
+          timetable: [
+            { time: "07:00 - 08:00", act: "기상 직후 햇빛 노출 · 스트레칭" },
+            { time: "15:00 - 18:00", act: "몰입 골든타임 · 정밀 점검 및 집중" },
+            { time: "23:30 - 24:00", act: "생각을 메모로 비운 뒤 수면 진입" }
+          ]
+        }
+      }
+    };
+
+    const rawData = window.SLEEP_DATA || {};
+    const DATA = {
+      questions:
+        Array.isArray(rawData.questions) && rawData.questions.length > 0
+          ? rawData.questions
+          : FALLBACK_SLEEP_DATA.questions,
+      results:
+        rawData.results && typeof rawData.results === 'object'
+          ? rawData.results
+          : FALLBACK_SLEEP_DATA.results
+    };
+
+    let activeQuestions = [];
+    let idx = 0;
+    let history = [];
+    let finishTimer = null;
+    let currentAccent = "#3730A3";
+    let currentTypeKey = "bear";
+
+    let mtSelectedMins = 15;
+    let mtRemainingSecs = 15 * 60;
+    let mtInterval = null;
+    let isMtRunning = false;
+    let chimeEnabled = true;
+    let sleepAudioCtx = null;
+
+    const scrIntro = document.getElementById('scrIntro');
+    const scrQuiz = document.getElementById('scrQuiz');
+    const scrLoading = document.getElementById('scrLoading');
+    const scrResult = document.getElementById('scrResult');
+    const progressWrap = document.getElementById('progressWrap');
+    const progressBar = document.getElementById('progressBar');
+    const chkShuffleOptions = document.getElementById('chkShuffleOptions');
+    const historyPanel = document.getElementById('historyPanel');
+    const historyList = document.getElementById('historyList');
+    const mtClockEl = document.getElementById('mtClock');
+    const mtSummaryEl = document.getElementById('mtSummary');
+    const mtStepsListEl = document.getElementById('mtStepsList');
+    const btnMtToggle = document.getElementById('btnMtToggle');
+    const btnChimeToggle = document.getElementById('btnChimeToggle');
+    const mtPresetButtons = document.querySelectorAll('#morningTimerPresets .mt-preset-btn');
+    const weekdayWakeInput = document.getElementById('weekdayWakeInput');
+    const weekendWakeInput = document.getElementById('weekendWakeInput');
+    const jetlagResultBox = document.getElementById('jetlagResultBox');
+    const wakeTimeInput = document.getElementById('wakeTimeInput');
+    const cycleSelect = document.getElementById('cycleSelect');
+    const wakeResultBox = document.getElementById('wakeResultBox');
+    const rhythmGuideListEl = document.getElementById('rhythmGuideList');
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2200);
+    }
+
+    async function ensureSleepAudioReady() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!sleepAudioCtx) {
+        sleepAudioCtx = new AudioCtx();
+      }
+      if (sleepAudioCtx.state === 'suspended') {
+        try {
+          await sleepAudioCtx.resume();
+        } catch (err) {
+          // 제스처 제한 시 무시
+        }
+      }
+      return sleepAudioCtx;
+    }
+
+    async function playMorningTone(freqs = [587.33, 783.99]) {
+      if (!chimeEnabled) return;
+      try {
+        const ctx = await ensureSleepAudioReady();
+        if (!ctx) return;
+
+        const now = ctx.currentTime + 0.02;
+        freqs.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.22);
+
+          gain.gain.setValueAtTime(0.0001, now + i * 0.22);
+          gain.gain.exponentialRampToValueAtTime(0.12, now + i * 0.22 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.22 + 0.65);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.22);
+          osc.stop(now + i * 0.22 + 0.7);
+        });
+      } catch (err) {
+        // 오디오 차단 시 무시
+      }
+    }
+
+    function updateChimeUI() {
+      btnChimeToggle.classList.toggle('active', chimeEnabled);
+      btnChimeToggle.setAttribute('aria-pressed', String(chimeEnabled));
+      btnChimeToggle.textContent = chimeEnabled ? "🔔 안내음 ON" : "🔕 안내음 OFF";
+    }
+
+    btnChimeToggle.addEventListener('click', async () => {
+      chimeEnabled = !chimeEnabled;
+      updateChimeUI();
+      if (chimeEnabled) {
+        await playMorningTone([587.33, 783.99]);
+        showToast('기상 리셋 타이머 안내음을 켰습니다.');
+      } else {
+        showToast('기상 리셋 타이머 안내음을 껐습니다.');
+      }
+    });
+
+    function formatClock(sec) {
+      const safe = Math.max(0, Number(sec) || 0);
+      const m = Math.floor(safe / 60);
+      const s = safe % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function renderMorningSteps(steps) {
+      mtStepsListEl.innerHTML = '';
+      (steps || []).forEach((st) => {
+        const li = document.createElement('li');
+        li.className = 'mt-step-item';
+
+        const badge = document.createElement('span');
+        badge.className = 'mt-badge';
+        badge.textContent = st.slot;
+
+        const txt = document.createElement('span');
+        txt.textContent = st.text;
+
+        li.append(badge, txt);
+        mtStepsListEl.appendChild(li);
+      });
+    }
+
+    function updateMorningTimerUI() {
+      mtClockEl.textContent = formatClock(mtRemainingSecs);
+      const plan = MORNING_RESET_PLANS[currentTypeKey] || MORNING_RESET_PLANS.bear;
+      mtSummaryEl.textContent = plan.summary;
+      renderMorningSteps(plan.steps);
+      btnMtToggle.textContent = isMtRunning ? "⏸ 일시정지" : "▶ 리셋 시작";
+    }
+
+    function stopMorningTimer() {
+      if (mtInterval) {
+        clearInterval(mtInterval);
+        mtInterval = null;
+      }
+      isMtRunning = false;
+      updateMorningTimerUI();
+    }
+
+    function selectMorningMinutes(mins) {
+      stopMorningTimer();
+      mtSelectedMins = mins;
+      mtRemainingSecs = mins * 60;
+      mtPresetButtons.forEach((btn) => {
+        btn.classList.toggle('active', Number(btn.getAttribute('data-mins')) === mins);
+      });
+      updateMorningTimerUI();
+    }
+
+    mtPresetButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mins = Number(btn.getAttribute('data-mins')) || 15;
+        selectMorningMinutes(mins);
+      });
+    });
+
+    btnMtToggle.addEventListener('click', async () => {
+      if (isMtRunning) {
+        stopMorningTimer();
+        showToast('기상 리셋 타이머를 일시정지했습니다.');
+        return;
+      }
+
+      if (chimeEnabled) {
+        await ensureSleepAudioReady();
+        await playMorningTone([523.25]);
+      }
+
+      if (mtRemainingSecs <= 0) {
+        mtRemainingSecs = mtSelectedMins * 60;
+      }
+
+      isMtRunning = true;
+      updateMorningTimerUI();
+      showToast(`${mtSelectedMins}분 햇빛·스트레칭 리셋을 시작합니다.`);
+
+      mtInterval = setInterval(async () => {
+        mtRemainingSecs -= 1;
+        if (mtRemainingSecs <= 0) {
+          mtRemainingSecs = 0;
+          stopMorningTimer();
+          await playMorningTone([587.33, 783.99, 987.77]);
+          showToast(`${mtSelectedMins}분 기상 리셋 루틴이 완료되었습니다!`);
+          return;
+        }
+        mtClockEl.textContent = formatClock(mtRemainingSecs);
+      }, 1000);
+    });
+
+    document.getElementById('btnMtReset').addEventListener('click', () => {
+      stopMorningTimer();
+      mtRemainingSecs = mtSelectedMins * 60;
+      updateMorningTimerUI();
+      showToast(`${mtSelectedMins}분 리셋 타이머를 초기화했습니다.`);
+    });
+
+    function parseClockToMinutes(timeStr, fallbackMins = 420) {
+      if (!timeStr || !timeStr.includes(":")) return fallbackMins;
+      const parts = timeStr.split(":");
+      const h = Number(parts[0]);
+      const m = Number(parts[1]);
+      if (Number.isNaN(h) || Number.isNaN(m)) return fallbackMins;
+      return h * 60 + m;
+    }
+
+    function formatMinutesToClock(totalMins) {
+      const dayMins = 24 * 60;
+      const wrapped = ((totalMins % dayMins) + dayMins) % dayMins;
+      const h = Math.floor(wrapped / 60);
+      const m = wrapped % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function formatDurationKo(mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h > 0 && m > 0) return `${h}시간 ${m}분`;
+      if (h > 0) return `${h}시간`;
+      return `${m}분`;
+    }
+
+    function updateSocialJetlag() {
+      const wdMins = parseClockToMinutes(weekdayWakeInput.value, 420);
+      const weMins = parseClockToMinutes(weekendWakeInput.value, 510);
+      const dayMins = 24 * 60;
+
+      let rawDiff = Math.abs(weMins - wdMins);
+      if (rawDiff > dayMins / 2) {
+        rawDiff = dayMins - rawDiff;
+      }
+
+      const directionText =
+        weMins === wdMins
+          ? "평일과 주말 기상 시각이 동일합니다."
+          : weMins > wdMins
+          ? `주말에 평일보다 ${formatDurationKo(rawDiff)} 늦게 일어납니다.`
+          : `주말에 평일보다 ${formatDurationKo(rawDiff)} 일찍 일어납니다.`;
+
+      let levelClass = "good";
+      let badgeText = "안정적 리듬 (45분 이내)";
+      let tipText =
+        "개선 팁: 현재 기상 시간 편차가 작아 월요일 아침 피로가 적은 편입니다. 지금의 기상 루틴을 유지해 보세요.";
+
+      if (rawDiff > 90) {
+        levelClass = "alert";
+        badgeText = "시차 주의 (90분 초과)";
+        tipText =
+          "개선 팁: 주말 늦잠이 1시간 30분을 넘으면 월요일에 비행기 시차를 겪은 것처럼 멍할 수 있습니다. 주말 기상 시각을 평일 대비 최대 45~60분 이내로 줄이고, 아침 햇빛을 먼저 쬐어 보세요.";
+      } else if (rawDiff > 45) {
+        levelClass = "caution";
+        badgeText = "완만한 조절 권장 (46~90분)";
+        tipText =
+          "개선 팁: 주중 수면 부족을 주말 늦잠으로 채우고 있을 가능성이 큽니다. 기상 시각 차이를 45분 안쪽으로 줄이되, 피곤할 때는 오후 2~3시 전후 15~20분 짧은 낮잠으로 보완해 보세요.";
+      }
+
+      jetlagResultBox.innerHTML = "";
+      const badge = document.createElement("span");
+      badge.className = `jetlag-badge ${levelClass}`;
+      badge.textContent = badgeText;
+
+      const mainLine = document.createElement("div");
+      mainLine.textContent = `기상 시간 차이: ${formatDurationKo(rawDiff)} · ${directionText}`;
+
+      const tipLine = document.createElement("p");
+      tipLine.className = "jetlag-tip";
+      tipLine.textContent = tipText;
+
+      jetlagResultBox.append(badge, mainLine, tipLine);
+    }
+
+    weekdayWakeInput.addEventListener("change", updateSocialJetlag);
+    weekendWakeInput.addEventListener("change", updateSocialJetlag);
+    updateSocialJetlag();
+
+    function updateBedtimeRecommendation() {
+      const rawVal = wakeTimeInput.value || "07:00";
+      const wakeTotalMins = parseClockToMinutes(rawVal, 420);
+      const cycles = Number(cycleSelect.value || 6);
+      const sleepMins = cycles * 90;
+      const fallAsleepBuffer = 15;
+      const bedTotalMins = wakeTotalMins - sleepMins - fallAsleepBuffer;
+      const recommendedBedtime = formatMinutesToClock(bedTotalMins);
+
+      wakeResultBox.textContent =
+        `${rawVal} 기상 기준 · ${cycles}사이클(${formatDurationKo(sleepMins)}) + 입면 여유 15분 → 권장 취침 시작: ${recommendedBedtime}`;
+    }
+
+    wakeTimeInput.addEventListener('change', updateBedtimeRecommendation);
+    cycleSelect.addEventListener('change', updateBedtimeRecommendation);
+    updateBedtimeRecommendation();
+
+    function renderRhythmGuide(guideObj) {
+      rhythmGuideListEl.innerHTML = "";
+      const entries = [
+        { label: "☀️ 아침 햇볕 가이드", text: guideObj.sunlight || "기상 후 15분 내 자연광 노출로 생체 시계를 켜세요." },
+        { label: "☕ 카페인 타이밍 가이드", text: guideObj.caffeine || "기상 직후보다 60~90분 뒤 첫 섭취를 고려하고 오후 늦게는 피하세요." },
+        { label: "🌙 저녁 조명·수면 가이드", text: guideObj.evening || "취침 1시간 전 조도를 낮추고 수면 환경을 정돈하세요." }
+      ];
+
+      entries.forEach((item) => {
+        const li = document.createElement("li");
+        li.className = "guide-item";
+
+        const strong = document.createElement("strong");
+        strong.textContent = item.label;
+
+        const body = document.createElement("span");
+        body.textContent = item.text;
+
+        li.append(strong, body);
+        rhythmGuideListEl.appendChild(li);
+      });
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function loadLogs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveLog(entry) {
+      try {
+        const current = loadLogs();
+        const next = [entry, ...current].slice(0, 5);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch (err) {
+        // 스토리지 제한 환경에서는 무시
+      }
+    }
+
+    function renderLogsUI() {
+      const logs = loadLogs();
+      const lastEl = document.getElementById('lastSleepText');
+      if (logs.length === 0) {
+        lastEl.textContent = "진단 기록 없음";
+      } else {
+        lastEl.textContent = `${logs[0].emoji} ${logs[0].shortLabel} · ${logs[0].dateLabel}`;
+      }
+
+      historyList.innerHTML = '';
+      if (logs.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'history-empty';
+        empty.textContent = "아직 저장된 수면 유형 기록이 없습니다.";
+        historyList.appendChild(empty);
+        return;
+      }
+
+      logs.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'history-item';
+
+        const left = document.createElement('span');
+        left.textContent = `${item.dateLabel} · ${item.emoji} ${item.title}`;
+
+        const right = document.createElement('strong');
+        right.textContent = item.shortLabel;
+
+        row.append(left, right);
+        historyList.appendChild(row);
+      });
+    }
+
+    renderLogsUI();
+    updateChimeUI();
+    updateMorningTimerUI();
+
+    document.getElementById('btnToggleHistory').addEventListener('click', () => {
+      historyPanel.classList.toggle('open');
+    });
+
+    document.getElementById('btnClearHistory').addEventListener('click', () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (err) {
+        // 무시
+      }
+      renderLogsUI();
+      showToast('진단 기록이 삭제되었습니다.');
+    });
+
+    function show(target) {
+      if (target !== scrResult) {
+        stopMorningTimer();
+      }
+      [scrIntro, scrQuiz, scrLoading, scrResult].forEach((s) => s.classList.remove('active'));
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('btnStart').addEventListener('click', () => {
+      clearTimeout(finishTimer);
+      stopMorningTimer();
+      activeQuestions = DATA.questions.map((q) => ({
+        ...q,
+        shuffledOptions: chkShuffleOptions.checked ? shuffleArray(q.options) : [...q.options]
+      }));
+      idx = 0;
+      history = [];
+      progressWrap.style.display = 'block';
+      renderQ();
+      show(scrQuiz);
+    });
+
+    document.getElementById('btnPrev').addEventListener('click', () => {
+      if (idx > 0) {
+        idx--;
+        history.pop();
+        renderQ();
+      } else {
+        progressWrap.style.display = 'none';
+        show(scrIntro);
+      }
+    });
+
+    function renderQ() {
+      const q = activeQuestions[idx];
+      const total = activeQuestions.length;
+      document.getElementById('qStep').textContent =
+        `RHYTHM ${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      document.getElementById('qTitle').textContent = q.title;
+      document.getElementById('qSub').textContent = q.sub;
+      progressBar.style.width = `${((idx + 1) / total) * 100}%`;
+
+      const list = document.getElementById('optList');
+      list.innerHTML = '';
+
+      q.shuffledOptions.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'opt-icon';
+        iconSpan.textContent = opt.icon;
+
+        const textSpan = document.createElement('span');
+        textSpan.className = 'opt-text';
+        textSpan.textContent = opt.text;
+
+        btn.append(iconSpan, textSpan);
+        btn.addEventListener('click', () => {
+          history.push(opt.scores || {});
+          if (idx < total - 1) {
+            idx++;
+            renderQ();
+          } else {
+            finish();
+          }
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function finish() {
+      clearTimeout(finishTimer);
+      stopMorningTimer();
+      progressWrap.style.display = 'none';
+      show(scrLoading);
+
+      const totals = { lion: 0, bear: 0, wolf: 0, dolphin: 0 };
+      history.forEach((sc) => {
+        Object.keys(sc).forEach((k) => {
+          totals[k] = (totals[k] || 0) + Number(sc[k] || 0);
+        });
+      });
+
+      const keys = ["lion", "bear", "wolf", "dolphin"];
+      const sumAll = keys.reduce((acc, k) => acc + totals[k], 0);
+      const pctMap = {};
+      keys.forEach((k) => {
+        pctMap[k] = sumAll > 0 ? Math.round((totals[k] / sumAll) * 100) : 25;
+      });
+
+      const ranked = [...keys].sort((a, b) => totals[b] - totals[a]);
+      const bestKey = ranked[0];
+      const secondKey = ranked[1];
+      const res = DATA.results[bestKey] || FALLBACK_SLEEP_DATA.results.bear;
+      const secondRes = DATA.results[secondKey] || FALLBACK_SLEEP_DATA.results.lion;
+      currentAccent = res.accent || "#3730A3";
+      currentTypeKey = bestKey;
+
+      finishTimer = setTimeout(() => {
+        const header = document.getElementById('resHeader');
+        header.style.background = res.bg;
+
+        const badgeEl = document.getElementById('resBadge');
+        badgeEl.textContent = res.badge;
+        badgeEl.style.color = currentAccent;
+
+        document.getElementById('resEmoji').textContent = res.emoji;
+        document.getElementById('resTitle').textContent = res.title;
+        document.getElementById('resSub').textContent = res.subtitle;
+
+        const subBanner = document.getElementById('subTypeBanner');
+        if (totals[secondKey] > 0) {
+          subBanner.textContent = `2위 성향도 함께 보입니다: ${secondRes.emoji} ${secondRes.title} (${pctMap[secondKey]}%)`;
+          subBanner.classList.add('show');
+        } else {
+          subBanner.textContent = '';
+          subBanner.classList.remove('show');
+        }
+
+        keys.forEach((k) => {
+          const valEl = document.getElementById(
+            `val${k.charAt(0).toUpperCase() + k.slice(1)}`
+          );
+          const barEl = document.getElementById(
+            `bar${k.charAt(0).toUpperCase() + k.slice(1)}`
+          );
+          if (valEl) valEl.textContent = `${pctMap[k]}%`;
+          if (barEl) {
+            barEl.style.width = '0%';
+            barEl.style.backgroundColor = k === bestKey ? currentAccent : '#94A3B8';
+          }
+        });
+
+        const plan = MORNING_RESET_PLANS[currentTypeKey] || MORNING_RESET_PLANS.bear;
+        selectMorningMinutes(plan.defaultMins || 15);
+
+        weekdayWakeInput.value = res.defaultWakeTime || "07:00";
+        weekendWakeInput.value = res.defaultWeekendWakeTime || "08:30";
+        updateSocialJetlag();
+
+        wakeTimeInput.value = res.defaultWakeTime || "07:00";
+        updateBedtimeRecommendation();
+
+        renderRhythmGuide(res.rhythmGuide || {});
+        document.getElementById('resDesc').textContent = res.desc;
+
+        const ttWrap = document.getElementById('resTimetable');
+        ttWrap.innerHTML = '';
+        const rows = Array.isArray(res.timetable) ? res.timetable : [];
+        rows.forEach((row) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tt-row-btn';
+
+          const timeSpan = document.createElement('span');
+          timeSpan.className = 'tt-time';
+          timeSpan.style.color = currentAccent;
+          timeSpan.textContent = row.time;
+
+          const actSpan = document.createElement('span');
+          actSpan.className = 'tt-act';
+          actSpan.textContent = row.act;
+
+          const checkSpan = document.createElement('span');
+          checkSpan.className = 'tt-check';
+          checkSpan.textContent = '미완료';
+
+          btn.append(timeSpan, actSpan, checkSpan);
+          btn.addEventListener('click', () => {
+            const isDone = btn.classList.toggle('done');
+            checkSpan.textContent = isDone ? '완료 ✓' : '미완료';
+            const doneTotal = ttWrap.querySelectorAll('.tt-row-btn.done').length;
+            showToast(`골든 루틴 ${doneTotal} / ${rows.length} 실행 체크`);
+          });
+
+          ttWrap.appendChild(btn);
+        });
+
+        const shortNames = {
+          lion: "사자형",
+          bear: "곰형",
+          wolf: "늑대형",
+          dolphin: "돌고래형"
+        };
+
+        const now = new Date();
+        const dateLabel = `${now.getMonth() + 1}/${now.getDate()}`;
+        saveLog({
+          emoji: res.emoji,
+          title: res.title,
+          shortLabel: shortNames[bestKey] || "곰형",
+          dateLabel
+        });
+        renderLogsUI();
+
+        show(scrResult);
+        requestAnimationFrame(() => {
+          keys.forEach((k) => {
+            const barEl = document.getElementById(
+              `bar${k.charAt(0).toUpperCase() + k.slice(1)}`
+            );
+            if (barEl) {
+              barEl.style.width = `${pctMap[k]}%`;
+            }
+          });
+        });
+      }, 1200);
+    }
+
+    document.getElementById('btnCopy').addEventListener('click', async () => {
+      const title = document.getElementById('resTitle').textContent;
+      const emoji = document.getElementById('resEmoji').textContent;
+      const shareText = `[DailyCube 수면 동물 유형 진단] 나의 생체리듬은 ${emoji} '${title}'! 너의 수면 동물도 확인해 봐!`;
+      const fullClipboardText = `${shareText}\n${window.location.href}`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: document.title,
+            text: shareText,
+            url: window.location.href
+          });
+          showToast('수면 동물 진단 결과를 공유했습니다.');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(fullClipboardText);
+        showToast('수면 동물 진단 결과와 링크가 복사되었습니다.');
+      } catch (err) {
+        showToast('복사 권한을 확인해 주세요.');
+      }
+    });
+
+    document.getElementById('btnRetry').addEventListener('click', () => {
+      clearTimeout(finishTimer);
+      stopMorningTimer();
+      show(scrIntro);
+    });
+  </script>
+</body>
+</html>

@@ -64,6 +64,19 @@
     "path": "./time-worth/",
     "featured": false
   },
+    {
+    "id": "sleep-chronotype",
+    "title": "수면 동물 유형 & 최적의 기상 루틴 진단",
+    "description": "기상 시간, 집중력 피크, 잠드는 패턴 10가지 질문으로 사자·곰·늑대·돌고래 중 나의 수면 동물 유형과 하루 골든 타임테이블을 처방해 드립니다.",
+    "category": "mind",
+    "categoryLabel": "🧠 심리·성향 진단",
+    "duration": "1분",
+    "tag": "수면동물테스트",
+    "emoji": "🌙",
+    "accentBg": "#e0e7ff",
+    "path": "./sleep-chronotype/",
+    "featured": false
+  },
   {
     "id": "past-life",
     "title": "나의 엉뚱 전생 & 전생 유물 판독기 (12유형)",
