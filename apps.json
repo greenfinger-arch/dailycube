@@ -128,5 +128,18 @@
     "accentBg": "#f5efea",
     "path": "./scent-atelier/",
     "featured": false
+  },
+    {
+    "id": "reflex-lab",
+    "title": "순간 반응속도 & 두뇌 순발력 측정기",
+    "description": "시신경 반응속도(ms), 색상 인지 순발력, 순간 작업 기억력까지 3단계 테스트로 나의 두뇌 컨디션과 상위 퍼센트를 측정해 보세요.",
+    "category": "brain",
+    "categoryLabel": "🧩 두뇌·감각 퀴즈",
+    "duration": "1분",
+    "tag": "반응속도테스트",
+    "emoji": "⚡",
+    "accentBg": "#dbeafe",
+    "path": "./reflex-lab/",
+    "featured": false
   }
 ]
