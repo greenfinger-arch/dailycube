@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나의 멘탈 배터리 잔량 &amp; 맞춤 회복 처방전 | DailyCube</title>
+  <meta name="description" content="최근 나의 수면, 집중력, 감정 소모 패턴 10가지 질문으로 현재 멘탈 배터리 잔량(%)과 번아웃 위험도, 맞춤형 회복 루틴과 단계별 회복 타이머를 처방해 드립니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F7F6;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --sub: #475569;
+      --muted: #94A3B8;
+      --border: #E2E8F0;
+      --primary: #0D9488;
+      --primary-soft: #CCFBF1;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 68px 16px 40px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px -15px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 5px;
+      background: #E2E8F0;
+      display: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.35s ease;
+    }
+
+    .screen {
+      display: none;
+      padding: 38px 26px 34px;
+      animation: fadeUp 0.4s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--primary);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.66rem;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.32;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.93rem;
+      color: var(--sub);
+      text-align: center;
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .log-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: #F0FDFA;
+      border: 1px solid #99F6E4;
+      margin-bottom: 16px;
+      font-size: 0.8rem;
+    }
+
+    .log-strip span {
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .log-strip strong {
+      font-weight: 700;
+      color: var(--text);
+      text-align: right;
+      word-break: keep-all;
+    }
+
+    .intro-battery {
+      width: 148px;
+      height: 76px;
+      border: 3px solid var(--text);
+      border-radius: 18px;
+      margin: 0 auto 20px;
+      padding: 6px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+    }
+
+    .intro-battery::after {
+      content: '';
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 7px;
+      height: 28px;
+      background: var(--text);
+      border-radius: 0 5px 5px 0;
+    }
+
+    .bat-cell {
+      flex: 1;
+      height: 100%;
+      border-radius: 9px;
+      background: #10B981;
+      animation: pulseCell 1.6s infinite ease-in-out;
+    }
+
+    .bat-cell:nth-child(2) { animation-delay: 0.25s; background: #34D399; }
+    .bat-cell:nth-child(3) { animation-delay: 0.5s; background: #FBBF24; }
+    .bat-cell:nth-child(4) { animation-delay: 0.75s; background: #E2E8F0; }
+
+    @keyframes pulseCell {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+
+    .pill-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--sub);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .option-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .shuffle-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--sub);
+      cursor: pointer;
+    }
+
+    .shuffle-toggle input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .btn-main {
+      width: 100%;
+      padding: 17px 22px;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 16px;
+      font-family: var(--font-ko);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-main:hover {
+      background: #0F766E;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px 16px;
+      background: transparent;
+      color: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .history-panel {
+      display: none;
+      margin-top: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .history-panel.open {
+      display: block;
+    }
+
+    .history-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .btn-clear-log {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #FECACA;
+      background: #FEF2F2;
+      color: #B91C1C;
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+    }
+
+    .history-item strong {
+      font-family: var(--font-en);
+      font-size: 0.92rem;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .history-empty {
+      text-align: center;
+      padding: 14px 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+    }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .q-step {
+      font-family: var(--font-en);
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .btn-back {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-family: var(--font-ko);
+      cursor: pointer;
+    }
+
+    .btn-back:hover {
+      color: var(--text);
+    }
+
+    .q-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      line-height: 1.42;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .q-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+      word-break: keep-all;
+    }
+
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 15px 18px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .opt-btn:hover {
+      background: #FFFFFF;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .opt-icon {
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .opt-text {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .loading-box {
+      text-align: center;
+      padding: 62px 20px;
+    }
+
+    .bolt-spin {
+      font-size: 3rem;
+      display: inline-block;
+      margin-bottom: 18px;
+      animation: pulseBolt 0.85s infinite alternate;
+    }
+
+    .loading-box h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .loading-box p {
+      font-size: 0.88rem;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    @keyframes pulseBolt {
+      from { transform: scale(0.9); opacity: 0.7; }
+      to { transform: scale(1.12); opacity: 1; }
+    }
+
+    #scrResult {
+      padding: 0;
+    }
+
+    .res-header {
+      padding: 34px 24px 28px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .res-badge {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      word-break: keep-all;
+    }
+
+    .gauge-wrap {
+      width: 190px;
+      height: 54px;
+      border: 3px solid var(--text);
+      border-radius: 14px;
+      margin: 0 auto 14px;
+      padding: 4px;
+      background: #FFFFFF;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .gauge-wrap::after {
+      content: '';
+      position: absolute;
+      right: -9px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 22px;
+      background: var(--text);
+      border-radius: 0 4px 4px 0;
+    }
+
+    .gauge-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 8px;
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gauge-pct {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-en);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+    }
+
+    .res-title {
+      font-size: 1.54rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .res-sub {
+      font-size: 0.9rem;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    .res-body {
+      padding: 26px 24px 34px;
+    }
+
+    .delta-banner {
+      display: none;
+      background: #F0FDFA;
+      border: 1px solid #99F6E4;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .delta-banner.show {
+      display: block;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .m-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 6px;
+      text-align: center;
+      word-break: keep-all;
+    }
+
+    .m-box span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .m-box strong {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .domain-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+
+    .domain-card h3 {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--sub);
+      margin-bottom: 10px;
+    }
+
+    .domain-row {
+      display: grid;
+      grid-template-columns: 78px 1fr 42px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .domain-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .domain-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+
+    .domain-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--primary);
+      transition: width 0.8s ease;
+    }
+
+    .timer-card {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .timer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .timer-top h3 {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .timer-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .timer-focus-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .sound-toggle-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--text);
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .sound-toggle-btn.active {
+      border-color: var(--primary);
+      background: #F0FDFA;
+      color: #0F766E;
+    }
+
+    .timer-preset-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      padding: 8px 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--sub);
+      font-family: var(--font-ko);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .preset-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .timer-display-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .timer-clock {
+      font-family: var(--font-en);
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .timer-guide-text {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--sub);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .step-guide-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .step-guide-item {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 9px 11px;
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 8px;
+      align-items: start;
+      font-size: 0.77rem;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .step-time-badge {
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: #F0FDFA;
+      border: 1px solid #CCFBF1;
+      border-radius: 8px;
+      padding: 2px 6px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .step-desc {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .timer-actions {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-timer-start {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-family: var(--font-ko);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-timer-start:hover {
+      background: #0F766E;
+    }
+
+    .btn-timer-reset {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--sub);
+      font-family: var(--font-ko);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-timer-reset:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .desc-card {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 18px;
+      font-size: 0.9rem;
+      color: var(--sub);
+      line-height: 1.72;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .rx-card {
+      background: #F0FDFA;
+      border: 1px solid #99F6E4;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+
+    .rx-card h3 {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .rx-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rx-item-card {
+      background: #FFFFFF;
+      border: 1px solid #CCFBF1;
+      border-radius: 14px;
+      padding: 12px 13px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .rx-item-card.done {
+      background: #F0FDFA;
+      border-color: #99F6E4;
+    }
+
+    .rx-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .rx-item-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.42;
+      word-break: keep-all;
+    }
+
+    .rx-item-card.done .rx-item-title {
+      text-decoration: line-through;
+      color: var(--sub);
+    }
+
+    .rx-toggle-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #99F6E4;
+      background: #F0FDFA;
+      color: var(--primary);
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .rx-item-card.done .rx-toggle-btn {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .rx-item-detail {
+      font-size: 0.79rem;
+      color: var(--sub);
+      line-height: 1.55;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .rx-item-guide {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: #0F766E;
+      background: #F8FAFC;
+      border-radius: 10px;
+      padding: 7px 10px;
+      line-height: 1.48;
+      word-break: keep-all;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-sub {
+      flex: 1;
+      padding: 15px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .btn-sub:hover {
+      border-color: var(--primary);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100000;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 420px) {
+      .screen {
+        padding: 30px 18px 28px;
+      }
+      .res-body {
+        padding: 22px 18px 28px;
+      }
+      h1 {
+        font-size: 1.46rem;
+      }
+      .btn-group {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DailyCube 공통 홈 복귀 플로팅 버튼 -->
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="shell">
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- 인트로 -->
+    <section class="screen active" id="scrIntro">
+      <div class="eyebrow">MENTAL BATTERY CHECK · WELLNESS</div>
+      <h1>나의 멘탈 배터리 잔량 &amp;<br />맞춤 회복 처방전</h1>
+      <p class="lead">최근 나의 수면 질, 감정 소모, 집중력 패턴 10가지를 스캔해<br />지금 내 마음의 배터리 잔량(%)과 최적의 충전 루틴을 처방해 드립니다.</p>
+
+      <div class="log-strip">
+        <span id="logBadge">🔋 최근 측정</span>
+        <strong id="lastBatteryText">측정 기록 없음</strong>
+      </div>
+
+      <div class="intro-battery" aria-hidden="true">
+        <div class="bat-cell"></div>
+        <div class="bat-cell"></div>
+        <div class="bat-cell"></div>
+        <div class="bat-cell"></div>
+      </div>
+
+      <div class="pill-row">
+        <span class="pill">⏱ 소요시간 1분</span>
+        <span class="pill">🔋 0~100% 정밀 잔량 측정</span>
+        <span class="pill">⏳ 단계별 회복 타이머</span>
+      </div>
+
+      <div class="option-card">
+        <label class="shuffle-toggle" for="chkShuffleOptions">
+          <span>🔀 선택지 순서 랜덤 섞기</span>
+          <input type="checkbox" id="chkShuffleOptions" checked />
+        </label>
+      </div>
+
+      <button type="button" class="btn-main" id="btnStart">멘탈 배터리 스캔하기</button>
+      <button type="button" class="btn-ghost" id="btnToggleHistory">📊 최근 배터리 측정 기록 보기</button>
+
+      <div class="history-panel" id="historyPanel">
+        <div class="history-head">
+          <span>최근 측정 이력 (최대 5회)</span>
+          <button type="button" class="btn-clear-log" id="btnClearHistory">기록 삭제</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- 질문 화면 -->
+    <section class="screen" id="scrQuiz">
+      <div class="q-top">
+        <span class="q-step" id="qStep">SCAN 01 / 10</span>
+        <button type="button" class="btn-back" id="btnPrev">← 이전 질문</button>
+      </div>
+      <h2 class="q-title" id="qTitle">질문</h2>
+      <p class="q-sub" id="qSub">설명</p>
+      <div class="opt-list" id="optList"></div>
+    </section>
+
+    <!-- 로딩 -->
+    <section class="screen" id="scrLoading">
+      <div class="loading-box">
+        <div class="bolt-spin">🔋</div>
+        <h2>에너지 소모량과 잔량을 계산 중입니다...</h2>
+        <p>수면 회복력, 감정 피로도, 스트레스 지수를 종합 분석하고 있습니다.</p>
+      </div>
+    </section>
+
+    <!-- 결과 화면 -->
+    <section class="screen" id="scrResult">
+      <div class="res-header" id="resHeader">
+        <span class="res-badge" id="resBadge">상태 진단</span>
+        <div class="gauge-wrap">
+          <div class="gauge-fill" id="gaugeFill"></div>
+          <div class="gauge-pct" id="gaugePct">72%</div>
+        </div>
+        <h2 class="res-title" id="resTitle">결과 타이틀</h2>
+        <p class="res-sub" id="resSub">한줄 진단</p>
+      </div>
+
+      <div class="res-body">
+        <div class="delta-banner" id="deltaBanner"></div>
+
+        <div class="metrics-row">
+          <div class="m-box">
+            <span>번아웃 위험도</span>
+            <strong id="metBurnout">낮음</strong>
+          </div>
+          <div class="m-box">
+            <span>감정 회복탄력성</span>
+            <strong id="metResilience">양호</strong>
+          </div>
+          <div class="m-box">
+            <span>권장 충전 시간</span>
+            <strong id="metCharge">30분 휴식</strong>
+          </div>
+        </div>
+
+        <div class="domain-card">
+          <h3>영역별 컨디션 지수</h3>
+          <div class="domain-row">
+            <span>수면·신체</span>
+            <div class="domain-track"><div class="domain-fill" id="barSleep"></div></div>
+            <span id="valSleep">0%</span>
+          </div>
+          <div class="domain-row">
+            <span>집중·활력</span>
+            <div class="domain-track"><div class="domain-fill" id="barFocus"></div></div>
+            <span id="valFocus">0%</span>
+          </div>
+          <div class="domain-row">
+            <span>정서·여유</span>
+            <div class="domain-track"><div class="domain-fill" id="barEmotion"></div></div>
+            <span id="valEmotion">0%</span>
+          </div>
+        </div>
+
+        <div class="timer-card">
+          <div class="timer-top">
+            <h3>⏳ 영역 맞춤형 단계별 회복 타이머</h3>
+            <div class="timer-controls-right">
+              <span class="timer-focus-tag" id="timerFocusBadge">집중 충전 영역: 수면·신체</span>
+              <button type="button" class="sound-toggle-btn active" id="btnSoundToggle" aria-pressed="true">🔔 완료음 ON</button>
+            </div>
+          </div>
+          <div class="timer-preset-row" id="timerPresets">
+            <button type="button" class="preset-btn active" data-minutes="5">5분 급속 충전</button>
+            <button type="button" class="preset-btn" data-minutes="15">15분 리셋 충전</button>
+            <button type="button" class="preset-btn" data-minutes="30">30분 심층 충전</button>
+          </div>
+          <div class="timer-display-box">
+            <div class="timer-clock" id="timerClock">05:00</div>
+            <p class="timer-guide-text" id="timerGuideText">타이머 버튼을 눌러 단계별 회복 루틴을 시작해 보세요.</p>
+          </div>
+          <ul class="step-guide-list" id="stepGuideList"></ul>
+          <div class="timer-actions">
+            <button type="button" class="btn-timer-start" id="btnTimerToggle">▶ 타이머 시작</button>
+            <button type="button" class="btn-timer-reset" id="btnTimerReset">초기화</button>
+          </div>
+        </div>
+
+        <div class="desc-card" id="resDesc"></div>
+
+        <div class="rx-card">
+          <h3>💊 확장 맞춤 회복 처방전 상세 가이드</h3>
+          <ul class="rx-list" id="resRx"></ul>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn-sub" id="btnCopy">🔗 배터리 잔량 공유</button>
+          <button type="button" class="btn-main" id="btnRetry">다시 측정하기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data/batteryData.js"></script>
+  <script>
+    const STORAGE_KEY = "dailycube_mental_battery_logs_v1";
+
+    const DOMAIN_META = {
+      sleep: {
+        label: "수면·신체",
+        plans: {
+          5: {
+            summary: "5분 호흡·신경 안정 루틴으로 몸의 긴장을 빠르게 낮춥니다.",
+            steps: [
+              { slot: "0~2분", text: "바른 자세로 앉거나 기대어 4초 들이마시고 6초 내쉬는 호흡을 6회 반복합니다." },
+              { slot: "2~4분", text: "귀를 어깨 쪽으로 기울이며 목 옆선과 승모근의 힘을 천천히 뺍니다." },
+              { slot: "4~5분", text: "눈을 감고 미지근한 물 한 모금을 머금으며 몸의 온도를 가라앉힙니다." }
+            ]
+          },
+          15: {
+            summary: "15분 신체 피로 해소 루틴으로 목·어깨·눈의 과부하를 덜어냅니다.",
+            steps: [
+              { slot: "0~5분", text: "미지근한 물이나 카페인 없는 차를 마시며 호흡 속도를 늦춥니다." },
+              { slot: "5~11분", text: "기지개·어깨 돌리기·허리 비틀기 등 가벼운 전신 스트레칭을 진행합니다." },
+              { slot: "11~15분", text: "화면과 조명을 멀리하고 창밖 원거리 풍경을 바라보며 눈을 쉬게 합니다." }
+            ]
+          },
+          30: {
+            summary: "30분 심층 이완 루틴으로 수면 전환 준비와 신체 회복을 돕습니다.",
+            steps: [
+              { slot: "0~10분", text: "실내 조도를 낮추고 스마트폰 알림을 끈 뒤 오늘의 긴장 부위를 풀어 줍니다." },
+              { slot: "10~22분", text: "누운 자세나 편안한 자세에서 발끝부터 머리까지 순차적으로 힘을 빼며 이완합니다." },
+              { slot: "22~30분", text: "복식호흡을 이어가며 몸이 무겁고 편안해지는 감각에 머무릅니다." }
+            ]
+          }
+        }
+      },
+      focus: {
+        label: "집중·활력",
+        plans: {
+          5: {
+            summary: "5분 뇌 환기 루틴으로 흐트러진 주의력과 화면 피로를 초기화합니다.",
+            steps: [
+              { slot: "0~2분", text: "모니터·스마트폰 화면에서 시선을 완전히 떼고 자리에서 일어납니다." },
+              { slot: "2~4분", text: "제자리 걷기나 가벼운 팔 흔들기로 혈류를 깨우고 머리를 환기합니다." },
+              { slot: "4~5분", text: "지금 당장 처리할 핵심 작업 한 가지만 머릿속에 명확히 정합니다." }
+            ]
+          },
+          15: {
+            summary: "15분 집중 리부트 루틴으로 전두엽 피로와 멀티태스킹 잔상을 지웁니다.",
+            steps: [
+              { slot: "0~5분", text: "불필요한 탭과 메신저 창을 닫고 책상 위를 간단히 정리합니다." },
+              { slot: "5~12분", text: "실내 환기나 짧은 산책으로 신선한 공기를 쐬며 감각을 리셋합니다." },
+              { slot: "12~15분", text: "재개할 일의 첫 10분 행동 단위를 작게 쪼개어 부담을 낮춥니다." }
+            ]
+          },
+          30: {
+            summary: "30분 활력 충전 루틴으로 고갈된 도파민과 몰입 에너지를 채웁니다.",
+            steps: [
+              { slot: "0~10분", text: "업무·공부 생각과 판단을 멈추고 완전히 다른 감각(음악·산책·차)으로 전환합니다." },
+              { slot: "10~22분", text: "가벼운 걷기나 스트레칭으로 몸의 활력을 끌어올립니다." },
+              { slot: "22~30분", text: "잔잔한 호흡으로 마음을 정돈한 뒤 다음 일과를 무리 없는 속도로 준비합니다." }
+            ]
+          }
+        }
+      },
+      emotion: {
+        label: "정서·여유",
+        plans: {
+          5: {
+            summary: "5분 감정 완충 루틴으로 치미는 피로와 감정의 속도를 늦춥니다.",
+            steps: [
+              { slot: "0~2분", text: "'지금 내 마음이 조금 버거웠구나'라고 판단 없이 현재 상태를 인정합니다." },
+              { slot: "2~4분", text: "4초 들이마시고 6초 내쉬는 호흡을 이어가며 가슴과 턱의 긴장을 낮춥니다." },
+              { slot: "4~5분", text: "스스로에게 '지금은 잠시 쉬어도 괜찮아'라는 짧은 문장을 건넵니다." }
+            ]
+          },
+          15: {
+            summary: "15분 정서 디톡스 루틴으로 외부 자극과 감정 찌꺼기를 비워 냅니다.",
+            steps: [
+              { slot: "0~5분", text: "SNS·댓글·메신저 확인을 멈추고 타인의 시선과 비교에서 벗어납니다." },
+              { slot: "5~11분", text: "머릿속을 맴도는 걱정이나 감정을 3줄 메모로 적어 바깥으로 꺼냅니다." },
+              { slot: "11~15분", text: "따뜻한 음료나 잔잔한 소리를 느끼며 마음의 경계를 부드럽게 다듬습니다." }
+            ]
+          },
+          30: {
+            summary: "30분 마음 안식 루틴으로 소진된 정서적 여유 공간을 회복합니다.",
+            steps: [
+              { slot: "0~10분", text: "누군가의 기대나 역할에서 잠시 벗어나 나만의 안전한 공간을 만듭니다." },
+              { slot: "10~22분", text: "좋아하는 잔잔한 음악이나 조용한 휴식으로 감정이 가라앉을 시간을 줍니다." },
+              { slot: "22~30분", text: "무리한 다짐 대신 오늘 남은 시간을 어떻게 부드럽게 보낼지 가볍게 정합니다." }
+            ]
+          }
+        }
+      }
+    };
+
+    const DETAILED_RX_LIBRARY = {
+      85: [
+        {
+          title: "수면·식사 골든 리듬 유지하기",
+          detail: "현재 높은 배터리 잔량을 지탱하는 가장 큰 기반은 생체시계의 안정입니다.",
+          guide: "실행 가이드: 기상·취침 시각 오차를 1시간 이내로 유지하고, 취침 1시간 전엔 조도를 살짝 낮춰 보세요."
+        },
+        {
+          title: "여유 에너지를 활용한 가벼운 도전·창작",
+          detail: "마음의 여유가 있을 때 작은 목표를 성취하면 회복탄력성이 더욱 단단해집니다.",
+          guide: "실행 가이드: 부담 없는 20분짜리 취미·공부·정리 과제를 하나 골라 기분 좋게 마무리해 보세요."
+        },
+        {
+          title: "주변과의 따뜻한 온기 나누기",
+          detail: "정서적 여유가 있을 때 건네는 긍정적 소통은 나의 소속감과 활력도 함께 높여 줍니다.",
+          guide: "실행 가이드: 고마웠던 사람에게 짧은 안부나 응원 메시지를 보내며 하루의 좋은 에너지를 순환시켜 보세요."
+        }
+      ],
+      65: [
+        {
+          title: "오후 카페인 컷오프 & 수분 보충",
+          detail: "미세한 피로를 카페인으로 덮으면 밤사이 깊은 수면 회복이 방해될 수 있습니다.",
+          guide: "실행 가이드: 오후 2시 이후엔 카페인 대신 물·보리차·허브티를 마시고 수분 섭취를 챙겨 보세요."
+        },
+        {
+          title: "50분 몰입 후 5분 눈·어깨 리셋 스트레칭",
+          detail: "연속된 화면 응시와 정적인 자세는 집중력 저하와 목·어깨 결림으로 이어집니다.",
+          guide: "실행 가이드: 양손을 깍지 끼고 위로 쭉 뻗은 뒤 6미터 밖 풍경을 바라보며 눈의 초점을 풀어 주세요."
+        },
+        {
+          title: "취침 전 30분 스크린 디톡스 루틴",
+          detail: "잠들기 직전 자극적인 콘텐츠는 뇌를 각성시켜 아침 기상 컨디션을 떨어뜨립니다.",
+          guide: "실행 가이드: 침대에 눕기 30분 전 스마트폰을 손이 닿지 않는 곳에 두고 스트레칭이나 잔잔한 음악으로 전환하세요."
+        }
+      ],
+      45: [
+        {
+          title: "오늘 할 일(To-Do) 2가지 내일로 미루기",
+          detail: "절전 모드에서는 모든 일을 완벽히 해내려 할수록 멘탈 소모 속도가 급격히 빨라집니다.",
+          guide: "실행 가이드: 오늘 목록 중 당장 오늘 끝내지 않아도 되는 항목 2개를 체크해 내일 일정으로 옮겨 두세요."
+        },
+        {
+          title: "1시간 메신저·SNS 알림 차단하기",
+          detail: "끊임없는 알림과 타인의 소식은 정서적 여유를 갉아먹는 대표적인 자극입니다.",
+          guide: "실행 가이드: 60분간 방해금지 모드를 켜고 내 속도대로 호흡할 수 있는 조용한 시간을 확보하세요."
+        },
+        {
+          title: "4초 흡기 · 6초 호기 호흡법 & 온수 샤워",
+          detail: "날숨을 길게 내쉬는 호흡과 따뜻한 물 온도는 교감신경의 긴장을 빠르게 가라앉힙니다.",
+          guide: "실행 가이드: 4초 숨을 들이마시고 6초간 천천히 내쉬는 호흡을 8회 반복한 뒤 따뜻한 물로 몸을 풀어 주세요."
+        }
+      ],
+      25: [
+        {
+          title: "'아무것도 하지 않을 권리' 일정 확보하기",
+          detail: "배터리 20%대에서는 생산성보다 에너지 보존과 회복이 최우선 과제입니다.",
+          guide: "실행 가이드: 불필요한 일정이나 약속을 줄이고, 최소 30분 이상 눕거나 앉아 휴식하는 시간을 사수하세요."
+        },
+        {
+          title: "에너지 소모 유발 소통·부탁 정중히 거절하기",
+          detail: "여력이 부족한 상태에서 무리한 부탁을 수락하면 번아웃과 후회가 커집니다.",
+          guide: "실행 가이드: '지금은 컨디션 조절 중이라 며칠 뒤에 다시 연락드릴게요'처럼 짧고 정중하게 선을 그어 보세요."
+        },
+        {
+          title: "10분 햇볕 산책 또는 눈 감고 전신 이완",
+          detail: "과열된 뇌에 새로운 정보 대신 빛·공기·휴식 감각을 주어 스트레스 반응을 낮춥니다.",
+          guide: "실행 가이드: 턱과 혀, 주먹과 어깨에 들어간 힘을 의식적으로 빼고 10분간 조용히 쉬어 보세요."
+        }
+      ],
+      0: [
+        {
+          title: "우선순위 1순위는 '충분한 수면과 휴식'",
+          detail: "배터리가 방전된 상태에서는 판단력과 감정 조절력이 떨어지는 것이 자연스럽습니다.",
+          guide: "실행 가이드: 오늘 밤은 미뤄 둔 잡일 대신 가장 먼저 잠자리에 들 환경을 만들고 푹 쉬는 데 집중하세요."
+        },
+        {
+          title: "정보 입력 최소화(방해금지 모드 전환)",
+          detail: "방전된 뇌에 뉴스·메신저·영상 정보가 계속 들어오면 피로가 누적됩니다.",
+          guide: "실행 가이드: 휴대폰 알림을 끄고 화면 밝기를 낮춘 뒤, 당장 급하지 않은 연락은 내일 확인하기로 정하세요."
+        },
+        {
+          title: "혼자 버티지 않고 도움·대화 연결하기",
+          detail: "무기력과 피로가 길어질 때는 혼자 끌어안기보다 안전한 지지망과 나누는 것이 중요합니다.",
+          guide: "실행 가이드: 믿을 수 있는 가족·친구에게 '요즘 많이 지쳐서 쉬고 싶다'고 솔직히 말하거나 상담 창구를 활용해 보세요."
+        }
+      ]
+    };
+
+    const FALLBACK_BATTERY_DATA = {
+      questions: [
+        {
+          title: "아침에 눈을 떴을 때, 가장 먼저 드는 생각과 몸 상태는?",
+          sub: "밤사이 수면을 통해 에너지가 얼마나 충전되었는지 확인합니다.",
+          domain: "sleep",
+          options: [
+            { icon: "☀️", text: "개운하게 눈이 떠지고 오늘 할 일들이 머릿속에 깔끔하게 정리된다", energy: 10 },
+            { icon: "☕", text: "조금 찌뿌둥하지만 커피 한 잔 마시면 금세 컨디션이 올라온다", energy: 8 },
+            { icon: "🥱", text: "알람을 몇 번이나 미루다 겨우 일어나며 몸이 천근만근 무겁다", energy: 4 },
+            { icon: "🪫", text: "자고 일어나도 전혀 잔 것 같지 않고 눈 뜨자마자 퇴근·취침 생각부터 난다", energy: 1 }
+          ]
+        }
+      ],
+      results: [
+        {
+          minPercent: 65,
+          badge: "🟢 안정적 컨디션 · 양호한 데일리 모드",
+          title: "일상을 무리 없이 소화하는 건강한 밸런서",
+          subtitle: "전반적으로 양호하지만, 중간중간 짧은 재충전이 필요한 상태입니다.",
+          color: "#0D9488",
+          bg: "linear-gradient(135deg, #F0FDFA 0%, #CCFBF1 100%)",
+          burnout: "낮음",
+          resilience: "양호",
+          chargeTime: "30분 휴식",
+          desc: "큰 무리 없이 일과 휴식의 균형을 잘 맞추고 있습니다."
+        },
+        {
+          minPercent: 0,
+          badge: "🟡 절전 모드 진입 · 주의가 필요한 옐로우 라이트",
+          title: "겉으론 멀쩡하지만 속은 지쳐가는 절전 브레인",
+          subtitle: "에너지 소모 속도가 충전 속도를 앞지르기 시작했습니다.",
+          color: "#D97706",
+          bg: "linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%)",
+          burnout: "보통 (주의)",
+          resilience: "저하됨",
+          chargeTime: "반나절 오프",
+          desc: "마음의 배터리가 줄어들고 있어 휴식 리듬을 재정비할 시점입니다."
+        }
+      ]
+    };
+
+    const rawData = window.MENTAL_BATTERY_DATA || {};
+    const DATA = {
+      questions:
+        Array.isArray(rawData.questions) && rawData.questions.length > 0
+          ? rawData.questions
+          : FALLBACK_BATTERY_DATA.questions,
+      results:
+        Array.isArray(rawData.results) && rawData.results.length > 0
+          ? [...rawData.results].sort((a, b) => b.minPercent - a.minPercent)
+          : FALLBACK_BATTERY_DATA.results
+    };
+
+    let activeQuestions = [];
+    let idx = 0;
+    let answers = [];
+    let finishTimer = null;
+
+    let lowestDomain = "sleep";
+    let selectedMinutes = 5;
+    let remainingSeconds = 5 * 60;
+    let timerInterval = null;
+    let isTimerRunning = false;
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    const scrIntro = document.getElementById('scrIntro');
+    const scrQuiz = document.getElementById('scrQuiz');
+    const scrLoading = document.getElementById('scrLoading');
+    const scrResult = document.getElementById('scrResult');
+    const progressWrap = document.getElementById('progressWrap');
+    const progressBar = document.getElementById('progressBar');
+    const chkShuffleOptions = document.getElementById('chkShuffleOptions');
+    const historyPanel = document.getElementById('historyPanel');
+    const historyList = document.getElementById('historyList');
+    const timerClockEl = document.getElementById('timerClock');
+    const timerGuideTextEl = document.getElementById('timerGuideText');
+    const stepGuideListEl = document.getElementById('stepGuideList');
+    const timerFocusBadgeEl = document.getElementById('timerFocusBadge');
+    const btnTimerToggle = document.getElementById('btnTimerToggle');
+    const btnSoundToggle = document.getElementById('btnSoundToggle');
+    const presetButtons = document.querySelectorAll('#timerPresets .preset-btn');
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2200);
+    }
+
+    function playGentleChime() {
+      if (!soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.24);
+
+          gain.gain.setValueAtTime(0.0001, now + i * 0.24);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.24 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.24 + 0.75);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.24);
+          osc.stop(now + i * 0.24 + 0.8);
+        });
+      } catch (err) {
+        // 오디오 차단 환경에서는 무시
+      }
+    }
+
+    function updateSoundToggleUI() {
+      btnSoundToggle.classList.toggle('active', soundEnabled);
+      btnSoundToggle.setAttribute('aria-pressed', String(soundEnabled));
+      btnSoundToggle.textContent = soundEnabled ? "🔔 완료음 ON" : "🔕 완료음 OFF";
+    }
+
+    btnSoundToggle.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      updateSoundToggleUI();
+      if (soundEnabled) {
+        playGentleChime();
+        showToast('타이머 완료 잔잔한 안내음을 켰습니다.');
+      } else {
+        showToast('타이머 완료 안내음을 껐습니다.');
+      }
+    });
+
+    function formatClock(sec) {
+      const safe = Math.max(0, Number(sec) || 0);
+      const mins = Math.floor(safe / 60);
+      const rem = safe % 60;
+      return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function renderStepGuides(plan) {
+      stepGuideListEl.innerHTML = '';
+      (plan.steps || []).forEach((st) => {
+        const li = document.createElement('li');
+        li.className = 'step-guide-item';
+
+        const badge = document.createElement('span');
+        badge.className = 'step-time-badge';
+        badge.textContent = st.slot;
+
+        const desc = document.createElement('span');
+        desc.className = 'step-desc';
+        desc.textContent = st.text;
+
+        li.append(badge, desc);
+        stepGuideListEl.appendChild(li);
+      });
+    }
+
+    function updateTimerUI() {
+      timerClockEl.textContent = formatClock(remainingSeconds);
+      const meta = DOMAIN_META[lowestDomain] || DOMAIN_META.sleep;
+      const plan = meta.plans[selectedMinutes] || meta.plans[5];
+      timerFocusBadgeEl.textContent = `집중 충전 영역: ${meta.label}`;
+      timerGuideTextEl.textContent = plan.summary;
+      renderStepGuides(plan);
+      btnTimerToggle.textContent = isTimerRunning ? "⏸ 일시정지" : "▶ 타이머 시작";
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      isTimerRunning = false;
+      updateTimerUI();
+    }
+
+    function selectTimerMinutes(mins) {
+      stopTimer();
+      selectedMinutes = mins;
+      remainingSeconds = mins * 60;
+      presetButtons.forEach((btn) => {
+        btn.classList.toggle('active', Number(btn.getAttribute('data-minutes')) === mins);
+      });
+      updateTimerUI();
+    }
+
+    presetButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mins = Number(btn.getAttribute('data-minutes')) || 5;
+        selectTimerMinutes(mins);
+      });
+    });
+
+    btnTimerToggle.addEventListener('click', () => {
+      if (isTimerRunning) {
+        stopTimer();
+        showToast('회복 타이머를 일시정지했습니다.');
+        return;
+      }
+
+      if (remainingSeconds <= 0) {
+        remainingSeconds = selectedMinutes * 60;
+      }
+
+      isTimerRunning = true;
+      updateTimerUI();
+      showToast(`${selectedMinutes}분 회복 타이머를 시작합니다.`);
+
+      timerInterval = setInterval(() => {
+        remainingSeconds -= 1;
+        if (remainingSeconds <= 0) {
+          remainingSeconds = 0;
+          stopTimer();
+          playGentleChime();
+          showToast(`${selectedMinutes}분 회복 루틴이 완료되었습니다! 수고하셨어요.`);
+          return;
+        }
+        timerClockEl.textContent = formatClock(remainingSeconds);
+      }, 1000);
+    });
+
+    document.getElementById('btnTimerReset').addEventListener('click', () => {
+      stopTimer();
+      remainingSeconds = selectedMinutes * 60;
+      updateTimerUI();
+      showToast(`${selectedMinutes}분 타이머를 초기화했습니다.`);
+    });
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function loadLogs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveLog(entry) {
+      try {
+        const current = loadLogs();
+        const next = [entry, ...current].slice(0, 5);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch (err) {
+        // 스토리지 제한 환경에서는 무시
+      }
+    }
+
+    function renderLogsUI() {
+      const logs = loadLogs();
+      const lastTextEl = document.getElementById('lastBatteryText');
+      if (logs.length === 0) {
+        lastTextEl.textContent = "측정 기록 없음";
+      } else {
+        const latest = logs[0];
+        lastTextEl.textContent = `${latest.percent}% · ${latest.title}`;
+      }
+
+      historyList.innerHTML = '';
+      if (logs.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'history-empty';
+        empty.textContent = "아직 저장된 배터리 측정 기록이 없습니다.";
+        historyList.appendChild(empty);
+        return;
+      }
+
+      logs.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'history-item';
+
+        const left = document.createElement('span');
+        left.textContent = `${item.dateLabel} · ${item.title}`;
+
+        const right = document.createElement('strong');
+        right.textContent = `${item.percent}%`;
+
+        row.append(left, right);
+        historyList.appendChild(row);
+      });
+    }
+
+    renderLogsUI();
+    updateSoundToggleUI();
+
+    document.getElementById('btnToggleHistory').addEventListener('click', () => {
+      historyPanel.classList.toggle('open');
+    });
+
+    document.getElementById('btnClearHistory').addEventListener('click', () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (err) {
+        // 무시
+      }
+      renderLogsUI();
+      showToast('측정 기록이 삭제되었습니다.');
+    });
+
+    function show(target) {
+      if (target !== scrResult) {
+        stopTimer();
+      }
+      [scrIntro, scrQuiz, scrLoading, scrResult].forEach((s) => s.classList.remove('active'));
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('btnStart').addEventListener('click', () => {
+      clearTimeout(finishTimer);
+      stopTimer();
+      activeQuestions = DATA.questions.map((q) => ({
+        ...q,
+        shuffledOptions: chkShuffleOptions.checked ? shuffleArray(q.options) : [...q.options]
+      }));
+      idx = 0;
+      answers = [];
+      progressWrap.style.display = 'block';
+      renderQ();
+      show(scrQuiz);
+    });
+
+    document.getElementById('btnPrev').addEventListener('click', () => {
+      if (idx > 0) {
+        idx--;
+        answers.pop();
+        renderQ();
+      } else {
+        progressWrap.style.display = 'none';
+        show(scrIntro);
+      }
+    });
+
+    function renderQ() {
+      const q = activeQuestions[idx];
+      const total = activeQuestions.length;
+      document.getElementById('qStep').textContent =
+        `SCAN ${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      document.getElementById('qTitle').textContent = q.title;
+      document.getElementById('qSub').textContent = q.sub;
+      progressBar.style.width = `${((idx + 1) / total) * 100}%`;
+
+      const list = document.getElementById('optList');
+      list.innerHTML = '';
+
+      q.shuffledOptions.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'opt-icon';
+        iconSpan.textContent = opt.icon;
+
+        const textSpan = document.createElement('span');
+        textSpan.className = 'opt-text';
+        textSpan.textContent = opt.text;
+
+        btn.append(iconSpan, textSpan);
+        btn.addEventListener('click', () => {
+          answers.push({
+            energy: Number(opt.energy || 0),
+            domain: q.domain || 'emotion'
+          });
+          if (idx < total - 1) {
+            idx++;
+            renderQ();
+          } else {
+            finish();
+          }
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function calcDomainPercent(domainName) {
+      const matched = answers.filter((a) => a.domain === domainName);
+      if (matched.length === 0) return 50;
+      const sum = matched.reduce((acc, cur) => acc + cur.energy, 0);
+      const maxPossible = matched.length * 10;
+      return Math.max(5, Math.min(100, Math.round((sum / maxPossible) * 100)));
+    }
+
+    function getDetailedPrescriptions(minPercent) {
+      if (DETAILED_RX_LIBRARY[minPercent]) {
+        return DETAILED_RX_LIBRARY[minPercent];
+      }
+      return minPercent >= 65 ? DETAILED_RX_LIBRARY[65] : DETAILED_RX_LIBRARY[45];
+    }
+
+    function finish() {
+      clearTimeout(finishTimer);
+      stopTimer();
+      progressWrap.style.display = 'none';
+      show(scrLoading);
+
+      const totalEnergy = answers.reduce((acc, cur) => acc + cur.energy, 0);
+      const maxEnergy = Math.max(10, activeQuestions.length * 10);
+      const percent = Math.max(5, Math.min(100, Math.round((totalEnergy / maxEnergy) * 100)));
+
+      const matched =
+        DATA.results.find((r) => percent >= r.minPercent) ||
+        DATA.results[DATA.results.length - 1];
+
+      const sleepPct = calcDomainPercent('sleep');
+      const focusPct = calcDomainPercent('focus');
+      const emotionPct = calcDomainPercent('emotion');
+
+      const domainScores = [
+        { key: 'sleep', pct: sleepPct },
+        { key: 'focus', pct: focusPct },
+        { key: 'emotion', pct: emotionPct }
+      ].sort((a, b) => a.pct - b.pct);
+
+      lowestDomain = domainScores[0].key;
+      const defaultMins = percent < 45 ? 15 : percent < 65 ? 15 : 5;
+      selectTimerMinutes(defaultMins);
+
+      const prevLogs = loadLogs();
+      const previousEntry = prevLogs.length > 0 ? prevLogs[0] : null;
+
+      finishTimer = setTimeout(() => {
+        const header = document.getElementById('resHeader');
+        header.style.background = matched.bg;
+
+        const badge = document.getElementById('resBadge');
+        badge.textContent = matched.badge;
+        badge.style.color = matched.color;
+
+        const fill = document.getElementById('gaugeFill');
+        fill.style.backgroundColor = matched.color;
+        fill.style.width = '0%';
+
+        document.getElementById('gaugePct').textContent = `${percent}%`;
+        document.getElementById('resTitle').textContent = matched.title;
+        document.getElementById('resSub').textContent = matched.subtitle;
+
+        const deltaBanner = document.getElementById('deltaBanner');
+        if (previousEntry) {
+          const diff = percent - Number(previousEntry.percent || 0);
+          const sign = diff > 0 ? `+${diff}%p 충전` : diff < 0 ? `${diff}%p 소모` : '변화 없음 (0%p)';
+          deltaBanner.textContent = `이전 측정(${previousEntry.percent}%) 대비 ${sign}되었습니다.`;
+          deltaBanner.classList.add('show');
+        } else {
+          deltaBanner.textContent = '';
+          deltaBanner.classList.remove('show');
+        }
+
+        document.getElementById('metBurnout').textContent = matched.burnout;
+        document.getElementById('metResilience').textContent = matched.resilience;
+        document.getElementById('metCharge').textContent = matched.chargeTime;
+
+        document.getElementById('valSleep').textContent = `${sleepPct}%`;
+        document.getElementById('valFocus').textContent = `${focusPct}%`;
+        document.getElementById('valEmotion').textContent = `${emotionPct}%`;
+
+        const barSleep = document.getElementById('barSleep');
+        const barFocus = document.getElementById('barFocus');
+        const barEmotion = document.getElementById('barEmotion');
+        barSleep.style.width = '0%';
+        barFocus.style.width = '0%';
+        barEmotion.style.width = '0%';
+        barSleep.style.backgroundColor = matched.color;
+        barFocus.style.backgroundColor = matched.color;
+        barEmotion.style.backgroundColor = matched.color;
+
+        document.getElementById('resDesc').textContent = matched.desc;
+
+        const rxList = document.getElementById('resRx');
+        rxList.innerHTML = '';
+        const items = getDetailedPrescriptions(matched.minPercent);
+
+        items.forEach((rx) => {
+          const li = document.createElement('li');
+          li.className = 'rx-item-card';
+
+          const head = document.createElement('div');
+          head.className = 'rx-item-head';
+
+          const titleEl = document.createElement('div');
+          titleEl.className = 'rx-item-title';
+          titleEl.textContent = rx.title;
+
+          const toggleBtn = document.createElement('button');
+          toggleBtn.type = 'button';
+          toggleBtn.className = 'rx-toggle-btn';
+          toggleBtn.textContent = '완료 체크';
+
+          toggleBtn.addEventListener('click', () => {
+            const nextDone = !li.classList.toggle('done');
+            toggleBtn.textContent = nextDone ? '완료됨 ✓' : '완료 체크';
+            const doneCount = rxList.querySelectorAll('.rx-item-card.done').length;
+            showToast(`맞춤 처방 ${doneCount} / ${items.length} 완료`);
+          });
+
+          head.append(titleEl, toggleBtn);
+
+          const detailEl = document.createElement('p');
+          detailEl.className = 'rx-item-detail';
+          detailEl.textContent = rx.detail;
+
+          const guideEl = document.createElement('div');
+          guideEl.className = 'rx-item-guide';
+          guideEl.textContent = rx.guide;
+
+          li.append(head, detailEl, guideEl);
+          rxList.appendChild(li);
+        });
+
+        const now = new Date();
+        const dateLabel = `${now.getMonth() + 1}/${now.getDate()}`;
+        saveLog({
+          percent,
+          title: matched.title,
+          dateLabel
+        });
+        renderLogsUI();
+
+        show(scrResult);
+        requestAnimationFrame(() => {
+          fill.style.width = `${percent}%`;
+          barSleep.style.width = `${sleepPct}%`;
+          barFocus.style.width = `${focusPct}%`;
+          barEmotion.style.width = `${emotionPct}%`;
+        });
+      }, 1200);
+    }
+
+    document.getElementById('btnCopy').addEventListener('click', async () => {
+      const pct = document.getElementById('gaugePct').textContent;
+      const title = document.getElementById('resTitle').textContent;
+      const weakLabel = (DOMAIN_META[lowestDomain] && DOMAIN_META[lowestDomain].label) || '수면·신체';
+      const shareText = `[DailyCube 멘탈 배터리 측정기] 현재 내 멘탈 배터리 잔량은 ${pct} (${title})! 집중 충전 영역: ${weakLabel}, 추천 타이머 ${selectedMinutes}분 🔋`;
+      const fullClipboardText = `${shareText}\n${window.location.href}`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: document.title,
+            text: shareText,
+            url: window.location.href
+          });
+          showToast('멘탈 배터리 결과를 공유했습니다.');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(fullClipboardText);
+        showToast('멘탈 배터리 진단 결과와 링크가 복사되었습니다.');
+      } catch (err) {
+        showToast('복사 권한을 확인해 주세요.');
+      }
+    });
+
+    document.getElementById('btnRetry').addEventListener('click', () => {
+      clearTimeout(finishTimer);
+      stopTimer();
+      document.getElementById('gaugeFill').style.width = '0%';
+      show(scrIntro);
+    });
+  </script>
+</body>
+</html>

@@ -193,5 +193,18 @@
     "accentBg": "#e0e7ff",
     "path": "./next-life/",
     "featured": false
+  },
+    {
+    "id": "mental-battery",
+    "title": "나의 멘탈 배터리 잔량 & 맞춤 회복 처방전",
+    "description": "수면의 질, 집중력, 감정 소모 패턴 10가지 질문을 스캔해 현재 내 마음의 배터리 잔량(%)과 상태별 맞춤 회복 루틴을 처방해 드립니다.",
+    "category": "mind",
+    "categoryLabel": "🧠 심리·성향 진단",
+    "duration": "1분",
+    "tag": "멘탈배터리",
+    "emoji": "🔋",
+    "accentBg": "#ccfbf1",
+    "path": "./mental-battery/",
+    "featured": false
   }
 ]
