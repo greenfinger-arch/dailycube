@@ -141,5 +141,18 @@
     "accentBg": "#dbeafe",
     "path": "./reflex-lab/",
     "featured": false
+  },
+    {
+    "id": "time-worth",
+    "title": "내 시간의 진짜 가치 · 시급 & 소비 환산 계산기",
+    "description": "나의 월 실수령액과 근무 시간을 기준으로 1분당 시간 가치와 사고 싶은 물건을 사기 위해 일해야 하는 진짜 노동 시간을 계산해 드립니다.",
+    "category": "tool",
+    "categoryLabel": "🛠️ 실용 라이프 계산기",
+    "duration": "즉시 계산",
+    "tag": "시간가치계산기",
+    "emoji": "⏳",
+    "accentBg": "#ccfbf1",
+    "path": "./time-worth/",
+    "featured": false
   }
 ]

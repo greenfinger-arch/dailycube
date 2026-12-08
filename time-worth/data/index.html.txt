@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>내 시간의 진짜 가치 · 시급 &amp; 소비 환산 계산기 | DailyCube</title>
+  <meta name="description" content="부업 수입과 목표 저축액을 반영한 실질 순수입 기준 소비 시간 단축 효과, 세후 실수령액 역산, 연봉 인상 시 노동 시간 절감 비교까지 확인해 보세요." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --sub: #475569;
+      --muted: #94A3B8;
+      --border: #E2E8F0;
+      --primary: #0F766E;
+      --primary-soft: #F0FDFA;
+      --warn-bg: #FEF2F2;
+      --warn-border: #FECACA;
+      --warn-text: #B91C1C;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 16px 48px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.08);
+      padding: 34px 26px 36px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--primary);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.92rem;
+      color: var(--sub);
+      text-align: center;
+      margin-bottom: 20px;
+      word-break: keep-all;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+
+    .mode-btn {
+      padding: 10px 12px;
+      border: none;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--sub);
+      font-family: var(--font-ko);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .mode-panel {
+      display: none;
+    }
+
+    .mode-panel.active {
+      display: block;
+    }
+
+    .form-section {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .input-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--sub);
+      margin-bottom: 6px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      padding: 13px 44px 13px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #FFFFFF;
+      font-family: var(--font-en);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .input-wrap input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .unit {
+      position: absolute;
+      right: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .net-summary {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+
+    .net-summary span {
+      color: var(--sub);
+      font-weight: 600;
+    }
+
+    .net-summary strong {
+      font-family: var(--font-en);
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .warning-banner {
+      display: none;
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .warning-banner.show {
+      display: block;
+    }
+
+    .preset-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 14px 0 8px;
+    }
+
+    .preset-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .preset-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      font-family: var(--font-ko);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--sub);
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .preset-chip:hover,
+    .preset-chip.selected {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .result-card {
+      border: 1.5px solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 20px;
+      padding: 24px 20px;
+      margin-bottom: 16px;
+    }
+
+    .hourly-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px dashed rgba(15, 118, 110, 0.25);
+      font-size: 0.86rem;
+    }
+
+    .hourly-strip strong {
+      font-family: var(--font-en);
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-align: right;
+      word-break: keep-all;
+    }
+
+    .main-verdict {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .verdict-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .time-big {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+
+    .time-sub {
+      font-size: 0.85rem;
+      color: var(--sub);
+      margin-top: 4px;
+      word-break: keep-all;
+    }
+
+    .boost-pill {
+      margin-top: 10px;
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid #99F6E4;
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    .advice-box {
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 15px 16px;
+      font-size: 0.88rem;
+      color: var(--sub);
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    .inverse-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .inverse-box {
+      background: #FFFFFF;
+      border: 1px solid #CCFBF1;
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .inverse-box span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--sub);
+      margin-bottom: 4px;
+    }
+
+    .inverse-box strong {
+      font-family: var(--font-en);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .affiliate-box {
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .affiliate-head {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .affiliate-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      text-decoration: none;
+      color: var(--text);
+      transition: background-color 0.2s ease;
+    }
+
+    .affiliate-link:hover {
+      background: var(--primary-soft);
+    }
+
+    .affiliate-link div strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    .affiliate-link div span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    .affiliate-cta {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .affiliate-notice {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 10px;
+      word-break: keep-all;
+    }
+
+    .btn-copy {
+      width: 100%;
+      padding: 15px;
+      background: var(--text);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-copy:hover {
+      background: var(--primary);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100000;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 440px) {
+      .shell {
+        padding: 28px 18px 30px;
+      }
+      .input-row,
+      .inverse-grid {
+        grid-template-columns: 1fr;
+      }
+      .time-big {
+        font-size: 1.55rem;
+      }
+      .hourly-strip {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .hourly-strip strong {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DailyCube 공통 홈 복귀 플로팅 버튼 -->
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="shell">
+    <div class="eyebrow">TIME WORTH CALCULATOR</div>
+    <h1>내 시간의 진짜 가치 &amp;<br />소비 환산 계산기</h1>
+    <p class="lead">부업 수입과 목표 저축액을 반영한 실질 순수입 기준으로<br />소비 시간 단축 효과와 연봉 인상 절감 시간을 확인하세요.</p>
+
+    <div class="mode-switch" role="tablist" aria-label="계산 모드 선택">
+      <button type="button" class="mode-btn active" id="tabWorth" role="tab" aria-selected="true">소비 노동 시간 환산</button>
+      <button type="button" class="mode-btn" id="tabInverse" role="tab" aria-selected="false">연봉 · 시급 역산 모드</button>
+    </div>
+
+    <!-- 모드 1: 소비 노동 시간 환산 -->
+    <div class="mode-panel active" id="panelWorth">
+      <section class="form-section">
+        <div class="section-title">💼 1. 나의 실질 순수입 및 목표 저축 기준</div>
+        <div class="input-row">
+          <div class="field">
+            <label for="monthlyPay">본업 월 실수령액</label>
+            <div class="input-wrap">
+              <input type="number" id="monthlyPay" value="3000000" step="100000" min="0" />
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="sideIncome">부업 · 추가 월 수입</label>
+            <div class="input-wrap">
+              <input type="number" id="sideIncome" value="300000" step="50000" min="0" />
+              <span class="unit">원</span>
+            </div>
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="field">
+            <label for="fixedExpense">월 고정 지출 차감</label>
+            <div class="input-wrap">
+              <input type="number" id="fixedExpense" value="800000" step="50000" min="0" />
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="targetSavings">월 목표 저축액 차감</label>
+            <div class="input-wrap">
+              <input type="number" id="targetSavings" value="500000" step="50000" min="0" />
+              <span class="unit">원</span>
+            </div>
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="field">
+            <label for="weeklyHours">주당 평균 근무시간</label>
+            <div class="input-wrap">
+              <input type="number" id="weeklyHours" value="40" step="1" min="1" max="120" />
+              <span class="unit">시간</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="itemPrice">결제 예정 물건 금액</label>
+            <div class="input-wrap">
+              <input type="number" id="itemPrice" value="320000" step="1000" min="0" />
+              <span class="unit">원</span>
+            </div>
+          </div>
+        </div>
+        <div class="net-summary">
+          <span>저축·고정비 반영 실질 순수입</span>
+          <strong id="netIncomeDisplay">월 2,000,000원</strong>
+        </div>
+        <div class="warning-banner" id="savingsWarning"></div>
+        <div class="preset-label">자주 고민하는 소비 항목 빠른 선택</div>
+        <div class="preset-grid" id="presetGrid"></div>
+      </section>
+
+      <section class="result-card">
+        <div class="hourly-strip">
+          <span>나의 1시간 실질 가치</span>
+          <strong id="hourlyWorth">11,507원 / 시간</strong>
+        </div>
+
+        <div class="main-verdict">
+          <span class="verdict-badge" id="verdictBadge">하루 일당급 신중 소비</span>
+          <div class="time-big" id="neededTime">27시간 49분</div>
+          <div class="time-sub" id="neededDays">하루 8시간 근무 기준 약 3.5일 치 노동 가치</div>
+          <div class="boost-pill" id="sideBoostText">부업 수입 반영 시 노동 시간 단축 효과 계산 중</div>
+        </div>
+
+        <div class="advice-box" id="verdictAdvice"></div>
+      </section>
+
+      <section class="affiliate-box">
+        <div class="affiliate-head">Selected Item Search · 선택한 항목 검색</div>
+        <a class="affiliate-link" id="affiliateLink" href="#" target="_blank" rel="noopener noreferrer sponsored">
+          <div>
+            <strong id="affiliateTitle">프리미엄 무선 이어폰 검색</strong>
+            <span id="affiliateDesc">쿠팡에서 관련 상품 비교하기</span>
+          </div>
+          <span class="affiliate-cta">검색 이동 →</span>
+        </a>
+        <p class="affiliate-notice" id="affiliateNotice"></p>
+      </section>
+    </div>
+
+    <!-- 모드 2: 연봉·희망 시급 역산 및 연봉 인상 비교 모드 -->
+    <div class="mode-panel" id="panelInverse">
+      <section class="form-section">
+        <div class="section-title">🎯 1. 현재 연봉·목표 연봉 및 세후 공제 기준</div>
+        <div class="input-row">
+          <div class="field">
+            <label for="currentAnnual">현재 연봉 (세전 기준)</label>
+            <div class="input-wrap">
+              <input type="number" id="currentAnnual" value="40000000" step="1000000" min="0" />
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="targetAnnual">목표 연봉 (세전 기준)</label>
+            <div class="input-wrap">
+              <input type="number" id="targetAnnual" value="48000000" step="1000000" min="0" />
+              <span class="unit">원</span>
+            </div>
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="field">
+            <label for="taxDeductionRate">세금·4대보험 공제율</label>
+            <div class="input-wrap">
+              <input type="number" id="taxDeductionRate" value="15" step="1" min="0" max="60" />
+              <span class="unit">%</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="targetHourly">희망 세후 시급 직접 입력</label>
+            <div class="input-wrap">
+              <input type="number" id="targetHourly" value="25000" step="1000" min="0" />
+              <span class="unit">원</span>
+            </div>
+          </div>
+        </div>
+        <div class="preset-label">세금·4대보험 예상 공제율 빠른 선택</div>
+        <div class="preset-grid" id="taxPresetGrid">
+          <button type="button" class="preset-chip" data-tax="12">12% (초년차·비과세 포함)</button>
+          <button type="button" class="preset-chip selected" data-tax="15">15% (일반 직장인 평균)</button>
+          <button type="button" class="preset-chip" data-tax="20">20% (고연봉·세율 구간)</button>
+        </div>
+        <div class="input-row" style="margin-top: 12px;">
+          <div class="field">
+            <label for="invWeeklyHours">주간 근무시간 기준</label>
+            <div class="input-wrap">
+              <input type="number" id="invWeeklyHours" value="40" step="1" min="1" max="120" />
+              <span class="unit">시간</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="invTargetSavings">예상 월 목표 저축액</label>
+            <div class="input-wrap">
+              <input type="number" id="invTargetSavings" value="500000" step="50000" min="0" />
+              <span class="unit">원</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="result-card">
+        <div class="hourly-strip">
+          <span>목표 연봉 기준 세후 환산 시급</span>
+          <strong id="invAfterTaxHourly">19,547원 / 시간</strong>
+        </div>
+
+        <div class="inverse-grid">
+          <div class="inverse-box">
+            <span>목표 연봉 예상 세후 월급</span>
+            <strong id="invAfterTaxMonthly">월 3,400,000원</strong>
+          </div>
+          <div class="inverse-box">
+            <span>희망 시급 달성 필요 월수입</span>
+            <strong id="invHourlyMonthly">월 4,345,000원</strong>
+          </div>
+        </div>
+
+        <div class="main-verdict" style="margin-bottom: 12px;">
+          <div class="boost-pill" id="raiseTimeDelta">연봉 인상 시 소비 노동 시간 단축 비교 계산 중</div>
+        </div>
+
+        <div class="advice-box" id="invSummaryText"></div>
+      </section>
+    </div>
+
+    <button type="button" class="btn-copy" id="btnCopy">📋 환산 결과 복사해서 공유하기</button>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data/toolData.js"></script>
+  <script>
+    const FALLBACK_TOOL_DATA = {
+      affiliate: {
+        baseSearchUrl: "https://www.coupang.com/np/search",
+        searchQueryKey: "q",
+        extraParams: {
+          lptag: "",
+          subid: "dailycube_timeworth"
+        },
+        noticeText: "※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+      },
+      presets: [
+        { icon: "☕", name: "프랜차이즈 아메리카노", price: 4500, keyword: "아메리카노 기프티콘", url: "" },
+        { icon: "🍗", name: "치킨 + 배달비 한 마리", price: 25000, keyword: "치킨 기프티콘", url: "" },
+        { icon: "🎧", name: "프리미엄 무선 이어폰", price: 320000, keyword: "무선 이어폰", url: "" },
+        { icon: "📱", name: "최신 플래그십 스마트폰", price: 1550000, keyword: "자급제 스마트폰", url: "" },
+        { icon: "✈️", name: "일본 3박 4일 자유여행", price: 1200000, keyword: "일본 여행 캐리어", url: "" },
+        { icon: "💻", name: "고성능 노트북", price: 2200000, keyword: "노트북", url: "" }
+      ],
+      verdicts: [
+        {
+          maxHours: 1,
+          badge: "가벼운 리프레시 소비",
+          color: "#10B981",
+          bg: "#ECFDF5",
+          advice: "1시간 이내의 노동으로 충분히 누릴 수 있는 소소한 행복입니다. 오늘 하루 고생한 나를 위한 기분 좋은 보상으로 추천합니다."
+        },
+        {
+          maxHours: 8,
+          badge: "하루 일당급 신중 소비",
+          color: "#2563EB",
+          bg: "#EFF6FF",
+          advice: "꼬박 하루 근무 시간과 맞먹는 가치입니다. 장바구니에 하루만 담아두고 내일 아침에도 여전히 필요한지 한 번 더 점검해 보세요."
+        },
+        {
+          maxHours: 40,
+          badge: "일주일 노동 가치 소비",
+          color: "#D97706",
+          bg: "#FFFBEB",
+          advice: "일주일 내내 일해서 모은 시간과 맞바꾸는 큰 지출입니다. 일회성 기분 전환보다는 오래 사용할 실용적 가치가 있는지 따져보세요."
+        },
+        {
+          maxHours: 999999,
+          badge: "장기 프로젝트급 대형 지출",
+          color: "#DC2626",
+          bg: "#FEF2F2",
+          advice: "수주에서 수개월의 삶이 투입되는 대형 소비입니다. 할부 결제 전 나의 고정 지출 비중과 비상금 여유를 반드시 먼저 확인하세요."
+        }
+      ]
+    };
+
+    const DATA = {
+      affiliate: {
+        ...FALLBACK_TOOL_DATA.affiliate,
+        ...((window.TIME_WORTH_DATA && window.TIME_WORTH_DATA.affiliate) || {}),
+        extraParams: {
+          ...FALLBACK_TOOL_DATA.affiliate.extraParams,
+          ...((window.TIME_WORTH_DATA &&
+            window.TIME_WORTH_DATA.affiliate &&
+            window.TIME_WORTH_DATA.affiliate.extraParams) || {})
+        }
+      },
+      presets:
+        Array.isArray(window.TIME_WORTH_DATA && window.TIME_WORTH_DATA.presets) &&
+        window.TIME_WORTH_DATA.presets.length > 0
+          ? window.TIME_WORTH_DATA.presets
+          : FALLBACK_TOOL_DATA.presets,
+      verdicts:
+        Array.isArray(window.TIME_WORTH_DATA && window.TIME_WORTH_DATA.verdicts) &&
+        window.TIME_WORTH_DATA.verdicts.length > 0
+          ? window.TIME_WORTH_DATA.verdicts
+          : FALLBACK_TOOL_DATA.verdicts
+    };
+
+    const WEEKS_PER_MONTH = 4.345;
+    let activeMode = 'worth';
+    let selectedPreset = DATA.presets[2] || DATA.presets[0] || null;
+
+    const tabWorth = document.getElementById('tabWorth');
+    const tabInverse = document.getElementById('tabInverse');
+    const panelWorth = document.getElementById('panelWorth');
+    const panelInverse = document.getElementById('panelInverse');
+
+    const monthlyInput = document.getElementById('monthlyPay');
+    const sideIncomeInput = document.getElementById('sideIncome');
+    const fixedExpenseInput = document.getElementById('fixedExpense');
+    const targetSavingsInput = document.getElementById('targetSavings');
+    const weeklyInput = document.getElementById('weeklyHours');
+    const priceInput = document.getElementById('itemPrice');
+    const presetGrid = document.getElementById('presetGrid');
+    const savingsWarningEl = document.getElementById('savingsWarning');
+
+    const currentAnnualInput = document.getElementById('currentAnnual');
+    const targetAnnualInput = document.getElementById('targetAnnual');
+    const taxDeductionRateInput = document.getElementById('taxDeductionRate');
+    const targetHourlyInput = document.getElementById('targetHourly');
+    const invWeeklyInput = document.getElementById('invWeeklyHours');
+    const invTargetSavingsInput = document.getElementById('invTargetSavings');
+    const taxPresetButtons = document.querySelectorAll('#taxPresetGrid .preset-chip');
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2200);
+    }
+
+    function parsePositiveNumber(inputEl, fallbackValue) {
+      const raw = String(inputEl.value || '').trim();
+      if (raw === '') return fallbackValue;
+      const num = Number(raw);
+      return Number.isFinite(num) && num >= 0 ? num : fallbackValue;
+    }
+
+    function formatHoursMinutes(hoursFloat) {
+      if (!Number.isFinite(hoursFloat) || hoursFloat <= 0) return '0분';
+      let h = Math.floor(hoursFloat);
+      let m = Math.round((hoursFloat - h) * 60);
+      if (m === 60) {
+        h += 1;
+        m = 0;
+      }
+      return h > 0 ? `${h.toLocaleString()}시간 ${m}분` : `${m}분`;
+    }
+
+    function syncTaxPresetActive(currentRate) {
+      taxPresetButtons.forEach((btn) => {
+        const val = Number(btn.getAttribute('data-tax'));
+        btn.classList.toggle('selected', val === Number(currentRate));
+      });
+    }
+
+    function buildSearchUrl(keyword, customUrl) {
+      if (customUrl && String(customUrl).trim() !== "") {
+        return String(customUrl).trim();
+      }
+      const aff = DATA.affiliate || {};
+      const url = new URL(aff.baseSearchUrl || "https://www.coupang.com/np/search");
+      url.searchParams.set(aff.searchQueryKey || "q", keyword || "추천 아이템");
+
+      Object.entries(aff.extraParams || {}).forEach(([key, value]) => {
+        if (value && String(value).trim() !== "") {
+          url.searchParams.set(key, String(value).trim());
+        }
+      });
+      return url.toString();
+    }
+
+    function updateAffiliateLink(priceValue) {
+      const linkEl = document.getElementById('affiliateLink');
+      const titleEl = document.getElementById('affiliateTitle');
+      const descEl = document.getElementById('affiliateDesc');
+      const noticeEl = document.getElementById('affiliateNotice');
+
+      noticeEl.textContent =
+        (DATA.affiliate && DATA.affiliate.noticeText) || FALLBACK_TOOL_DATA.affiliate.noticeText;
+
+      const matchedPreset =
+        selectedPreset && Number(selectedPreset.price) === Number(priceValue)
+          ? selectedPreset
+          : null;
+
+      const keyword = matchedPreset
+        ? matchedPreset.keyword || matchedPreset.name
+        : priceValue >= 1000000
+          ? "가전 노트북 추천"
+          : priceValue >= 100000
+            ? "생활 가전 이어폰"
+            : "일상 리프레시 간식";
+
+      const labelText = matchedPreset
+        ? `${matchedPreset.icon} ${matchedPreset.name} 검색`
+        : `${Number(priceValue).toLocaleString()}원대 '${keyword}' 검색`;
+
+      titleEl.textContent = labelText;
+      descEl.textContent = `검색어 '${keyword}'로 쿠팡 상품 보기`;
+      linkEl.href = buildSearchUrl(keyword, matchedPreset ? matchedPreset.url : "");
+    }
+
+    function renderPresets() {
+      presetGrid.innerHTML = '';
+      DATA.presets.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'preset-chip';
+        if (selectedPreset && selectedPreset.name === item.name && Number(priceInput.value) === Number(item.price)) {
+          btn.classList.add('selected');
+        }
+        btn.textContent = `${item.icon} ${item.name}`;
+        btn.addEventListener('click', () => {
+          selectedPreset = item;
+          priceInput.value = item.price;
+          renderPresets();
+          calculate();
+        });
+        presetGrid.appendChild(btn);
+      });
+    }
+
+    function setMode(mode) {
+      activeMode = mode;
+      const isWorth = mode === 'worth';
+
+      tabWorth.classList.toggle('active', isWorth);
+      tabWorth.setAttribute('aria-selected', String(isWorth));
+      panelWorth.classList.toggle('active', isWorth);
+
+      tabInverse.classList.toggle('active', !isWorth);
+      tabInverse.setAttribute('aria-selected', String(!isWorth));
+      panelInverse.classList.toggle('active', !isWorth);
+
+      calculate();
+    }
+
+    function calculate() {
+      // 1. 실질 순수입 및 경고 체크
+      const baseMonthly = parsePositiveNumber(monthlyInput, 3000000);
+      const sideMonthly = parsePositiveNumber(sideIncomeInput, 0);
+      const fixedExp = parsePositiveNumber(fixedExpenseInput, 0);
+      const targetSav = parsePositiveNumber(targetSavingsInput, 0);
+      const weeklyRaw = parsePositiveNumber(weeklyInput, 40);
+      const weekly = weeklyRaw > 0 ? Math.min(weeklyRaw, 168) : 40;
+      const price = parsePositiveNumber(priceInput, 0);
+
+      const totalIncome = baseMonthly + sideMonthly;
+      const totalDeductions = fixedExp + targetSav;
+      const rawNet = totalIncome - totalDeductions;
+      const netMonthlyWithSide = Math.max(0, rawNet);
+      const netMonthlyWithoutSide = Math.max(0, baseMonthly - totalDeductions);
+
+      document.getElementById('netIncomeDisplay').textContent =
+        `월 ${Math.round(netMonthlyWithSide).toLocaleString()}원`;
+
+      if (rawNet < 0) {
+        savingsWarningEl.textContent =
+          `⚠️ 고정 지출(${Math.round(fixedExp).toLocaleString()}원)과 목표 저축액(${Math.round(targetSav).toLocaleString()}원) 합계가 총수입(${Math.round(totalIncome).toLocaleString()}원)보다 ${Math.round(Math.abs(rawNet)).toLocaleString()}원 많습니다. 목표 저축액 또는 고정 지출을 조정해 주세요.`;
+        savingsWarningEl.classList.add('show');
+      } else if (targetSav > totalIncome) {
+        savingsWarningEl.textContent =
+          `⚠️ 월 목표 저축액(${Math.round(targetSav).toLocaleString()}원)이 본업+부업 합계(${Math.round(totalIncome).toLocaleString()}원)를 초과했습니다.`;
+        savingsWarningEl.classList.add('show');
+      } else {
+        savingsWarningEl.textContent = '';
+        savingsWarningEl.classList.remove('show');
+      }
+
+      const monthlyHours = weekly * WEEKS_PER_MONTH;
+      const hourlyWageWithSide = monthlyHours > 0 ? netMonthlyWithSide / monthlyHours : 0;
+      const hourlyWageWithoutSide = monthlyHours > 0 ? netMonthlyWithoutSide / monthlyHours : 0;
+      const perMinuteWage = Math.round(hourlyWageWithSide / 60);
+
+      document.getElementById('hourlyWorth').textContent =
+        `${Math.round(hourlyWageWithSide).toLocaleString()}원 / 시간 (분당 ${perMinuteWage.toLocaleString()}원)`;
+
+      const totalHoursWithSide = hourlyWageWithSide > 0 ? price / hourlyWageWithSide : 0;
+      const totalHoursWithoutSide = hourlyWageWithoutSide > 0 ? price / hourlyWageWithoutSide : 0;
+
+      const workDays = (totalHoursWithSide / 8).toFixed(1);
+      document.getElementById('neededTime').textContent =
+        netMonthlyWithSide > 0 ? formatHoursMinutes(totalHoursWithSide) : '가용 순수입 부족';
+      document.getElementById('neededDays').textContent =
+        netMonthlyWithSide > 0
+          ? `하루 8시간 근무 기준 약 ${workDays}일 치 노동 가치`
+          : '고정비·목표저축 차감 후 가용 순수입이 0원입니다';
+
+      const boostEl = document.getElementById('sideBoostText');
+      if (netMonthlyWithSide <= 0) {
+        boostEl.textContent = '⚠️ 실질 가용 순수입이 0원이라 소비 시간 환산이 제한됩니다';
+      } else if (sideMonthly > 0) {
+        if (hourlyWageWithoutSide > 0 && totalHoursWithoutSide > totalHoursWithSide) {
+          const savedHours = totalHoursWithoutSide - totalHoursWithSide;
+          boostEl.textContent = `⚡ 부업(월 ${Math.round(sideMonthly).toLocaleString()}원) 반영 시 추가 근무 없이 약 ${formatHoursMinutes(savedHours)} 단축`;
+        } else {
+          boostEl.textContent = `⚡ 부업(월 ${Math.round(sideMonthly).toLocaleString()}원)이 고정비·목표저축 달성 여유를 보완합니다`;
+        }
+      } else {
+        boostEl.textContent = '부업 수입을 입력하면 추가 근무 없는 노동 시간 단축 효과를 비교합니다';
+      }
+
+      const sortedVerdicts = [...DATA.verdicts].sort((a, b) => a.maxHours - b.maxHours);
+      const verdict =
+        sortedVerdicts.find((v) => totalHoursWithSide <= v.maxHours) ||
+        sortedVerdicts[sortedVerdicts.length - 1];
+
+      const badgeEl = document.getElementById('verdictBadge');
+      badgeEl.textContent = verdict.badge;
+      badgeEl.style.color = verdict.color;
+      badgeEl.style.backgroundColor = verdict.bg;
+
+      document.getElementById('verdictAdvice').textContent = verdict.advice;
+      updateAffiliateLink(price);
+
+      // 2. 연봉·희망 시급 역산 및 연봉 인상 시 소비 노동 시간 변화 비교
+      const currentAnnual = parsePositiveNumber(currentAnnualInput, 40000000);
+      const targetAnnual = parsePositiveNumber(targetAnnualInput, 48000000);
+      const deductionPct = Math.min(60, parsePositiveNumber(taxDeductionRateInput, 15));
+      const targetHourly = parsePositiveNumber(targetHourlyInput, 25000);
+      const invWeeklyRaw = parsePositiveNumber(invWeeklyInput, 40);
+      const invWeekly = invWeeklyRaw > 0 ? Math.min(invWeeklyRaw, 168) : 40;
+      const invSavings = parsePositiveNumber(invTargetSavingsInput, 0);
+
+      syncTaxPresetActive(deductionPct);
+
+      const invMonthlyHours = invWeekly * WEEKS_PER_MONTH;
+
+      const currentAfterTaxMonthly = (currentAnnual / 12) * (1 - deductionPct / 100);
+      const currentDisposableMonthly = Math.max(0, currentAfterTaxMonthly - invSavings);
+      const currentAfterTaxHourly =
+        invMonthlyHours > 0 ? currentDisposableMonthly / invMonthlyHours : 0;
+
+      const targetAfterTaxMonthly = (targetAnnual / 12) * (1 - deductionPct / 100);
+      const targetDisposableMonthly = Math.max(0, targetAfterTaxMonthly - invSavings);
+      const targetAfterTaxHourly =
+        invMonthlyHours > 0 ? targetDisposableMonthly / invMonthlyHours : 0;
+
+      const requiredMonthlyFromHourly = targetHourly * invMonthlyHours;
+
+      document.getElementById('invAfterTaxHourly').textContent =
+        `${Math.round(targetAfterTaxHourly).toLocaleString()}원 / 시간`;
+
+      document.getElementById('invAfterTaxMonthly').textContent =
+        `월 ${Math.round(targetAfterTaxMonthly).toLocaleString()}원`;
+
+      document.getElementById('invHourlyMonthly').textContent =
+        `월 ${Math.round(requiredMonthlyFromHourly).toLocaleString()}원`;
+
+      const raiseDeltaEl = document.getElementById('raiseTimeDelta');
+      const currentItemHours =
+        currentAfterTaxHourly > 0 ? price / currentAfterTaxHourly : 0;
+      const targetItemHours =
+        targetAfterTaxHourly > 0 ? price / targetAfterTaxHourly : 0;
+
+      if (targetAnnual > currentAnnual && currentAfterTaxHourly > 0 && targetAfterTaxHourly > 0) {
+        const savedByRaise = Math.max(0, currentItemHours - targetItemHours);
+        raiseDeltaEl.textContent = `📈 연봉 인상 시 ${Number(price).toLocaleString()}원 소비 노동 시간 약 ${formatHoursMinutes(savedByRaise)} 절감 (${formatHoursMinutes(currentItemHours)} → ${formatHoursMinutes(targetItemHours)})`;
+      } else if (targetAnnual === currentAnnual) {
+        raiseDeltaEl.textContent = `현재 연봉과 목표 연봉이 동일합니다 (${formatHoursMinutes(targetItemHours)} 소요)`;
+      } else {
+        raiseDeltaEl.textContent = `목표 연봉을 현재 연봉보다 높게 입력하면 노동 시간 단축 폭을 비교합니다`;
+      }
+
+      document.getElementById('invSummaryText').textContent =
+        `공제율 ${deductionPct}% 적용 기준 현재 연봉(${Math.round(currentAnnual).toLocaleString()}원) 세후 시급은 약 ${Math.round(currentAfterTaxHourly).toLocaleString()}원, 목표 연봉(${Math.round(targetAnnual).toLocaleString()}원) 예상 세후 월급은 ${Math.round(targetAfterTaxMonthly).toLocaleString()}원(월 저축 ${Math.round(invSavings).toLocaleString()}원 제외 시 실질 시급 약 ${Math.round(targetAfterTaxHourly).toLocaleString()}원)입니다. 주 ${invWeekly}시간 기준 희망 시급 ${Math.round(targetHourly).toLocaleString()}원을 달성하려면 월 ${Math.round(requiredMonthlyFromHourly).toLocaleString()}원 수준의 수입이 필요합니다.`;
+    }
+
+    tabWorth.addEventListener('click', () => setMode('worth'));
+    tabInverse.addEventListener('click', () => setMode('inverse'));
+
+    taxPresetButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-tax');
+        taxDeductionRateInput.value = val;
+        calculate();
+      });
+    });
+
+    [
+      monthlyInput,
+      sideIncomeInput,
+      fixedExpenseInput,
+      targetSavingsInput,
+      weeklyInput,
+      priceInput,
+      currentAnnualInput,
+      targetAnnualInput,
+      taxDeductionRateInput,
+      targetHourlyInput,
+      invWeeklyInput,
+      invTargetSavingsInput
+    ].forEach((el) => {
+      el.addEventListener('input', () => {
+        if (el === priceInput) {
+          renderPresets();
+        }
+        calculate();
+      });
+    });
+
+    document.getElementById('btnCopy').addEventListener('click', async () => {
+      let shareText = '';
+      if (activeMode === 'worth') {
+        const priceText = Number(parsePositiveNumber(priceInput, 0)).toLocaleString();
+        const timeText = document.getElementById('neededTime').textContent;
+        const boostText = document.getElementById('sideBoostText').textContent;
+        shareText = `[DailyCube 시간 가치 계산기] ${priceText}원 소비 = '${timeText}' (${boostText}) ⏳\n${window.location.href}`;
+      } else {
+        const annualText = Number(parsePositiveNumber(targetAnnualInput, 0)).toLocaleString();
+        const afterTaxText = document.getElementById('invAfterTaxMonthly').textContent;
+        const deltaText = document.getElementById('raiseTimeDelta').textContent;
+        shareText = `[DailyCube 연봉·시급 역산] 목표 연봉 ${annualText}원 세후 월급 ${afterTaxText} | ${deltaText} 💼\n${window.location.href}`;
+      }
+
+      try {
+        await navigator.clipboard.writeText(shareText);
+        showToast('환산 결과가 복사되었습니다.');
+      } catch (err) {
+        showToast('복사 권한을 확인해 주세요.');
+      }
+    });
+
+    renderPresets();
+    calculate();
+  </script>
+  <!-- DailyCube 공통 홈 복귀 플로팅 버튼 -->
+<a href="../" aria-label="데일리큐브 홈으로 이동" style="
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 99999;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #ffffff;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+  backdrop-filter: blur(6px);
+  transition: transform 0.2s ease;
+" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+  <span>🏠</span>
+  <span>DailyCube</span>
+</a>
+</body>
+</html>
