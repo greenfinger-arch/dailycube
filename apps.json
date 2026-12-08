@@ -1,122 +1,18 @@
 [
   {
-    "id": "dog-match-app",
-    "title": "나에게 맞는 반려견 찾기",
-    "description": "나의 주거 환경, 생활 리듬, 활동량과 성향을 분석해 평생 함께할 찰떡궁합 견종을 추천해 드립니다.",
-    "category": "curation",
-    "categoryLabel": "✨ 취향·라이프 큐레이션",
+    "id": "mental-battery",
+    "title": "나의 멘탈 배터리 잔량 & 맞춤 회복 처방전",
+    "description": "수면의 질, 집중력, 감정 소모 패턴 10가지 질문을 스캔해 현재 내 마음의 배터리 잔량(%)과 상태별 맞춤 회복 루틴을 처방해 드립니다.",
+    "category": "mind",
+    "categoryLabel": "🧠 심리·성향 진단",
     "duration": "1분",
-    "tag": "반려견매칭",
-    "emoji": "🐶",
-    "accentBg": "#fef3c7",
-    "path": "./dog-match-app/",
+    "tag": "멘탈배터리",
+    "emoji": "🔋",
+    "accentBg": "#ccfbf1",
+    "path": "./mental-battery/",
     "featured": true
   },
   {
-    "id": "cat-match-app",
-    "title": "나에게 맞는 반려묘 찾기",
-    "description": "나의 집콕 지수, 애정 표현 방식, 라이프스타일을 진단해 나와 가장 잘 맞는 묘종을 매칭해 드립니다.",
-    "category": "curation",
-    "categoryLabel": "✨ 취향·라이프 큐레이션",
-    "duration": "1분",
-    "tag": "반려묘매칭",
-    "emoji": "🐱",
-    "accentBg": "#fce7f3",
-    "path": "./cat-match-app/",
-    "featured": false
-  },
-  {
-    "id": "plant-mbti",
-    "title": "나의 성향으로 알아보는 반려식물·꽃 MBTI",
-    "description": "일상 속 선택과 취향 질문을 통해 나의 숨겨진 성향을 분석하고 나와 찰떡궁합인 반려식물 유형을 찾아드립니다.",
-    "category": "mind",
-    "categoryLabel": "🧠 심리·성향 진단",
-    "duration": "1분",
-    "tag": "식물MBTI",
-    "emoji": "🌿",
-    "accentBg": "#dcfce7",
-    "path": "./plant-mbti/",
-    "featured": false
-  },
-    {
-    "id": "love-garden",
-    "title": "나의 연애 성향과 운명의 상대 찾기 · 인연의 정원",
-    "description": "나의 연애 스타일과 감정 표현 방식을 진단해 가장 잘 어울리는 이상형과 인연의 정원 유형을 알려드립니다.",
-    "category": "mind",
-    "categoryLabel": "🧠 심리·성향 진단",
-    "duration": "1분",
-    "tag": "인연찾기",
-    "emoji": "💖",
-    "accentBg": "#ffe4e6",
-    "path": "./love-garden/",
-    "featured": false
-  },
-    {
-    "id": "fortune-2026",
-    "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
-    "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",
-    "category": "mind",
-    "categoryLabel": "🧠 심리·성향 진단",
-    "duration": "1분",
-    "tag": "2026신년운세",
-    "emoji": "🐎",
-    "accentBg": "#fee2e2",
-    "path": "./fortune-2026/",
-    "featured": false
-  },
-    {
-    "id": "desk-interior-test",
-    "title": "나에게 딱 맞는 데스크테리어 스타일 찾기",
-    "description": "나의 업무 몰입 스타일과 공간 취향을 분석해 집중력을 높여주는 찰떡궁합 책상 인테리어 유형을 추천해 드립니다.",
-    "category": "curation",
-    "categoryLabel": "✨ 취향·라이프 큐레이션",
-    "duration": "1분",
-    "tag": "데스크테리어",
-    "emoji": "🖥️",
-    "accentBg": "#e0f2fe",
-    "path": "./desk-interior-test/",
-    "featured": false
-  },
-    {
-    "id": "guardian-angel",
-    "title": "나를 지켜주는 수호천사 유형 찾기",
-    "description": "일상 속 선택과 마음의 온도를 분석해 지금 내 곁을 지켜주는 수호천사 타입과 행운의 메시지를 알려드립니다.",
-    "category": "mind",
-    "categoryLabel": "🧠 심리·성향 진단",
-    "duration": "1분",
-    "tag": "수호천사",
-    "emoji": "👼",
-    "accentBg": "#fef9c3",
-    "path": "./guardian-angel/",
-    "featured": false
-  },
-    {
-    "id": "fantasy-hero-test",
-    "title": "나와 닮은 판타지 세계관 영웅 찾기",
-    "description": "위기의 순간 내가 내리는 선택을 분석해 판타지 세계관 속 나의 히어로 클래스와 숨겨진 능력을 진단해 드립니다.",
-    "category": "mind",
-    "categoryLabel": "🧠 심리·성향 진단",
-    "duration": "1분",
-    "tag": "판타지영웅",
-    "emoji": "⚔️",
-    "accentBg": "#e0e7ff",
-    "path": "./fantasy-hero-test/",
-    "featured": false
-  },
-    {
-    "id": "instinct-detector",
-    "title": "나를 지배하는 원초적 본능·야성 감지기",
-    "description": "위기와 본능의 갈림길에서 내가 내리는 직관적 선택을 분석해 내면에 잠든 야성 유형과 생존 본능을 측정해 드립니다.",
-    "category": "mind",
-    "categoryLabel": "🧠 심리·성향 진단",
-    "duration": "1분",
-    "tag": "본능감지기",
-    "emoji": "🐺",
-    "accentBg": "#fef3c7",
-    "path": "./instinct-detector/",
-    "featured": false
-  },
-    {
     "id": "scent-atelier",
     "title": "나만의 시그니처 향수 & 퍼스널 무드 진단",
     "description": "공간 취향, 계절의 온도, 잔향의 여운까지 8가지 감각적 질문으로 당신만의 조향 레시피와 탑·미들·베이스 노트를 처방해 드립니다.",
@@ -127,9 +23,9 @@
     "emoji": "🧴",
     "accentBg": "#f5efea",
     "path": "./scent-atelier/",
-    "featured": false
+    "featured": true
   },
-    {
+  {
     "id": "reflex-lab",
     "title": "순간 반응속도 & 두뇌 순발력 측정기",
     "description": "시신경 반응속도(ms), 색상 인지 순발력, 순간 작업 기억력까지 3단계 테스트로 나의 두뇌 컨디션과 상위 퍼센트를 측정해 보세요.",
@@ -140,22 +36,9 @@
     "emoji": "⚡",
     "accentBg": "#dbeafe",
     "path": "./reflex-lab/",
-    "featured": false
+    "featured": true
   },
-    {
-    "id": "time-worth",
-    "title": "내 시간의 진짜 가치 · 시급 & 소비 환산 계산기",
-    "description": "나의 월 실수령액과 근무 시간을 기준으로 1분당 시간 가치와 사고 싶은 물건을 사기 위해 일해야 하는 진짜 노동 시간을 계산해 드립니다.",
-    "category": "tool",
-    "categoryLabel": "🛠️ 실용 라이프 계산기",
-    "duration": "즉시 계산",
-    "tag": "시간가치계산기",
-    "emoji": "⏳",
-    "accentBg": "#ccfbf1",
-    "path": "./time-worth/",
-    "featured": false
-  },
-    {
+  {
     "id": "crush-radar",
     "title": "나의 이성 호감도 & 썸 시그널 정밀 측정기",
     "description": "대화 리액션, 연락 템포, 무의식적 배려 습관 10가지 시그널을 분석해 나의 실제 이성 호감도 점수와 연애 공략 팁을 알려드립니다.",
@@ -168,10 +51,23 @@
     "path": "./crush-radar/",
     "featured": false
   },
-    {
+  {
+    "id": "time-worth",
+    "title": "내 시간의 진짜 가치 · 시급 & 소비 환산 계산기",
+    "description": "나의 월 실수령액과 근무 시간을 기준으로 1분당 시간 가치와 사고 싶은 물건을 사기 위해 일해야 하는 진짜 노동 시간을 계산해 드립니다.",
+    "category": "tool",
+    "categoryLabel": "🛠️ 실용 라이프 계산기",
+    "duration": "즉시 계산",
+    "tag": "시간가치계산기",
+    "emoji": "⏳",
+    "accentBg": "#ccfbf1",
+    "path": "./time-worth/",
+    "featured": false
+  },
+  {
     "id": "past-life",
     "title": "나의 엉뚱 전생 & 전생 유물 판독기 (12유형)",
-    "description": "아침 알람 끄는 습관부터 단톡방 생존 방식까지 12가지 일상 행동 속에 숨어 있는 12가지 유쾌한 전생 캐릭터와 전생 유물을 판독해 드립니다.",
+    "description": "아침 알람 끄는 습관부터 단톡방 생존 방식까지 8가지 일상 행동 속에 숨어 있는 12가지 유쾌한 전생 캐릭터와 전생 유물을 판독해 드립니다.",
     "category": "mind",
     "categoryLabel": "🧠 심리·성향 진단",
     "duration": "1분",
@@ -181,7 +77,7 @@
     "path": "./past-life/",
     "featured": false
   },
-    {
+  {
     "id": "next-life",
     "title": "나의 엉뚱 환생 & 다음 생 스펙 판독기 (12유형)",
     "description": "현생의 소소한 습관과 취향 12가지 질문으로 다음 생에 내가 환생할 12가지 캐릭터와 패시브 스킬을 유쾌하게 예언해 드립니다.",
@@ -194,17 +90,121 @@
     "path": "./next-life/",
     "featured": false
   },
-    {
-    "id": "mental-battery",
-    "title": "나의 멘탈 배터리 잔량 & 맞춤 회복 처방전",
-    "description": "수면의 질, 집중력, 감정 소모 패턴 10가지 질문을 스캔해 현재 내 마음의 배터리 잔량(%)과 상태별 맞춤 회복 루틴을 처방해 드립니다.",
+  {
+    "id": "dog-match-app",
+    "title": "나에게 딱 맞는 인생 반려견 품종 찾기",
+    "description": "나의 주거 환경, 활동량, 생활 패턴을 분석해 평생 함께할 찰떡궁합 강아지 품종과 양육 가이드를 추천해 드립니다.",
+    "category": "curation",
+    "categoryLabel": "✨ 취향·라이프 큐레이션",
+    "duration": "1분",
+    "tag": "반려견매칭",
+    "emoji": "🐶",
+    "accentBg": "#fef3c7",
+    "path": "./dog-match-app/",
+    "featured": false
+  },
+  {
+    "id": "cat-match-app",
+    "title": "나에게 딱 맞는 운명의 반려묘 품종 찾기",
+    "description": "집사의 성향과 일상 리듬을 분석해 가장 잘 어울리는 고양이 묘종과 교감 팁을 큐레이션해 드립니다.",
+    "category": "curation",
+    "categoryLabel": "✨ 취향·라이프 큐레이션",
+    "duration": "1분",
+    "tag": "반려묘매칭",
+    "emoji": "🐱",
+    "accentBg": "#fce7f3",
+    "path": "./cat-match-app/",
+    "featured": false
+  },
+  {
+    "id": "plant-mbti",
+    "title": "나의 성향으로 알아보는 반려식물 · 꽃 MBTI",
+    "description": "나의 공간 관리 스타일과 감성 온도에 맞춰 키우기 쉽고 마음을 채워주는 인생 반려식물을 매칭해 드립니다.",
+    "category": "curation",
+    "categoryLabel": "✨ 취향·라이프 큐레이션",
+    "duration": "1분",
+    "tag": "반려식물MBTI",
+    "emoji": "🌿",
+    "accentBg": "#dcfce7",
+    "path": "./plant-mbti/",
+    "featured": false
+  },
+  {
+    "id": "desk-interior-test",
+    "title": "나에게 딱 맞는 데스크테리어 스타일 찾기",
+    "description": "나의 업무 몰입 스타일과 공간 취향을 분석해 집중력을 높여주는 찰떡궁합 책상 인테리어 유형을 추천해 드립니다.",
+    "category": "curation",
+    "categoryLabel": "✨ 취향·라이프 큐레이션",
+    "duration": "1분",
+    "tag": "데스크테리어",
+    "emoji": "🖥️",
+    "accentBg": "#e0f2fe",
+    "path": "./desk-interior-test/",
+    "featured": false
+  },
+  {
+    "id": "instinct-detector",
+    "title": "나를 지배하는 원초적 본능 · 야성 감지기",
+    "description": "위기와 본능의 갈림길에서 내가 내리는 직관적 선택을 분석해 내면에 잠든 야성 유형과 생존 본능을 측정해 드립니다.",
     "category": "mind",
     "categoryLabel": "🧠 심리·성향 진단",
     "duration": "1분",
-    "tag": "멘탈배터리",
-    "emoji": "🔋",
-    "accentBg": "#ccfbf1",
-    "path": "./mental-battery/",
+    "tag": "본능감지기",
+    "emoji": "🐺",
+    "accentBg": "#fef3c7",
+    "path": "./instinct-detector/",
+    "featured": false
+  },
+  {
+    "id": "fantasy-hero-test",
+    "title": "나와 닮은 판타지 세계관 영웅 찾기",
+    "description": "위기의 순간 내가 내리는 선택을 분석해 판타지 세계관 속 나의 히어로 클래스와 숨겨진 능력을 진단해 드립니다.",
+    "category": "mind",
+    "categoryLabel": "🧠 심리·성향 진단",
+    "duration": "1분",
+    "tag": "판타지영웅",
+    "emoji": "⚔️",
+    "accentBg": "#e0e7ff",
+    "path": "./fantasy-hero-test/",
+    "featured": false
+  },
+  {
+    "id": "guardian-angel",
+    "title": "나를 지켜주는 수호천사 유형 찾기",
+    "description": "일상 속 선택과 마음의 온도를 분석해 지금 내 곁을 지켜주는 수호천사 타입과 행운의 메시지를 알려드립니다.",
+    "category": "mind",
+    "categoryLabel": "🧠 심리·성향 진단",
+    "duration": "1분",
+    "tag": "수호천사",
+    "emoji": "👼",
+    "accentBg": "#fef9c3",
+    "path": "./guardian-angel/",
+    "featured": false
+  },
+  {
+    "id": "love-garden",
+    "title": "나의 연애 성향과 운명의 상대 찾기 · 인연의 정원",
+    "description": "나의 연애 스타일과 감정 표현 방식을 진단해 가장 잘 어울리는 이상형과 인연의 정원 유형을 알려드립니다.",
+    "category": "mind",
+    "categoryLabel": "🧠 심리·성향 진단",
+    "duration": "1분",
+    "tag": "인연찾기",
+    "emoji": "💖",
+    "accentBg": "#ffe4e6",
+    "path": "./love-garden/",
+    "featured": false
+  },
+  {
+    "id": "fortune-2026",
+    "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
+    "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",
+    "category": "mind",
+    "categoryLabel": "🧠 심리·성향 진단",
+    "duration": "1분",
+    "tag": "2026신년운세",
+    "emoji": "🐎",
+    "accentBg": "#fee2e2",
+    "path": "./fortune-2026/",
     "featured": false
   }
 ]
