@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나의 소비 DNA &amp; 텅장 방어력 테스트 · Spending Lab | DailyCube</title>
+  <meta name="description" content="월급날 루틴, 장바구니 습관, 충동구매 트리거 10가지 질문으로 나의 소비 DNA 유형과 텅장 방어력(0~100%)을 정밀 분석해 드립니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F7FA;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --sub: #475569;
+      --muted: #94A3B8;
+      --border: #E2E8F0;
+      --primary: #1D4ED8;
+      --primary-soft: #EFF6FF;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 68px 16px 40px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 510px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px -15px rgba(29, 78, 216, 0.1);
+      overflow: hidden;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 5px;
+      background: #DBEAFE;
+      display: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.35s ease;
+    }
+
+    .screen {
+      display: none;
+      padding: 38px 26px 34px;
+      animation: fadeUp 0.4s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--primary);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.66rem;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.32;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.93rem;
+      color: var(--sub);
+      text-align: center;
+      margin-bottom: 20px;
+      word-break: keep-all;
+    }
+
+    .log-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      border: 1px solid #BFDBFE;
+      margin-bottom: 18px;
+      font-size: 0.78rem;
+    }
+
+    .log-strip span {
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .log-strip strong {
+      font-weight: 700;
+      color: var(--text);
+      text-align: right;
+      word-break: keep-all;
+    }
+
+    .wallet-hero {
+      width: 128px;
+      height: 128px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #DBEAFE 0%, #EFF6FF 65%, transparent 72%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.3rem;
+    }
+
+    .pill-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--sub);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .btn-main {
+      width: 100%;
+      padding: 17px 22px;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 16px;
+      font-family: var(--font-ko);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-main:hover {
+      background: #1E40AF;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px 16px;
+      background: transparent;
+      color: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .history-panel {
+      display: none;
+      margin-top: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .history-panel.open {
+      display: block;
+    }
+
+    .history-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .btn-clear-log {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #FECACA;
+      background: #FEF2F2;
+      color: #B91C1C;
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+    }
+
+    .history-item strong {
+      font-family: var(--font-en);
+      font-size: 0.84rem;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .history-empty {
+      text-align: center;
+      padding: 14px 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+    }
+
+    /* 질문 */
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .q-step {
+      font-family: var(--font-en);
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .btn-back {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-family: var(--font-ko);
+      cursor: pointer;
+    }
+
+    .btn-back:hover {
+      color: var(--text);
+    }
+
+    .q-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      line-height: 1.42;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .q-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+      word-break: keep-all;
+    }
+
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 15px 18px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .opt-btn:hover {
+      background: #FFFFFF;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .opt-icon {
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .opt-text {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    /* 로딩 */
+    .loading-box {
+      text-align: center;
+      padding: 62px 20px;
+    }
+
+    .coin-bounce {
+      font-size: 3rem;
+      display: inline-block;
+      margin-bottom: 18px;
+      animation: bounceCoin 0.8s infinite alternate ease-in-out;
+    }
+
+    @keyframes bounceCoin {
+      from { transform: translateY(-6px); }
+      to { transform: translateY(6px); }
+    }
+
+    .loading-box h2 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .loading-box p {
+      font-size: 0.88rem;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    /* 결과 */
+    #scrResult {
+      padding: 0;
+    }
+
+    .res-header {
+      padding: 34px 24px 28px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .res-badge {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      word-break: keep-all;
+    }
+
+    .res-emoji {
+      font-size: 3.3rem;
+      margin-bottom: 8px;
+    }
+
+    .res-title {
+      font-size: 1.54rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .res-sub {
+      font-size: 0.9rem;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    .res-body {
+      padding: 26px 24px 34px;
+    }
+
+    /* 방어력 게이지 바 */
+    .shield-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .shield-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .shield-grade {
+      font-size: 0.76rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--sub);
+    }
+
+    .shield-track {
+      width: 100%;
+      height: 12px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .shield-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 텅장 방어 시뮬레이터 */
+    .sim-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .sim-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sim-head strong {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .sim-risk-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #ECFDF5;
+      color: #047857;
+    }
+
+    .sim-risk-badge.warn {
+      background: #FFFBEB;
+      color: #B45309;
+    }
+
+    .sim-risk-badge.danger {
+      background: #FEF2F2;
+      color: #B91C1C;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sim-field {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .sim-field label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--sub);
+      margin-bottom: 4px;
+    }
+
+    .sim-field input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-family: var(--font-en);
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+      background: transparent;
+    }
+
+    .sim-summary {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.82rem;
+      color: var(--text);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    /* 6유형 소비 DNA 프로필 */
+    .dna-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      margin-bottom: 16px;
+    }
+
+    .dna-head {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .dna-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dna-row {
+      display: grid;
+      grid-template-columns: 78px 1fr 38px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    .dna-name {
+      font-weight: 700;
+      color: var(--sub);
+      white-space: nowrap;
+    }
+
+    .dna-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+
+    .dna-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--primary);
+      transition: width 0.8s ease;
+    }
+
+    .dna-pct {
+      font-family: var(--font-en);
+      font-weight: 800;
+      color: var(--text);
+      text-align: right;
+    }
+
+    .desc-card {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 18px;
+      font-size: 0.9rem;
+      color: var(--sub);
+      line-height: 1.72;
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .leak-card {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+    }
+
+    .leak-card strong {
+      display: block;
+      font-size: 0.82rem;
+      color: #B45309;
+      margin-bottom: 4px;
+    }
+
+    .leak-card p {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .tip-card {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+
+    .tip-card strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .tip-card p {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    /* 맞춤형 지출 방어 체크리스트 */
+    .chk-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      margin-bottom: 22px;
+    }
+
+    .chk-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .chk-count {
+      font-family: var(--font-en);
+      font-size: 0.78rem;
+      color: var(--primary);
+    }
+
+    .chk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .chk-item input[type="checkbox"] {
+      margin-top: 2px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .chk-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-sub {
+      flex: 1;
+      padding: 15px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover {
+      border-color: var(--primary);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100000;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 420px) {
+      .screen {
+        padding: 30px 18px 28px;
+      }
+      .res-body {
+        padding: 22px 18px 28px;
+      }
+      h1 {
+        font-size: 1.46rem;
+      }
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+      .btn-group {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DailyCube 공통 홈 복귀 플로팅 버튼 -->
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="shell">
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- 인트로 -->
+    <section class="screen active" id="scrIntro">
+      <div class="eyebrow">SPENDING DNA LAB · FINANCE &amp; LIFE</div>
+      <h1>나의 소비 DNA &amp;<br />텅장 방어력 정밀 테스트</h1>
+      <p class="lead">월급날 루틴부터 장바구니 습관, 스트레스 지출 패턴 10가지로<br />나의 소비 DNA 유형과 텅장 방어력(%)을 진단해 드립니다.</p>
+
+      <div class="log-strip">
+        <span>💳 최근 진단</span>
+        <strong id="lastSpendingText">진단 기록 없음</strong>
+      </div>
+
+      <div class="wallet-hero">💳</div>
+      <div class="pill-row">
+        <span class="pill">⏱ 소요시간 1분 · 10문항</span>
+        <span class="pill">🛡️ 텅장 방어력 % 측정</span>
+        <span class="pill">💰 맞춤형 지출 방어 처방</span>
+      </div>
+
+      <button type="button" class="btn-main" id="btnStart">소비 DNA 분석 시작하기</button>
+      <button type="button" class="btn-ghost" id="btnToggleHistory">📊 최근 소비 DNA 기록 보기</button>
+
+      <div class="history-panel" id="historyPanel">
+        <div class="history-head">
+          <span>최근 소비 진단 이력 (최대 5회)</span>
+          <button type="button" class="btn-clear-log" id="btnClearHistory">기록 삭제</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- 질문 -->
+    <section class="screen" id="scrQuiz">
+      <div class="q-top">
+        <span class="q-step" id="qStep">FINANCE 01 / 10</span>
+        <button type="button" class="btn-back" id="btnPrev">← 이전 질문</button>
+      </div>
+      <h2 class="q-title" id="qTitle">질문</h2>
+      <p class="q-sub" id="qSub">설명</p>
+      <div class="opt-list" id="optList"></div>
+    </section>
+
+    <!-- 로딩 -->
+    <section class="screen" id="scrLoading">
+      <div class="loading-box">
+        <span class="coin-bounce">🪙</span>
+        <h2>소비 습관과 지출 방어력을 스캔 중입니다...</h2>
+        <p>충동구매 빈도, 계획 소비 비율, 새는 돈 포인트를 분석하고 있습니다.</p>
+      </div>
+    </section>
+
+    <!-- 결과 -->
+    <section class="screen" id="scrResult">
+      <div class="res-header" id="resHeader">
+        <span class="res-badge" id="resBadge">소비 DNA 유형</span>
+        <div class="res-emoji" id="resEmoji">🦉</div>
+        <h2 class="res-title" id="resTitle">유형 타이틀</h2>
+        <p class="res-sub" id="resSub">한줄 요약</p>
+      </div>
+
+      <div class="res-body">
+        <div class="shield-box">
+          <div class="shield-top">
+            <span>🛡️ 나의 텅장 방어력 지수</span>
+            <div>
+              <span class="shield-grade" id="shieldGrade">안정 방어</span>
+              <strong id="shieldPct" style="margin-left: 6px;">82%</strong>
+            </div>
+          </div>
+          <div class="shield-track">
+            <div class="shield-fill" id="shieldFill"></div>
+          </div>
+        </div>
+
+        <div class="sim-box">
+          <div class="sim-head">
+            <strong>🧮 텅장 방어 시뮬레이터 (단위: 만원)</strong>
+            <span class="sim-risk-badge" id="simRiskBadge">안전</span>
+          </div>
+          <div class="sim-grid">
+            <div class="sim-field">
+              <label for="simIncome">월 수입</label>
+              <input type="number" id="simIncome" min="0" max="5000" step="10" value="300" />
+            </div>
+            <div class="sim-field">
+              <label for="simExpense">월 예상 지출</label>
+              <input type="number" id="simExpense" min="0" max="5000" step="10" value="180" />
+            </div>
+            <div class="sim-field">
+              <label for="simGoal">목표 저축액</label>
+              <input type="number" id="simGoal" min="0" max="5000" step="10" value="80" />
+            </div>
+          </div>
+          <div class="sim-summary" id="simSummary"></div>
+        </div>
+
+        <div class="dna-box">
+          <div class="dna-head">🧬 소비 DNA 성향 비율</div>
+          <div class="dna-rows" id="dnaRows"></div>
+        </div>
+
+        <div class="desc-card" id="resDesc"></div>
+
+        <div class="leak-card">
+          <strong>⚠️ 나도 모르게 돈이 새는 결정적 순간</strong>
+          <p id="resLeak"></p>
+        </div>
+
+        <div class="tip-card">
+          <strong>💡 통장 잔고를 지켜주는 실전 재테크 처방</strong>
+          <p id="resTip"></p>
+        </div>
+
+        <div class="chk-box">
+          <div class="chk-head">
+            <span>✅ 이번 주 맞춤형 지출 방어 체크리스트</span>
+            <span class="chk-count" id="chkCount">0 / 3 완료</span>
+          </div>
+          <div class="chk-list" id="chkList"></div>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn-sub" id="btnCopy">🔗 소비 DNA 공유</button>
+          <button type="button" class="btn-main" id="btnRetry">다시 테스트하기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data/spendingData.js"></script>
+  <script>
+    const STORAGE_KEY = "dailycube_spending_dna_logs_v1";
+    const CHECKLIST_KEY = "dailycube_spending_dna_checklist_v1";
+
+    const DNA_LABELS = {
+      ironwall: "철벽 자산가",
+      smart: "스마트 전략",
+      stress: "힐링 보상",
+      experience: "경험 투자",
+      social: "의리 플렉스",
+      impulse: "광속 지름신"
+    };
+
+    const FALLBACK_DATA = {
+      questions: [
+        {
+          title: "월급날(또는 용돈 입금일) 통장에 돈이 들어오자마자 가장 먼저 하는 행동은?",
+          sub: "돈의 첫 흐름이 전체 자산 관리 습관을 결정합니다.",
+          options: [
+            { icon: "🏦", text: "비상금·적금·투자 계좌로 자동이체부터 먼저 빼두고 남은 돈만 쓴다", defense: 10, scores: { ironwall: 3, smart: 1 } },
+            { icon: "📊", text: "이번 달 고정 지출과 카드값을 먼저 계산한 뒤 예산을 나눈다", defense: 9, scores: { smart: 3, ironwall: 1 } },
+            { icon: "🍗", text: "'한 달 동안 고생했다!' 오늘 저녁은 무조건 맛있는 거부터 시킨다", defense: 5, scores: { stress: 2, experience: 2 } },
+            { icon: "🛍️", text: "미뤄뒀던 장바구니 결제 버튼을 누르다 보면 잔고가 반토막 나 있다", defense: 2, scores: { impulse: 3 } }
+          ]
+        }
+      ],
+      results: {
+        smart: {
+          badge: "🧠 고효율 소비러",
+          emoji: "🦉",
+          title: "1원 단위 혜택까지 챙기는 스마트 전략가형",
+          subtitle: "쓸 땐 쓰더라도 제값 다 주고 사는 법이 없는 알뜰 소비자입니다.",
+          accent: "#1D4ED8",
+          bg: "linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%)",
+          desc: "할인 혜택과 가성비를 꼼꼼히 따져 합리적으로 소비하는 유형입니다.",
+          leak: "최저가를 찾느라 시간을 쓰거나 할인율에 이끌려 불필요한 물건을 담을 수 있습니다.",
+          tip: "결제 전 '없어도 일상에 지장이 없는가'를 한 번 더 점검해 보세요.",
+          checklist: [
+            "장바구니 품목 중 '할인이라 담은 항목' 1개 이상 빼보기",
+            "최저가 검색 시간을 15분 이내로 제한하기",
+            "주간 카드 사용 누적액을 주 1회 이상 확인하기"
+          ]
+        }
+      }
+    };
+
+    const rawData = window.SPENDING_DATA || {};
+    const DATA = {
+      questions:
+        Array.isArray(rawData.questions) && rawData.questions.length > 0
+          ? rawData.questions
+          : FALLBACK_DATA.questions,
+      results:
+        rawData.results && Object.keys(rawData.results).length > 0
+          ? rawData.results
+          : FALLBACK_DATA.results
+    };
+
+    let idx = 0;
+    let history = [];
+    let currentResultKey = 'smart';
+    let resultTimerId = null;
+    let toastTimerId = null;
+
+    const scrIntro = document.getElementById('scrIntro');
+    const scrQuiz = document.getElementById('scrQuiz');
+    const scrLoading = document.getElementById('scrLoading');
+    const scrResult = document.getElementById('scrResult');
+    const progressWrap = document.getElementById('progressWrap');
+    const progressBar = document.getElementById('progressBar');
+    const historyPanel = document.getElementById('historyPanel');
+    const historyList = document.getElementById('historyList');
+    const simIncomeEl = document.getElementById('simIncome');
+    const simExpenseEl = document.getElementById('simExpense');
+    const simGoalEl = document.getElementById('simGoal');
+    const simRiskBadgeEl = document.getElementById('simRiskBadge');
+    const simSummaryEl = document.getElementById('simSummary');
+    const chkListEl = document.getElementById('chkList');
+    const chkCountEl = document.getElementById('chkCount');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimerId);
+      toastTimerId = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2100);
+    }
+
+    function show(target) {
+      [scrIntro, scrQuiz, scrLoading, scrResult].forEach((s) => s.classList.remove('active'));
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateSimulator() {
+      const income = Math.max(0, Number(simIncomeEl.value || 0));
+      const expense = Math.max(0, Number(simExpenseEl.value || 0));
+      const goal = Math.max(0, Number(simGoalEl.value || 0));
+
+      const netCashflow = income - expense;
+      const gapToGoal = netCashflow - goal;
+      const achievementPct = goal > 0 ? Math.max(0, Math.round((netCashflow / goal) * 100)) : 100;
+
+      simRiskBadgeEl.classList.remove('warn', 'danger');
+      if (netCashflow < 0) {
+        simRiskBadgeEl.textContent = "텅장 위험";
+        simRiskBadgeEl.classList.add('danger');
+      } else if (gapToGoal < 0) {
+        simRiskBadgeEl.textContent = "목표 미달";
+        simRiskBadgeEl.classList.add('warn');
+      } else {
+        simRiskBadgeEl.textContent = "목표 달성";
+      }
+
+      const flowText =
+        netCashflow >= 0
+          ? `예상 잔여 현금 ${netCashflow.toLocaleString('ko-KR')}만원`
+          : `월 지출 초과 ${Math.abs(netCashflow).toLocaleString('ko-KR')}만원`;
+
+      const goalText =
+        goal <= 0
+          ? "목표 저축액 미설정"
+          : gapToGoal >= 0
+          ? `저축 목표 달성률 ${achievementPct}% (목표 대비 +${gapToGoal.toLocaleString('ko-KR')}만원 여유)`
+          : `저축 목표 달성률 ${achievementPct}% (목표까지 ${Math.abs(gapToGoal).toLocaleString('ko-KR')}만원 부족)`;
+
+      simSummaryEl.textContent = `${flowText} · ${goalText}`;
+    }
+
+    [simIncomeEl, simExpenseEl, simGoalEl].forEach((input) => {
+      input.addEventListener('input', updateSimulator);
+    });
+    updateSimulator();
+
+    function loadChecklistState() {
+      try {
+        const raw = localStorage.getItem(CHECKLIST_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (err) {
+        return {};
+      }
+    }
+
+    function saveChecklistState(stateObj) {
+      try {
+        localStorage.setItem(CHECKLIST_KEY, JSON.stringify(stateObj));
+      } catch (err) {
+        // 무시
+      }
+    }
+
+    function renderChecklist(resultKey, items) {
+      const list =
+        Array.isArray(items) && items.length > 0
+          ? items
+          : [
+              "불필요한 정기결제·구독 항목 점검하기",
+              "결제 전 24시간 고민 시간 갖기",
+              "주간 지출 한도 확인하기"
+            ];
+
+      const allState = loadChecklistState();
+      const keyState = Array.isArray(allState[resultKey]) ? allState[resultKey] : [];
+
+      chkListEl.innerHTML = '';
+      let doneCount = 0;
+
+      list.forEach((labelText, index) => {
+        const isChecked = Boolean(keyState[index]);
+        if (isChecked) doneCount++;
+
+        const row = document.createElement('label');
+        row.className = `chk-item${isChecked ? ' done' : ''}`;
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = isChecked;
+
+        const span = document.createElement('span');
+        span.textContent = labelText;
+
+        cb.addEventListener('change', () => {
+          const freshAll = loadChecklistState();
+          const freshArr = list.map((_, idxItem) =>
+            idxItem === index ? cb.checked : Boolean(freshAll[resultKey]?.[idxItem])
+          );
+          freshAll[resultKey] = freshArr;
+          saveChecklistState(freshAll);
+          row.classList.toggle('done', cb.checked);
+          const nextDone = freshArr.filter(Boolean).length;
+          chkCountEl.textContent = `${nextDone} / ${list.length} 완료`;
+        });
+
+        row.append(cb, span);
+        chkListEl.appendChild(row);
+      });
+
+      chkCountEl.textContent = `${doneCount} / ${list.length} 완료`;
+    }
+
+    function loadLogs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveLog(entry) {
+      try {
+        const current = loadLogs();
+        const next = [entry, ...current].slice(0, 5);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch (err) {
+        // 무시
+      }
+    }
+
+    function renderLogsUI() {
+      const logs = loadLogs();
+      const lastEl = document.getElementById('lastSpendingText');
+      if (logs.length === 0) {
+        lastEl.textContent = "진단 기록 없음";
+      } else {
+        lastEl.textContent = `방어력 ${logs[0].defensePct}% · ${logs[0].dateLabel}`;
+      }
+
+      historyList.innerHTML = '';
+      if (logs.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'history-empty';
+        empty.textContent = "아직 저장된 소비 DNA 기록이 없습니다.";
+        historyList.appendChild(empty);
+        return;
+      }
+
+      logs.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'history-item';
+
+        const left = document.createElement('span');
+        left.textContent = `${item.dateLabel} · ${item.title}`;
+
+        const right = document.createElement('strong');
+        right.textContent = `방어력 ${item.defensePct}%`;
+
+        row.append(left, right);
+        historyList.appendChild(row);
+      });
+    }
+
+    renderLogsUI();
+
+    document.getElementById('btnToggleHistory').addEventListener('click', () => {
+      historyPanel.classList.toggle('open');
+    });
+
+    document.getElementById('btnClearHistory').addEventListener('click', () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (err) {
+        // 무시
+      }
+      renderLogsUI();
+      showToast('소비 진단 기록이 삭제되었습니다.');
+    });
+
+    document.getElementById('btnStart').addEventListener('click', () => {
+      if (resultTimerId) {
+        clearTimeout(resultTimerId);
+        resultTimerId = null;
+      }
+      idx = 0;
+      history = [];
+      progressWrap.style.display = 'block';
+      renderQ();
+      show(scrQuiz);
+    });
+
+    document.getElementById('btnPrev').addEventListener('click', () => {
+      if (idx > 0) {
+        idx--;
+        history.pop();
+        renderQ();
+      } else {
+        progressWrap.style.display = 'none';
+        show(scrIntro);
+      }
+    });
+
+    function renderQ() {
+      const q = DATA.questions[idx];
+      const total = DATA.questions.length;
+      document.getElementById('qStep').textContent = `FINANCE ${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      document.getElementById('qTitle').textContent = q.title;
+      document.getElementById('qSub').textContent = q.sub;
+      progressBar.style.width = `${((idx + 1) / total) * 100}%`;
+
+      const list = document.getElementById('optList');
+      list.innerHTML = '';
+
+      q.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'opt-icon';
+        iconSpan.textContent = opt.icon;
+
+        const textSpan = document.createElement('span');
+        textSpan.className = 'opt-text';
+        textSpan.textContent = opt.text;
+
+        btn.append(iconSpan, textSpan);
+        btn.addEventListener('click', () => {
+          history.push(opt);
+          if (idx < total - 1) {
+            idx++;
+            renderQ();
+          } else {
+            finish();
+          }
+        });
+
+        list.appendChild(btn);
+      });
+    }
+
+    function getDefenseGrade(pct) {
+      if (pct >= 85) return "철벽 방어";
+      if (pct >= 65) return "안정 방어";
+      if (pct >= 45) return "주의 필요";
+      return "텅장 주의보";
+    }
+
+    function renderDnaBars(totals, accentColor) {
+      const dnaRows = document.getElementById('dnaRows');
+      dnaRows.innerHTML = '';
+
+      const keys = Object.keys(DNA_LABELS);
+      const sum = keys.reduce((acc, k) => acc + Math.max(0, Number(totals[k] || 0)), 0) || 1;
+
+      keys.forEach((key) => {
+        const val = Math.max(0, Number(totals[key] || 0));
+        const pct = Math.round((val / sum) * 100);
+
+        const row = document.createElement('div');
+        row.className = 'dna-row';
+
+        const nameEl = document.createElement('span');
+        nameEl.className = 'dna-name';
+        nameEl.textContent = DNA_LABELS[key];
+
+        const trackEl = document.createElement('div');
+        trackEl.className = 'dna-track';
+
+        const fillEl = document.createElement('div');
+        fillEl.className = 'dna-fill';
+        fillEl.style.backgroundColor = accentColor;
+        trackEl.appendChild(fillEl);
+
+        const pctEl = document.createElement('span');
+        pctEl.className = 'dna-pct';
+        pctEl.textContent = `${pct}%`;
+
+        row.append(nameEl, trackEl, pctEl);
+        dnaRows.appendChild(row);
+
+        requestAnimationFrame(() => {
+          fillEl.style.width = `${pct}%`;
+        });
+      });
+    }
+
+    function finish() {
+      progressWrap.style.display = 'none';
+      show(scrLoading);
+
+      const totals = { ironwall: 0, smart: 0, stress: 0, experience: 0, social: 0, impulse: 0 };
+      let defenseSum = 0;
+
+      history.forEach((item) => {
+        defenseSum += Number(item.defense || 0);
+        if (item.scores && typeof item.scores === 'object') {
+          Object.keys(item.scores).forEach((k) => {
+            totals[k] = (totals[k] || 0) + Number(item.scores[k] || 0);
+          });
+        }
+      });
+
+      const defensePct = Math.max(10, Math.min(100, defenseSum));
+      const bestKey =
+        Object.keys(totals).reduce((a, b) => (totals[a] >= totals[b] ? a : b)) || 'smart';
+      currentResultKey = bestKey;
+      const res = DATA.results[bestKey] || Object.values(DATA.results)[0];
+
+      resultTimerId = setTimeout(() => {
+        const header = document.getElementById('resHeader');
+        header.style.background = res.bg;
+
+        const badgeEl = document.getElementById('resBadge');
+        badgeEl.textContent = res.badge;
+        badgeEl.style.color = res.accent;
+
+        document.getElementById('resEmoji').textContent = res.emoji;
+        document.getElementById('resTitle').textContent = res.title;
+        document.getElementById('resSub').textContent = res.subtitle;
+
+        const gradeEl = document.getElementById('shieldGrade');
+        gradeEl.textContent = getDefenseGrade(defensePct);
+        gradeEl.style.color = res.accent;
+        gradeEl.style.borderColor = res.accent;
+
+        const pctEl = document.getElementById('shieldPct');
+        pctEl.textContent = `${defensePct}%`;
+        pctEl.style.color = res.accent;
+
+        const fillEl = document.getElementById('shieldFill');
+        fillEl.style.backgroundColor = res.accent;
+        fillEl.style.width = '0%';
+
+        updateSimulator();
+        renderDnaBars(totals, res.accent);
+
+        document.getElementById('resDesc').textContent = res.desc;
+        document.getElementById('resLeak').textContent = res.leak;
+        document.getElementById('resTip').textContent = res.tip;
+        renderChecklist(currentResultKey, res.checklist);
+
+        const now = new Date();
+        const dateLabel = `${now.getMonth() + 1}/${now.getDate()}`;
+        saveLog({
+          title: res.title,
+          defensePct,
+          dateLabel
+        });
+        renderLogsUI();
+
+        show(scrResult);
+        requestAnimationFrame(() => {
+          fillEl.style.width = `${defensePct}%`;
+        });
+      }, 1300);
+    }
+
+    document.getElementById('btnCopy').addEventListener('click', async () => {
+      const title = document.getElementById('resTitle').textContent;
+      const pct = document.getElementById('shieldPct').textContent;
+      const shareText = `[DailyCube 소비 DNA 테스트] 나의 소비 유형은 '${title}' (텅장 방어력 ${pct})! 💳 너는 몇 %야?`;
+      const fullClipboardText = `${shareText}\n${window.location.href}`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: document.title,
+            text: shareText,
+            url: window.location.href
+          });
+          showToast('소비 DNA 결과를 공유했습니다.');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(fullClipboardText);
+        showToast('소비 DNA 결과와 링크가 복사되었습니다!');
+      } catch (err) {
+        showToast('복사 권한을 확인해 주세요.');
+      }
+    });
+
+    document.getElementById('btnRetry').addEventListener('click', () => {
+      if (resultTimerId) {
+        clearTimeout(resultTimerId);
+        resultTimerId = null;
+      }
+      document.getElementById('shieldFill').style.width = '0%';
+      show(scrIntro);
+    });
+  </script>
+</body>
+</html>

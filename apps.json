@@ -220,6 +220,19 @@
     "path": "./brain-stretch/",
     "featured": false
   },
+    {
+    "id": "spending-dna",
+    "title": "나의 소비 DNA & 텅장 방어력 정밀 테스트",
+    "description": "월급날 루틴부터 장바구니 습관, 스트레스 지출 패턴 10가지 질문으로 나의 소비 DNA 유형과 텅장 방어력(%)을 정밀 진단해 드립니다.",
+    "category": "tool",
+    "categoryLabel": "🛠️ 실용 라이프 계산기",
+    "duration": "1분",
+    "tag": "소비성향테스트",
+    "emoji": "💳",
+    "accentBg": "#dbeafe",
+    "path": "./spending-dna/",
+    "featured": false
+  },
   {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
