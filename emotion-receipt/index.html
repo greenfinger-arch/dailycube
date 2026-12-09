@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오늘 내 감정 영수증 발급기 · Emotion Receipt | DailyCube</title>
+  <meta name="description" content="오늘 하루 내가 소모한 감정과 적립한 작은 행복들을 정산해 세상에 단 하나뿐인 감열지 감정 영수증으로 발급해 드립니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #E7E5E4;
+      --panel: #FFFFFF;
+      --receipt: #FAF8F5;
+      --ink: #1C1917;
+      --sub: #57534E;
+      --muted: #A8A29E;
+      --border: #D6D3D1;
+      --accent: #18181B;
+      --font-sans: 'Noto Sans KR', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 16px 48px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+    }
+
+    /* 입력 포스기 패널 */
+    .pos-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 30px 24px;
+      box-shadow: 0 18px 40px -15px rgba(28, 25, 23, 0.12);
+    }
+
+    .pos-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--sub);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 1.62rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .pos-desc {
+      font-size: 0.9rem;
+      color: var(--sub);
+      text-align: center;
+      margin-bottom: 20px;
+      word-break: keep-all;
+    }
+
+    /* 주간 감정 정산 리포트 스트립 */
+    .weekly-box {
+      background: #F5F5F4;
+      border: 1px solid #E7E5E4;
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 20px;
+    }
+
+    .weekly-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 9px;
+    }
+
+    .weekly-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .weekly-stat {
+      background: #FFFFFF;
+      border: 1px solid #E7E5E4;
+      border-radius: 11px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .weekly-stat span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .weekly-stat strong {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .step-label {
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .step-label span {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* 감정 칩 그리드 */
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .emotion-chip {
+      padding: 11px 12px;
+      background: #F5F5F4;
+      border: 1.5px solid #E7E5E4;
+      border-radius: 14px;
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      text-align: left;
+      word-break: keep-all;
+    }
+
+    .emotion-chip:hover {
+      border-color: #78716C;
+    }
+
+    .emotion-chip.active {
+      background: #1C1917;
+      color: #FFFFFF;
+      border-color: #1C1917;
+    }
+
+    /* 직접 항목 추가 */
+    .custom-row {
+      display: grid;
+      grid-template-columns: 1fr 96px auto;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .custom-input {
+      padding: 10px 12px;
+      border: 1.5px solid #E7E5E4;
+      border-radius: 12px;
+      background: #F5F5F4;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      color: var(--ink);
+      min-width: 0;
+    }
+
+    .custom-input.amt {
+      font-family: var(--font-mono);
+      text-align: right;
+    }
+
+    .custom-input:focus {
+      outline: none;
+      border-color: #1C1917;
+      background: #FFFFFF;
+    }
+
+    .btn-add-custom {
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1.5px solid #1C1917;
+      background: #FFFFFF;
+      color: #1C1917;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-add-custom:hover {
+      background: #1C1917;
+      color: #FFFFFF;
+    }
+
+    /* 기분 온도 슬라이더 */
+    .slider-box {
+      background: #F5F5F4;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .temp-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--sub);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #1C1917;
+      cursor: pointer;
+    }
+
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* 스타일 선택 & 한 줄 메모 */
+    .style-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .style-btn {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #E7E5E4;
+      background: #F5F5F4;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--sub);
+      cursor: pointer;
+    }
+
+    .style-btn.active {
+      background: #FFFFFF;
+      border-color: #1C1917;
+      color: var(--ink);
+    }
+
+    .memo-input {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1.5px solid #E7E5E4;
+      border-radius: 14px;
+      background: #F5F5F4;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .memo-input:focus {
+      outline: none;
+      border-color: #1C1917;
+      background: #FFFFFF;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 17px;
+      background: #1C1917;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 16px;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-print:hover {
+      background: #44403C;
+      transform: translateY(-2px);
+    }
+
+    .btn-history-toggle {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--sub);
+      cursor: pointer;
+    }
+
+    .btn-history-toggle:hover {
+      border-color: #1C1917;
+      color: var(--ink);
+    }
+
+    .archive-box {
+      display: none;
+      margin-top: 12px;
+      background: #F5F5F4;
+      border: 1px solid #E7E5E4;
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .archive-box.open {
+      display: block;
+    }
+
+    .archive-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .btn-clear-archive {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid #FECACA;
+      background: #FEF2F2;
+      color: #B91C1C;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .archive-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .archive-item-btn {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid #E7E5E4;
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease;
+    }
+
+    .archive-item-btn:hover {
+      border-color: #1C1917;
+    }
+
+    .archive-item-btn strong {
+      font-family: var(--font-mono);
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .archive-empty {
+      background: #FFFFFF;
+      border: 1px dashed #D6D3D1;
+      border-radius: 11px;
+      padding: 12px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* 영수증 출력 영역 */
+    .receipt-stage {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .receipt-stage.active {
+      display: flex;
+    }
+
+    .printer-slot {
+      width: 100%;
+      height: 14px;
+      background: #292524;
+      border-radius: 999px;
+      box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.6);
+      margin-bottom: -6px;
+      z-index: 2;
+    }
+
+    .receipt-paper {
+      width: 94%;
+      background: var(--receipt);
+      color: var(--ink);
+      padding: 28px 22px 26px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
+      position: relative;
+      animation: printSlide 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .receipt-paper.minimal {
+      background: #FFFFFF;
+      border: 1px solid #D6D3D1;
+      box-shadow: 0 12px 28px rgba(28, 25, 23, 0.08);
+    }
+
+    @keyframes printSlide {
+      from { opacity: 0; transform: translateY(-36px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .receipt-paper::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -10px;
+      height: 10px;
+      background: linear-gradient(-45deg, transparent 33.33%, var(--receipt) 33.33%, var(--receipt) 66.66%, transparent 66.66%),
+                  linear-gradient(45deg, transparent 33.33%, var(--receipt) 33.33%, var(--receipt) 66.66%, transparent 66.66%);
+      background-size: 16px 20px;
+    }
+
+    .receipt-paper.minimal::after {
+      background: linear-gradient(-45deg, transparent 33.33%, #FFFFFF 33.33%, #FFFFFF 66.66%, transparent 66.66%),
+                  linear-gradient(45deg, transparent 33.33%, #FFFFFF 33.33%, #FFFFFF 66.66%, transparent 66.66%);
+      background-size: 16px 20px;
+    }
+
+    .r-brand {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.12em;
+      margin-bottom: 4px;
+    }
+
+    .r-sub {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--sub);
+      margin-bottom: 14px;
+    }
+
+    .r-meta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--sub);
+      border-top: 1px dashed #A8A29E;
+      border-bottom: 1px dashed #A8A29E;
+      padding: 8px 0;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .r-items {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .r-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .r-row span:first-child {
+      font-weight: 600;
+      word-break: keep-all;
+    }
+
+    .r-row span:last-child {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .r-total-box {
+      border-top: 1.5px solid #1C1917;
+      border-bottom: 1.5px solid #1C1917;
+      padding: 12px 0;
+      margin-bottom: 14px;
+    }
+
+    .r-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 900;
+      font-size: 1.02rem;
+    }
+
+    .r-total-row span:last-child {
+      font-family: var(--font-mono);
+      font-size: 1.12rem;
+    }
+
+    .r-verdict {
+      background: #F0EEEA;
+      border-radius: 10px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+
+    .receipt-paper.minimal .r-verdict {
+      background: #F5F5F4;
+    }
+
+    .r-verdict strong {
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .r-verdict p {
+      font-size: 0.82rem;
+      color: var(--sub);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    .r-rx {
+      border-left: 2.5px solid #1C1917;
+      padding: 4px 0 4px 10px;
+      margin-bottom: 14px;
+      font-size: 0.78rem;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    .r-rx strong {
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    /* 공유용 카드 문구 박스 */
+    .quote-box {
+      width: 94%;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 22px;
+    }
+
+    .quote-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .quote-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+
+    .quote-tab {
+      padding: 6px 8px;
+      border-radius: 9px;
+      border: 1px solid #E7E5E4;
+      background: #F5F5F4;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--sub);
+      cursor: pointer;
+    }
+
+    .quote-tab.active {
+      background: #1C1917;
+      color: #FFFFFF;
+      border-color: #1C1917;
+    }
+
+    .quote-preview {
+      background: #FAF8F5;
+      border: 1px dashed #D6D3D1;
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    .barcode-wrap {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .barcode-bars {
+      height: 44px;
+      width: 82%;
+      margin: 0 auto 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        #1C1917 0px, #1C1917 2px,
+        transparent 2px, transparent 5px,
+        #1C1917 5px, #1C1917 9px,
+        transparent 9px, transparent 11px,
+        #1C1917 11px, #1C1917 12px,
+        transparent 12px, transparent 16px
+      );
+    }
+
+    .barcode-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: var(--sub);
+    }
+
+    .receipt-actions {
+      width: 94%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-act {
+      padding: 13px 10px;
+      border-radius: 14px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1.5px solid #1C1917;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-save {
+      background: #1C1917;
+      color: #FFFFFF;
+    }
+
+    .btn-share-txt {
+      background: #F5F5F4;
+      color: #1C1917;
+    }
+
+    .btn-reset {
+      background: #FFFFFF;
+      color: #1C1917;
+    }
+
+    /* 영수증 이력 상세보기 모달 */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.56);
+      z-index: 100001;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--receipt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px dashed #A8A29E;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--sub);
+    }
+
+    .btn-modal-close {
+      background: #1C1917;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-balance {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.94rem;
+      font-weight: 900;
+      padding: 10px 0;
+      border-bottom: 1.5px solid #1C1917;
+      margin-bottom: 12px;
+    }
+
+    .modal-balance strong {
+      font-family: var(--font-mono);
+      font-size: 1.04rem;
+    }
+
+    .modal-verdict-title {
+      font-size: 0.96rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .modal-comment {
+      font-size: 0.84rem;
+      color: var(--sub);
+      line-height: 1.6;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .modal-block {
+      background: #F0EEEA;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.8rem;
+      color: var(--ink);
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .modal-block span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--sub);
+      margin-bottom: 3px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1C1917;
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100002;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 420px) {
+      .pos-card {
+        padding: 24px 18px;
+      }
+      h1 {
+        font-size: 1.44rem;
+      }
+      .custom-row {
+        grid-template-columns: 1fr 84px auto;
+      }
+      .receipt-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DailyCube 공통 홈 복귀 플로팅 버튼 -->
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <div class="container">
+    <!-- 1. 입력 포스기 화면 -->
+    <section class="pos-card" id="posCard">
+      <div class="pos-eyebrow">DAILYCUBE EMOTION POS · NO.01</div>
+      <h1>오늘 내 감정 영수증 발급기</h1>
+      <p class="pos-desc">오늘 하루 내가 소모한 감정과 적립한 작은 행복들을 정산해<br />감열지 영수증으로 인쇄해 드립니다.</p>
+
+      <!-- 주간 감정 정산 리포트 -->
+      <div class="weekly-box">
+        <div class="weekly-top">
+          <span>📈 주간 감정 정산 리포트</span>
+          <span id="wkCountLabel">0건 기록</span>
+        </div>
+        <div class="weekly-grid">
+          <div class="weekly-stat">
+            <span>평균 잔액</span>
+            <strong id="wkAvgVal">0원</strong>
+          </div>
+          <div class="weekly-stat">
+            <span>흑자 비율</span>
+            <strong id="wkSurplusVal">0%</strong>
+          </div>
+          <div class="weekly-stat">
+            <span>최근 흐름</span>
+            <strong id="wkTrendVal">대기 중</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-label">
+        1. 오늘 겪은 감정 항목 담기
+        <span id="pickedCount">0 / 최대 5개 선택</span>
+      </div>
+      <div class="chip-grid" id="chipGrid"></div>
+
+      <div class="custom-row">
+        <input
+          type="text"
+          class="custom-input"
+          id="customName"
+          maxlength="24"
+          placeholder="직접 감정 항목 입력 (예: 산책 20분)"
+        />
+        <input
+          type="number"
+          class="custom-input amt"
+          id="customAmount"
+          step="1000"
+          value="10000"
+          aria-label="감정 정산 금액(원)"
+        />
+        <button type="button" class="btn-add-custom" id="btnAddCustom">+ 담기</button>
+      </div>
+
+      <div class="step-label">
+        2. 지금 나의 마음 온도
+        <span class="temp-badge" id="tempLabel">36.5°C · 평온한 일상</span>
+      </div>
+      <div class="slider-box">
+        <div class="slider-header">
+          <span>현재 기분 지수</span>
+          <strong id="tempVal">50점</strong>
+        </div>
+        <input type="range" id="moodRange" min="0" max="100" step="1" value="50" />
+        <div class="slider-scale">
+          <span>🥶 방전·지침</span>
+          <span>😐 무난함</span>
+          <span>🔥 설렘·충만</span>
+        </div>
+      </div>
+
+      <div class="step-label">
+        3. 영수증 용지 스타일
+        <span>선택</span>
+      </div>
+      <div class="style-row">
+        <button type="button" class="style-btn active" data-style="classic">🧾 클래식 감열지</button>
+        <button type="button" class="style-btn" data-style="minimal">📄 미니멀 모노</button>
+      </div>
+
+      <div class="step-label">
+        4. 오늘의 나에게 남기는 한 줄
+        <span>선택</span>
+      </div>
+      <input
+        type="text"
+        class="memo-input"
+        id="memoInput"
+        maxlength="60"
+        placeholder="영수증 하단에 인쇄할 한 줄 메모"
+      />
+
+      <button type="button" class="btn-print" id="btnPrint">🧾 감정 영수증 인쇄하기</button>
+      <button type="button" class="btn-history-toggle" id="btnToggleArchive">🗂️ 최근 발급 영수증 보관함 (탭하여 상세보기)</button>
+
+      <div class="archive-box" id="archiveBox">
+        <div class="archive-head">
+          <span>발급 이력 (최대 7건 · 클릭 시 상세 펼침)</span>
+          <button type="button" class="btn-clear-archive" id="btnClearArchive">비우기</button>
+        </div>
+        <div class="archive-list" id="archiveList"></div>
+      </div>
+    </section>
+
+    <!-- 2. 영수증 출력 스테이지 -->
+    <section class="receipt-stage" id="receiptStage">
+      <div class="printer-slot"></div>
+      <article class="receipt-paper" id="receiptPaper">
+        <div class="r-brand">DAILYCUBE ATELIER</div>
+        <div class="r-sub">오늘 하루 감정 정산 명세서 (고객보관용)</div>
+
+        <div class="r-meta">
+          <span id="rDate">DATE: 2026.12.09</span>
+          <span id="rNo">NO. 2026-8841</span>
+        </div>
+
+        <div class="r-items" id="rItems"></div>
+
+        <div class="r-total-box">
+          <div class="r-total-row">
+            <span>오늘의 순수 행복 잔액</span>
+            <span id="rTotal">+15,000원</span>
+          </div>
+        </div>
+
+        <div class="r-verdict">
+          <strong id="rTitle">소소하지만 확실한 행복 흑자 달성!</strong>
+          <p id="rComment">오늘 하루도 충분히 잘 살아내셨어요!</p>
+        </div>
+
+        <div class="r-rx">
+          <strong>오늘의 리셋 처방:</strong> <span id="rRx">따뜻한 물 한 잔과 함께 휴식 시간을 가져 보세요.</span>
+        </div>
+
+        <div class="barcode-wrap">
+          <div class="barcode-bars"></div>
+          <div class="barcode-num" id="rBarcode">DC-202612-88410</div>
+        </div>
+      </article>
+
+      <!-- 공유용 카드 문구 선택기 -->
+      <div class="quote-box">
+        <div class="quote-head">
+          <span>💌 공유용 카드 문구 (PNG 동봉 인쇄)</span>
+          <span>탭하여 선택</span>
+        </div>
+        <div class="quote-tabs" id="quoteTabs">
+          <button type="button" class="quote-tab active" data-qidx="0">스토리형</button>
+          <button type="button" class="quote-tab" data-qidx="1">정산 요약형</button>
+          <button type="button" class="quote-tab" data-qidx="2">위로 한줄형</button>
+        </div>
+        <div class="quote-preview" id="quotePreview"></div>
+      </div>
+
+      <div class="receipt-actions">
+        <button type="button" class="btn-act btn-save" id="btnSaveImg">📸 PNG 저장</button>
+        <button type="button" class="btn-act btn-share-txt" id="btnShareTxt">📋 문구 공유</button>
+        <button type="button" class="btn-act btn-reset" id="btnReset">다시 발급</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- 영수증 이력 상세보기 모달 -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-top">
+        <span id="modalMeta">DATE · NO.</span>
+        <button type="button" class="btn-modal-close" id="btnCloseModal">닫기</button>
+      </div>
+      <div class="modal-balance">
+        <span>순수 행복 잔액</span>
+        <strong id="modalTotal">+0원</strong>
+      </div>
+      <h3 class="modal-verdict-title" id="modalTitle">판정 제목</h3>
+      <p class="modal-comment" id="modalComment">판정 코멘트</p>
+      <div class="modal-block">
+        <span>선택된 카드 문구</span>
+        <div id="modalQuote"></div>
+      </div>
+      <div class="modal-block">
+        <span>오늘의 리셋 처방</span>
+        <div id="modalRx"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data/receiptData.js"></script>
+  <script>
+    const ARCHIVE_KEY = "dailycube_emotion_receipt_archive_v1";
+
+    const FALLBACK_DATA = {
+      items: [
+        { id: "patience", icon: "🧘", name: "인내심 3스푼 소모", amount: -12000 },
+        { id: "coffee", icon: "☕", name: "수혈용 아이스 아메리카노", amount: 4500 },
+        { id: "overtime", icon: "💻", name: "끝없는 할 일·야근 버티기", amount: -18000 },
+        { id: "laugh", icon: "🤣", name: "친구와 배꼽 빠지게 웃음", amount: 22000 },
+        { id: "commute", icon: "🚇", name: "만원 지하철·출퇴근 사투", amount: -9000 },
+        { id: "food", icon: "🍜", name: "오늘 먹은 인생 맛집 한 끼", amount: 16000 },
+        { id: "compliment", icon: "💐", name: "기분 좋아지는 칭찬 들음", amount: 19000 },
+        { id: "worry", icon: "💭", name: "쓸데없는 걱정과 눈치 보기", amount: -11000 },
+        { id: "weather", icon: "🌤️", name: "선선한 바람과 예쁜 하늘 구경", amount: 13000 },
+        { id: "sleepy", icon: "🥱", name: "만성 수면 부족 꾸벅꾸벅", amount: -8500 },
+        { id: "music", icon: "🎧", name: "귀가 녹는 플레이리스트 발견", amount: 11500 },
+        { id: "impulse", icon: "📦", name: "택배 도착 알림 설렘 적립", amount: 14000 },
+        { id: "awkward", icon: "😅", name: "어색한 자리에서 억지 미소", amount: -10000 },
+        { id: "rest", icon: "🛋️", name: "샤워 후 뽀송한 이불 속 다이빙", amount: 20000 },
+        { id: "sunwalk", icon: "🌿", name: "15분 햇살·바람 쐬며 산책", amount: 12500 },
+        { id: "win", icon: "🏁", name: "미뤘던 일 하나 해치운 성취감", amount: 17500 },
+        { id: "holdback", icon: "🤐", name: "할 말 삼키며 분위기 수습", amount: -13000 },
+        { id: "blank", icon: "🫧", name: "아무 생각 없이 멍때리는 시간", amount: 10500 },
+        { id: "delay", icon: "⏰", name: "일정 지연·변수 발생 진땀", amount: -14000 },
+        { id: "warmdrink", icon: "🍵", name: "따뜻한 차 한 잔으로 숨 고르기", amount: 9500 },
+        { id: "rainy", icon: "🌧️", name: "빗소리 들으며 창밖 멍때리기", amount: 12000 },
+        { id: "coldwind", icon: "🥶", name: "칼바람 뚫고 귀가 방어", amount: -9500 },
+        { id: "sunshine", icon: "☀️", name: "따스한 햇살 아래 광합성", amount: 15000 },
+        { id: "coolair", icon: "🌬️", name: "찬 공기 마시며 정신 번쩍", amount: 8000 },
+        { id: "seasonshift", icon: "🍂", name: "계절 바뀜에 살짝 센치해짐", amount: -7000 },
+        { id: "breeze", icon: "🌙", name: "시원한 바람 불어오는 저녁", amount: 11000 }
+      ],
+      verdicts: [
+        {
+          minAmount: 30000,
+          title: "행복 흑자 대박! 오늘 하루 기분 자산가",
+          comment: "소모된 에너지보다 적립된 설렘과 웃음이 압도적으로 많은 하루였네요! 오늘의 좋은 기운이 내일까지 기분 좋게 이어질 거예요.",
+          prescription: "오늘 좋았던 순간 1가지를 내일 시작 전 메모로 남겨 두세요.",
+          cardQuotes: [
+            "오늘 내 감정 계좌는 두둑한 행복 흑자. 좋은 흐름 그대로 내일까지.",
+            "작은 기쁨들이 차곡차곡 쌓인 하루, 오늘의 나 꽤 괜찮았다.",
+            "웃음과 설렘으로 잔고를 채운 날, 이 기분 오래 기억하기."
+          ]
+        },
+        {
+          minAmount: 5000,
+          title: "소소하지만 확실한 행복 흑자 달성!",
+          comment: "크고 작은 파도가 있었지만 나만의 작은 행복들로 멋지게 균형을 맞췄습니다. 오늘 하루도 충분히 잘 살아내셨어요!",
+          prescription: "잔잔한 만족감이 이어지도록 자기 전 화면 밝기를 낮추고 쉬어 보세요.",
+          cardQuotes: [
+            "거창하진 않아도 기분 좋은 잔액이 남은 오늘, 소확행 정산 완료.",
+            "흔들리던 순간도 있었지만 결국 행복 쪽으로 균형을 맞춘 하루.",
+            "오늘도 나만의 속도로 잘 버티고 잘 웃었다."
+          ]
+        },
+        {
+          minAmount: -15000,
+          title: "수고한 당신을 위한 감정 본전 정산",
+          comment: "조금은 지치고 에너지를 많이 쓴 하루였네요. 따뜻한 물 한 잔과 좋아하는 음악으로 오늘 소모된 마음의 잔고를 부드럽게 채워주세요.",
+          prescription: "내일 할 일 1가지만 적어 두고 오늘은 더 이상 결정하지 마세요.",
+          cardQuotes: [
+            "에너지를 꽤 쓴 하루였지만 무너지지 않은 것만으로도 본전 이상.",
+            "오늘은 스스로에게 가혹하지 않기, 잔고 채우는 밤으로 마무리.",
+            "조금 피곤해도 괜찮아, 내일의 나를 위해 천천히 숨 고르기."
+          ]
+        },
+        {
+          minAmount: -999999,
+          title: "긴급 위로 적립 필요! 감정 적자 경보",
+          comment: "오늘 정말 애쓰셨습니다. 남들 맞추느라 정작 내 마음을 돌볼 틈이 없었군요. 오늘 밤만큼은 아무 생각 없이 푹 쉬며 나에게 100% 보상을 선물하세요!",
+          prescription: "알람과 메신저 알림을 끄고 따뜻한 음료·이불 속에서 일찍 눕는 것을 최우선으로 두세요.",
+          cardQuotes: [
+            "오늘 마음 잔고가 마이너스여도 괜찮아, 지금부터 위로 적립 시작.",
+            "남 챙기느라 지친 내 마음, 오늘 밤은 오롯이 내 편이 되어주기.",
+            "버텨낸 것만으로도 충분했던 하루, 오늘은 일찍 덮고 쉬자."
+          ]
+        }
+      ]
+    };
+
+    const rawData = window.RECEIPT_DATA || {};
+    const catalog = [
+      ...(Array.isArray(rawData.items) && rawData.items.length > 0 ? rawData.items : FALLBACK_DATA.items)
+    ];
+    const verdicts =
+      Array.isArray(rawData.verdicts) && rawData.verdicts.length > 0
+        ? rawData.verdicts
+        : FALLBACK_DATA.verdicts;
+
+    const MAX_PICKS = 5;
+    const selectedIds = new Set();
+    let receiptStyle = "classic";
+    let activeQuoteIdx = 0;
+    let lastReceiptSnapshot = null;
+    let toastTimerId = null;
+
+    const chipGrid = document.getElementById("chipGrid");
+    const pickedCount = document.getElementById("pickedCount");
+    const moodRange = document.getElementById("moodRange");
+    const tempVal = document.getElementById("tempVal");
+    const tempLabel = document.getElementById("tempLabel");
+    const receiptPaper = document.getElementById("receiptPaper");
+    const archiveBox = document.getElementById("archiveBox");
+    const archiveList = document.getElementById("archiveList");
+    const quotePreview = document.getElementById("quotePreview");
+    const detailModal = document.getElementById("detailModal");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimerId);
+      toastTimerId = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2000);
+    }
+
+    function updatePickedLabel() {
+      pickedCount.textContent = `${selectedIds.size} / 최대 ${MAX_PICKS}개 선택`;
+    }
+
+    function renderChips() {
+      chipGrid.innerHTML = "";
+      catalog.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `emotion-chip${selectedIds.has(item.id) ? " active" : ""}`;
+
+        const iconSpan = document.createElement("span");
+        iconSpan.textContent = item.icon;
+
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = item.name;
+
+        btn.append(iconSpan, nameSpan);
+        btn.addEventListener("click", () => {
+          if (selectedIds.has(item.id)) {
+            selectedIds.delete(item.id);
+            btn.classList.remove("active");
+          } else {
+            if (selectedIds.size >= MAX_PICKS) {
+              showToast(`감정 항목은 최대 ${MAX_PICKS}개까지 담을 수 있습니다.`);
+              return;
+            }
+            selectedIds.add(item.id);
+            btn.classList.add("active");
+          }
+          updatePickedLabel();
+        });
+
+        chipGrid.appendChild(btn);
+      });
+      updatePickedLabel();
+    }
+
+    renderChips();
+
+    document.getElementById("btnAddCustom").addEventListener("click", () => {
+      const nameInput = document.getElementById("customName");
+      const amtInput = document.getElementById("customAmount");
+      const nameVal = nameInput.value.trim();
+      const amtVal = Number(amtInput.value || 0);
+
+      if (!nameVal) {
+        showToast("직접 추가할 감정 항목 이름을 입력해 주세요.");
+        return;
+      }
+      if (!Number.isFinite(amtVal) || amtVal === 0) {
+        showToast("0이 아닌 금액(예: 10000 또는 -8000)을 입력해 주세요.");
+        return;
+      }
+
+      const customId = `custom_${Date.now()}`;
+      const newItem = {
+        id: customId,
+        icon: amtVal >= 0 ? "✨" : "⚡",
+        name: nameVal,
+        amount: Math.round(amtVal)
+      };
+
+      catalog.push(newItem);
+      if (selectedIds.size < MAX_PICKS) {
+        selectedIds.add(customId);
+      } else {
+        showToast("최대 5개 한도에 도달해 목록에만 추가되었습니다.");
+      }
+
+      nameInput.value = "";
+      renderChips();
+      showToast("감정 항목이 추가되었습니다.");
+    });
+
+    function updateTempUI() {
+      const v = Number(moodRange.value);
+      tempVal.textContent = `${v}점`;
+      if (v < 30) tempLabel.textContent = "18.0°C · 휴식 시급";
+      else if (v < 60) tempLabel.textContent = "36.5°C · 평온한 일상";
+      else if (v < 85) tempLabel.textContent = "42.0°C · 기분 좋은 활력";
+      else tempLabel.textContent = "99.9°C · 최고조 텐션";
+    }
+
+    moodRange.addEventListener("input", updateTempUI);
+    updateTempUI();
+
+    document.querySelectorAll(".style-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".style-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        receiptStyle = btn.dataset.style || "classic";
+      });
+    });
+
+    function loadArchive() {
+      try {
+        const raw = localStorage.getItem(ARCHIVE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveArchive(entry) {
+      try {
+        const current = loadArchive();
+        const next = [entry, ...current].slice(0, 7);
+        localStorage.setItem(ARCHIVE_KEY, JSON.stringify(next));
+      } catch (err) {
+        // 무시
+      }
+    }
+
+    function openDetailModal(entry) {
+      document.getElementById("modalMeta").textContent = `${entry.dateStr || entry.dateShort} · ${entry.orderNo || ""}`;
+      document.getElementById("modalTotal").textContent = entry.totalText;
+      document.getElementById("modalTitle").textContent = entry.title;
+      document.getElementById("modalComment").textContent = entry.comment || "";
+      document.getElementById("modalQuote").textContent =
+        (entry.cardQuotes && entry.cardQuotes[0]) || entry.title;
+      document.getElementById("modalRx").textContent =
+        entry.prescription || "오늘 하루도 수고 많았습니다.";
+      detailModal.classList.add("open");
+    }
+
+    function closeDetailModal() {
+      detailModal.classList.remove("open");
+    }
+
+    document.getElementById("btnCloseModal").addEventListener("click", closeDetailModal);
+    detailModal.addEventListener("click", (e) => {
+      if (e.target === detailModal) closeDetailModal();
+    });
+
+    function renderWeeklyAndArchive() {
+      const list = loadArchive();
+
+      const wkCountLabel = document.getElementById("wkCountLabel");
+      const wkAvgVal = document.getElementById("wkAvgVal");
+      const wkSurplusVal = document.getElementById("wkSurplusVal");
+      const wkTrendVal = document.getElementById("wkTrendVal");
+
+      wkCountLabel.textContent = `${list.length}건 기록`;
+
+      if (list.length === 0) {
+        wkAvgVal.textContent = "0원";
+        wkSurplusVal.textContent = "0%";
+        wkTrendVal.textContent = "대기 중";
+      } else {
+        const totalSum = list.reduce((acc, row) => acc + Number(row.netAmount || 0), 0);
+        const avg = Math.round(totalSum / list.length);
+        const avgSign = avg >= 0 ? "+" : "";
+        wkAvgVal.textContent = `${avgSign}${avg.toLocaleString("ko-KR")}원`;
+
+        const surplusCount = list.filter((row) => Number(row.netAmount || 0) >= 0).length;
+        const surplusPct = Math.round((surplusCount / list.length) * 100);
+        wkSurplusVal.textContent = `${surplusPct}%`;
+
+        if (list.length >= 2) {
+          const latest = Number(list[0].netAmount || 0);
+          const prev = Number(list[1].netAmount || 0);
+          wkTrendVal.textContent = latest > prev ? "상승세" : latest < prev ? "휴식 필요" : "유지 중";
+        } else {
+          wkTrendVal.textContent = Number(list[0].netAmount || 0) >= 0 ? "흑자 출발" : "적자 주의";
+        }
+      }
+
+      archiveList.innerHTML = "";
+      if (list.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "archive-empty";
+        empty.textContent = "아직 발급된 영수증이 없습니다.";
+        archiveList.appendChild(empty);
+        return;
+      }
+
+      list.forEach((rowData) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "archive-item-btn";
+
+        const left = document.createElement("span");
+        left.textContent = `${rowData.dateShort} · ${rowData.title}`;
+
+        const right = document.createElement("strong");
+        right.textContent = rowData.totalText;
+
+        btn.append(left, right);
+        btn.addEventListener("click", () => openDetailModal(rowData));
+        archiveList.appendChild(btn);
+      });
+    }
+
+    renderWeeklyAndArchive();
+
+    document.getElementById("btnToggleArchive").addEventListener("click", () => {
+      archiveBox.classList.toggle("open");
+    });
+
+    document.getElementById("btnClearArchive").addEventListener("click", () => {
+      try {
+        localStorage.removeItem(ARCHIVE_KEY);
+      } catch (err) {
+        // 무시
+      }
+      renderWeeklyAndArchive();
+      showToast("영수증 보관함을 비웠습니다.");
+    });
+
+    function syncQuotePreview() {
+      if (!lastReceiptSnapshot) return;
+      const quotes = lastReceiptSnapshot.cardQuotes || [];
+      quotePreview.textContent = quotes[activeQuoteIdx] || quotes[0] || lastReceiptSnapshot.title;
+    }
+
+    document.querySelectorAll(".quote-tab").forEach((tabBtn) => {
+      tabBtn.addEventListener("click", () => {
+        document.querySelectorAll(".quote-tab").forEach((b) => b.classList.remove("active"));
+        tabBtn.classList.add("active");
+        activeQuoteIdx = Number(tabBtn.dataset.qidx || 0);
+        syncQuotePreview();
+      });
+    });
+
+    document.getElementById("btnPrint").addEventListener("click", () => {
+      if (selectedIds.size === 0) {
+        showToast("오늘 겪은 감정 항목을 최소 1개 이상 선택해 주세요.");
+        return;
+      }
+
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, "0")}.${String(now.getDate()).padStart(2, "0")}`;
+      const dateShort = `${now.getMonth() + 1}/${now.getDate()}`;
+      const randomFour = String(Math.floor(1000 + Math.random() * 9000));
+      const orderNo = `NO. ${now.getFullYear().toString().slice(-2)}${randomFour}`;
+
+      document.getElementById("rDate").textContent = `DATE: ${dateStr}`;
+      document.getElementById("rNo").textContent = orderNo;
+
+      const chosenItems = catalog.filter((it) => selectedIds.has(it.id));
+      let sum = 0;
+      const rItemsEl = document.getElementById("rItems");
+      rItemsEl.innerHTML = "";
+
+      chosenItems.forEach((it) => {
+        sum += Number(it.amount || 0);
+        const sign = it.amount >= 0 ? "+" : "";
+        const row = document.createElement("div");
+        row.className = "r-row";
+
+        const left = document.createElement("span");
+        left.textContent = `${it.icon} ${it.name}`;
+
+        const right = document.createElement("span");
+        right.textContent = `${sign}${Number(it.amount).toLocaleString("ko-KR")}원`;
+
+        row.append(left, right);
+        rItemsEl.appendChild(row);
+      });
+
+      const moodScore = Number(moodRange.value);
+      const moodBonus = (moodScore - 50) * 200;
+      sum += moodBonus;
+      const bonusSign = moodBonus >= 0 ? "+" : "";
+
+      const bonusRow = document.createElement("div");
+      bonusRow.className = "r-row";
+      const bonusLeft = document.createElement("span");
+      bonusLeft.textContent = `🌡️ 마음 온도 보정 (${moodScore}점)`;
+      const bonusRight = document.createElement("span");
+      bonusRight.textContent = `${bonusSign}${moodBonus.toLocaleString("ko-KR")}원`;
+      bonusRow.append(bonusLeft, bonusRight);
+      rItemsEl.appendChild(bonusRow);
+
+      const totalSign = sum >= 0 ? "+" : "";
+      const totalText = `${totalSign}${sum.toLocaleString("ko-KR")}원`;
+      document.getElementById("rTotal").textContent = totalText;
+
+      const verdict = verdicts.find((v) => sum >= v.minAmount) || verdicts[verdicts.length - 1];
+      const userMemo = document.getElementById("memoInput").value.trim();
+
+      document.getElementById("rTitle").textContent = verdict.title;
+      const finalComment = userMemo ? `"${userMemo}" — ${verdict.comment}` : verdict.comment;
+      document.getElementById("rComment").textContent = finalComment;
+      const rxText = verdict.prescription || "오늘 하루도 수고 많았습니다.";
+      document.getElementById("rRx").textContent = rxText;
+
+      const defaultQuotes = [
+        `오늘 내 감정 잔액은 ${totalText}. ${verdict.title}`,
+        `[${dateShort} 감정 정산] ${totalText} · 리셋 처방: ${rxText}`,
+        userMemo ? `"${userMemo}" — 오늘도 나만의 속도로 한 걸음.` : `${verdict.title} · 오늘도 수고 많았어.`
+      ];
+      const cardQuotes =
+        Array.isArray(verdict.cardQuotes) && verdict.cardQuotes.length > 0
+          ? verdict.cardQuotes
+          : defaultQuotes;
+
+      const barcodeText = `DC-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}-${Math.floor(10000 + Math.random() * 89999)}`;
+      document.getElementById("rBarcode").textContent = barcodeText;
+
+      receiptPaper.classList.toggle("minimal", receiptStyle === "minimal");
+
+      lastReceiptSnapshot = {
+        dateStr,
+        dateShort,
+        orderNo,
+        chosenItems,
+        moodScore,
+        moodBonus,
+        netAmount: sum,
+        totalText,
+        title: verdict.title,
+        comment: finalComment,
+        prescription: rxText,
+        cardQuotes,
+        barcodeText,
+        style: receiptStyle
+      };
+
+      activeQuoteIdx = 0;
+      document.querySelectorAll(".quote-tab").forEach((b, idxTab) => {
+        b.classList.toggle("active", idxTab === 0);
+      });
+      syncQuotePreview();
+
+      saveArchive({
+        dateStr,
+        dateShort,
+        orderNo,
+        title: verdict.title,
+        comment: finalComment,
+        prescription: rxText,
+        cardQuotes,
+        netAmount: sum,
+        totalText
+      });
+      renderWeeklyAndArchive();
+
+      document.getElementById("posCard").style.display = "none";
+      document.getElementById("receiptStage").classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    function drawWrappedText(ctx, text, x, startY, maxWidth, lineHeight, fontCss, colorCss) {
+      ctx.font = fontCss;
+      ctx.fillStyle = colorCss;
+      ctx.textAlign = "left";
+
+      const words = String(text || "").split(/\s+/).filter(Boolean);
+      let line = "";
+      let y = startY;
+
+      words.forEach((word) => {
+        const testLine = line ? `${line} ${word}` : word;
+        if (ctx.measureText(testLine).width > maxWidth && line) {
+          ctx.fillText(line, x, y);
+          y += lineHeight;
+          line = word;
+        } else {
+          line = testLine;
+        }
+      });
+
+      if (line) {
+        ctx.fillText(line, x, y);
+        y += lineHeight;
+      }
+      return y;
+    }
+
+    document.getElementById("btnSaveImg").addEventListener("click", () => {
+      if (!lastReceiptSnapshot) return;
+      const s = lastReceiptSnapshot;
+      const isMinimal = s.style === "minimal";
+      const activeQuote = (s.cardQuotes && s.cardQuotes[activeQuoteIdx]) || s.title;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 720;
+      canvas.height = 1080;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = isMinimal ? "#FFFFFF" : "#FAF8F5";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#1C1917";
+      ctx.textAlign = "center";
+      ctx.font = "bold 34px monospace";
+      ctx.fillText("DAILYCUBE ATELIER", 360, 76);
+
+      ctx.fillStyle = "#57534E";
+      ctx.font = "22px sans-serif";
+      ctx.fillText("오늘 하루 감정 정산 명세서", 360, 112);
+
+      ctx.strokeStyle = "#A8A29E";
+      ctx.setLineDash([8, 6]);
+      ctx.beginPath();
+      ctx.moveTo(50, 138);
+      ctx.lineTo(670, 138);
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.font = "20px monospace";
+      ctx.fillText(`DATE: ${s.dateStr}`, 55, 170);
+      ctx.textAlign = "right";
+      ctx.fillText(s.orderNo, 665, 170);
+
+      ctx.beginPath();
+      ctx.moveTo(50, 190);
+      ctx.lineTo(670, 190);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      let y = 234;
+      ctx.fillStyle = "#1C1917";
+      s.chosenItems.forEach((it) => {
+        ctx.textAlign = "left";
+        ctx.font = "bold 22px sans-serif";
+        ctx.fillText(`${it.icon} ${it.name}`, 55, y);
+
+        ctx.textAlign = "right";
+        ctx.font = "bold 22px monospace";
+        const sign = it.amount >= 0 ? "+" : "";
+        ctx.fillText(`${sign}${Number(it.amount).toLocaleString("ko-KR")}원`, 665, y);
+        y += 40;
+      });
+
+      ctx.textAlign = "left";
+      ctx.font = "bold 22px sans-serif";
+      ctx.fillText(`🌡️ 마음 온도 보정 (${s.moodScore}점)`, 55, y);
+
+      ctx.textAlign = "right";
+      ctx.font = "bold 22px monospace";
+      const bSign = s.moodBonus >= 0 ? "+" : "";
+      ctx.fillText(`${bSign}${Number(s.moodBonus).toLocaleString("ko-KR")}원`, 665, y);
+      y += 32;
+
+      ctx.strokeStyle = "#1C1917";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(50, y);
+      ctx.lineTo(670, y);
+      ctx.stroke();
+
+      y += 44;
+      ctx.textAlign = "left";
+      ctx.font = "900 27px sans-serif";
+      ctx.fillText("오늘의 순수 행복 잔액", 55, y);
+
+      ctx.textAlign = "right";
+      ctx.font = "bold 29px monospace";
+      ctx.fillText(s.totalText, 665, y);
+
+      y += 28;
+      ctx.beginPath();
+      ctx.moveTo(50, y);
+      ctx.lineTo(670, y);
+      ctx.stroke();
+
+      y += 44;
+      y = drawWrappedText(ctx, s.title, 55, y, 610, 34, "bold 24px sans-serif", "#1C1917");
+      y += 4;
+      y = drawWrappedText(ctx, s.comment, 55, y, 610, 30, "20px sans-serif", "#57534E");
+      y += 8;
+      y = drawWrappedText(ctx, `카드 문구: "${activeQuote}"`, 55, y, 610, 30, "bold 20px sans-serif", "#1C1917");
+      y += 6;
+      drawWrappedText(ctx, `리셋 처방: ${s.prescription}`, 55, y, 610, 29, "20px sans-serif", "#44403C");
+
+      const barY = 925;
+      ctx.fillStyle = "#1C1917";
+      for (let x = 140; x < 580; x += 9) {
+        const w = x % 18 === 0 ? 5 : 2;
+        ctx.fillRect(x, barY, w, 58);
+      }
+
+      ctx.textAlign = "center";
+      ctx.font = "20px monospace";
+      ctx.fillStyle = "#57534E";
+      ctx.fillText(s.barcodeText, 360, 1016);
+
+      const link = document.createElement("a");
+      link.download = `dailycube-receipt-${s.dateStr}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("선택된 카드 문구가 포함된 PNG가 저장되었습니다.");
+    });
+
+    document.getElementById("btnShareTxt").addEventListener("click", async () => {
+      if (!lastReceiptSnapshot) return;
+      const s = lastReceiptSnapshot;
+      const chosenQuote = (s.cardQuotes && s.cardQuotes[activeQuoteIdx]) || s.title;
+      const summary = `${chosenQuote}\n[오늘 감정 정산 ${s.totalText}] 처방: ${s.prescription}`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: document.title,
+            text: summary
+          });
+          showToast("선택한 카드 문구를 공유했습니다.");
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(`${summary}\n${window.location.href}`);
+        showToast("공유용 카드 문구가 복사되었습니다.");
+      } catch (err) {
+        showToast("복사 권한을 확인해 주세요.");
+      }
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      document.getElementById("receiptStage").classList.remove("active");
+      document.getElementById("posCard").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
