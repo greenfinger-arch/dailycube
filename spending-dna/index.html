@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +8,9 @@
   <meta name="description" content="월급날 루틴, 장바구니 습관, 충동구매 트리거 10가지 질문으로 나의 소비 DNA 유형과 텅장 방어력(0~100%)을 정밀 분석해 드립니다." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
       --bg: #F5F7FA;
@@ -22,7 +25,9 @@
       --font-en: 'Plus Jakarta Sans', sans-serif;
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -78,8 +83,15 @@
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .eyebrow {
@@ -371,8 +383,13 @@
     }
 
     @keyframes bounceCoin {
-      from { transform: translateY(-6px); }
-      to { transform: translateY(6px); }
+      from {
+        transform: translateY(-6px);
+      }
+
+      to {
+        transform: translateY(6px);
+      }
     }
 
     .loading-box h2 {
@@ -785,21 +802,26 @@
       .screen {
         padding: 30px 18px 28px;
       }
+
       .res-body {
         padding: 22px 18px 28px;
       }
+
       h1 {
         font-size: 1.46rem;
       }
+
       .sim-grid {
         grid-template-columns: 1fr;
       }
+
       .btn-group {
         flex-direction: column;
       }
     }
   </style>
 </head>
+
 <body>
 
   <!-- DailyCube 공통 홈 복귀 플로팅 버튼 -->
@@ -987,23 +1009,193 @@
             { icon: "🍗", text: "'한 달 동안 고생했다!' 오늘 저녁은 무조건 맛있는 거부터 시킨다", defense: 5, scores: { stress: 2, experience: 2 } },
             { icon: "🛍️", text: "미뤄뒀던 장바구니 결제 버튼을 누르다 보면 잔고가 반토막 나 있다", defense: 2, scores: { impulse: 3 } }
           ]
+        },
+        {
+          title: "온라인 쇼핑몰에서 마음에 드는 옷이나 물건을 발견했을 때 나의 패턴은?",
+          sub: "충동구매 필터링 능력을 측정합니다.",
+          options: [
+            { icon: "⏳", text: "장바구니에 담아두고 일주일 뒤에도 여전히 필요할 때만 결제한다", defense: 10, scores: { ironwall: 3 } },
+            { icon: "🔍", text: "타 사이트 최저가 비교와 쿠폰·적립금 혜택을 끝까지 찾아서 산다", defense: 8, scores: { smart: 3 } },
+            { icon: "✨", text: "'품절되면 후회한다'는 생각에 일단 결제하고 배송 오면 고민한다", defense: 3, scores: { impulse: 3 } },
+            { icon: "🎁", text: "무료배송 금액(3만 원 이상 등)을 채우기 위해 안 사려던 물건까지 담는다", defense: 4, scores: { impulse: 2, smart: 1 } }
+          ]
+        },
+        {
+          title: "직장이나 학교에서 엄청난 스트레스를 받은 날 저녁, 나의 지출 패턴은?",
+          sub: "감정 소비(시발비용) 트리거 강도를 확인합니다.",
+          options: [
+            { icon: "🏃", text: "돈 안 드는 산책, 운동, 일찍 잠자기로 스트레스를 푼다", defense: 10, scores: { ironwall: 3 } },
+            { icon: "☕", text: "좋아하는 카페 음료나 소소한 디저트 한 조각 정도로 기분 전환한다", defense: 8, scores: { smart: 2, stress: 1 } },
+            { icon: "🛵", text: "배달 앱을 켜서 평소보다 비싼 야식과 사이드 메뉴까지 풀세트로 시킨다", defense: 4, scores: { stress: 3 } },
+            { icon: "💳", text: "'내가 이 돈도 못 쓰나' 싶어 평소 눈여겨보던 고가 아이템을 질러버린다", defense: 1, scores: { stress: 3, impulse: 2 } }
+          ]
+        },
+        {
+          title: "카페나 편의점에 들렀을 때 평소 소비 습관은 어떤가요?",
+          sub: "작은 습관 지출(라떼 효과) 누적도를 점검합니다.",
+          options: [
+            { icon: "🥤", text: "텀블러를 챙기거나 회사·집 커피를 마시며 자잘한 지출을 아낀다", defense: 10, scores: { ironwall: 3 } },
+            { icon: "📱", text: "통신사 할인, 기프티콘, 스탬프 적립을 꼼꼼히 챙겨 결제한다", defense: 8, scores: { smart: 3 } },
+            { icon: "🥐", text: "커피만 사러 갔다가 진열대의 베이커리나 신상 간식도 같이 집어 든다", defense: 4, scores: { impulse: 2, stress: 1 } },
+            { icon: "💸", text: "하루에 커피 두 잔, 편의점 간식까지 소액 결제가 습관처럼 쌓인다", defense: 3, scores: { stress: 2, impulse: 2 } }
+          ]
+        },
+        {
+          title: "친구들이나 동료들과의 모임 자리에서 나의 지출 스타일은?",
+          sub: "관계 유지 비용과 체면 소비 비중을 확인합니다.",
+          options: [
+            { icon: "🧾", text: "먹은 만큼 깔끔하게 1/N 더치페이하는 것이 서로 가장 편하다", defense: 9, scores: { smart: 3, ironwall: 1 } },
+            { icon: "🎉", text: "분위기가 좋으면 '오늘 2차는 내가 쏠게!'라며 통 크게 계산한다", defense: 3, scores: { social: 3 } },
+            { icon: "🎂", text: "주변 사람 생일이나 기념일 선물을 유독 세심하고 넉넉하게 챙긴다", defense: 5, scores: { social: 3, experience: 1 } },
+            { icon: "🏠", text: "비싼 외식 모임보다는 가성비 좋은 홈파티나 간단한 만남을 선호한다", defense: 9, scores: { ironwall: 2, smart: 2 } }
+          ]
+        },
+        {
+          title: "여행, 공연, 전시회, 새로운 취미 활동에 돈을 쓸 때 나의 생각은?",
+          sub: "경험 소비에 대한 가치관을 측정합니다.",
+          options: [
+            { icon: "✈️", text: "물건은 남지 않지만 경험과 추억은 평생 남기에 아낌없이 투자한다", defense: 5, scores: { experience: 3 } },
+            { icon: "📅", text: "얼리버드 할인, 특가 항공권 등을 미리 예약해 알뜰하게 즐긴다", defense: 8, scores: { smart: 2, experience: 2 } },
+            { icon: "🏦", text: "여행 경비도 저축 목표를 달성한 뒤 여유 자금 범위 내에서만 쓴다", defense: 9, scores: { ironwall: 3 } },
+            { icon: "⚡", text: "'지금 아니면 언제 가!' 기분 내키는 대로 즉흥 여행이나 티켓을 예매한다", defense: 3, scores: { experience: 2, impulse: 2 } }
+          ]
+        },
+        {
+          title: "현재 구독 중인 OTT, 음악, 멤버십, 정기결제 서비스 개수는?",
+          sub: "숨어 있는 고정 지출(구독 뱀파이어) 관리 상태를 체크합니다.",
+          options: [
+            { icon: "✂️", text: "0~1개! 안 쓰는 구독은 결제일 전에 칼같이 해지한다", defense: 10, scores: { ironwall: 3 } },
+            { icon: "👥", text: "2~3개 정도 쓰지만 가족·지인 계정 공유나 연간 할인을 활용한다", defense: 8, scores: { smart: 3 } },
+            { icon: "📺", text: "3~4개 이상 구독 중이며, 가끔 잘 안 보는데도 그냥 유지한다", defense: 4, scores: { impulse: 2, experience: 1 } },
+            { icon: "❓", text: "매달 자동결제로 뭐가 얼마씩 빠져나가는지 정확히 다 모른다", defense: 1, scores: { impulse: 3 } }
+          ]
+        },
+        {
+          title: "'한정판', '오늘만 특가', '마감 임박' 배너를 보았을 때 나의 반응은?",
+          sub: "마케팅 희소성 심리 자극에 대한 내성을 테스트합니다.",
+          options: [
+            { icon: "🧊", text: "'안 사면 100% 할인이다'라는 명언을 떠올리며 무심하게 넘긴다", defense: 10, scores: { ironwall: 3 } },
+            { icon: "🧐", text: "원래 사려고 메모해 둔 물건이 맞는지부터 먼저 대조해 본다", defense: 8, scores: { smart: 3 } },
+            { icon: "💓", text: "카운트다운 타이머가 줄어드는 걸 보면 손가락이 자동으로 결제창으로 간다", defense: 2, scores: { impulse: 3 } },
+            { icon: "📸", text: "남들 다 인증하는 핫템이나 시즌 한정판은 일단 경험해 봐야 직성이 풀린다", defense: 4, scores: { experience: 2, social: 2 } }
+          ]
+        },
+        {
+          title: "나의 지출 내역과 통장 잔고를 확인하는 주기는?",
+          sub: "금융 메타인지(현재 재정 상태 파악도)를 확인합니다.",
+          options: [
+            { icon: "📱", text: "가계부 앱이나 뱅킹 앱으로 거의 매일 또는 주 2~3회 꼼꼼히 본다", defense: 10, scores: { ironwall: 2, smart: 2 } },
+            { icon: "🗓️", text: "일주일에 한 번 정도 카드 사용 금액을 확인하며 속도를 조절한다", defense: 8, scores: { smart: 3 } },
+            { icon: "🙈", text: "카드 명세서 날아오는 날이 두려워서 잔고 확인을 애써 미룬다", defense: 2, scores: { impulse: 2, stress: 2 } },
+            { icon: "💳", text: "결제일 직전에 잔고가 부족할 때쯤 부랴부랴 계좌를 확인한다", defense: 2, scores: { social: 1, impulse: 2 } }
+          ]
+        },
+        {
+          title: "내가 생각하는 '돈을 잘 쓴다'의 기준에 가장 가까운 말은?",
+          sub: "나의 핵심 소비 철학을 선택해 주세요.",
+          options: [
+            { icon: "🏰", text: "미래의 나를 위해 자산을 불리고 통장 잔고를 지키는 것", defense: 10, scores: { ironwall: 3 } },
+            { icon: "⚖️", text: "가격 대비 최고의 효율과 만족도(가성비)를 뽑아내는 것", defense: 9, scores: { smart: 3 } },
+            { icon: "🌍", text: "새로운 경험과 배움, 잊지 못할 추억에 투자하는 것", defense: 6, scores: { experience: 3 } },
+            { icon: "❤️", text: "지금 이 순간 나와 소중한 사람들의 기분을 행복하게 만드는 것", defense: 5, scores: { social: 2, stress: 2 } }
+          ]
         }
       ],
       results: {
+        ironwall: {
+          badge: "🛡️ 최상위 방어력 · 빈틈없는 자산 수호자",
+          emoji: "🏰",
+          title: "티끌 모아 태산 만드는 철벽 자산가형",
+          subtitle: "마케팅 유혹에도 흔들리지 않는 단단한 금융 멘탈의 소유자입니다.",
+          accent: "#059669",
+          bg: "linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%)",
+          desc: "충동구매나 감정 소비에 휘둘리지 않고 명확한 원칙 아래 돈을 관리하는 타입입니다. 선저축 후지출 습관이 몸에 배어 있어 어떤 경제 상황에서도 통장 잔고를 가장 안정적으로 지켜내는 능력을 갖추었습니다.",
+          leak: "너무 아끼려다 정작 건강 검진이나 꼭 필요한 자기 투자, 소소한 휴식 비용까지 과도하게 줄이는 경향이 있습니다.",
+          tip: "매달 전체 예산의 5% 정도는 죄책감 없이 온전히 나를 위해 쓰는 '무조건 행복 예산'으로 따로 떼어두면 삶의 만족도가 훨씬 높아집니다.",
+          checklist: [
+            "월급일에 저축·투자 자동이체가 정상 실행됐는지 확인하기",
+            "안 보는 정기결제·구독 항목이 없는지 1분 점검하기",
+            "이번 주 나를 위한 건강·휴식 예산 한도를 정해 즐기기"
+          ]
+        },
         smart: {
-          badge: "🧠 고효율 소비러",
+          badge: "🧠 고효율 소비러 · 가성비와 혜택을 꿰뚫는 전략가",
           emoji: "🦉",
           title: "1원 단위 혜택까지 챙기는 스마트 전략가형",
           subtitle: "쓸 땐 쓰더라도 제값 다 주고 사는 법이 없는 알뜰 소비자입니다.",
           accent: "#1D4ED8",
           bg: "linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%)",
-          desc: "할인 혜택과 가성비를 꼼꼼히 따져 합리적으로 소비하는 유형입니다.",
-          leak: "최저가를 찾느라 시간을 쓰거나 할인율에 이끌려 불필요한 물건을 담을 수 있습니다.",
-          tip: "결제 전 '없어도 일상에 지장이 없는가'를 한 번 더 점검해 보세요.",
+          desc: "무조건 안 쓰는 구두쇠가 아니라, 가격 대비 가치(가성비)와 할인 혜택을 철저히 분석해 가장 합리적인 소비를 해내는 똑똑한 유형입니다. 정보 탐색 능력이 뛰어나 같은 물건도 남들보다 훨씬 유리한 조건으로 구매합니다.",
+          leak: "최저가와 쿠폰을 찾느라 너무 많은 시간을 쓰거나, '할인율이 높다'는 이유만으로 당장 급하지 않은 물건을 구매할 때가 있습니다.",
+          tip: "'얼마를 할인받았는가'보다 '이 물건이 없어도 일상에 지장이 없는가'를 먼저 떠올리면 소비 효율이 완벽해집니다.",
           checklist: [
             "장바구니 품목 중 '할인이라 담은 항목' 1개 이상 빼보기",
             "최저가 검색 시간을 15분 이내로 제한하기",
             "주간 카드 사용 누적액을 주 1회 이상 확인하기"
+          ]
+        },
+        stress: {
+          badge: "🔥 감정 보상러 · 피로도가 지출로 직결되는 타입",
+          emoji: "🧋",
+          title: "스트레스 받으면 지갑 열리는 힐링 보상형",
+          subtitle: "'오늘 고생한 나를 위한 선물'이 쌓여 통장을 위협하는 유형입니다.",
+          accent: "#D97706",
+          bg: "linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%)",
+          desc: "평소에는 성실하게 생활하지만, 업무·학업 스트레스가 쌓이거나 기분이 가라앉는 순간 배달 야식, 쇼핑, 디저트 등으로 즉각적인 위로를 얻으려는 경향이 강합니다. 지출 자체가 스트레스 해소 수단이 된 상태입니다.",
+          leak: "퇴근 후 피곤한 밤 10시~새벽 1시 사이에 스마트폰으로 결제하는 배달비와 충동 쇼핑이 월 지출의 큰 비중을 차지합니다.",
+          tip: "돈을 쓰지 않고도 기분을 전환할 수 있는 나만의 대체 루틴(반신욕, 산책, 플레이리스트 감상) 3가지를 미리 정해두고 결제 전 15분만 실행해 보세요.",
+          checklist: [
+            "스트레스 해소용 무지출 루틴(산책·스트레칭·음악) 3가지 메모하기",
+            "밤 10시 이후 배달·쇼핑 앱 결제 전 15분 대기 규칙 지키기",
+            "보상 소비 주간 한도(예: 3만 원)를 미리 정해 두기"
+          ]
+        },
+        experience: {
+          badge: "✈️ 낭만 투자러 · 경험과 추억에 진심인 탐험가",
+          emoji: "🧭",
+          title: "물건보다 추억을 수집하는 경험 투자형",
+          subtitle: "여행, 맛집, 취미와 배움에는 아낌없이 투자하는 현재충실형입니다.",
+          accent: "#7C3AED",
+          bg: "linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%)",
+          desc: "값비싼 명품이나 소유물보다 새로운 곳을 여행하고, 맛있는 음식을 즐기며, 새로운 취미를 배우는 경험에서 가장 큰 삶의 에너지를 얻는 타입입니다. 삶의 질과 감수성이 매우 풍부합니다.",
+          leak: "즉흥적인 여행 계획이나 티켓 예매, 모임 지출이 겹치는 달에는 고정 저축 계획이 한 번에 무너질 위험이 있습니다.",
+          tip: "일반 생활비 통장과 별도로 '여행·취미 전용 파킹통장'을 만들어 매달 일정 금액만 모아두면 죄책감 없이 낭만을 즐길 수 있습니다.",
+          checklist: [
+            "저축 목표액을 먼저 분리한 뒤 경험·여가 예산을 별도로 나누기",
+            "즉흥 티켓·예매 전 이번 달 여가 잔액 확인하기",
+            "할인·조기예매 혜택이 있는 문화·취미 일정 우선 활용하기"
+          ]
+        },
+        social: {
+          badge: "🤝 의리 플렉서 · 관계와 배려에 지갑을 여는 인싸",
+          emoji: "🎉",
+          title: "내 사람 챙기다 잔고 털리는 의리 플렉스형",
+          subtitle: "주변 사람들에게 베푸는 기쁨이 커서 모임 비용이 높은 유형입니다.",
+          accent: "#DB2777",
+          bg: "linear-gradient(135deg, #FDF2F8 0%, #FCE7F3 100%)",
+          desc: "타인에 대한 배려심이 깊고 분위기를 즐겁게 만드는 따뜻한 사람입니다. 친구의 생일 선물, 모임 회식비, 경조사 등을 세심하게 챙기며 관계에서 큰 보람을 느낍니다.",
+          leak: "거절을 잘 못 해 불필요한 모임에 참석하거나, 분위기상 먼저 계산대를 향하는 습관 때문에 예상보다 많은 금액이 새어 나갑니다.",
+          tip: "월간 '경조사·모임 한도 금액'을 미리 정해두고, 마음이 담긴 손편지나 가성비 높은 센스 선물로 진심을 전하는 연습을 해보세요.",
+          checklist: [
+            "이번 달 모임·선물 상한선을 정해 통장 잔고와 맞추기",
+            "모임 자리에서 1/N 정산 또는 예산 내 분담 기준 미리 잡기",
+            "체면 지출 대신 마음이 전해지는 실속 선물 고르기"
+          ]
+        },
+        impulse: {
+          badge: "⚡ 스피드 결제러 · 텅장 주의보 발령 단계",
+          emoji: "🛍️",
+          title: "0.5초 만에 결제 완료하는 광속 지름신형",
+          subtitle: "'일단 사고 보자!' 빠른 결단력이 쇼핑에서 발휘되는 유형입니다.",
+          accent: "#DC2626",
+          bg: "linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%)",
+          desc: "호기심이 많고 트렌드에 민감하며, 마음에 드는 물건을 발견하면 망설임 없이 바로 손에 넣어야 직성이 풀리는 화끈한 성격입니다. 실행력이 좋지만 간편결제 시스템과 만나면 텅장이 되기 쉽습니다.",
+          leak: "원터치 간편결제, 마감 임박 세일, 무료배송 조건 채우기 등으로 인해 택배 상자를 뜯고 나서야 후회하는 지출이 잦습니다.",
+          tip: "쇼핑 앱의 원터치 간편결제 비밀번호를 복잡하게 바꾸거나 카드를 삭제해 '결제까지 1분 이상 걸리는 마찰력'만 만들어도 지출이 40% 줄어듭니다.",
+          checklist: [
+            "쇼핑 앱 간편결제 수단 해제 또는 결제 단계 늘리기",
+            "장바구니에 담은 뒤 최소 24시간 이상 지나고 결제하기",
+            "'무료배송 맞추기' 추가 담기 습관 멈추기"
           ]
         }
       }
@@ -1012,7 +1204,7 @@
     const rawData = window.SPENDING_DATA || {};
     const DATA = {
       questions:
-        Array.isArray(rawData.questions) && rawData.questions.length > 0
+        Array.isArray(rawData.questions) && rawData.questions.length >= 10
           ? rawData.questions
           : FALLBACK_DATA.questions,
       results:
@@ -1088,8 +1280,8 @@
         goal <= 0
           ? "목표 저축액 미설정"
           : gapToGoal >= 0
-          ? `저축 목표 달성률 ${achievementPct}% (목표 대비 +${gapToGoal.toLocaleString('ko-KR')}만원 여유)`
-          : `저축 목표 달성률 ${achievementPct}% (목표까지 ${Math.abs(gapToGoal).toLocaleString('ko-KR')}만원 부족)`;
+            ? `저축 목표 달성률 ${achievementPct}% (목표 대비 +${gapToGoal.toLocaleString('ko-KR')}만원 여유)`
+            : `저축 목표 달성률 ${achievementPct}% (목표까지 ${Math.abs(gapToGoal).toLocaleString('ko-KR')}만원 부족)`;
 
       simSummaryEl.textContent = `${flowText} · ${goalText}`;
     }
@@ -1121,10 +1313,10 @@
         Array.isArray(items) && items.length > 0
           ? items
           : [
-              "불필요한 정기결제·구독 항목 점검하기",
-              "결제 전 24시간 고민 시간 갖기",
-              "주간 지출 한도 확인하기"
-            ];
+            "불필요한 정기결제·구독 항목 점검하기",
+            "결제 전 24시간 고민 시간 갖기",
+            "주간 지출 한도 확인하기"
+          ];
 
       const allState = loadChecklistState();
       const keyState = Array.isArray(allState[resultKey]) ? allState[resultKey] : [];
@@ -1452,4 +1644,5 @@
     });
   </script>
 </body>
+
 </html>
