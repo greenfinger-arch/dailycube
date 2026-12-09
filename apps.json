@@ -207,6 +207,19 @@
     "path": "./love-garden/",
     "featured": false
   },
+    {
+    "id": "brain-stretch",
+    "title": "오늘의 두뇌 스트레칭 · 1분 기억력 & 집중력 퀴즈",
+    "description": "남녀노소 누구나 하루 1분! 그림 단어 기억하기, 숨은 다른 글자 찾기, 생활 장보기 암산까지 3단계 퀴즈로 오늘의 두뇌 활력을 점검해 보세요.",
+    "category": "brain",
+    "categoryLabel": "🧩 두뇌·감각 퀴즈",
+    "duration": "1분",
+    "tag": "두뇌스트레칭",
+    "emoji": "🧠",
+    "accentBg": "#d1fae5",
+    "path": "./brain-stretch/",
+    "featured": false
+  },
   {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
