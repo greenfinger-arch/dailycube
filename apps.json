@@ -233,6 +233,19 @@
     "path": "./spending-dna/",
     "featured": false
   },
+    {
+    "id": "side-hustle",
+    "title": "나에게 딱 맞는 부업·사이드 프로젝트 유형 진단",
+    "description": "퇴근 후 가용 시간, 업무 성향, 초기 리스크 선호도 10가지 질문으로 지금 바로 시작할 수 있는 최적의 N잡 파이프라인과 실행 아이템을 추천해 드립니다.",
+    "category": "tool",
+    "categoryLabel": "🛠️ 실용 라이프 계산기",
+    "duration": "1분",
+    "tag": "부업성향테스트",
+    "emoji": "🚀",
+    "accentBg": "#ccfbf1",
+    "path": "./side-hustle/",
+    "featured": false
+  },
   {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",

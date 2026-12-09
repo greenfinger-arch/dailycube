@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나에게 딱 맞는 부업·사이드 프로젝트 유형 진단 · Side Hustle Lab | DailyCube</title>
+  <meta name="description" content="퇴근 후 가용 시간, 나의 강점, 초기 자본 성향 10가지 질문으로 지금 바로 시작할 수 있는 최적의 부업·사이드 프로젝트 유형과 수익화 로드맵을 진단해 드립니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F7FB;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --sub: #475569;
+      --muted: #94A3B8;
+      --border: #E2E8F0;
+      --primary: #0F766E;
+      --primary-soft: #F0FDFA;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 68px 16px 40px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 510px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px -15px rgba(15, 118, 110, 0.1);
+      overflow: hidden;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 5px;
+      background: #CCFBF1;
+      display: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.35s ease;
+    }
+
+    .screen {
+      display: none;
+      padding: 38px 26px 34px;
+      animation: fadeUp 0.4s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--primary);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.66rem;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.32;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.93rem;
+      color: var(--sub);
+      text-align: center;
+      margin-bottom: 20px;
+      word-break: keep-all;
+    }
+
+    .log-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      border: 1px solid #99F6E4;
+      margin-bottom: 18px;
+      font-size: 0.78rem;
+    }
+
+    .log-strip span {
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .log-strip strong {
+      font-weight: 700;
+      color: var(--text);
+      text-align: right;
+      word-break: keep-all;
+    }
+
+    .hero-badge {
+      width: 128px;
+      height: 128px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #CCFBF1 0%, #F0FDFA 65%, transparent 72%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.3rem;
+    }
+
+    .pill-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--sub);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .btn-main {
+      width: 100%;
+      padding: 17px 22px;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 16px;
+      font-family: var(--font-ko);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-main:hover {
+      background: #115E59;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px 16px;
+      background: transparent;
+      color: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .history-panel {
+      display: none;
+      margin-top: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .history-panel.open {
+      display: block;
+    }
+
+    .history-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .btn-clear-log {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #FECACA;
+      background: #FEF2F2;
+      color: #B91C1C;
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+    }
+
+    .history-item strong {
+      font-size: 0.8rem;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .history-empty {
+      text-align: center;
+      padding: 14px 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+    }
+
+    /* 질문 */
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .q-step {
+      font-family: var(--font-en);
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .btn-back {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-family: var(--font-ko);
+      cursor: pointer;
+    }
+
+    .btn-back:hover {
+      color: var(--text);
+    }
+
+    .q-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      line-height: 1.42;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .q-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+      word-break: keep-all;
+    }
+
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 15px 18px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .opt-btn:hover {
+      background: #FFFFFF;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .opt-icon {
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .opt-text {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    /* 로딩 */
+    .loading-box {
+      text-align: center;
+      padding: 62px 20px;
+    }
+
+    .rocket-pulse {
+      font-size: 3rem;
+      display: inline-block;
+      margin-bottom: 18px;
+      animation: floatRocket 0.85s infinite alternate ease-in-out;
+    }
+
+    @keyframes floatRocket {
+      from { transform: translateY(-6px); }
+      to { transform: translateY(6px); }
+    }
+
+    .loading-box h2 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .loading-box p {
+      font-size: 0.88rem;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    /* 결과 */
+    #scrResult {
+      padding: 0;
+    }
+
+    .res-header {
+      padding: 34px 24px 28px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .res-badge {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      word-break: keep-all;
+    }
+
+    .res-emoji {
+      font-size: 3.3rem;
+      margin-bottom: 8px;
+    }
+
+    .res-title {
+      font-size: 1.54rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .res-sub {
+      font-size: 0.9rem;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    .res-body {
+      padding: 26px 24px 34px;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .spec-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+
+    .spec-box span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .spec-box strong {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    /* 6유형 적합도 프로필 */
+    .fit-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      margin-bottom: 16px;
+    }
+
+    .fit-head {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .fit-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fit-row {
+      display: grid;
+      grid-template-columns: 76px 1fr 38px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    .fit-name {
+      font-weight: 700;
+      color: var(--sub);
+      white-space: nowrap;
+    }
+
+    .fit-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+
+    .fit-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--primary);
+      transition: width 0.8s ease;
+    }
+
+    .fit-pct {
+      font-family: var(--font-en);
+      font-weight: 800;
+      color: var(--text);
+      text-align: right;
+    }
+
+    /* 월 예상 부수입 시뮬레이터 */
+    .inc-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      margin-bottom: 16px;
+    }
+
+    .inc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .inc-head strong {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .inc-total {
+      font-family: var(--font-en);
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .inc-sliders {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .inc-field {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+
+    .inc-field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--sub);
+      margin-bottom: 5px;
+    }
+
+    .inc-field input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .inc-note {
+      font-size: 0.78rem;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    .desc-card {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 18px;
+      font-size: 0.9rem;
+      color: var(--sub);
+      line-height: 1.72;
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .items-card {
+      background: var(--primary-soft);
+      border: 1px solid #99F6E4;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .items-card h3 {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .items-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .items-list li {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      padding-left: 18px;
+      position: relative;
+      word-break: keep-all;
+    }
+
+    .items-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 900;
+    }
+
+    /* 30일 론칭 로드맵 */
+    .road-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .road-head {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .road-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .road-list li {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    /* 첫 주 실행 체크리스트 */
+    .chk-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      margin-bottom: 22px;
+    }
+
+    .chk-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .chk-count {
+      font-family: var(--font-en);
+      font-size: 0.78rem;
+      color: var(--primary);
+    }
+
+    .chk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .chk-item input[type="checkbox"] {
+      margin-top: 2px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .chk-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-sub {
+      flex: 1;
+      padding: 15px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover {
+      border-color: var(--primary);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100000;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 420px) {
+      .screen {
+        padding: 30px 18px 28px;
+      }
+      .res-body {
+        padding: 22px 18px 28px;
+      }
+      h1 {
+        font-size: 1.46rem;
+      }
+      .inc-sliders {
+        grid-template-columns: 1fr;
+      }
+      .btn-group {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DailyCube 공통 홈 복귀 플로팅 버튼 -->
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="shell">
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- 인트로 -->
+    <section class="screen active" id="scrIntro">
+      <div class="eyebrow">SIDE HUSTLE LAB · N-JOB CURATION</div>
+      <h1>나에게 딱 맞는 부업 &amp;<br />사이드 프로젝트 유형 진단</h1>
+      <p class="lead">퇴근 후 가용 시간, 업무 성향, 초기 리스크 선호도 10가지로<br />지금 바로 시작할 수 있는 최적의 N잡 파이프라인을 찾아드립니다.</p>
+
+      <div class="log-strip">
+        <span>🚀 최근 진단</span>
+        <strong id="lastHustleText">진단 기록 없음</strong>
+      </div>
+
+      <div class="hero-badge">🚀</div>
+      <div class="pill-row">
+        <span class="pill">⏱ 소요시간 1분 · 10문항</span>
+        <span class="pill">💼 6가지 N잡 아키타입</span>
+        <span class="pill">📈 30일 로드맵 &amp; 수익 시뮬레이션</span>
+      </div>
+
+      <button type="button" class="btn-main" id="btnStart">부업 성향 진단 시작하기</button>
+      <button type="button" class="btn-ghost" id="btnToggleHistory">📊 최근 부업 진단 기록 보기</button>
+
+      <div class="history-panel" id="historyPanel">
+        <div class="history-head">
+          <span>최근 N잡 진단 이력 (최대 5회)</span>
+          <button type="button" class="btn-clear-log" id="btnClearHistory">기록 삭제</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- 질문 -->
+    <section class="screen" id="scrQuiz">
+      <div class="q-top">
+        <span class="q-step" id="qStep">SIDE JOB 01 / 10</span>
+        <button type="button" class="btn-back" id="btnPrev">← 이전 질문</button>
+      </div>
+      <h2 class="q-title" id="qTitle">질문</h2>
+      <p class="q-sub" id="qSub">설명</p>
+      <div class="opt-list" id="optList"></div>
+    </section>
+
+    <!-- 로딩 -->
+    <section class="screen" id="scrLoading">
+      <div class="loading-box">
+        <span class="rocket-pulse">🚀</span>
+        <h2>나만의 수익 파이프라인을 설계 중입니다...</h2>
+        <p>투입 시간 대비 효율과 강점 역량을 매칭하고 있습니다.</p>
+      </div>
+    </section>
+
+    <!-- 결과 -->
+    <section class="screen" id="scrResult">
+      <div class="res-header" id="resHeader">
+        <span class="res-badge" id="resBadge">N잡 유형 진단</span>
+        <div class="res-emoji" id="resEmoji">✍️</div>
+        <h2 class="res-title" id="resTitle">유형 타이틀</h2>
+        <p class="res-sub" id="resSub">한줄 요약</p>
+      </div>
+
+      <div class="res-body">
+        <div class="spec-grid">
+          <div class="spec-box">
+            <span>초기 자본</span>
+            <strong id="spCapital">0원 시작</strong>
+          </div>
+          <div class="spec-box">
+            <span>권장 투입 시간</span>
+            <strong id="spTime">주 5~7시간</strong>
+          </div>
+          <div class="spec-box">
+            <span>수익 발생 속도</span>
+            <strong id="spSpeed">중간</strong>
+          </div>
+        </div>
+
+        <div class="fit-box">
+          <div class="fit-head">📊 6가지 N잡 아키타입 적합도</div>
+          <div class="fit-rows" id="fitRows"></div>
+        </div>
+
+        <div class="inc-box">
+          <div class="inc-head">
+            <strong>💰 월 예상 부수입 시뮬레이터</strong>
+            <span class="inc-total" id="incTotalText">월 약 60만원</span>
+          </div>
+          <div class="inc-sliders">
+            <div class="inc-field">
+              <label for="rngHours">
+                <span>주간 투입</span>
+                <strong id="lblHours">6시간</strong>
+              </label>
+              <input type="range" id="rngHours" min="2" max="20" step="1" value="6" />
+            </div>
+            <div class="inc-field">
+              <label for="rngRate">
+                <span>시간당 기대수익</span>
+                <strong id="lblRate">2.5만원</strong>
+              </label>
+              <input type="range" id="rngRate" min="1.0" max="10.0" step="0.5" value="2.5" />
+            </div>
+          </div>
+          <p class="inc-note" id="incNote">주 4주 기준 예상 수치이며 초기 세팅 기간에는 점진적으로 쌓입니다.</p>
+        </div>
+
+        <div class="desc-card" id="resDesc"></div>
+
+        <div class="items-card">
+          <h3>🎯 지금 바로 실행 가능한 추천 부업 TOP 3</h3>
+          <ul class="items-list" id="resItems"></ul>
+        </div>
+
+        <div class="road-box">
+          <div class="road-head">🗓️ 30일 론칭 로드맵</div>
+          <ul class="road-list" id="resRoadmap"></ul>
+        </div>
+
+        <div class="chk-box">
+          <div class="chk-head">
+            <span>✅ 첫 주 실행 체크리스트</span>
+            <span class="chk-count" id="chkCount">0 / 3 완료</span>
+          </div>
+          <div class="chk-list" id="chkList"></div>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn-sub" id="btnCopy">🔗 진단 결과 공유</button>
+          <button type="button" class="btn-main" id="btnRetry">다시 진단하기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data/hustleData.js"></script>
+  <script>
+    const STORAGE_KEY = "dailycube_hustle_logs_v1";
+    const CHECKLIST_KEY = "dailycube_hustle_checklist_v1";
+
+    const HUSTLE_LABELS = {
+      creator: "콘텐츠 빌더",
+      digital: "디지털 상품",
+      commerce: "커머스 셀러",
+      skill: "전문 외주",
+      micro: "마이크로 N잡",
+      local: "현장 로컬"
+    };
+
+    const FALLBACK_DATA = {
+      questions: [
+        {
+          title: "평일 퇴근 후 또는 주말에 부업에 온전히 쓸 수 있는 시간은?",
+          sub: "지속 가능한 수익 파이프라인 설계의 첫 번째 기준입니다.",
+          options: [
+            { icon: "⏱️", text: "출퇴근길이나 자기 전 30분~1시간 정도의 자투리 시간만 가능하다", scores: { micro: 3, creator: 1 } },
+            { icon: "🌙", text: "평일 저녁 1~2시간, 주말 반나절 정도는 꾸준히 집중할 수 있다", scores: { creator: 3, digital: 2 } },
+            { icon: "🔥", text: "한번 꽂히면 주말 내내 몰입해서 시스템을 세팅해 두는 편이다", scores: { digital: 3, commerce: 2 } },
+            { icon: "🏃", text: "책상 앞에 오래 앉아 있기보다 직접 몸을 움직이는 시간이 편하다", scores: { local: 3, micro: 1 } }
+          ]
+        },
+        {
+          title: "부업을 시작할 때 초기 자본(비용)에 대한 나의 생각은?",
+          sub: "리스크 허용 범위에 따라 어울리는 비즈니스 모델이 달라집니다.",
+          options: [
+            { icon: "🛡️", text: "무조건 0원! 내 시간과 아이디어만 투자해서 시작하고 싶다", scores: { creator: 3, skill: 2, micro: 1 } },
+            { icon: "☕", text: "월 5~10만 원 이내의 툴 구독료나 소액 테스트 비용 정도는 괜찮다", scores: { digital: 3, creator: 1 } },
+            { icon: "📦", text: "소량의 사입 자금이나 장비 투자로 마진을 남기는 구조에 흥미가 있다", scores: { commerce: 3 } },
+            { icon: "🚲", text: "이미 가지고 있는 자전거·차량이나 체력을 활용해 바로 현금을 벌고 싶다", scores: { local: 3, micro: 1 } }
+          ]
+        },
+        {
+          title: "주변 사람들이 나에게 가장 자주 묻거나 부탁하는 분야는?",
+          sub: "이미 남들보다 앞서 있는 역량이 최고의 수익 아이템입니다.",
+          options: [
+            { icon: "✍️", text: "글 정리, 문서 요약, 블로그·SNS 추천 글이나 리뷰 작성", scores: { creator: 3, digital: 1 } },
+            { icon: "🎨", text: "PPT 디자인, 영상 편집, 사진 보정, 엑셀·노션 템플릿 제작", scores: { skill: 3, digital: 2 } },
+            { icon: "🔍", text: "최저가 쇼핑 검색, 핫딜 정보 공유, 중고거래 가격 방어", scores: { commerce: 3, micro: 1 } },
+            { icon: "🗣️", text: "새로운 사람과 금방 친해지고 현장 상황을 빠르게 파악하는 센스", scores: { local: 3, skill: 1 } }
+          ]
+        },
+        {
+          title: "수익이 들어오는 방식 중 가장 이상적으로 느끼는 형태는?",
+          sub: "즉각적인 현금 흐름과 장기 자산형 수익 중 선호도를 확인합니다.",
+          options: [
+            { icon: "💵", text: "내가 움직인 만큼 다음 날이나 이번 주에 바로 정산되는 확실한 현금", scores: { local: 3, micro: 2 } },
+            { icon: "📈", text: "초기엔 0원이더라도 콘텐츠가 쌓이면서 자는 동안에도 들어오는 광고·제휴 수익", scores: { creator: 3, digital: 2 } },
+            { icon: "🧾", text: "건당 단가가 확실한 외주·프로젝트를 완수하고 목돈을 받는 방식", scores: { skill: 3 } },
+            { icon: "🛒", text: "주문과 판매 건수가 늘어나면서 매출 규모가 커지는 커머스 수익", scores: { commerce: 3 } }
+          ]
+        },
+        {
+          title: "SNS나 온라인 공간에서 나를 드러내는 것에 대한 태도는?",
+          sub: "퍼스널 브랜딩 방식과 익명 운영 여부를 결정합니다.",
+          options: [
+            { icon: "🎭", text: "얼굴과 실명은 비공개로 하고, 정보·큐레이션 계정으로 조용히 키우고 싶다", scores: { creator: 2, digital: 3, commerce: 1 } },
+            { icon: "📸", text: "내 취향이나 일상을 기록하고 소통하며 팬층을 만드는 것이 즐겁다", scores: { creator: 3 } },
+            { icon: "🤝", text: "SNS 팔로워 모으기보다 크몽·숨고 같은 플랫폼에서 실력으로 거래하고 싶다", scores: { skill: 3 } },
+            { icon: "📴", text: "온라인 계정 키우는 건 피곤하고, 현실에서 깔끔하게 일하고 끝내는 게 좋다", scores: { local: 3, micro: 2 } }
+          ]
+        },
+        {
+          title: "새로운 AI 툴이나 디지털 서비스를 접했을 때 나의 반응은?",
+          sub: "생산성 도구 활용도를 점검합니다.",
+          options: [
+            { icon: "🤖", text: "생성형 AI로 글·이미지·자동화 툴을 조합해 결과물을 뽑아내는 게 재밌다", scores: { digital: 3, creator: 2 } },
+            { icon: "🛠️", text: "기존에 쓰던 전문 툴(포토샵, 프리미어, 코딩, 외국어 등)을 깊게 파는 편이다", scores: { skill: 3 } },
+            { icon: "📱", text: "스마트폰 앱테크, 설문조사, 체험단 신청 같은 직관적인 앱 활용에 빠르다", scores: { micro: 3 } },
+            { icon: "📊", text: "트렌드 키워드와 인기 상품 데이터를 분석해 소싱하는 데 관심이 많다", scores: { commerce: 3 } }
+          ]
+        },
+        {
+          title: "고객 응대(CS)나 사람들과의 소통 스트레스 내성은 어느 정도인가요?",
+          sub: "운영 유지력을 좌우하는 핵심 성향입니다.",
+          options: [
+            { icon: "🧘", text: "사람과 부딪히지 않고 혼자 디지털 파일이나 콘텐츠만 만드는 게 최고다", scores: { digital: 3, creator: 2 } },
+            { icon: "💬", text: "클라이언트의 요구사항을 조율하고 피드백을 반영하는 커뮤니케이션에 강하다", scores: { skill: 3, commerce: 1 } },
+            { icon: "📦", text: "배송·반품 문의 정도는 매뉴얼대로 차분하게 처리할 수 있다", scores: { commerce: 3 } },
+            { icon: "⚡", text: "긴 감정 소모 없이 단발성 미션이나 현장 업무로 깔끔하게 끝내고 싶다", scores: { local: 2, micro: 3 } }
+          ]
+        },
+        {
+          title: "관심 있는 주제를 하나 골라 꾸준히 파고들 수 있다면 어떤 분야인가요?",
+          sub: "지치지 않고 지속할 수 있는 핵심 테마를 선택하세요.",
+          options: [
+            { icon: "📚", text: "재테크, IT 팁, 자기계발, 리뷰 등 남들에게 유용한 정보 정리", scores: { creator: 3, digital: 1 } },
+            { icon: "🗂️", text: "가계부, 일정 관리, 공부법, 업무 효율을 높여주는 서식·가이드북", scores: { digital: 3 } },
+            { icon: "🛍️", text: "생활꿀템, 패션·리빙 소품, 해외직구 및 리셀 가치 있는 상품", scores: { commerce: 3 } },
+            { icon: "🎯", text: "번역, 디자인, 코딩, 컨설팅 등 전문적인 문제 해결 서비스", scores: { skill: 3 } }
+          ]
+        },
+        {
+          title: "목표 금액을 정한다면 첫 3개월 현실적인 월 부수입 목표는?",
+          sub: "목표 수익 규모에 맞는 현실적인 전략을 매칭합니다.",
+          options: [
+            { icon: "☕", text: "월 10만~30만 원! 치킨값, 통신비, 커피값 정도만 가볍게 벌어도 만족", scores: { micro: 3, local: 1 } },
+            { icon: "💳", text: "월 50만~100만 원! 제2의 월급처럼 생활비에 든든한 보탬이 되는 수준", scores: { creator: 2, digital: 2, local: 2 } },
+            { icon: "🚀", text: "월 100만~300만 원 이상! 본업 수입을 넘볼 수 있는 확장성 있는 모델", scores: { commerce: 3, skill: 2, digital: 1 } },
+            { icon: "🌱", text: "당장 큰돈보다 내 커리어 포트폴리오와 실력을 쌓으면서 수익도 내고 싶다", scores: { skill: 3, creator: 1 } }
+          ]
+        },
+        {
+          title: "부업을 지속하다가 잠시 슬럼프가 왔을 때, 나를 다시 움직이게 하는 원동력은?",
+          sub: "장기 생존율을 결정하는 동기부여 방식입니다.",
+          options: [
+            { icon: "📊", text: "조회수, 방문자 수, 구독자 그래프가 우상향하는 숫자 데이터", scores: { creator: 3 } },
+            { icon: "💰", text: "통장에 찍히는 즉각적인 정산 알림과 잔고 증가", scores: { local: 3, micro: 2, commerce: 1 } },
+            { icon: "🏆", text: "내 결과물을 구매한 사람들의 '정말 도움 됐어요'라는 후기와 별점", scores: { digital: 3, skill: 2 } },
+            { icon: "📦", text: "새로운 아이템을 테스트하고 매출 기록을 경신하는 성취감", scores: { commerce: 3 } }
+          ]
+        }
+      ],
+      results: {
+        creator: {
+          badge: "✍️ 콘텐츠 빌더 · 무자본 자산화형",
+          emoji: "📝",
+          title: "블로그 · 뉴스레터 · 큐레이션 크리에이터형",
+          subtitle: "초기 자본 0원으로 글과 정보를 쌓아 광고·제휴 수익을 만드는 타입입니다.",
+          accent: "#0F766E",
+          bg: "linear-gradient(135deg, #F0FDFA 0%, #CCFBF1 100%)",
+          capital: "0원 시작",
+          time: "주 5~7시간",
+          speed: "중기 (2~3개월)",
+          defaultHours: 6,
+          defaultRate: 2.5,
+          desc: "정보를 구조화하고 경험을 글로 풀어내는 능력이 뛰어난 타입입니다. 초기 1~2개월은 누적 기간이 필요하지만, 한 번 검색 노출과 구독자가 자리 잡으면 자는 동안에도 애드센스·제휴 마케팅 수익이 꾸준히 들어오는 가장 탄탄한 파이프라인을 구축할 수 있습니다.",
+          items: [
+            "전문 분야·리뷰 블로그 운영 + 구글 애드센스·쿠팡 파트너스 수익화",
+            "AI 툴·재테크·생활꿀템 큐레이션 인스타그램·스레드 카드뉴스 계정",
+            "티스토리·브런치·뉴스레터 연재를 통한 원고료 및 브랜드 협찬"
+          ],
+          roadmap: [
+            "1주차: 핵심 주제 1개 확정 및 발행 채널 개설, 첫 5편 초안 작성",
+            "2~3주차: 검색 유입·공감 반응이 높은 키워드 중심으로 주 3회 이상 누적 발행",
+            "4주차: 조회수 상위 글 분석 후 제휴 링크·구독 유도 동선 연결"
+          ],
+          checklist: [
+            "내 강점·관심사 중 6개월 이상 쓸 수 있는 핵심 주제 1가지 정하기",
+            "첫 콘텐츠 1편을 완성해 발행 버튼 누르기",
+            "주간 발행 목표 횟수(예: 주 3회)를 캘린더에 고정하기"
+          ]
+        }
+      }
+    };
+
+    const rawData = window.HUSTLE_DATA || {};
+    const DATA = {
+      questions:
+        Array.isArray(rawData.questions) && rawData.questions.length >= 10
+          ? rawData.questions
+          : FALLBACK_DATA.questions,
+      results:
+        rawData.results && Object.keys(rawData.results).length > 0
+          ? rawData.results
+          : FALLBACK_DATA.results
+    };
+
+    let idx = 0;
+    let history = [];
+    let currentResultKey = 'creator';
+    let resultTimerId = null;
+    let toastTimerId = null;
+
+    const scrIntro = document.getElementById('scrIntro');
+    const scrQuiz = document.getElementById('scrQuiz');
+    const scrLoading = document.getElementById('scrLoading');
+    const scrResult = document.getElementById('scrResult');
+    const progressWrap = document.getElementById('progressWrap');
+    const progressBar = document.getElementById('progressBar');
+    const historyPanel = document.getElementById('historyPanel');
+    const historyList = document.getElementById('historyList');
+    const rngHoursEl = document.getElementById('rngHours');
+    const rngRateEl = document.getElementById('rngRate');
+    const lblHoursEl = document.getElementById('lblHours');
+    const lblRateEl = document.getElementById('lblRate');
+    const incTotalTextEl = document.getElementById('incTotalText');
+    const chkListEl = document.getElementById('chkList');
+    const chkCountEl = document.getElementById('chkCount');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimerId);
+      toastTimerId = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2100);
+    }
+
+    function show(target) {
+      [scrIntro, scrQuiz, scrLoading, scrResult].forEach((s) => s.classList.remove('active'));
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateIncomeSimulator() {
+      const hours = Number(rngHoursEl.value || 6);
+      const rate = Number(rngRateEl.value || 2.5);
+      const monthlyManwon = Math.round(hours * 4 * rate);
+
+      lblHoursEl.textContent = `${hours}시간`;
+      lblRateEl.textContent = `${rate.toFixed(1)}만원`;
+      incTotalTextEl.textContent = `월 약 ${monthlyManwon.toLocaleString('ko-KR')}만원`;
+    }
+
+    rngHoursEl.addEventListener('input', updateIncomeSimulator);
+    rngRateEl.addEventListener('input', updateIncomeSimulator);
+
+    function loadChecklistState() {
+      try {
+        const raw = localStorage.getItem(CHECKLIST_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (err) {
+        return {};
+      }
+    }
+
+    function saveChecklistState(stateObj) {
+      try {
+        localStorage.setItem(CHECKLIST_KEY, JSON.stringify(stateObj));
+      } catch (err) {
+        // 무시
+      }
+    }
+
+    function renderChecklist(resultKey, items) {
+      const list =
+        Array.isArray(items) && items.length > 0
+          ? items
+          : [
+              "내 강점·관심사 중 6개월 이상 쓸 수 있는 핵심 주제 1가지 정하기",
+              "첫 실행물 1개를 완성해 공개·등록하기",
+              "주간 실행 시간대를 캘린더에 고정하기"
+            ];
+
+      const allState = loadChecklistState();
+      const keyState = Array.isArray(allState[resultKey]) ? allState[resultKey] : [];
+
+      chkListEl.innerHTML = '';
+      let doneCount = 0;
+
+      list.forEach((labelText, index) => {
+        const isChecked = Boolean(keyState[index]);
+        if (isChecked) doneCount++;
+
+        const row = document.createElement('label');
+        row.className = `chk-item${isChecked ? ' done' : ''}`;
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = isChecked;
+
+        const span = document.createElement('span');
+        span.textContent = labelText;
+
+        cb.addEventListener('change', () => {
+          const freshAll = loadChecklistState();
+          const freshArr = list.map((_, idxItem) =>
+            idxItem === index ? cb.checked : Boolean(freshAll[resultKey]?.[idxItem])
+          );
+          freshAll[resultKey] = freshArr;
+          saveChecklistState(freshAll);
+          row.classList.toggle('done', cb.checked);
+          const nextDone = freshArr.filter(Boolean).length;
+          chkCountEl.textContent = `${nextDone} / ${list.length} 완료`;
+        });
+
+        row.append(cb, span);
+        chkListEl.appendChild(row);
+      });
+
+      chkCountEl.textContent = `${doneCount} / ${list.length} 완료`;
+    }
+
+    function loadLogs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveLog(entry) {
+      try {
+        const current = loadLogs();
+        const next = [entry, ...current].slice(0, 5);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch (err) {
+        // 무시
+      }
+    }
+
+    function renderLogsUI() {
+      const logs = loadLogs();
+      const lastEl = document.getElementById('lastHustleText');
+      if (logs.length === 0) {
+        lastEl.textContent = "진단 기록 없음";
+      } else {
+        lastEl.textContent = `${logs[0].shortLabel} · ${logs[0].dateLabel}`;
+      }
+
+      historyList.innerHTML = '';
+      if (logs.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'history-empty';
+        empty.textContent = "아직 저장된 부업 진단 기록이 없습니다.";
+        historyList.appendChild(empty);
+        return;
+      }
+
+      logs.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'history-item';
+
+        const left = document.createElement('span');
+        left.textContent = `${item.dateLabel} · ${item.title}`;
+
+        const right = document.createElement('strong');
+        right.textContent = item.shortLabel;
+
+        row.append(left, right);
+        historyList.appendChild(row);
+      });
+    }
+
+    renderLogsUI();
+
+    document.getElementById('btnToggleHistory').addEventListener('click', () => {
+      historyPanel.classList.toggle('open');
+    });
+
+    document.getElementById('btnClearHistory').addEventListener('click', () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (err) {
+        // 무시
+      }
+      renderLogsUI();
+      showToast('부업 진단 기록이 삭제되었습니다.');
+    });
+
+    document.getElementById('btnStart').addEventListener('click', () => {
+      if (resultTimerId) {
+        clearTimeout(resultTimerId);
+        resultTimerId = null;
+      }
+      idx = 0;
+      history = [];
+      progressWrap.style.display = 'block';
+      renderQ();
+      show(scrQuiz);
+    });
+
+    document.getElementById('btnPrev').addEventListener('click', () => {
+      if (idx > 0) {
+        idx--;
+        history.pop();
+        renderQ();
+      } else {
+        progressWrap.style.display = 'none';
+        show(scrIntro);
+      }
+    });
+
+    function renderQ() {
+      const q = DATA.questions[idx];
+      const total = DATA.questions.length;
+      document.getElementById('qStep').textContent = `SIDE JOB ${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      document.getElementById('qTitle').textContent = q.title;
+      document.getElementById('qSub').textContent = q.sub;
+      progressBar.style.width = `${((idx + 1) / total) * 100}%`;
+
+      const list = document.getElementById('optList');
+      list.innerHTML = '';
+
+      q.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'opt-icon';
+        iconSpan.textContent = opt.icon;
+
+        const textSpan = document.createElement('span');
+        textSpan.className = 'opt-text';
+        textSpan.textContent = opt.text;
+
+        btn.append(iconSpan, textSpan);
+        btn.addEventListener('click', () => {
+          history.push(opt.scores);
+          if (idx < total - 1) {
+            idx++;
+            renderQ();
+          } else {
+            finish();
+          }
+        });
+
+        list.appendChild(btn);
+      });
+    }
+
+    function renderFitBars(totals, accentColor) {
+      const fitRows = document.getElementById('fitRows');
+      fitRows.innerHTML = '';
+
+      const keys = Object.keys(HUSTLE_LABELS);
+      const sum = keys.reduce((acc, k) => acc + Math.max(0, Number(totals[k] || 0)), 0) || 1;
+
+      keys.forEach((key) => {
+        const val = Math.max(0, Number(totals[key] || 0));
+        const pct = Math.round((val / sum) * 100);
+
+        const row = document.createElement('div');
+        row.className = 'fit-row';
+
+        const nameEl = document.createElement('span');
+        nameEl.className = 'fit-name';
+        nameEl.textContent = HUSTLE_LABELS[key];
+
+        const trackEl = document.createElement('div');
+        trackEl.className = 'fit-track';
+
+        const fillEl = document.createElement('div');
+        fillEl.className = 'fit-fill';
+        fillEl.style.backgroundColor = accentColor;
+        trackEl.appendChild(fillEl);
+
+        const pctEl = document.createElement('span');
+        pctEl.className = 'fit-pct';
+        pctEl.textContent = `${pct}%`;
+
+        row.append(nameEl, trackEl, pctEl);
+        fitRows.appendChild(row);
+
+        requestAnimationFrame(() => {
+          fillEl.style.width = `${pct}%`;
+        });
+      });
+    }
+
+    function finish() {
+      progressWrap.style.display = 'none';
+      show(scrLoading);
+
+      const totals = { creator: 0, commerce: 0, digital: 0, skill: 0, micro: 0, local: 0 };
+      history.forEach((sc) => {
+        if (!sc || typeof sc !== 'object') return;
+        Object.keys(sc).forEach((k) => {
+          totals[k] = (totals[k] || 0) + Number(sc[k] || 0);
+        });
+      });
+
+      const bestKey =
+        Object.keys(totals).reduce((a, b) => (totals[a] >= totals[b] ? a : b)) || 'creator';
+      currentResultKey = bestKey;
+      const res = DATA.results[bestKey] || Object.values(DATA.results)[0];
+
+      resultTimerId = setTimeout(() => {
+        const header = document.getElementById('resHeader');
+        header.style.background = res.bg;
+
+        const badgeEl = document.getElementById('resBadge');
+        badgeEl.textContent = res.badge;
+        badgeEl.style.color = res.accent;
+
+        document.getElementById('resEmoji').textContent = res.emoji;
+        document.getElementById('resTitle').textContent = res.title;
+        document.getElementById('resSub').textContent = res.subtitle;
+        document.getElementById('spCapital').textContent = res.capital;
+        document.getElementById('spTime').textContent = res.time;
+        document.getElementById('spSpeed').textContent = res.speed;
+
+        renderFitBars(totals, res.accent);
+
+        rngHoursEl.value = String(res.defaultHours || 6);
+        rngRateEl.value = String(res.defaultRate || 2.5);
+        updateIncomeSimulator();
+
+        document.getElementById('resDesc').textContent = res.desc;
+
+        const itemsUl = document.getElementById('resItems');
+        itemsUl.innerHTML = '';
+        (res.items || []).forEach((item) => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          itemsUl.appendChild(li);
+        });
+
+        const roadUl = document.getElementById('resRoadmap');
+        roadUl.innerHTML = '';
+        const steps =
+          Array.isArray(res.roadmap) && res.roadmap.length > 0
+            ? res.roadmap
+            : [
+                "1주차: 핵심 주제·아이템 확정 및 첫 실행물 제작",
+                "2~3주차: 채널·마켓 오픈 및 초기 반응 점검",
+                "4주차: 성과 데이터 기반 개선 및 주간 루틴 정착"
+              ];
+        steps.forEach((stepText) => {
+          const li = document.createElement('li');
+          li.textContent = stepText;
+          roadUl.appendChild(li);
+        });
+
+        renderChecklist(currentResultKey, res.checklist);
+
+        const now = new Date();
+        const dateLabel = `${now.getMonth() + 1}/${now.getDate()}`;
+        saveLog({
+          title: res.title,
+          shortLabel: HUSTLE_LABELS[bestKey] || "N잡 유형",
+          dateLabel
+        });
+        renderLogsUI();
+
+        show(scrResult);
+      }, 1300);
+    }
+
+    document.getElementById('btnCopy').addEventListener('click', async () => {
+      const title = document.getElementById('resTitle').textContent;
+      const shareText = `[DailyCube 부업 유형 진단] 나에게 딱 맞는 N잡은 '${title}'! 🚀 너에게 어울리는 부업도 확인해 봐!`;
+      const fullClipboardText = `${shareText}\n${window.location.href}`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: document.title,
+            text: shareText,
+            url: window.location.href
+          });
+          showToast('부업 진단 결과를 공유했습니다.');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(fullClipboardText);
+        showToast('부업 진단 결과와 링크가 복사되었습니다! 친구에게 공유해 보세요.');
+      } catch (err) {
+        showToast('복사 권한을 확인해 주세요.');
+      }
+    });
+
+    document.getElementById('btnRetry').addEventListener('click', () => {
+      if (resultTimerId) {
+        clearTimeout(resultTimerId);
+        resultTimerId = null;
+      }
+      show(scrIntro);
+    });
+  </script>
+</body>
+</html>
