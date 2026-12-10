@@ -1124,38 +1124,77 @@
       }
 
       function renderDay() {
-        const days = Array.isArray(DATA.days) ? DATA.days : [];
-        const event = days[dayIdx];
-        if (!event) {
-          isTransitioning = false;
-          return;
+        const days = Array.isArray(window.ISLAND_DATA && window.ISLAND_DATA.days)
+          ? window.ISLAND_DATA.days
+          : [];
+        const event = days[dayIdx] || {
+          emoji: "🌊",
+          title: `${dayIdx + 1}일차: 낯선 열대 해변에서의 기상`,
+          text: "선택지 데이터를 불러오는 중 기본 생존 시나리오로 진행합니다.",
+          choices: [
+            {
+              icon: "🥥",
+              label: "야자수 숲에서 코코넛과 식수 찾기",
+              hint: "체력 -10 / 멘탈 +5 / 식량 +20 / 수분 +25 / 체온 +5 / 신호 +0",
+              delta: { hp: -10, sanity: 5, food: 20, water: 25, temp: 5, signalGauge: 0 },
+              tag: "forage",
+              log: "코코넛과 식수를 확보했습니다!"
+            },
+            {
+              icon: "🪵",
+              label: "해변 나무 판자로 임시 은신처 짓기",
+              hint: "체력 -15 / 멘탈 +15 / 식량 -8 / 수분 -8 / 체온 +20 / 신호 +5",
+              delta: { hp: -15, sanity: 15, food: -8, water: -8, temp: 20, signalGauge: 5 },
+              tag: "build",
+              log: "임시 은신처를 세워 체온과 마음을 안정시켰습니다."
+            },
+            {
+              icon: "🆘",
+              label: "해변에 'SOS' 구조 신호 돌담 쌓기",
+              hint: "체력 -15 / 멘탈 +10 / 식량 -8 / 수분 -12 / 체온 -5 / 신호 +25",
+              delta: { hp: -15, sanity: 10, food: -8, water: -12, temp: -5, signalGauge: 25 },
+              tag: "signal",
+              log: "구조 신호 돌담을 완성했습니다!"
+            }
+          ]
+        };
+
+        document.getElementById("hudDay").textContent = `DAY ${dayIdx + 1} / ${days.length || 14}`;
+        document.getElementById("scEmoji").textContent = event.emoji || "🌊";
+        document.getElementById("scTitle").textContent = event.title || `${dayIdx + 1}일차`;
+
+        const textEl = document.getElementById("scText");
+        if (textEl) {
+          textEl.style.display = "block";
+          textEl.textContent = event.text || "생존 상황을 판단해 행동을 선택하세요.";
         }
 
-        document.getElementById("hudDay").textContent = `DAY ${dayIdx + 1} / ${days.length}`;
-        document.getElementById("scEmoji").textContent = event.emoji;
-        document.getElementById("scTitle").textContent = event.title;
-        document.getElementById("scText").textContent = event.text;
-
         const list = document.getElementById("choiceList");
+        if (!list) return;
+        list.style.display = "flex";
         list.innerHTML = "";
 
-        (event.choices || []).forEach((ch) => {
+        const choices = Array.isArray(event.choices) && event.choices.length > 0
+          ? event.choices
+          : [];
+
+        choices.forEach((ch) => {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "choice-btn";
 
           const iconSpan = document.createElement("span");
           iconSpan.className = "c-icon";
-          iconSpan.textContent = ch.icon;
+          iconSpan.textContent = ch.icon || "🔹";
 
           const textDiv = document.createElement("div");
           textDiv.className = "c-text";
 
           const strongEl = document.createElement("strong");
-          strongEl.textContent = ch.label;
+          strongEl.textContent = ch.label || "선택 행동";
 
           const spanEl = document.createElement("span");
-          spanEl.textContent = ch.hint;
+          spanEl.textContent = ch.hint || "";
 
           textDiv.append(strongEl, spanEl);
           btn.append(iconSpan, textDiv);
@@ -1164,33 +1203,40 @@
             if (isTransitioning) return;
             isTransitioning = true;
 
-            const completedDay = dayIdx + 1;
-            const d = ch.delta || {};
-            GAUGE_META.forEach((meta) => {
-              stats[meta.key] += d[meta.key] || 0;
-            });
-            if (ch.tag) tags.push(ch.tag);
+            try {
+              const completedDay = dayIdx + 1;
+              const d = ch.delta || {};
+              GAUGE_META.forEach((meta) => {
+                stats[meta.key] += Number(d[meta.key]) || 0;
+              });
+              if (ch.tag) tags.push(ch.tag);
 
-            updateHud();
-            diaryEntries.push(`DAY ${completedDay}: ${ch.label} → ${ch.log}`);
-            renderDiary();
+              updateHud();
+              diaryEntries.push(`DAY ${completedDay}: ${strongEl.textContent} → ${ch.log || "기록됨"}`);
+              renderDiary();
 
-            if (stats.hp <= 0) return triggerEnding("exhausted_collapse");
-            if (stats.sanity <= 0) return triggerEnding("wilson_hallucination");
-            if (stats.food <= 0) return triggerEnding("starved_famine");
-            if (stats.water <= 0) return triggerEnding("dehydrated");
-            if (stats.temp <= 0) return triggerEnding("hypothermia");
-            if (stats.signalGauge <= 0) return triggerEnding("signal_lost");
+              if (stats.hp <= 0) return triggerEnding("exhausted_collapse");
+              if (stats.sanity <= 0) return triggerEnding("wilson_hallucination");
+              if (stats.food <= 0) return triggerEnding("starved_famine");
+              if (stats.water <= 0) return triggerEnding("dehydrated");
+              if (stats.temp <= 0) return triggerEnding("hypothermia");
+              if (stats.signalGauge <= 0) return triggerEnding("signal_lost");
 
-            if (dayIdx < days.length - 1) {
-              const toast = document.getElementById("logToast");
-              toast.textContent = `📌 DAY ${completedDay} 결과: ${ch.log}`;
-              toast.style.display = "block";
-              dayIdx += 1;
-              renderDay();
+              if (dayIdx < (days.length || 14) - 1) {
+                const toast = document.getElementById("logToast");
+                if (toast) {
+                  toast.textContent = `📌 DAY ${completedDay} 결과: ${ch.log || "선택 완료"}`;
+                  toast.style.display = "block";
+                }
+                dayIdx += 1;
+                renderDay();
+                isTransitioning = false;
+              } else {
+                return triggerEnding(resolveSurvivalEndingKey());
+              }
+            } catch (err) {
               isTransitioning = false;
-            } else {
-              return triggerEnding(resolveSurvivalEndingKey());
+              reportError(`choiceClick(day ${dayIdx + 1})`, err);
             }
           });
 
