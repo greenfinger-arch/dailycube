@@ -259,6 +259,19 @@
     "path": "./emotion-receipt/",
     "featured": false
   },
+    {
+    "id": "life-cocktail",
+    "title": "나만의 인생 밸런스 시그니처 칵테일 바",
+    "description": "일·사랑·휴식·모험·재물 5가지 인생 재료의 농도를 슬라이더로 직접 조절하고 쉐이킹해 나만의 시그니처 칵테일 레시피를 조주해 드립니다.",
+    "category": "curation",
+    "categoryLabel": "✨ 취향·라이프 큐레이션",
+    "duration": "1분",
+    "tag": "인생칵테일바",
+    "emoji": "🍸",
+    "accentBg": "#fef3c7",
+    "path": "./life-cocktail/",
+    "featured": false
+  },
   {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
