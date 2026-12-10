@@ -103,6 +103,19 @@
     "path": "./sleep-chronotype/",
     "featured": false
   },
+    {
+    "id": "gacha-capsule",
+    "title": "행운의 포춘 룰렛 & 캡슐 뽑기 머신",
+    "description": "레버를 돌려 유리 돔 속 알록달록한 행운 캡슐을 뽑아보세요! 오늘의 유쾌한 행운 미션과 럭키 부적 카드가 폭죽 애니메이션과 함께 열립니다.",
+    "category": "brain",
+    "categoryLabel": "🧩 두뇌·감각 퀴즈",
+    "duration": "즉시 뽑기",
+    "tag": "행운캡슐뽑기",
+    "emoji": "🎰",
+    "accentBg": "#ffedd5",
+    "path": "./gacha-capsule/",
+    "featured": false
+  },
   {
     "id": "past-life",
     "title": "나의 엉뚱 전생 & 전생 유물 판독기 (12유형)",

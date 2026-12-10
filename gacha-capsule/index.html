@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>행운의 포춘 룰렛 &amp; 캡슐 뽑기 머신 · Gacha Capsule Lab | DailyCube</title>
+  <meta name="description" content="레버를 당겨 유리 돔 속 알록달록한 32가지 행운 캡슐을 뽑아보세요! 오늘의 유쾌한 행운 미션과 럭키 부적 카드가 폭죽 애니메이션과 함께 열립니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFF7ED;
+      --card: #FFFFFF;
+      --text: #1E1B18;
+      --sub: #57534E;
+      --muted: #A8A29E;
+      --border: #FED7AA;
+      --primary: #EA580C;
+      --primary-dark: #C2410C;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #FFEDD5 0%, #FFF7ED 55%, #FEF3C7 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 68px 16px 48px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9998;
+    }
+
+    .arcade-shell {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 32px;
+      box-shadow: 0 24px 55px -15px rgba(234, 88, 12, 0.18);
+      padding: 32px 22px 30px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-en);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .sound-btn {
+      background: #FFF7ED;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--sub);
+      cursor: pointer;
+    }
+
+    h1 {
+      font-size: 1.64rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.88rem;
+      color: var(--sub);
+      text-align: center;
+      margin-bottom: 20px;
+      word-break: keep-all;
+    }
+
+    .machine-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .dome-frame {
+      width: 248px;
+      height: 236px;
+      border-radius: 124px 124px 36px 36px;
+      border: 6px solid #FB923C;
+      background: radial-gradient(circle at 30% 25%, #FFFFFF 0%, #FFF7ED 70%, #FFEDD5 100%);
+      box-shadow: inset 0 12px 24px rgba(255, 255, 255, 0.9), 0 10px 25px rgba(234, 88, 12, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dome-frame::after {
+      content: '';
+      position: absolute;
+      top: 18px;
+      left: 28px;
+      width: 46px;
+      height: 85px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.65);
+      transform: rotate(-24deg);
+      pointer-events: none;
+    }
+
+    #gachaCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .machine-body {
+      width: 268px;
+      background: linear-gradient(180deg, #F97316 0%, #EA580C 100%);
+      border-radius: 22px 22px 28px 28px;
+      padding: 18px 20px;
+      margin-top: -8px;
+      box-shadow: 0 14px 28px -8px rgba(194, 65, 12, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+    }
+
+    .chute-box {
+      width: 104px;
+      height: 68px;
+      background: #431407;
+      border-radius: 16px;
+      border: 3px solid #FDBA74;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      color: #FDBA74;
+      font-size: 1.4rem;
+    }
+
+    .dropped-ball {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: inset -4px -4px 8px rgba(0, 0, 0, 0.25), 0 4px 10px rgba(0, 0, 0, 0.4);
+      animation: dropBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes dropBounce {
+      0% { transform: translateY(-55px) scale(0.6); }
+      70% { transform: translateY(4px) scale(1.08); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .lever-btn {
+      flex: 1;
+      height: 68px;
+      background: #FFFBEB;
+      border: 3px solid #FDE68A;
+      border-radius: 18px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 0 #D97706;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .lever-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #D97706;
+    }
+
+    .lever-dial {
+      font-size: 1.55rem;
+      display: inline-block;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .lever-btn.spinning .lever-dial {
+      transform: rotate(360deg);
+    }
+
+    .lever-btn span {
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: #9A3412;
+      margin-top: 2px;
+    }
+
+    .result-panel {
+      display: none;
+      margin-top: 18px;
+      border-top: 2px dashed var(--border);
+      padding-top: 20px;
+      animation: popCard 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .result-panel.active {
+      display: block;
+    }
+
+    @keyframes popCard {
+      from { opacity: 0; transform: scale(0.92) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .amulet-card {
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+      border: 1.5px solid rgba(0, 0, 0, 0.06);
+      margin-bottom: 14px;
+    }
+
+    .rarity-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .amulet-emoji {
+      font-size: 3.3rem;
+      margin-bottom: 6px;
+    }
+
+    .amulet-title {
+      font-size: 1.42rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .amulet-sub {
+      font-size: 0.88rem;
+      color: var(--sub);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .mission-strip {
+      background: rgba(255, 255, 255, 0.86);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      text-align: left;
+      word-break: keep-all;
+    }
+
+    .mission-strip strong {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    .affiliate-card {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      transition: 0.2s;
+    }
+
+    .affiliate-card:hover {
+      border-color: #F59E0B;
+      transform: translateY(-2px);
+    }
+
+    .aff-info strong {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #92400E;
+      margin-bottom: 2px;
+    }
+
+    .aff-info span {
+      font-size: 0.78rem;
+      color: var(--sub);
+      display: block;
+      word-break: keep-all;
+    }
+
+    .aff-cta {
+      background: #F59E0B;
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .aff-notice {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .btn-act {
+      padding: 13px 10px;
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: none;
+      transition: 0.15s;
+    }
+
+    .btn-save-img {
+      grid-column: 1 / -1;
+      background: #1E1B18;
+      color: #FFFFFF;
+    }
+
+    .btn-save-img:hover {
+      background: #292524;
+    }
+
+    .btn-share {
+      background: #F5F5F4;
+      color: var(--text);
+      border: 1.5px solid #E7E5E4;
+    }
+
+    .btn-again {
+      grid-column: 1 / -1;
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 15px;
+      font-size: 0.94rem;
+    }
+
+    .btn-again:hover {
+      background: var(--primary-dark);
+    }
+
+    .history-box {
+      background: #FAFAF9;
+      border: 1px solid #E7E5E4;
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .history-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--sub);
+      margin-bottom: 8px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .history-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: #FFFFFF;
+      border: 1px solid #E7E5E4;
+      border-radius: 999px;
+      padding: 4px 10px;
+      color: var(--text);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #1E1B18;
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <main class="arcade-shell">
+    <div class="top-meta">
+      <span class="eyebrow">GACHA CAPSULE ARCADE · 32 FORTUNES</span>
+      <button type="button" class="sound-btn" id="btnSound">🔊 효과음 ON</button>
+    </div>
+
+    <h1>행운의 캡슐 뽑기 머신</h1>
+    <p class="lead">레버를 돌려 유리 돔 속 32가지 행운 캡슐을 뽑아보세요!</p>
+
+    <div class="machine-wrap">
+      <div class="dome-frame">
+        <canvas id="gachaCanvas" width="248" height="236"></canvas>
+      </div>
+      <div class="machine-body">
+        <div class="chute-box" id="chuteBox">
+          <span id="chuteIdle">🎁</span>
+          <div class="dropped-ball" id="droppedBall">🍀</div>
+        </div>
+        <button type="button" class="lever-btn" id="btnLever" aria-label="레버 돌리기">
+          <span class="lever-dial">🎛️</span>
+          <span id="leverLabel">레버 돌리기!</span>
+        </button>
+      </div>
+    </div>
+
+    <section class="result-panel" id="resultPanel" aria-live="polite">
+      <div class="amulet-card" id="amuletCard">
+        <span class="rarity-pill" id="resRarity">SSR · 황금 행운</span>
+        <div class="amulet-emoji" id="resEmoji">🍀</div>
+        <h2 class="amulet-title" id="resTitle">네잎클로버 잭팟 부적</h2>
+        <p class="amulet-sub" id="resSub">오늘의 행운 설명</p>
+        <div class="mission-strip">
+          <strong>🎯 오늘의 엉뚱 행운 미션</strong>
+          <span id="resMission">미션 내용</span>
+        </div>
+      </div>
+
+      <a class="affiliate-card" id="affLink" href="https://coupang.com" target="_blank" rel="noopener noreferrer sponsored">
+        <div class="aff-info">
+          <strong id="affTitle">🎁 오늘의 럭키 아이템 구경하기</strong>
+          <span id="affDesc">행운 지수를 높여주는 추천 아이템을 확인해 보세요</span>
+        </div>
+        <span class="aff-cta">보러가기 →</span>
+      </a>
+      <p class="aff-notice">※ 이 포스팅은 쿠팡 파트너스 등 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+      <div class="btn-grid">
+        <button type="button" class="btn-act btn-save-img" id="btnSaveImage">🖼️ 부적 카드 이미지(PNG) 저장</button>
+        <button type="button" class="btn-act btn-share" id="btnCopyOneLine">💬 한 줄 요약 복사</button>
+        <button type="button" class="btn-act btn-share" id="btnCopy">🔗 상세 결과 복사</button>
+        <button type="button" class="btn-act btn-again" id="btnAgain">한 번 더 뽑기!</button>
+      </div>
+
+      <div class="history-box" id="historyBox" style="display:none;">
+        <div class="history-title">📜 최근 뽑은 행운 캡슐 (최대 5개)</div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initGachaApp() {
+      const GACHA_DATA = {
+        capsules: [
+          {
+            id: "c01",
+            rarity: "SSR · 초특급 잭팟 캡슐",
+            emoji: "🍀",
+            title: "황금 네잎클로버 잭팟 부적",
+            subtitle: "오늘 마주치는 모든 우연이 기분 좋은 행운으로 바뀌는 날입니다!",
+            accent: "#059669",
+            ballGradient: "linear-gradient(135deg, #34D399 0%, #059669 100%)",
+            cardBg: "linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%)",
+            mission: "오늘 길을 걷다 초록색 간판이나 식물을 발견하면 속으로 소원 한 가지를 빌어보세요.",
+            affiliateTitle: "행운을 부르는 굿즈 & 데스크 소품 모음",
+            affiliateDesc: "책상 위에 두기만 해도 기분 좋아지는 럭키 인테리어 소품을 구경해 보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c02",
+            rarity: "SR · 금전운 폭발 캡슐",
+            emoji: "🪙",
+            title: "황금 두꺼비 재물 부적",
+            subtitle: "지갑은 두둑해지고 뜻밖의 보너스나 할인 행운이 따르는 캡슐입니다.",
+            accent: "#D97706",
+            ballGradient: "linear-gradient(135deg, #FBBF24 0%, #D97706 100%)",
+            cardBg: "linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%)",
+            mission: "오래 안 입는 옷이나 안 쓰는 물건 하나를 정리해 비워낸 자리만큼 새로운 기운을 들여보세요.",
+            affiliateTitle: "돈이 모이는 미니멀 카드지갑 & 가계부 아이템",
+            affiliateDesc: "깔끔한 지갑 정리로 금전운을 높여주는 인기 아이템을 확인해 보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c03",
+            rarity: "SR · 대인관계 & 인기운 캡슐",
+            emoji: "💘",
+            title: "핑크 쿼츠 호감 급상승 부적",
+            subtitle: "어디를 가든 사람들의 시선과 다정한 호의가 쏟아지는 매력 캡슐입니다.",
+            accent: "#E11D48",
+            ballGradient: "linear-gradient(135deg, #FB7185 0%, #E11D48 100%)",
+            cardBg: "linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%)",
+            mission: "오늘 처음 마주치는 사람이나 동료에게 먼저 밝게 인사 건네기!",
+            affiliateTitle: "은은한 잔향으로 호감도 높이는 니치 향수 & 핸드크림",
+            affiliateDesc: "스쳐 지나갈 때 기분 좋은 인상을 남기는 베스트 프래그런스 아이템입니다.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c04",
+            rarity: "R · 칼퇴 & 여유 보장 캡슐",
+            emoji: "🛋️",
+            title: "보송보송 구름 힐링 부적",
+            subtitle: "복잡한 일은 술술 풀리고 저녁에는 완벽한 꿀휴식이 기다리는 날!",
+            accent: "#0284C7",
+            ballGradient: "linear-gradient(135deg, #38BDF8 0%, #0284C7 100%)",
+            cardBg: "linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%)",
+            mission: "오늘 밤 자기 전 스마트폰을 15분만 일찍 내려놓고 따뜻한 물이나 차 한 잔 마시기!",
+            affiliateTitle: "꿀잠과 홈카페를 완성하는 아로마 디퓨저 & 무드등",
+            affiliateDesc: "하루의 피로를 사르르 녹여주는 침실 힐링 아이템을 만나보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c05",
+            rarity: "R · 미식 & 먹복 충만 캡슐",
+            emoji: "🍰",
+            title: "달콤한 디저트 먹복 부적",
+            subtitle: "오늘 고르는 메뉴마다 실패 0%! 맛있는 음식이 행운을 데려옵니다.",
+            accent: "#EA580C",
+            ballGradient: "linear-gradient(135deg, #FB923C 0%, #EA580C 100%)",
+            cardBg: "linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%)",
+            mission: "평소 먹어보고 싶었던 간식이나 달달한 음료 한 잔을 스스로에게 선물하세요.",
+            affiliateTitle: "집에서 즐기는 프리미엄 디저트 & 스페셜티 커피",
+            affiliateDesc: "기분 전환이 필요할 때 딱 좋은 인기 디저트 선물을 확인해 보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c06",
+            rarity: "SR · 두뇌 풀가동 캡슐",
+            emoji: "💡",
+            title: "번뜩이는 영감의 전구 부적",
+            subtitle: "막혀 있던 문제가 한 번에 해결되고 집중력이 최고조에 달하는 날!",
+            accent: "#4F46E5",
+            ballGradient: "linear-gradient(135deg, #818CF8 0%, #4F46E5 100%)",
+            cardBg: "linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%)",
+            mission: "문득 떠오른 아이디어나 할 일을 메모장에 딱 3줄만 적어보세요.",
+            affiliateTitle: "몰입도를 높여주는 데스크테리어 & 스마트 문구템",
+            affiliateDesc: "공부와 업무 효율을 끌어올리는 깔끔한 데스크 아이템을 구경해 보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c07",
+            rarity: "R · 뜻밖의 횡재 & 소확행 캡슐",
+            emoji: "🎁",
+            title: "깜짝 선물 도착 부적",
+            subtitle: "기대하지 않았던 작은 선물이나 반가운 연락이 찾아오는 캡슐입니다.",
+            accent: "#7C3AED",
+            ballGradient: "linear-gradient(135deg, #A78BFA 0%, #7C3AED 100%)",
+            cardBg: "linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%)",
+            mission: "오랫동안 연락 못 했던 친구에게 '문득 생각나서 연락했어!'라고 안부 메시지 보내기!",
+            affiliateTitle: "센스 있는 카카오톡·집들이 미니 선물 추천",
+            affiliateDesc: "부담 없이 마음을 전하기 좋은 센스 만점 아이템들을 모았습니다.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c08",
+            rarity: "N · 엉뚱 유쾌 에피소드 캡슐",
+            emoji: "🦆",
+            title: "뒤뚱뒤뚱 행운의 오리 부적",
+            subtitle: "실수마저 웃음으로 승화되는 유쾌하고 평화로운 하루가 펼쳐집니다!",
+            accent: "#0D9488",
+            ballGradient: "linear-gradient(135deg, #2DD4BF 0%, #0D9488 100%)",
+            cardBg: "linear-gradient(135deg, #F0FDFA 0%, #CCFBF1 100%)",
+            mission: "거울을 보며 3초 동안 씨익 웃어보세요! 꼬일 뻔한 일이 신기하게 비켜갑니다.",
+            affiliateTitle: "보면 볼수록 기분 좋아지는 귀여운 캐릭터 굿즈",
+            affiliateDesc: "일상에 소소한 웃음을 더해주는 귀여운 키링과 파우치를 확인해 보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c09",
+            rarity: "SSR · 초록 신호등 쾌속질주 캡슐",
+            emoji: "🚦",
+            title: "논스톱 초록불 쾌속 부적",
+            subtitle: "출근·등교·일정마다 신호등과 타이밍이 척척 맞아떨어지는 날입니다.",
+            accent: "#16A34A",
+            ballGradient: "linear-gradient(135deg, #4ADE80 0%, #16A34A 100%)",
+            cardBg: "linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%)",
+            mission: "평소보다 10분만 일찍 움직여 여유로운 타이밍의 행운을 잡아보세요.",
+            affiliateTitle: "스마트한 출퇴근을 돕는 백팩 & 텀블러 모음",
+            affiliateDesc: "가볍고 실용적인 데일리 이동 아이템을 만나보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c10",
+            rarity: "SR · 명품 직관 & 촉발동 캡슐",
+            emoji: "🔮",
+            title: "수정구슬 직관 촉발 부적",
+            subtitle: "처음 든 생각과 감이 정확히 적중하는 날! 망설임 대신 직관을 믿어보세요.",
+            accent: "#9333EA",
+            ballGradient: "linear-gradient(135deg, #C084FC 0%, #9333EA 100%)",
+            cardBg: "linear-gradient(135deg, #FAF5FF 0%, #F3E8FF 100%)",
+            mission: "오늘 고민되는 선택지가 있다면 첫인상으로 끌리는 쪽을 고르고 이유를 적어보세요.",
+            affiliateTitle: "감각적인 무드 조명 & 타로·명상 소품",
+            affiliateDesc: "나만의 생각을 정리하기 좋은 감성 소품을 확인해 보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c11",
+            rarity: "SR · 박수갈채 & 스포트라이트 캡슐",
+            emoji: "🌟",
+            title: "무대 위 주인공 스포트라이트 부적",
+            subtitle: "발표, 회의, 모임 어디서든 내 말이 빛나고 박수를 받는 날입니다.",
+            accent: "#EAB308",
+            ballGradient: "linear-gradient(135deg, #FDE047 0%, #EAB308 100%)",
+            cardBg: "linear-gradient(135deg, #FEFCE8 0%, #FEF9C3 100%)",
+            mission: "오늘 자리에서 핵심 포인트를 한 문장으로 또렷하게 말해 보세요.",
+            affiliateTitle: "자신감을 높여주는 스타일링 & 액세서리 추천",
+            affiliateDesc: "중요한 날 포인트를 더해주는 깔끔한 아이템을 둘러보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c12",
+            rarity: "R · 벼락 공부·업무 집중 캡슐",
+            emoji: "⚡",
+            title: "번개 집중력 200% 부적",
+            subtitle: "짧은 시간 안에 핵심을 끝내고 여유 시간을 확보하는 초집중 캡슐!",
+            accent: "#2563EB",
+            ballGradient: "linear-gradient(135deg, #60A5FA 0%, #2563EB 100%)",
+            cardBg: "linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%)",
+            mission: "25분 타이머를 맞추고 스마트폰을 다른 방에 둔 채 가장 급한 일 1개만 끝내보세요.",
+            affiliateTitle: "집중 타이머 & 인체공학 스탠드 모음",
+            affiliateDesc: "책상 위 집중 환경을 만들어 주는 인기템을 확인해 보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c13",
+            rarity: "R · 하늘에서 뚝 떨어진 쿠폰·할인 캡슐",
+            emoji: "🎟️",
+            title: "시크릿 할인·쿠폰 소환 부적",
+            subtitle: "결제 직전 숨은 포인트, 쿠폰, 특가 혜택이 딱 나타나는 알뜰 행운!",
+            accent: "#DB2777",
+            ballGradient: "linear-gradient(135deg, #F472B6 0%, #DB2777 100%)",
+            cardBg: "linear-gradient(135deg, #FDF2F8 0%, #FCE7F3 100%)",
+            mission: "장바구니나 포인트 함에 잠들어 있던 쿠폰이나 적립금이 없는지 한 번 확인해 보세요.",
+            affiliateTitle: "실속파를 위한 가성비 생활용품 베스트",
+            affiliateDesc: "알뜰하게 챙기면 더 기분 좋은 생활 아이템을 만나보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c14",
+            rarity: "R · 맑은 하늘 기분전환 캡슐",
+            emoji: "☀️",
+            title: "반짝이는 햇살 기분전환 부적",
+            subtitle: "답답했던 마음이 뻥 뚫리고 상쾌한 에너지가 차오르는 날입니다.",
+            accent: "#F97316",
+            ballGradient: "linear-gradient(135deg, #FDBA74 0%, #F97316 100%)",
+            cardBg: "linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%)",
+            mission: "창문을 열거나 바깥 공기를 3분만 쐬며 하늘을 한 번 올려다보세요.",
+            affiliateTitle: "상쾌한 아침을 여는 모닝 루틴 아이템",
+            affiliateDesc: "하루의 시작을 가볍게 만들어 주는 추천 상품입니다.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c15",
+            rarity: "N · 고양이 보은 냥냥 행운 캡슐",
+            emoji: "🐱",
+            title: "느긋냥 평화·귀여움 부적",
+            subtitle: "고양이처럼 여유롭고 사랑스럽게 하루를 흘려보내는 평온 캡슐!",
+            accent: "#A855F7",
+            ballGradient: "linear-gradient(135deg, #D8B4FE 0%, #A855F7 100%)",
+            cardBg: "linear-gradient(135deg, #FAF5FF 0%, #F3E8FF 100%)",
+            mission: "오늘 5분 동안 스트레칭을 길게 하며 고양이 기지개를 켜 보세요.",
+            affiliateTitle: "집사 & 랜선 집사를 위한 고양이 굿즈 모음",
+            affiliateDesc: "보기만 해도 미소가 번지는 귀여운 아이템을 확인해 보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c16",
+            rarity: "N · 멍뭉이 충성·활력 캡슐",
+            emoji: "🐶",
+            title: "꼬리흔들 댕댕 활력 부적",
+            subtitle: "꼬리를 흔드는 강아지처럼 반가운 소식과 활력이 넘치는 날입니다.",
+            accent: "#0891B2",
+            ballGradient: "linear-gradient(135deg, #67E8F9 0%, #0891B2 100%)",
+            cardBg: "linear-gradient(135deg, #ECFEFF 0%, #CFFAFE 100%)",
+            mission: "오늘 만난 사람에게 '오늘 진짜 수고 많으셨어요!'라고 한마디 건네 보세요.",
+            affiliateTitle: "산책 & 나들이에 어울리는 캐주얼 소품",
+            affiliateDesc: "가볍게 들고 나가기 좋은 데일리 아이템을 구경해 보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c17",
+            rarity: "SR · 찰떡 궁합 팀워크 캡슐",
+            emoji: "🧩",
+            title: "딱딱 맞아떨어지는 퍼즐 부적",
+            subtitle: "협업, 일정 조율, 대화의 호흡이 신기할 만큼 잘 맞는 날입니다.",
+            accent: "#0D9488",
+            ballGradient: "linear-gradient(135deg, #5EEAD4 0%, #0D9488 100%)",
+            cardBg: "linear-gradient(135deg, #F0FDFA 0%, #CCFBF1 100%)",
+            mission: "함께 일하거나 공부하는 동료·친구에게 고마웠던 점 한 가지를 톡으로 전해 보세요.",
+            affiliateTitle: "팀워크 & 모임에 좋은 센스 선물 추천",
+            affiliateDesc: "여럿이 함께 쓰기 좋은 인기 아이템을 확인해 보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c18",
+            rarity: "R · 별똥별 소원 성취 캡슐",
+            emoji: "🌠",
+            title: "밤하늘 별똥별 소원 부적",
+            subtitle: "작은 바람이 현실로 이어지는 신호가 오는 낭만 행운 캡슐입니다.",
+            accent: "#4338CA",
+            ballGradient: "linear-gradient(135deg, #818CF8 0%, #4338CA 100%)",
+            cardBg: "linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%)",
+            mission: "이번 달 꼭 이루고 싶은 작은 소원 한 가지를 노트에 또박또박 적어 보세요.",
+            affiliateTitle: "감성 다이어리 & 밤하늘 무드 소품",
+            affiliateDesc: "소원을 기록하기 좋은 예쁜 노트와 조명을 구경해 보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c19",
+            rarity: "R · 매콤달콤 스트레스 해소 캡슐",
+            emoji: "🌶️",
+            title: "속 뻥 뚫리는 매운맛 해방 부적",
+            subtitle: "쌓였던 답답함이 한 번에 날아가고 개운한 기분이 드는 날!",
+            accent: "#DC2626",
+            ballGradient: "linear-gradient(135deg, #F87171 0%, #DC2626 100%)",
+            cardBg: "linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%)",
+            mission: "스트레스를 받았던 일 하나를 종이에 적고 시원하게 구겨 버려 보세요.",
+            affiliateTitle: "스트레스 해소를 돕는 홈쿠킹 & 간식템",
+            affiliateDesc: "기분 전환용 인기 먹거리와 소품을 만나보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c20",
+            rarity: "N · 뽀득뽀득 리셋·정화 캡슐",
+            emoji: "🫧",
+            title: "비눗방울 리셋 클린 부적",
+            subtitle: "어제의 찝찝함은 거품처럼 사라지고 새 출발하기 좋은 날입니다.",
+            accent: "#0284C7",
+            ballGradient: "linear-gradient(135deg, #7DD3FC 0%, #0284C7 100%)",
+            cardBg: "linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%)",
+            mission: "책상 위나 스마트폰 배경화면을 깔끔하게 정리하며 기분을 리셋해 보세요.",
+            affiliateTitle: "깔끔한 수납 & 홈케어 클린 아이템",
+            affiliateDesc: "주변을 산뜻하게 정돈해 주는 인기 상품을 확인해 보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c21",
+            rarity: "SR · 황금 타이밍 포착 캡슐",
+            emoji: "⏱️",
+            title: "정확한 타이밍 스나이퍼 부적",
+            subtitle: "예약, 신청, 만남, 제안 등 '지금이다!' 싶은 순간을 놓치지 않는 날!",
+            accent: "#D97706",
+            ballGradient: "linear-gradient(135deg, #FCD34D 0%, #D97706 100%)",
+            cardBg: "linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%)",
+            mission: "미뤄 두었던 신청이나 예약 중 가장 간단한 것 한 가지를 오늘 바로 처리하세요.",
+            affiliateTitle: "일정 관리를 돕는 플래너 & 데스크 시계",
+            affiliateDesc: "시간을 알차게 쓰게 돕는 실용 아이템을 구경해 보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c22",
+            rarity: "R · 은은한 꽃향기 힐링 캡슐",
+            emoji: "🌷",
+            title: "봄바람 튤립 기분꽃 부적",
+            subtitle: "주변 공기까지 화사해지고 다정한 말이 오가는 따뜻한 날입니다.",
+            accent: "#E11D48",
+            ballGradient: "linear-gradient(135deg, #FDA4AF 0%, #E11D48 100%)",
+            cardBg: "linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%)",
+            mission: "오늘 하루 나에게 '오늘도 꽤 멋졌어!'라고 다정한 칭찬을 건네 보세요.",
+            affiliateTitle: "은은한 플로럴 향기 & 욕실 힐링템",
+            affiliateDesc: "공간을 화사하게 채워주는 인기 향기 아이템입니다.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c23",
+            rarity: "R · 든든한 밥심 충전 캡슐",
+            emoji: "🍚",
+            title: "따끈한 갓지은 밥심 부적",
+            subtitle: "속이 든든하고 체력이 받쳐 주어 어떤 일도 해낼 힘이 생기는 날!",
+            accent: "#65A30D",
+            ballGradient: "linear-gradient(135deg, #A3E635 0%, #65A30D 100%)",
+            cardBg: "linear-gradient(135deg, #F7FEE7 0%, #ECFCCB 100%)",
+            mission: "끼니를 거르지 말고 따뜻한 한 끼를 꼭 챙겨 먹으며 천천히 씹어 보세요.",
+            affiliateTitle: "든든한 한 끼를 책임지는 간편식 & 보온 도시락",
+            affiliateDesc: "바쁜 날에도 든든하게 챙길 수 있는 추천 아이템입니다.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c24",
+            rarity: "N · 엉뚱한 우연 환영 캡슐",
+            emoji: "🎈",
+            title: "둥실둥실 풍선 우연 부적",
+            subtitle: "계획에 없던 재미난 우연이 의외의 즐거움을 안겨주는 날입니다.",
+            accent: "#EC4899",
+            ballGradient: "linear-gradient(135deg, #F9A8D4 0%, #EC4899 100%)",
+            cardBg: "linear-gradient(135deg, #FDF2F8 0%, #FCE7F3 100%)",
+            mission: "평소 안 가보던 골목이나 코너를 한 번 돌아보며 새로운 풍경을 발견해 보세요.",
+            affiliateTitle: "파티 & 기분 전환용 컬러풀 소품",
+            affiliateDesc: "일상에 통통 튀는 활기를 더해 주는 아이템을 확인해 보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c25",
+            rarity: "SR · 마이다스 아이디어 캡슐",
+            emoji: "👑",
+            title: "왕관 쓴 기획력 폭발 부적",
+            subtitle: "내 아이디어가 핵심으로 채택되고 인정받는 뿌듯한 행운 캡슐!",
+            accent: "#CA8A04",
+            ballGradient: "linear-gradient(135deg, #FACC15 0%, #CA8A04 100%)",
+            cardBg: "linear-gradient(135deg, #FEFCE8 0%, #FEF08A 100%)",
+            mission: "평소 '이거 이렇게 바꾸면 더 좋겠는데?'라고 생각했던 아이디어를 한 줄로 써 보세요.",
+            affiliateTitle: "아이디어 스케치에 좋은 노트 & 펜 세트",
+            affiliateDesc: "영감을 바로 기록할 수 있는 문구 아이템을 구경해 보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c26",
+            rarity: "R · 쫀득한 떡상 기운 캡슐",
+            emoji: "🍡",
+            title: "말랑쫀득 컨디션 상승 부적",
+            subtitle: "몸과 마음의 탄력이 살아나고 가벼운 발걸음으로 움직이는 날!",
+            accent: "#9333EA",
+            ballGradient: "linear-gradient(135deg, #C084FC 0%, #9333EA 100%)",
+            cardBg: "linear-gradient(135deg, #FAF5FF 0%, #F3E8FF 100%)",
+            mission: "어깨와 목을 30초만 풀어 주고 가벼운 산책이나 걷기로 몸을 깨워 보세요.",
+            affiliateTitle: "가벼운 운동 & 스트레칭 용품 모음",
+            affiliateDesc: "집에서도 손쉽게 몸을 풀 수 있는 인기 아이템입니다.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c27",
+            rarity: "R · 반가운 연락 도착 캡슐",
+            emoji: "📩",
+            title: "두근두근 반가운 소식 부적",
+            subtitle: "기대하던 답장이나 그리웠던 소식이 반갑게 날아드는 날입니다.",
+            accent: "#0284C7",
+            ballGradient: "linear-gradient(135deg, #38BDF8 0%, #0284C7 100%)",
+            cardBg: "linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%)",
+            mission: "먼저 보고 싶었던 사람에게 짧은 안부 인사나 고마움의 메시지를 남겨 보세요.",
+            affiliateTitle: "마음을 전하기 좋은 카드 & 기프트 소품",
+            affiliateDesc: "따뜻한 진심을 전할 수 있는 선물을 확인해 보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c28",
+            rarity: "N · 슬기로운 위기 모면 캡슐",
+            emoji: "🛡️",
+            title: "아슬아슬 세이프 방패 부적",
+            subtitle: "실수할 뻔한 순간을 귀신같이 피하거나 무사히 넘기는 행운!",
+            accent: "#475569",
+            ballGradient: "linear-gradient(135deg, #94A3B8 0%, #475569 100%)",
+            cardBg: "linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%)",
+            mission: "중요한 버튼이나 전송을 누르기 전 3초만 더 확인하는 습관을 들여 보세요.",
+            affiliateTitle: "실수를 줄여주는 스마트 정리 & 보호템",
+            affiliateDesc: "일상을 든든하게 지켜주는 실용 소품을 만나보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c29",
+            rarity: "SR · 황금빛 저녁 노을 여유 캡슐",
+            emoji: "🌅",
+            title: "노을빛 완벽 마무리 부적",
+            subtitle: "하루의 끝이 유난히 포근하고 '오늘도 잘 살았다' 싶은 여운이 남는 날!",
+            accent: "#EA580C",
+            ballGradient: "linear-gradient(135deg, #FB923C 0%, #EA580C 100%)",
+            cardBg: "linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%)",
+            mission: "해 질 녘이나 저녁 시간에 오늘 가장 고마웠던 일 1가지를 떠올려 보세요.",
+            affiliateTitle: "저녁 휴식 시간을 채워주는 티 & 홈웨어",
+            affiliateDesc: "하루를 기분 좋게 마무리할 수 있는 추천 아이템입니다.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c30",
+            rarity: "R · 맑은 샘물 아이디어 솟구침 캡슐",
+            emoji: "💧",
+            title: "시원한 샘물 영감 분수 부적",
+            subtitle: "마치 맑은 물이 솟듯 새롭고 신선한 발상이 샘솟는 날입니다.",
+            accent: "#06B6D4",
+            ballGradient: "linear-gradient(135deg, #67E8F9 0%, #06B6D4 100%)",
+            cardBg: "linear-gradient(135deg, #ECFEFF 0%, #CFFAFE 100%)",
+            mission: "시원한 물 한 잔을 마신 뒤 평소와 다른 시각으로 문제를 바라보세요.",
+            affiliateTitle: "수분 충전을 돕는 예쁜 물병 & 텀블러",
+            affiliateDesc: "책상 옆에 두고 자주 마시기 좋은 아이템을 확인해 보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c31",
+            rarity: "R · 금상첨화 플러스알파 캡슐",
+            emoji: "✨",
+            title: "보너스 플러스알파 행운 부적",
+            subtitle: "기대했던 결과에 작은 보너스 행운까지 더해지는 기분 좋은 캡슐!",
+            accent: "#7C3AED",
+            ballGradient: "linear-gradient(135deg, #A78BFA 0%, #7C3AED 100%)",
+            cardBg: "linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%)",
+            mission: "작은 일이라도 끝낸 뒤 스스로에게 칭찬 스티커 한 개를 붙여 보세요.",
+            affiliateTitle: "성취감을 더해 주는 데코 스티커 & 소품",
+            affiliateDesc: "작은 기쁨을 모아 주는 아기자기한 아이템입니다.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            id: "c32",
+            rarity: "SSR · 만사형통 올인원 슈퍼 캡슐",
+            emoji: "🌈",
+            title: "무지개 만사형통 슈퍼 부적",
+            subtitle: "금전·인기·집중·휴식 행운이 무지개처럼 고루 빛나는 슈퍼 캡슐입니다!",
+            accent: "#EA580C",
+            ballGradient: "linear-gradient(135deg, #F43F5E 0%, #F59E0B 50%, #10B981 100%)",
+            cardBg: "linear-gradient(135deg, #FFF7ED 0%, #FEF3C7 50%, #ECFDF5 100%)",
+            mission: "오늘 하루 가장 하고 싶었던 일 한 가지를 망설임 없이 실행해 보세요!",
+            affiliateTitle: "오늘의 행운을 완성하는 베스트 럭키 아이템",
+            affiliateDesc: "가장 인기 많은 행운 소품과 라이프템을 한눈에 확인해 보세요.",
+            affiliateUrl: "https://coupang.com"
+          }
+        ]
+      };
+
+      let soundOn = true;
+      let isSpinning = false;
+      let currentPrize = null;
+      let drawHistory = [];
+      let toastTimer = null;
+
+      let audioCtx = null;
+      function getAudioContext() {
+        if (!soundOn) return null;
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return null;
+        if (!audioCtx) {
+          audioCtx = new AudioCtor();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, type, duration, delay = 0) {
+        const ctxAudio = getAudioContext();
+        if (!ctxAudio) return;
+        const osc = ctxAudio.createOscillator();
+        const gain = ctxAudio.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctxAudio.currentTime + delay);
+        gain.gain.setValueAtTime(0.12, ctxAudio.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctxAudio.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctxAudio.destination);
+        osc.start(ctxAudio.currentTime + delay);
+        osc.stop(ctxAudio.currentTime + delay + duration);
+      }
+
+      const toastEl = document.getElementById("toast");
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 2400);
+      }
+
+      document.getElementById("btnSound").addEventListener("click", (e) => {
+        soundOn = !soundOn;
+        e.target.textContent = soundOn ? "🔊 효과음 ON" : "🔇 효과음 OFF";
+        showToast(soundOn ? "효과음이 켜졌습니다." : "효과음이 꺼졌습니다.");
+      });
+
+      const canvas = document.getElementById("gachaCanvas");
+      const ctx = canvas.getContext("2d");
+      const ballColors = ["#EF4444", "#3B82F6", "#10B981", "#F59E0B", "#8B5CF6", "#EC4899", "#06B6D4"];
+      const balls = [];
+      for (let i = 0; i < 16; i += 1) {
+        balls.push({
+          x: 50 + Math.random() * 148,
+          y: 110 + Math.random() * 90,
+          vx: (Math.random() - 0.5) * 1.5,
+          vy: (Math.random() - 0.5) * 1.5,
+          r: 20,
+          color: ballColors[i % ballColors.length]
+        });
+      }
+
+      function stirBalls() {
+        balls.forEach((b) => {
+          b.vx = (Math.random() - 0.5) * 18;
+          b.vy = -8 - Math.random() * 12;
+        });
+      }
+
+      function drawDome() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        balls.forEach((b) => {
+          b.vy += 0.42;
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vx *= 0.985;
+
+          if (b.y + b.r > canvas.height - 6) {
+            b.y = canvas.height - 6 - b.r;
+            b.vy *= -0.62;
+          }
+          if (b.y - b.r < 16) {
+            b.y = 16 + b.r;
+            b.vy *= -0.6;
+          }
+          if (b.x - b.r < 12) {
+            b.x = 12 + b.r;
+            b.vx *= -0.75;
+          }
+          if (b.x + b.r > canvas.width - 12) {
+            b.x = canvas.width - 12 - b.r;
+            b.vx *= -0.75;
+          }
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.fillStyle = b.color;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, Math.PI, 0);
+          ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.moveTo(b.x - b.r, b.y);
+          ctx.lineTo(b.x + b.r, b.y);
+          ctx.strokeStyle = "rgba(0,0,0,0.18)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.restore();
+        });
+        requestAnimationFrame(drawDome);
+      }
+      drawDome();
+
+      const cCanvas = document.getElementById("confettiCanvas");
+      const cCtx = cCanvas.getContext("2d");
+      let confetti = [];
+      let confettiAnimId = null;
+
+      function launchConfetti() {
+        cCanvas.width = window.innerWidth;
+        cCanvas.height = window.innerHeight;
+        confetti = [];
+        for (let i = 0; i < 75; i += 1) {
+          confetti.push({
+            x: cCanvas.width / 2,
+            y: cCanvas.height * 0.42,
+            vx: (Math.random() - 0.5) * 16,
+            vy: -6 - Math.random() * 12,
+            size: 6 + Math.random() * 6,
+            color: ballColors[i % ballColors.length],
+            rot: Math.random() * 360
+          });
+        }
+        if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+        animateConfetti();
+      }
+
+      function animateConfetti() {
+        if (confetti.length === 0) {
+          cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+          return;
+        }
+        cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+        confetti.forEach((p, idx) => {
+          p.vy += 0.35;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 8;
+          cCtx.save();
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate((p.rot * Math.PI) / 180);
+          cCtx.fillStyle = p.color;
+          cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          cCtx.restore();
+          if (p.y > cCanvas.height + 20) confetti.splice(idx, 1);
+        });
+        if (confetti.length > 0) {
+          confettiAnimId = requestAnimationFrame(animateConfetti);
+        }
+      }
+
+      function renderHistory() {
+        const box = document.getElementById("historyBox");
+        const list = document.getElementById("historyList");
+        if (!box || !list || drawHistory.length === 0) return;
+        box.style.display = "block";
+        list.innerHTML = drawHistory
+          .map((item) => `<span class="history-chip">${item.emoji} ${item.title}</span>`)
+          .join("");
+      }
+
+      function drawRoundedRect(g, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        g.beginPath();
+        g.moveTo(x + radius, y);
+        g.arcTo(x + w, y, x + w, y + h, radius);
+        g.arcTo(x + w, y + h, x, y + h, radius);
+        g.arcTo(x, y + h, x, y, radius);
+        g.arcTo(x, y, x + w, y, radius);
+        g.closePath();
+      }
+
+      function drawWrappedLines(g, text, x, y, maxWidth, lineHeight, maxLines) {
+        const chars = Array.from(text || "");
+        let line = "";
+        let cy = y;
+        let count = 0;
+        for (let i = 0; i < chars.length; i += 1) {
+          const test = line + chars[i];
+          if (g.measureText(test).width > maxWidth && line !== "") {
+            count += 1;
+            if (maxLines && count === maxLines) {
+              g.fillText(line.length > 1 ? `${line.slice(0, -1)}…` : line, x, cy);
+              return cy + lineHeight;
+            }
+            g.fillText(line, x, cy);
+            line = chars[i];
+            cy += lineHeight;
+          } else {
+            line = test;
+          }
+        }
+        if (line) {
+          g.fillText(line, x, cy);
+          cy += lineHeight;
+        }
+        return cy;
+      }
+
+      function saveAmuletPng() {
+        if (!currentPrize) {
+          showToast("먼저 캡슐을 뽑아 주세요!");
+          return;
+        }
+
+        const p = currentPrize;
+        const cardCanvas = document.createElement("canvas");
+        cardCanvas.width = 840;
+        cardCanvas.height = 1120;
+        const g = cardCanvas.getContext("2d");
+
+        const bgGrad = g.createLinearGradient(0, 0, 840, 1120);
+        bgGrad.addColorStop(0, "#FFF7ED");
+        bgGrad.addColorStop(1, "#FEF3C7");
+        g.fillStyle = bgGrad;
+        g.fillRect(0, 0, 840, 1120);
+
+        drawRoundedRect(g, 44, 44, 752, 1032, 36);
+        g.fillStyle = "#FFFFFF";
+        g.fill();
+        g.lineWidth = 3;
+        g.strokeStyle = p.accent || "#EA580C";
+        g.stroke();
+
+        g.textAlign = "center";
+        g.fillStyle = p.accent || "#EA580C";
+        g.font = "800 22px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText(p.rarity, 420, 118);
+
+        g.font = "112px 'Noto Sans KR', sans-serif";
+        g.fillText(p.emoji, 420, 260);
+
+        g.fillStyle = "#1E1B18";
+        g.font = "900 42px 'Noto Sans KR', sans-serif";
+        g.fillText(p.title, 420, 345);
+
+        g.fillStyle = "#57534E";
+        g.font = "600 24px 'Noto Sans KR', sans-serif";
+        drawWrappedLines(g, p.subtitle, 420, 405, 660, 36, 3);
+
+        drawRoundedRect(g, 88, 535, 664, 240, 24);
+        g.fillStyle = "#FFF7ED";
+        g.fill();
+        g.lineWidth = 2;
+        g.strokeStyle = "#FED7AA";
+        g.stroke();
+
+        g.textAlign = "left";
+        g.fillStyle = "#EA580C";
+        g.font = "800 22px 'Noto Sans KR', sans-serif";
+        g.fillText("🎯 오늘의 엉뚱 행운 미션", 124, 585);
+
+        g.fillStyle = "#1E1B18";
+        g.font = "700 24px 'Noto Sans KR', sans-serif";
+        drawWrappedLines(g, p.mission, 124, 635, 592, 36, 4);
+
+        g.textAlign = "center";
+        g.fillStyle = "#A8A29E";
+        g.font = "700 20px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("DailyCube · Gacha Capsule Lab (32 Fortunes)", 420, 1020);
+
+        const link = document.createElement("a");
+        link.download = `lucky-amulet-${p.id}.png`;
+        link.href = cardCanvas.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast("행운 부적 PNG 카드가 저장되었습니다!");
+      }
+
+      async function copyText(text, msg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast(msg);
+            return;
+          }
+        } catch (e) {
+          // 폴백 사용
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(msg);
+        } catch (err) {
+          showToast("복사를 지원하지 않는 환경입니다.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      const leverBtn = document.getElementById("btnLever");
+      const chuteIdle = document.getElementById("chuteIdle");
+      const droppedBall = document.getElementById("droppedBall");
+      const resultPanel = document.getElementById("resultPanel");
+
+      function pullLever() {
+        if (isSpinning) return;
+        isSpinning = true;
+        resultPanel.classList.remove("active");
+        droppedBall.style.display = "none";
+        if (chuteIdle) chuteIdle.style.display = "none";
+        leverBtn.classList.add("spinning");
+        document.getElementById("leverLabel").textContent = "캡슐 섞는 중...";
+
+        playTone(330, "triangle", 0.12, 0);
+        playTone(440, "triangle", 0.12, 0.12);
+        playTone(554, "triangle", 0.14, 0.24);
+        stirBalls();
+        setTimeout(stirBalls, 420);
+
+        setTimeout(() => {
+          leverBtn.classList.remove("spinning");
+          document.getElementById("leverLabel").textContent = "레버 돌리기!";
+
+          const list = GACHA_DATA.capsules;
+          const prize = list[Math.floor(Math.random() * list.length)];
+          currentPrize = prize;
+
+          droppedBall.style.background = prize.ballGradient;
+          droppedBall.textContent = prize.emoji;
+          droppedBall.style.display = "flex";
+
+          playTone(523.25, "sine", 0.15, 0);
+          playTone(659.25, "sine", 0.15, 0.1);
+          playTone(783.99, "sine", 0.28, 0.2);
+
+          setTimeout(() => {
+            const card = document.getElementById("amuletCard");
+            card.style.background = prize.cardBg;
+
+            const rar = document.getElementById("resRarity");
+            rar.textContent = prize.rarity;
+            rar.style.color = prize.accent;
+
+            document.getElementById("resEmoji").textContent = prize.emoji;
+            document.getElementById("resTitle").textContent = prize.title;
+            document.getElementById("resSub").textContent = prize.subtitle;
+            document.getElementById("resMission").textContent = prize.mission;
+
+            const affEl = document.getElementById("affLink");
+            affEl.href = prize.affiliateUrl;
+            document.getElementById("affTitle").textContent = prize.affiliateTitle;
+            document.getElementById("affDesc").textContent = prize.affiliateDesc;
+
+            drawHistory = [
+              { emoji: prize.emoji, title: prize.title },
+              ...drawHistory.filter((h) => h.title !== prize.title)
+            ].slice(0, 5);
+            renderHistory();
+
+            resultPanel.classList.add("active");
+            launchConfetti();
+            isSpinning = false;
+          }, 480);
+        }, 1050);
+      }
+
+      leverBtn.addEventListener("click", pullLever);
+      document.getElementById("btnAgain").addEventListener("click", pullLever);
+      document.getElementById("btnSaveImage").addEventListener("click", saveAmuletPng);
+
+      document.getElementById("btnCopyOneLine").addEventListener("click", () => {
+        if (!currentPrize) return;
+        const oneLine = `🎰 [DailyCube 행운 캡슐] '${currentPrize.emoji} ${currentPrize.title}' 당첨! 👉 ${window.location.href}`;
+        copyText(oneLine, "한 줄 요약이 복사되었습니다!");
+      });
+
+      document.getElementById("btnCopy").addEventListener("click", () => {
+        if (!currentPrize) return;
+        const fullText = [
+          `🎰 [DailyCube 행운의 캡슐 뽑기] 오늘 뽑은 부적은 '${currentPrize.title}' (${currentPrize.rarity})!`,
+          `• 설명: ${currentPrize.subtitle}`,
+          `• 오늘의 미션: ${currentPrize.mission}`,
+          `👉 나도 뽑아보기: ${window.location.href}`
+        ].join("\n");
+        copyText(fullText, "상세 뽑기 결과가 복사되었습니다!");
+      });
+    })();
+  </script>
+</body>
+</html>
