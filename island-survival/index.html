@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>무인도 14일 생존 시뮬레이션 · Island Survival | DailyCube</title>
   <meta name="description" content="체력·멘탈·식량·수분·체온·신호 6대 생존 게이지를 관리하며 14일간 무인도에서 살아남으세요! 12가지 멀티 엔딩이 펼쳐집니다." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -565,18 +565,40 @@
     }
 
     .modal-head {
-      padding: 18px 20px;
+      padding: 16px 20px;
       background: var(--card-soft);
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .modal-head h2 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 900;
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-reset {
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.14);
+      color: #FCA5A5;
+      font-family: var(--font-ko);
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-reset:hover {
+      background: rgba(239, 68, 68, 0.25);
     }
 
     .modal-close {
@@ -586,7 +608,7 @@
       background: var(--card);
       color: var(--text);
       font-family: var(--font-ko);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -859,7 +881,10 @@
     <div class="modal-card">
       <div class="modal-head">
         <h2 id="dexModalTitle">🏆 12가지 멀티 엔딩 도감</h2>
-        <button type="button" class="modal-close" id="btnCloseDex">닫기 ✕</button>
+        <div class="modal-actions">
+          <button type="button" class="modal-reset" id="btnResetDex">기록 초기화</button>
+          <button type="button" class="modal-close" id="btnCloseDex">닫기 ✕</button>
+        </div>
       </div>
       <div class="modal-body" id="dexBody"></div>
     </div>
@@ -888,7 +913,7 @@
         { key: "signalGauge", label: "📡 신호", valId: "valSignal", barId: "barSignal" }
       ];
 
-      const ENDING_STORE_KEY = "dailycube_island_endings_6g12e_v2";
+      const ENDING_STORE_KEY = "dailycube_island_endings_6g12e_v3";
       const DATA = window.ISLAND_DATA || { days: [], endings: {} };
 
       let dayIdx = 0;
@@ -932,8 +957,19 @@
           localStorage.setItem(ENDING_STORE_KEY, JSON.stringify([...set]));
           refreshCollectionBadge();
         } catch (err) {
-          // 무시
+          // 저장소 오류 무시
         }
+      }
+
+      function resetUnlockedEndings() {
+        try {
+          localStorage.removeItem(ENDING_STORE_KEY);
+        } catch (err) {
+          // 저장소 오류 무시
+        }
+        refreshCollectionBadge();
+        renderEndingDex();
+        showToast("달성한 엔딩 기록이 초기화되었습니다.");
       }
 
       function refreshCollectionBadge() {
@@ -1177,6 +1213,7 @@
 
       document.getElementById("btnOpenDexIntro").addEventListener("click", openDexModal);
       document.getElementById("btnOpenDexEnd").addEventListener("click", openDexModal);
+      document.getElementById("btnResetDex").addEventListener("click", resetUnlockedEndings);
       document.getElementById("btnCloseDex").addEventListener("click", closeDexModal);
 
       dexModalEl.addEventListener("click", (e) => {
