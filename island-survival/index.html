@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>무인도 14일 생존 시뮬레이션 · Island Survival | DailyCube</title>
+  <meta name="description" content="체력·멘탈·식량·수분·체온·신호 6대 생존 게이지를 관리하며 14일간 무인도에서 살아남으세요! 12가지 멀티 엔딩이 펼쳐집니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B131E;
+      --card: #131F2E;
+      --card-soft: #1A293B;
+      --text: #F1F5F9;
+      --sub: #94A3B8;
+      --border: #26384F;
+      --accent: #10B981;
+      --hp: #EF4444;
+      --sanity: #38BDF8;
+      --food: #F59E0B;
+      --water: #06B6D4;
+      --temp: #FB7185;
+      --signal: #A855F7;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #132A3A 0%, #070C14 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 68px 16px 44px;
+      line-height: 1.6;
+    }
+
+    .game-shell {
+      width: 100%;
+      max-width: 530px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      padding: 34px 22px 30px;
+      animation: fadeUp 0.35s ease forwards;
+    }
+    .screen.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-family: var(--font-en);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.66rem;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.32;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.9rem;
+      color: var(--sub);
+      text-align: center;
+      margin-bottom: 20px;
+      word-break: keep-all;
+    }
+
+    .island-hero {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, transparent 72%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.1rem;
+    }
+
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .rule-box {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .rule-box strong { display: block; font-size: 0.82rem; margin-bottom: 2px; }
+    .rule-box span { font-size: 0.7rem; color: var(--sub); word-break: keep-all; }
+
+    .collection-bar {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--sub);
+    }
+    .collection-bar strong { color: #6EE7B7; }
+
+    .btn-main {
+      width: 100%;
+      padding: 17px 22px;
+      background: var(--accent);
+      color: #052E16;
+      border: none;
+      border-radius: 16px;
+      font-family: var(--font-ko);
+      font-size: 1.02rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-main:hover { filter: brightness(1.08); transform: translateY(-2px); }
+
+    #scrPlay { padding: 0; }
+
+    .hud-panel {
+      background: var(--card-soft);
+      border-bottom: 1px solid var(--border);
+      padding: 15px 18px;
+    }
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .day-badge {
+      font-family: var(--font-en);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(16, 185, 129, 0.15);
+      padding: 4px 12px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .hud-hint { font-size: 0.72rem; color: var(--sub); text-align: right; }
+
+    .gauges {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px 10px;
+    }
+    .g-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .g-track {
+      height: 7px;
+      background: #0B131E;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .g-fill {
+      height: 100%;
+      width: 70%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .story-body { padding: 22px 20px 28px; }
+    .scene-emoji { font-size: 2.7rem; margin-bottom: 8px; display: block; }
+    .scene-title {
+      font-size: 1.24rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+    .scene-text {
+      font-size: 0.9rem;
+      color: var(--sub);
+      line-height: 1.7;
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .log-toast {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #A7F3D0;
+      margin-bottom: 16px;
+      display: none;
+      word-break: keep-all;
+    }
+
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 15px;
+      background: var(--card-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      color: var(--text);
+      font-family: var(--font-ko);
+      cursor: pointer;
+      transition: 0.18s;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+    .choice-btn:hover {
+      border-color: var(--accent);
+      background: #203349;
+      transform: translateY(-2px);
+    }
+    .c-icon { font-size: 1.25rem; flex-shrink: 0; }
+    .c-text strong { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 3px; word-break: keep-all; }
+    .c-text span { display: block; font-size: 0.72rem; color: var(--sub); line-height: 1.45; }
+
+    .diary-box {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .diary-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--sub);
+      margin-bottom: 8px;
+    }
+    .diary-list {
+      max-height: 120px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.75rem;
+      color: var(--sub);
+    }
+    .diary-item {
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(11, 19, 30, 0.55);
+      word-break: keep-all;
+    }
+
+    #scrEnding { padding: 0; }
+    .end-banner {
+      padding: 34px 22px 26px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .end-code {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(11, 19, 30, 0.7);
+      font-family: var(--font-en);
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .end-emoji { font-size: 3.5rem; margin-bottom: 8px; }
+    .end-title { font-size: 1.52rem; font-weight: 900; margin-bottom: 8px; word-break: keep-all; }
+    .end-sub { font-size: 0.88rem; color: rgba(255,255,255,0.88); word-break: keep-all; }
+
+    .end-body { padding: 24px 22px 32px; }
+    .end-desc {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 0.88rem;
+      color: var(--sub);
+      line-height: 1.7;
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .final-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .f-box {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .f-box span { display: block; font-size: 0.7rem; color: var(--sub); margin-bottom: 2px; }
+    .f-box strong { font-family: var(--font-en); font-size: 0.94rem; font-weight: 800; }
+
+    .btn-group { display: flex; gap: 10px; }
+    .btn-sub {
+      flex: 1;
+      padding: 15px 12px;
+      background: var(--card-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-sub:hover { border-color: var(--accent); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #F1F5F9;
+      color: #0B131E;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 100000;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 440px) {
+      .story-body { padding: 20px 16px 26px; }
+      h1 { font-size: 1.46rem; }
+      .btn-group { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.9);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="game-shell">
+    <section class="screen active" id="scrIntro">
+      <div class="eyebrow">14-DAY SURVIVAL · 6 GAUGES</div>
+      <h1>무인도 14일 생존<br />인터랙티브 시뮬레이션</h1>
+      <p class="lead">체력·멘탈·식량에 수분·체온·신호까지 더해진 6대 게이지를 지키며<br />14일간의 선택으로 12가지 멀티 엔딩 중 하나에 도달하세요.</p>
+      <div class="island-hero">🏝️</div>
+      <div class="rule-grid">
+        <div class="rule-box">
+          <strong style="color:var(--hp);">❤️ 체력</strong>
+          <span>0 이하 탈진</span>
+        </div>
+        <div class="rule-box">
+          <strong style="color:var(--sanity);">🧠 멘탈</strong>
+          <span>0 이하 환각</span>
+        </div>
+        <div class="rule-box">
+          <strong style="color:var(--food);">🥥 식량</strong>
+          <span>0 이하 기아</span>
+        </div>
+        <div class="rule-box">
+          <strong style="color:var(--water);">💧 수분</strong>
+          <span>0 이하 탈수</span>
+        </div>
+        <div class="rule-box">
+          <strong style="color:var(--temp);">🌡️ 체온</strong>
+          <span>0 이하 위기</span>
+        </div>
+        <div class="rule-box">
+          <strong style="color:var(--signal);">📡 신호</strong>
+          <span>0 이하 두절</span>
+        </div>
+      </div>
+      <div class="collection-bar">
+        <span>🏆 멀티 엔딩 도감 달성 현황</span>
+        <strong id="endingCollectionText">0 / 12</strong>
+      </div>
+      <button type="button" class="btn-main" id="btnStart">무인도 생존 시작하기 (DAY 1)</button>
+    </section>
+
+    <section class="screen" id="scrPlay">
+      <div class="hud-panel">
+        <div class="hud-top">
+          <span class="day-badge" id="hudDay">DAY 1 / 14</span>
+          <span class="hud-hint">6대 게이지가 0이 되지 않게 유지하세요</span>
+        </div>
+        <div class="gauges">
+          <div class="g-item">
+            <label><span>❤️ 체력</span><span id="valHp">70</span></label>
+            <div class="g-track"><div class="g-fill" id="barHp" style="background:var(--hp);"></div></div>
+          </div>
+          <div class="g-item">
+            <label><span>🧠 멘탈</span><span id="valSanity">70</span></label>
+            <div class="g-track"><div class="g-fill" id="barSanity" style="background:var(--sanity);"></div></div>
+          </div>
+          <div class="g-item">
+            <label><span>🥥 식량</span><span id="valFood">60</span></label>
+            <div class="g-track"><div class="g-fill" id="barFood" style="background:var(--food);"></div></div>
+          </div>
+          <div class="g-item">
+            <label><span>💧 수분</span><span id="valWater">65</span></label>
+            <div class="g-track"><div class="g-fill" id="barWater" style="background:var(--water);"></div></div>
+          </div>
+          <div class="g-item">
+            <label><span>🌡️ 체온</span><span id="valTemp">70</span></label>
+            <div class="g-track"><div class="g-fill" id="barTemp" style="background:var(--temp);"></div></div>
+          </div>
+          <div class="g-item">
+            <label><span>📡 신호</span><span id="valSignal">35</span></label>
+            <div class="g-track"><div class="g-fill" id="barSignal" style="background:var(--signal);"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-body">
+        <div class="log-toast" id="logToast"></div>
+        <span class="scene-emoji" id="scEmoji">🌊</span>
+        <h2 class="scene-title" id="scTitle">1일차: 낯선 열대 해변에서의 기상</h2>
+        <p class="scene-text" id="scText"></p>
+        <div class="choice-list" id="choiceList"></div>
+
+        <div class="diary-box">
+          <div class="diary-title">📖 생존 일지 기록</div>
+          <div class="diary-list" id="diaryList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="scrEnding">
+      <div class="end-banner" id="endBanner">
+        <span class="end-code" id="endCode">ENDING #01</span>
+        <div class="end-emoji" id="endEmoji">🚁</div>
+        <h2 class="end-title" id="endTitle">엔딩 타이틀</h2>
+        <p class="end-sub" id="endSub">한줄 요약</p>
+      </div>
+
+      <div class="end-body">
+        <div class="end-desc" id="endDesc"></div>
+        <div class="final-stats">
+          <div class="f-box"><span>최종 체력</span><strong id="finHp">70</strong></div>
+          <div class="f-box"><span>최종 멘탈</span><strong id="finSanity">70</strong></div>
+          <div class="f-box"><span>최종 식량</span><strong id="finFood">60</strong></div>
+          <div class="f-box"><span>최종 수분</span><strong id="finWater">65</strong></div>
+          <div class="f-box"><span>최종 체온</span><strong id="finTemp">70</strong></div>
+          <div class="f-box"><span>최종 신호</span><strong id="finSignal">35</strong></div>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn-sub" id="btnCopy">🔗 엔딩 결과 공유</button>
+          <button type="button" class="btn-sub" id="btnRetry">다른 루트로 재도전</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./islandData.js"></script>
+  <script>
+    const INITIAL_STATS = {
+      hp: 70,
+      sanity: 70,
+      food: 60,
+      water: 65,
+      temp: 70,
+      signalGauge: 35
+    };
+    const GAUGE_KEYS = ["hp", "sanity", "food", "water", "temp", "signalGauge"];
+    const ENDING_STORE_KEY = "dailycube_island_endings_6g12e_v1";
+    const DATA = window.ISLAND_DATA || { days: [], endings: {} };
+
+    let dayIdx = 0;
+    let stats = { ...INITIAL_STATS };
+    let tags = [];
+    let diaryEntries = [];
+    let toastTimer = null;
+
+    const scrIntro = document.getElementById("scrIntro");
+    const scrPlay = document.getElementById("scrPlay");
+    const scrEnding = document.getElementById("scrEnding");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2200);
+    }
+
+    function getUnlockedEndings() {
+      try {
+        const raw = localStorage.getItem(ENDING_STORE_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function recordUnlockedEnding(key) {
+      try {
+        const set = new Set(getUnlockedEndings());
+        set.add(key);
+        localStorage.setItem(ENDING_STORE_KEY, JSON.stringify([...set]));
+        refreshCollectionBadge();
+      } catch (err) {
+        // 무시
+      }
+    }
+
+    function refreshCollectionBadge() {
+      const totalEndings = Object.keys(DATA.endings || {}).length || 12;
+      const unlocked = getUnlockedEndings().length;
+      document.getElementById("endingCollectionText").textContent = `${unlocked} / ${totalEndings}`;
+    }
+
+    refreshCollectionBadge();
+
+    function show(target) {
+      [scrIntro, scrPlay, scrEnding].forEach((s) => s.classList.remove("active"));
+      target.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateHud() {
+      GAUGE_KEYS.forEach((k) => {
+        stats[k] = Math.max(0, Math.min(100, Math.round(stats[k])));
+      });
+
+      document.getElementById("valHp").textContent = stats.hp;
+      document.getElementById("valSanity").textContent = stats.sanity;
+      document.getElementById("valFood").textContent = stats.food;
+      document.getElementById("valWater").textContent = stats.water;
+      document.getElementById("valTemp").textContent = stats.temp;
+      document.getElementById("valSignal").textContent = stats.signalGauge;
+
+      document.getElementById("barHp").style.width = `${stats.hp}%`;
+      document.getElementById("barSanity").style.width = `${stats.sanity}%`;
+      document.getElementById("barFood").style.width = `${stats.food}%`;
+      document.getElementById("barWater").style.width = `${stats.water}%`;
+      document.getElementById("barTemp").style.width = `${stats.temp}%`;
+      document.getElementById("barSignal").style.width = `${stats.signalGauge}%`;
+    }
+
+    function renderDiary() {
+      const listEl = document.getElementById("diaryList");
+      listEl.innerHTML = "";
+      if (diaryEntries.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "diary-item";
+        empty.textContent = "아직 기록된 생존 일지가 없습니다. 첫 선택을 내려보세요.";
+        listEl.appendChild(empty);
+        return;
+      }
+      diaryEntries.forEach((entry) => {
+        const row = document.createElement("div");
+        row.className = "diary-item";
+        row.textContent = entry;
+        listEl.appendChild(row);
+      });
+    }
+
+    document.getElementById("btnStart").addEventListener("click", () => {
+      dayIdx = 0;
+      stats = { ...INITIAL_STATS };
+      tags = [];
+      diaryEntries = [];
+      document.getElementById("logToast").style.display = "none";
+      updateHud();
+      renderDiary();
+      renderDay();
+      show(scrPlay);
+    });
+
+    function resolveSurvivalEndingKey() {
+      const signalCount = tags.filter((t) => t === "signal").length;
+      const buildCount = tags.filter((t) => t === "build").length;
+      const raftCount = tags.filter((t) => t === "raft").length;
+
+      if (signalCount >= 3 && stats.signalGauge >= 60 && stats.sanity >= 50) {
+        return "rescue_perfect";
+      }
+      if (buildCount >= 3 && stats.hp >= 50 && stats.food >= 50 && stats.water >= 50 && stats.temp >= 50) {
+        return "chief_golden";
+      }
+      if (raftCount >= 3 && stats.hp >= 40) return "raft_voyager";
+      if (raftCount >= 2 && signalCount < 3 && buildCount < 3) return "raft_drifter";
+      if (signalCount >= buildCount) return "rescue_standard";
+      return "chief_standard";
+    }
+
+    function renderDay() {
+      const days = DATA.days || [];
+      const event = days[dayIdx];
+      if (!event) return;
+
+      document.getElementById("hudDay").textContent = `DAY ${dayIdx + 1} / ${days.length}`;
+      document.getElementById("scEmoji").textContent = event.emoji;
+      document.getElementById("scTitle").textContent = event.title;
+      document.getElementById("scText").textContent = event.text;
+
+      const list = document.getElementById("choiceList");
+      list.innerHTML = "";
+
+      (event.choices || []).forEach((ch) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+
+        const iconSpan = document.createElement("span");
+        iconSpan.className = "c-icon";
+        iconSpan.textContent = ch.icon;
+
+        const textDiv = document.createElement("div");
+        textDiv.className = "c-text";
+
+        const strongEl = document.createElement("strong");
+        strongEl.textContent = ch.label;
+
+        const spanEl = document.createElement("span");
+        spanEl.textContent = ch.hint;
+
+        textDiv.append(strongEl, spanEl);
+        btn.append(iconSpan, textDiv);
+
+        btn.addEventListener("click", () => {
+          const completedDay = dayIdx + 1;
+          const d = ch.delta || {};
+          GAUGE_KEYS.forEach((k) => {
+            stats[k] += d[k] || 0;
+          });
+          if (ch.tag) tags.push(ch.tag);
+          updateHud();
+
+          diaryEntries.push(`DAY ${completedDay}: ${ch.label} → ${ch.log}`);
+          renderDiary();
+
+          if (stats.hp <= 0) return triggerEnding("exhausted_collapse");
+          if (stats.sanity <= 0) return triggerEnding("wilson_hallucination");
+          if (stats.food <= 0) return triggerEnding("starved_famine");
+          if (stats.water <= 0) return triggerEnding("dehydrated");
+          if (stats.temp <= 0) return triggerEnding("hypothermia");
+          if (stats.signalGauge <= 0) return triggerEnding("signal_lost");
+
+          if (dayIdx < days.length - 1) {
+            const toast = document.getElementById("logToast");
+            toast.textContent = `📌 DAY ${completedDay} 결과: ${ch.log}`;
+            toast.style.display = "block";
+            dayIdx++;
+            renderDay();
+          } else {
+            return triggerEnding(resolveSurvivalEndingKey());
+          }
+        });
+
+        list.appendChild(btn);
+      });
+    }
+
+    function triggerEnding(key) {
+      const end = (DATA.endings && DATA.endings[key]) || {
+        code: "ENDING",
+        emoji: "🏝️",
+        title: "무인도 여정 종료",
+        subtitle: "14일간의 기록이 마무리되었습니다.",
+        gradient: "linear-gradient(135deg, #1E293B 0%, #0F172A 100%)",
+        desc: "무인도에서의 하루하루가 또 하나의 이야기로 남았습니다."
+      };
+
+      recordUnlockedEnding(key);
+
+      document.getElementById("endBanner").style.background = end.gradient;
+      document.getElementById("endCode").textContent = end.code;
+      document.getElementById("endEmoji").textContent = end.emoji;
+      document.getElementById("endTitle").textContent = end.title;
+      document.getElementById("endSub").textContent = end.subtitle;
+      document.getElementById("endDesc").textContent = end.desc;
+
+      document.getElementById("finHp").textContent = stats.hp;
+      document.getElementById("finSanity").textContent = stats.sanity;
+      document.getElementById("finFood").textContent = stats.food;
+      document.getElementById("finWater").textContent = stats.water;
+      document.getElementById("finTemp").textContent = stats.temp;
+      document.getElementById("finSignal").textContent = stats.signalGauge;
+      show(scrEnding);
+    }
+
+    document.getElementById("btnCopy").addEventListener("click", async () => {
+      const title = document.getElementById("endTitle").textContent;
+      const code = document.getElementById("endCode").textContent;
+      const text = `[DailyCube 무인도 14일 생존] 내가 도달한 엔딩은 '${title}' (${code})! 🏝️ 6대 생존 게이지를 지키며 14일간 살아남을 수 있을까?\n${window.location.href}`;
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showToast("엔딩 결과와 링크가 복사되었습니다!");
+          return;
+        }
+      } catch (err) {
+        // 폴백으로 진행
+      }
+
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand("copy");
+        showToast("엔딩 결과와 링크가 복사되었습니다!");
+      } catch (e) {
+        showToast("복사를 지원하지 않는 환경입니다.");
+      }
+      document.body.removeChild(area);
+    });
+
+    document.getElementById("btnRetry").addEventListener("click", () => {
+      refreshCollectionBadge();
+      show(scrIntro);
+    });
+  </script>
+</body>
+</html>
