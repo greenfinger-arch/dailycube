@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>나의 숨은 잠재력 & 찰떡 대학 전공 나침반 · Major Compass | DailyCube</title>
+  <meta name="description" content="성적표 대신 호기심 카드로 찾는 나만의 대학 전공! 12장의 일상 성향 카드와 관심 키워드 최대 3개로 10가지 전공 계열 중 나에게 꼭 맞는 캠퍼스 추천서를 발급해 드립니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F2F7FB;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --sub: #475569;
+      --muted: #94A3B8;
+      --border: #E2E8F0;
+      --primary: #0284C7;
+      --primary-soft: #E0F2FE;
+      --mint: #10B981;
+      --coral: #F43F5E;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(180deg, #E0F2FE 0%, #F8FAFC 45%, #F1F5F9 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 68px 16px 44px;
+      line-height: 1.6;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 500px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px -15px rgba(2, 132, 199, 0.14);
+      overflow: hidden;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 5px;
+      background: #E0F2FE;
+      display: none;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284C7, #10B981);
+      transition: width 0.35s ease;
+    }
+
+    .screen {
+      display: none;
+      padding: 36px 24px 32px;
+      animation: fadeUp 0.35s ease forwards;
+    }
+    .screen.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-family: var(--font-en);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      color: var(--primary);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.64rem;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.32;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.92rem;
+      color: var(--sub);
+      text-align: center;
+      margin-bottom: 24px;
+      word-break: keep-all;
+    }
+
+    .campus-hero {
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #BAE6FD 0%, #E0F2FE 65%, transparent 72%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.4rem;
+    }
+
+    .pill-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--sub);
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .btn-main {
+      width: 100%;
+      padding: 17px 22px;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 16px;
+      font-family: var(--font-ko);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-main:hover { background: #0369A1; transform: translateY(-2px); }
+
+    /* STEP 1: 스와이프 성향 카드 */
+    .step-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .step-tag {
+      font-family: var(--font-en);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .btn-back {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-family: var(--font-ko);
+      cursor: pointer;
+    }
+    .btn-back:hover { color: var(--text); }
+
+    .swipe-card {
+      background: linear-gradient(145deg, #F8FAFC 0%, #F0F9FF 100%);
+      border: 2px solid #BAE6FD;
+      border-radius: 24px;
+      padding: 36px 22px;
+      text-align: center;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      touch-action: pan-y;
+    }
+    .swipe-card.slide-left { transform: translateX(-40px) rotate(-4deg); opacity: 0.3; }
+    .swipe-card.slide-right { transform: translateX(40px) rotate(4deg); opacity: 0.3; }
+
+    .card-emoji { font-size: 3.4rem; margin-bottom: 14px; }
+    .card-text {
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.45;
+      color: var(--text);
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+    .card-hint { font-size: 0.82rem; color: var(--sub); }
+
+    .swipe-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .btn-swipe {
+      padding: 16px 14px;
+      border-radius: 16px;
+      font-family: var(--font-ko);
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 2px solid var(--border);
+      transition: 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-pass { background: #FFF1F2; color: #E11D48; border-color: #FECDD3; }
+    .btn-pass:hover { background: #FFE4E6; transform: translateY(-2px); }
+    .btn-pick { background: #ECFDF5; color: #059669; border-color: #A7F3D0; }
+    .btn-pick:hover { background: #D1FAE5; transform: translateY(-2px); }
+
+    /* STEP 2: 캠퍼스 가방 관심 키워드 담기 */
+    .bag-title {
+      font-size: 1.28rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+    .bag-sub {
+      font-size: 0.86rem;
+      color: var(--sub);
+      margin-bottom: 18px;
+    }
+    .kw-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 22px;
+    }
+    .kw-chip {
+      padding: 12px 12px;
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.15s;
+      text-align: left;
+    }
+    .kw-chip:hover { border-color: var(--primary); }
+    .kw-chip.selected {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    /* STEP 3: 입학 추천서 결과 카드 */
+    #scrResult { padding: 0; }
+    .admission-banner {
+      padding: 34px 24px 28px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .uni-seal {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .res-emoji { font-size: 3.4rem; margin-bottom: 8px; }
+    .res-major {
+      font-size: 1.54rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+    .res-submajor {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    .res-body { padding: 24px 24px 34px; }
+
+    .radar-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .radar-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .stat-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .stat-line:last-child { margin-bottom: 0; }
+    .stat-name { width: 76px; flex-shrink: 0; }
+    .stat-track {
+      flex: 1;
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .stat-bar {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.8s ease;
+    }
+
+    .reason-card {
+      background: #F8FAFC;
+      border-radius: 16px;
+      padding: 18px;
+      font-size: 0.9rem;
+      color: var(--sub);
+      line-height: 1.72;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .match-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+    .match-box-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .match-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      margin-bottom: 7px;
+      gap: 8px;
+    }
+    .match-row:last-child { margin-bottom: 0; }
+    .match-score {
+      font-family: var(--font-en);
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .extra-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .extra-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+    .extra-card strong {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .mini-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--sub);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .course-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #0369A1;
+      background: #F0F9FF;
+      border: 1px solid #BAE6FD;
+      padding: 5px 10px;
+      border-radius: 10px;
+    }
+
+    .mission-card {
+      background: #F0F9FF;
+      border: 1px solid #BAE6FD;
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+    .mission-card strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .mission-card p {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .cheer-stamp {
+      background: #FFFBEB;
+      border: 1px dashed #F59E0B;
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #92400E;
+      margin-bottom: 20px;
+      word-break: keep-all;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn-sub {
+      padding: 14px 12px;
+      background: #F8FAFC;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-sub:hover { border-color: var(--primary); }
+    .btn-save-img {
+      grid-column: 1 / -1;
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+    .btn-save-img:hover {
+      background: #1E293B;
+      border-color: #1E293B;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 420px) {
+      .screen { padding: 30px 18px 28px; }
+      h1 { font-size: 1.46rem; }
+      .card-text { font-size: 1.1rem; }
+      .btn-group { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.9);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="app-shell">
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <section class="screen active" id="scrIntro">
+      <div class="eyebrow">MAJOR COMPASS · CAMPUS WELCOME KIT</div>
+      <h1>나의 숨은 잠재력 &amp;<br />찰떡 대학 전공 나침반</h1>
+      <p class="lead">성적표 대신 평소 나의 호기심으로 찾는 미래 캠퍼스 라이프!<br />12장의 성향 카드와 관심 키워드(최대 3개)로 어울리는 전공을 추천해 드려요.</p>
+      <div class="campus-hero">🧭</div>
+      <div class="pill-row">
+        <span class="pill">⏱ 소요시간 약 50초</span>
+        <span class="pill">🃏 카드 픽 12장 + 키워드 최대 3개</span>
+        <span class="pill">🎓 10대 전공 계열 + 세부 과목</span>
+      </div>
+      <button type="button" class="btn-main" id="btnStart">호기심 카드 넘기기 시작</button>
+    </section>
+
+    <section class="screen" id="scrCards">
+      <div class="step-top">
+        <span class="step-tag" id="cardStep">CARD 01 / 12</span>
+        <button type="button" class="btn-back" id="btnPrevCard">← 이전 카드</button>
+      </div>
+      <div class="swipe-card" id="swipeCard">
+        <div class="card-emoji" id="cardEmoji">🧩</div>
+        <div class="card-text" id="cardText">카드 질문</div>
+        <div class="card-hint">좌우 스와이프 또는 아래 버튼으로 선택해 주세요</div>
+      </div>
+      <div class="swipe-actions">
+        <button type="button" class="btn-swipe btn-pass" id="btnPass">✕ 글쎄, 패스</button>
+        <button type="button" class="btn-swipe btn-pick" id="btnPick">♥ 완전 나야!</button>
+      </div>
+    </section>
+
+    <section class="screen" id="scrBag">
+      <div class="step-top">
+        <span class="eyebrow" style="text-align:left; margin-bottom:0;">FINAL STEP · CAMPUS BAG</span>
+        <span class="step-tag" id="kwCounter">0 / 3개 선택</span>
+      </div>
+      <h2 class="bag-title">캠퍼스 가방에 담을 관심 키워드!</h2>
+      <p class="bag-sub">평소 호기심이 가는 분야를 2~3개 담아주세요. 먼저 고른 키워드일수록 비중이 높게 반영됩니다.</p>
+      <div class="kw-grid" id="kwGrid"></div>
+      <button type="button" class="btn-main" id="btnResult">🎓 미래 캠퍼스 추천서 받기</button>
+    </section>
+
+    <section class="screen" id="scrResult">
+      <div class="admission-banner" id="resBanner">
+        <span class="uni-seal" id="resSeal">2027 FUTURE CAMPUS · 추천 전공</span>
+        <div class="res-emoji" id="resEmoji">💻</div>
+        <h2 class="res-major" id="resMajor">추천 학과</h2>
+        <p class="res-submajor" id="resSubMajor">함께 어울리는 복수·연계 전공</p>
+      </div>
+
+      <div class="res-body">
+        <div class="radar-box">
+          <div class="radar-title">✨ 스캔된 나의 4대 잠재력 밸런스</div>
+          <div id="radarBars"></div>
+        </div>
+
+        <div class="reason-card" id="resReason"></div>
+
+        <div class="match-box">
+          <div class="match-box-title">🏅 나의 성향과 잘 맞는 전공 TOP 3</div>
+          <div id="topMajorsList"></div>
+        </div>
+
+        <div class="extra-grid">
+          <div class="extra-card">
+            <strong>📚 대학 입문·세부 전공 과목 가이드</strong>
+            <div class="tag-list" id="resCourses"></div>
+          </div>
+          <div class="extra-card">
+            <strong>🎪 어울리는 캠퍼스 동아리·활동</strong>
+            <div class="tag-list" id="resClubs"></div>
+          </div>
+          <div class="extra-card">
+            <strong>💼 연결될 수 있는 진로·직무 키워드</strong>
+            <div class="tag-list" id="resCareers"></div>
+          </div>
+        </div>
+
+        <div class="mission-card">
+          <strong>🌱 부담 없이 해보는 오늘의 진로 탐색 제안</strong>
+          <p id="resMission"></p>
+        </div>
+
+        <div class="cheer-stamp" id="resCheer"></div>
+
+        <div class="btn-group">
+          <button type="button" class="btn-sub btn-save-img" id="btnSaveImage">🖼️ 결과지 이미지 카드로 저장 (PNG)</button>
+          <button type="button" class="btn-sub" id="btnCopy">🔗 요약 텍스트 복사</button>
+          <button type="button" class="btn-sub" id="btnRetry">다시 탐색하기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./majorData.js"></script>
+  <script>
+    (function initMajorCompass() {
+      const DATA = window.MAJOR_DATA || { cards: [], keywords: [], majors: {}, cheers: [] };
+      const MIN_KEYWORDS = 2;
+      const MAX_KEYWORDS = 3;
+
+      let cardIdx = 0;
+      let cardChoices = [];
+      let selectedKws = [];
+      let toastTimer = null;
+
+      let latestResultSnapshot = {
+        majorKey: "ai_sw",
+        major: null,
+        traits: { logic: 40, creative: 40, empathy: 40, action: 40 },
+        topThree: [],
+        keywords: [],
+        cheer: ""
+      };
+
+      const scrIntro = document.getElementById("scrIntro");
+      const scrCards = document.getElementById("scrCards");
+      const scrBag = document.getElementById("scrBag");
+      const scrResult = document.getElementById("scrResult");
+      const progressWrap = document.getElementById("progressWrap");
+      const progressBar = document.getElementById("progressBar");
+      const toastEl = document.getElementById("toast");
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 2500);
+      }
+
+      function show(target) {
+        [scrIntro, scrCards, scrBag, scrResult].forEach((s) => s.classList.remove("active"));
+        target.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderCard() {
+        const total = DATA.cards.length || 1;
+        const c = DATA.cards[cardIdx];
+        if (!c) return;
+
+        document.getElementById("cardStep").textContent =
+          `CARD ${String(cardIdx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+        document.getElementById("cardEmoji").textContent = c.emoji;
+        document.getElementById("cardText").textContent = c.text;
+        progressBar.style.width = `${((cardIdx + 1) / (total + 1)) * 100}%`;
+      }
+
+      function openCampusBag() {
+        progressBar.style.width = "95%";
+        const grid = document.getElementById("kwGrid");
+        grid.innerHTML = "";
+        document.getElementById("kwCounter").textContent = `${selectedKws.length} / ${MAX_KEYWORDS}개 선택`;
+
+        (DATA.keywords || []).forEach((kw) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "kw-chip";
+          if (selectedKws.includes(kw.id)) {
+            btn.classList.add("selected");
+          }
+
+          const iconSpan = document.createElement("span");
+          iconSpan.textContent = kw.icon;
+
+          const labelSpan = document.createElement("span");
+          labelSpan.textContent = kw.label;
+
+          btn.append(iconSpan, labelSpan);
+
+          btn.addEventListener("click", () => {
+            const idx = selectedKws.indexOf(kw.id);
+            if (idx >= 0) {
+              selectedKws.splice(idx, 1);
+              btn.classList.remove("selected");
+            } else {
+              if (selectedKws.length >= MAX_KEYWORDS) {
+                showToast(`관심 키워드는 최대 ${MAX_KEYWORDS}개까지만 담을 수 있어요!`);
+                return;
+              }
+              selectedKws.push(kw.id);
+              btn.classList.add("selected");
+            }
+            document.getElementById("kwCounter").textContent =
+              `${selectedKws.length} / ${MAX_KEYWORDS}개 선택`;
+          });
+
+          grid.appendChild(btn);
+        });
+
+        show(scrBag);
+      }
+
+      function handleCardAction(liked) {
+        const cardEl = document.getElementById("swipeCard");
+        cardEl.classList.add(liked ? "slide-right" : "slide-left");
+
+        setTimeout(() => {
+          cardEl.classList.remove("slide-right", "slide-left");
+          cardChoices.push({ card: DATA.cards[cardIdx], liked });
+
+          if (cardIdx < DATA.cards.length - 1) {
+            cardIdx += 1;
+            renderCard();
+          } else {
+            openCampusBag();
+          }
+        }, 180);
+      }
+
+      function renderTags(containerId, items, extraClass) {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        el.innerHTML = "";
+        (items || []).forEach((label) => {
+          const span = document.createElement("span");
+          span.className = extraClass || "mini-tag";
+          span.textContent = label;
+          el.appendChild(span);
+        });
+      }
+
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+      }
+
+      function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+        const chars = Array.from(text || "");
+        let line = "";
+        let currentY = y;
+        let lineCount = 0;
+
+        for (let i = 0; i < chars.length; i += 1) {
+          const testLine = line + chars[i];
+          if (ctx.measureText(testLine).width > maxWidth && line !== "") {
+            lineCount += 1;
+            if (maxLines && lineCount === maxLines) {
+              const trimmed = line.length > 1 ? `${line.slice(0, -1)}…` : line;
+              ctx.fillText(trimmed, x, currentY);
+              return currentY + lineHeight;
+            }
+            ctx.fillText(line, x, currentY);
+            line = chars[i];
+            currentY += lineHeight;
+          } else {
+            line = testLine;
+          }
+        }
+        if (line) {
+          ctx.fillText(line, x, currentY);
+          currentY += lineHeight;
+        }
+        return currentY;
+      }
+
+      function generateResultCardImage() {
+        const snap = latestResultSnapshot;
+        if (!snap || !snap.major) {
+          showToast("저장할 결과 데이터가 아직 없습니다.");
+          return;
+        }
+
+        const canvas = document.createElement("canvas");
+        canvas.width = 900;
+        canvas.height = 1260;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          showToast("이미지 캔버스를 초기화할 수 없습니다.");
+          return;
+        }
+
+        // 배경
+        const bgGrad = ctx.createLinearGradient(0, 0, 900, 1260);
+        bgGrad.addColorStop(0, "#E0F2FE");
+        bgGrad.addColorStop(0.55, "#F8FAFC");
+        bgGrad.addColorStop(1, "#EFF6FF");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 900, 1260);
+
+        // 메인 카드 컨테이너
+        drawRoundedRect(ctx, 44, 44, 812, 1172, 36);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#CBD5E1";
+        ctx.stroke();
+
+        // 상단 헤더 밴드
+        drawRoundedRect(ctx, 44, 44, 812, 310, 36);
+        const headerGrad = ctx.createLinearGradient(44, 44, 856, 354);
+        headerGrad.addColorStop(0, snap.major.accent || "#0284C7");
+        headerGrad.addColorStop(1, "#0F172A");
+        ctx.fillStyle = headerGrad;
+        ctx.fill();
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
+        ctx.font = "800 22px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("DAILYCUBE · MAJOR COMPASS ADMISSION CARD", 450, 96);
+
+        ctx.font = "78px 'Noto Sans KR', sans-serif";
+        ctx.fillText(snap.major.emoji || "🎓", 450, 184);
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "900 44px 'Noto Sans KR', sans-serif";
+        ctx.fillText(snap.major.title, 450, 252);
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.86)";
+        ctx.font = "600 21px 'Noto Sans KR', sans-serif";
+        drawWrappedText(ctx, snap.major.subMajor || "", 450, 294, 720, 28, 2);
+
+        // 4대 잠재력 섹션
+        drawRoundedRect(ctx, 84, 386, 732, 224, 24);
+        ctx.fillStyle = "#F8FAFC";
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = "#E2E8F0";
+        ctx.stroke();
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#0F172A";
+        ctx.font = "800 24px 'Noto Sans KR', sans-serif";
+        ctx.fillText("✨ 4대 잠재력 밸런스", 116, 428);
+
+        const traitRows = [
+          { label: "탐구·분석력", val: snap.traits.logic, color: "#0284C7" },
+          { label: "창의·표현력", val: snap.traits.creative, color: "#8B5CF6" },
+          { label: "공감·소통력", val: snap.traits.empathy, color: "#EC4899" },
+          { label: "기획·실행력", val: snap.traits.action, color: "#10B981" }
+        ];
+
+        traitRows.forEach((row, idx) => {
+          const y = 464 + idx * 34;
+          ctx.fillStyle = "#334155";
+          ctx.font = "700 20px 'Noto Sans KR', sans-serif";
+          ctx.fillText(row.label, 116, y);
+
+          drawRoundedRect(ctx, 258, y - 15, 430, 16, 8);
+          ctx.fillStyle = "#E2E8F0";
+          ctx.fill();
+
+          const fillW = Math.max(16, Math.round((430 * (row.val || 0)) / 100));
+          drawRoundedRect(ctx, 258, y - 15, fillW, 16, 8);
+          ctx.fillStyle = row.color;
+          ctx.fill();
+
+          ctx.fillStyle = row.color;
+          ctx.font = "800 20px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+          ctx.textAlign = "right";
+          ctx.fillText(`${row.val}%`, 784, y);
+          ctx.textAlign = "left";
+        });
+
+        // TOP 3 전공 및 세부 전공 과목 섹션
+        drawRoundedRect(ctx, 84, 636, 732, 344, 24);
+        ctx.fillStyle = "#F8FAFC";
+        ctx.fill();
+        ctx.strokeStyle = "#E2E8F0";
+        ctx.stroke();
+
+        ctx.fillStyle = "#0F172A";
+        ctx.font = "800 24px 'Noto Sans KR', sans-serif";
+        ctx.fillText("🏅 매칭 전공 TOP 3", 116, 678);
+
+        (snap.topThree || []).slice(0, 3).forEach((entry, idx) => {
+          const y = 716 + idx * 36;
+          ctx.fillStyle = "#1E293B";
+          ctx.font = `${idx === 0 ? "800" : "600"} 21px 'Noto Sans KR', sans-serif`;
+          ctx.fillText(`${idx + 1}위 ${entry.title}`, 116, y);
+
+          ctx.fillStyle = snap.major.accent || "#0284C7";
+          ctx.font = "800 21px 'Plus Jakarta Sans', sans-serif";
+          ctx.textAlign = "right";
+          ctx.fillText(`${entry.pct}%`, 784, y);
+          ctx.textAlign = "left";
+        });
+
+        ctx.fillStyle = "#0F172A";
+        ctx.font = "800 23px 'Noto Sans KR', sans-serif";
+        ctx.fillText("📚 세부 입문 전공 과목", 116, 846);
+
+        const courseText = (snap.major.courses || []).join(" · ");
+        ctx.fillStyle = "#0369A1";
+        ctx.font = "700 20px 'Noto Sans KR', sans-serif";
+        drawWrappedText(ctx, courseText, 116, 882, 668, 30, 3);
+
+        // 하단 응원 스탬프 & 푸터
+        drawRoundedRect(ctx, 84, 1004, 732, 116, 20);
+        ctx.fillStyle = "#FFFBEB";
+        ctx.fill();
+        ctx.strokeStyle = "#F59E0B";
+        ctx.stroke();
+
+        ctx.fillStyle = "#92400E";
+        ctx.font = "700 20px 'Noto Sans KR', sans-serif";
+        ctx.textAlign = "center";
+        drawWrappedText(ctx, `💌 ${snap.cheer || "너의 빛나는 캠퍼스 라이프를 응원해!"}`, 450, 1046, 680, 28, 2);
+
+        ctx.fillStyle = "#64748B";
+        ctx.font = "600 18px 'Noto Sans KR', sans-serif";
+        ctx.fillText(`선택 키워드: ${(snap.keywords || []).join(", ") || "-"}  |  DailyCube`, 450, 1164);
+
+        const link = document.createElement("a");
+        link.download = `major-compass-${snap.majorKey}.png`;
+        link.href = canvas.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast("결과지 이미지 카드(PNG)가 저장되었습니다!");
+      }
+
+      function buildEnhancedShareText() {
+        const snap = latestResultSnapshot;
+        if (!snap || !snap.major) {
+          const major = document.getElementById("resMajor").textContent;
+          return `[DailyCube 전공 나침반] 나에게 추천된 찰떡 대학 전공은 '${major}'! 🎓\n${window.location.href}`;
+        }
+
+        const topLines = (snap.topThree || [])
+          .slice(0, 3)
+          .map((item, idx) => `  ${idx + 1}위. ${item.title} (${item.pct}%)`)
+          .join("\n");
+
+        const traitSummary = [
+          `탐구·분석 ${snap.traits.logic}%`,
+          `창의·표현 ${snap.traits.creative}%`,
+          `공감·소통 ${snap.traits.empathy}%`,
+          `기획·실행 ${snap.traits.action}%`
+        ].join(" · ");
+
+        const coursesLine = (snap.major.courses || []).join(", ");
+        const kwLine = (snap.keywords || []).join(", ") || "미선택";
+
+        return [
+          `🎓 [DailyCube 대학 전공 나침반] 결과 요약`,
+          `• 1순위 추천 전공: ${snap.major.emoji} ${snap.major.title}`,
+          `• 복수·연계 전공: ${snap.major.subMajor}`,
+          `• 관심 키워드: ${kwLine}`,
+          `• 4대 잠재력: ${traitSummary}`,
+          `• 매칭 TOP 3:\n${topLines}`,
+          `• 추천 입문 과목: ${coursesLine}`,
+          `• 오늘의 탐색 제안: ${snap.major.mission}`,
+          `👉 나도 탐색하기: ${window.location.href}`
+        ].join("\n");
+      }
+
+      document.getElementById("btnStart").addEventListener("click", () => {
+        cardIdx = 0;
+        cardChoices = [];
+        selectedKws = [];
+        progressWrap.style.display = "block";
+        renderCard();
+        show(scrCards);
+      });
+
+      document.getElementById("btnPrevCard").addEventListener("click", () => {
+        if (cardIdx > 0) {
+          cardIdx -= 1;
+          cardChoices.pop();
+          renderCard();
+        } else {
+          progressWrap.style.display = "none";
+          show(scrIntro);
+        }
+      });
+
+      document.getElementById("btnPass").addEventListener("click", () => handleCardAction(false));
+      document.getElementById("btnPick").addEventListener("click", () => handleCardAction(true));
+
+      let touchStartX = 0;
+      const swipeCard = document.getElementById("swipeCard");
+      swipeCard.addEventListener("touchstart", (e) => {
+        touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      swipeCard.addEventListener("touchend", (e) => {
+        const diff = e.changedTouches[0].clientX - touchStartX;
+        if (diff > 55) handleCardAction(true);
+        else if (diff < -55) handleCardAction(false);
+      });
+
+      document.getElementById("btnResult").addEventListener("click", () => {
+        if (selectedKws.length < MIN_KEYWORDS) {
+          showToast(`캠퍼스 가방에 관심 키워드를 최소 ${MIN_KEYWORDS}개 담아주세요!`);
+          return;
+        }
+
+        progressWrap.style.display = "none";
+
+        const traits = { logic: 40, creative: 40, empathy: 40, action: 40 };
+        const majorScores = {};
+        Object.keys(DATA.majors || {}).forEach((k) => {
+          majorScores[k] = 0;
+        });
+
+        cardChoices.forEach(({ card, liked }) => {
+          if (!card) return;
+          Object.keys(card.traits || {}).forEach((t) => {
+            if (liked) {
+              traits[t] = Math.min(100, (traits[t] || 40) + card.traits[t]);
+            } else {
+              traits[t] = Math.max(20, (traits[t] || 40) - 2);
+            }
+          });
+          if (liked) {
+            Object.keys(card.majors || {}).forEach((m) => {
+              majorScores[m] = (majorScores[m] || 0) + card.majors[m];
+            });
+          }
+        });
+
+        const chosenKeywordLabels = [];
+        selectedKws.forEach((kwId, orderIdx) => {
+          const kwObj = (DATA.keywords || []).find((k) => k.id === kwId);
+          const priorityBonus = orderIdx === 0 ? 1.25 : orderIdx === 1 ? 1.1 : 1.0;
+          if (kwObj) {
+            chosenKeywordLabels.push(kwObj.label);
+            Object.keys(kwObj.majors || {}).forEach((m) => {
+              majorScores[m] = (majorScores[m] || 0) + kwObj.majors[m] * priorityBonus;
+            });
+          }
+        });
+
+        const rankedKeys = Object.keys(majorScores).sort((a, b) => majorScores[b] - majorScores[a]);
+        const bestMajorKey = rankedKeys[0] || Object.keys(DATA.majors)[0];
+        const res = DATA.majors[bestMajorKey];
+        if (!res) return;
+
+        document.getElementById("resBanner").style.background = res.bg;
+        document.getElementById("resSeal").style.color = res.accent;
+        document.getElementById("resEmoji").textContent = res.emoji;
+        document.getElementById("resMajor").textContent = res.title;
+        document.getElementById("resSubMajor").textContent = res.subMajor;
+        document.getElementById("resReason").textContent = res.reason;
+        document.getElementById("resMission").textContent = res.mission;
+
+        const cheers = DATA.cheers || [];
+        const randomCheer = cheers[Math.floor(Math.random() * cheers.length)] || "너의 빛나는 캠퍼스 라이프를 응원해!";
+        document.getElementById("resCheer").textContent = `💌 ${randomCheer}`;
+
+        const topScore = Math.max(1, majorScores[bestMajorKey] || 1);
+        const topThreeList = rankedKeys.slice(0, 3).map((key, idx) => {
+          const item = DATA.majors[key] || {};
+          const pct = idx === 0
+            ? 98
+            : Math.max(55, Math.min(92, Math.round((majorScores[key] / topScore) * 90)));
+          return {
+            key,
+            title: item.title || key,
+            emoji: item.emoji || "🎓",
+            pct
+          };
+        });
+
+        document.getElementById("topMajorsList").innerHTML = topThreeList
+          .map(
+            (item, idx) => `
+              <div class="match-row">
+                <span><strong>${idx + 1}위</strong> · ${item.emoji} ${item.title}</span>
+                <span class="match-score">${item.pct}%</span>
+              </div>
+            `
+          )
+          .join("");
+
+        renderTags("resCourses", res.courses, "course-tag");
+        renderTags("resClubs", res.clubs, "mini-tag");
+        renderTags("resCareers", res.careers, "mini-tag");
+
+        const radarLabels = [
+          { key: "logic", name: "탐구·분석력", color: "#0284C7" },
+          { key: "creative", name: "창의·표현력", color: "#8B5CF6" },
+          { key: "empathy", name: "공감·소통력", color: "#EC4899" },
+          { key: "action", name: "기획·실행력", color: "#10B981" }
+        ];
+
+        document.getElementById("radarBars").innerHTML = radarLabels
+          .map(
+            (item) => `
+              <div class="stat-line">
+                <span class="stat-name">${item.name}</span>
+                <div class="stat-track">
+                  <div class="stat-bar" style="width:${traits[item.key]}%; background:${item.color};"></div>
+                </div>
+                <span style="width:38px; text-align:right; color:${item.color};">${traits[item.key]}%</span>
+              </div>
+            `
+          )
+          .join("");
+
+        latestResultSnapshot = {
+          majorKey: bestMajorKey,
+          major: res,
+          traits: { ...traits },
+          topThree: topThreeList,
+          keywords: chosenKeywordLabels,
+          cheer: randomCheer
+        };
+
+        show(scrResult);
+      });
+
+      document.getElementById("btnSaveImage").addEventListener("click", generateResultCardImage);
+
+      document.getElementById("btnCopy").addEventListener("click", async () => {
+        const text = buildEnhancedShareText();
+
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast("강화된 전공 요약 텍스트가 복사되었습니다!");
+            return;
+          }
+        } catch (err) {
+          // 폴백으로 진행
+        }
+
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand("copy");
+          showToast("강화된 전공 요약 텍스트가 복사되었습니다!");
+        } catch (e) {
+          showToast("이 브라우저에서는 자동 복사를 지원하지 않습니다.");
+        }
+        document.body.removeChild(area);
+      });
+
+      document.getElementById("btnRetry").addEventListener("click", () => {
+        show(scrIntro);
+      });
+    })();
+  </script>
+</body>
+</html>
