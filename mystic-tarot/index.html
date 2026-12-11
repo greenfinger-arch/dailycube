@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>운명의 타로 &amp; 오늘의 별자리 카드 뒤집기 · Mystic Tarot Flip | DailyCube</title>
+  <meta name="description" content="14장의 신비로운 타로 카드 중 3장을 뒤집어 64가지 오늘의 운명 리딩, 3포지션 해석, 주간 스트릭, 궁합 비교, 행운 컬러와 아이템을 확인해 보세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="운명의 타로 &amp; 오늘의 별자리 카드 뒤집기 · Mystic Tarot Flip | DailyCube" />
+  <meta property="og:description" content="14장의 타로 카드 중 3장을 선택해 64가지 오늘의 타로 결과지와 별자리 행운 메시지를 확인해 보세요!" />
+  <meta property="og:url" content="https://dailycube.kr/mystic-tarot/" />
+  <meta property="og:image" content="https://dailycube.kr/mystic-tarot/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0F0A24;
+      --card: #FFFFFF;
+      --text: #1E1B4B;
+      --sub: #4C1D95;
+      --muted: #7C3AED;
+      --border: #DDD6FE;
+      --primary: #7C3AED;
+      --primary-dark: #5B21B6;
+      --gold: #F59E0B;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #3B0764 0%, #1E1B4B 52%, #090D16 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 68px 16px 48px;
+      line-height: 1.6;
+    }
+
+    .tarot-shell {
+      width: 100%;
+      max-width: 530px;
+      background: rgba(255, 255, 255, 0.98);
+      border: 2px solid #DDD6FE;
+      border-radius: 30px;
+      box-shadow: 0 28px 65px -15px rgba(124, 58, 237, 0.45);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .screen {
+      display: none;
+      padding: 26px 18px 28px;
+      animation: fadeUp 0.35s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .sound-btn {
+      background: #F5F3FF;
+      border: 1px solid #DDD6FE;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #4C1D95;
+      cursor: pointer;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      color: #1E1B4B;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.85rem;
+      color: #5B5578;
+      text-align: center;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    /* 주간 7일 출석 스트릭 */
+    .streak-card {
+      background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%);
+      border: 1.5px solid #DDD6FE;
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .streak-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #4C1D95;
+      margin-bottom: 7px;
+    }
+
+    .streak-count {
+      background: #5B21B6;
+      color: #FDE68A;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .week-dots {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .day-dot {
+      background: #FFFFFF;
+      border: 1px solid #DDD6FE;
+      border-radius: 10px;
+      padding: 5px 2px;
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #6B7280;
+    }
+
+    .day-dot span {
+      display: block;
+      font-size: 0.85rem;
+      line-height: 1.2;
+      margin-top: 1px;
+    }
+
+    .day-dot.checked {
+      background: #5B21B6;
+      border-color: #5B21B6;
+      color: #FFFFFF;
+    }
+
+    .day-dot.today {
+      border: 1.5px solid #F59E0B;
+    }
+
+    .zodiac-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #F5F3FF;
+      border: 1.5px solid #DDD6FE;
+      border-radius: 16px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+    }
+
+    .zodiac-bar label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #4C1D95;
+      white-space: nowrap;
+    }
+
+    .zodiac-select {
+      flex: 1;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #C4B5FD;
+      background: #FFFFFF;
+      color: #1E1B4B;
+      font-family: var(--font-ko);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pick-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FAF5FF;
+      border: 1px solid #E9D5FF;
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #5B21B6;
+      gap: 6px;
+    }
+
+    .pick-slots {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pick-chip {
+      background: #EDE9FE;
+      color: #6D28D9;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .pick-chip.done {
+      background: #5B21B6;
+      color: #FDE68A;
+    }
+
+    .today-actions {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .today-actions.show {
+      display: flex;
+    }
+
+    .today-pill {
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: #6D28D9;
+      background: #EDE9FE;
+      border-radius: 999px;
+      padding: 4px 11px;
+    }
+
+    .btn-view-saved {
+      border: 1px solid #C4B5FD;
+      background: #FFFFFF;
+      color: #5B21B6;
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    /* 14장 타로 카드 스테이지 */
+    .deck-stage {
+      position: relative;
+      background: radial-gradient(circle at 50% 25%, #312E81 0%, #1E1B4B 65%, #0F172A 100%);
+      border: 2px solid #A78BFA;
+      border-radius: 24px;
+      padding: 14px 10px 16px;
+      overflow: hidden;
+      box-shadow: inset 0 0 32px rgba(167, 139, 250, 0.22);
+    }
+
+    #sparkleCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .deck-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 460px) {
+      .deck-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+      .deck-grid .tarot-slot:nth-child(13) {
+        grid-column: 2 / 3;
+      }
+      .deck-grid .tarot-slot:nth-child(14) {
+        grid-column: 3 / 4;
+      }
+    }
+
+    .tarot-slot {
+      perspective: 750px;
+      height: 92px;
+      cursor: pointer;
+      animation: floatCard 3.1s ease-in-out infinite;
+    }
+
+    @media (max-width: 460px) {
+      .tarot-slot {
+        height: 96px;
+      }
+    }
+
+    .tarot-slot:nth-child(2n) { animation-delay: -0.75s; }
+    .tarot-slot:nth-child(3n) { animation-delay: -1.5s; }
+    .tarot-slot:nth-child(4n) { animation-delay: -2.25s; }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .tarot-slot:hover .tarot-inner {
+      box-shadow: 0 0 15px rgba(251, 191, 36, 0.7);
+      border-color: #FDE68A;
+    }
+
+    .tarot-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 12px;
+    }
+
+    .tarot-slot.flipped .tarot-inner {
+      transform: rotateY(180deg);
+    }
+
+    .tarot-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 2px;
+      text-align: center;
+    }
+
+    .tarot-back {
+      background: linear-gradient(145deg, #4C1D95 0%, #2E1065 100%);
+      border: 1.5px solid #FBBF24;
+      color: #FDE68A;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .pick-badge {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: #F59E0B;
+      color: #1E1B4B;
+      font-family: var(--font-en);
+      font-size: 0.62rem;
+      font-weight: 900;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tarot-slot.selected .pick-badge {
+      display: flex;
+    }
+
+    .card-num {
+      font-family: var(--font-en);
+      font-size: 0.58rem;
+      font-weight: 800;
+      color: #DDD6FE;
+      margin-bottom: 1px;
+    }
+
+    .card-sigil {
+      font-size: 1.15rem;
+      line-height: 1.1;
+      margin-bottom: 2px;
+    }
+
+    .card-back-sub {
+      font-family: var(--font-en);
+      font-size: 0.54rem;
+      font-weight: 800;
+      color: #FDE68A;
+    }
+
+    .tarot-front {
+      transform: rotateY(180deg);
+      background: linear-gradient(160deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 1.5px solid #F59E0B;
+      color: #1E1B4B;
+    }
+
+    .tarot-front .f-em {
+      font-size: 1.2rem;
+      line-height: 1.1;
+      margin-bottom: 2px;
+    }
+
+    .tarot-front .f-name {
+      font-size: 0.6rem;
+      font-weight: 900;
+      color: #78350F;
+      word-break: keep-all;
+    }
+
+    .deck-caption {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #E9D5FF;
+      margin-top: 12px;
+    }
+
+    /* 결과 화면 */
+    #scrResult {
+      padding: 0;
+    }
+
+    .res-header {
+      padding: 24px 18px 20px;
+      text-align: center;
+      border-bottom: 1px solid #EDE9FE;
+    }
+
+    .res-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .res-emoji {
+      font-size: 3rem;
+      margin-bottom: 4px;
+      transition: transform 0.35s ease;
+    }
+
+    .res-emoji.reversed {
+      transform: rotate(180deg);
+    }
+
+    .res-title {
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: #1E1B4B;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .res-sub {
+      font-size: 0.84rem;
+      color: #4C1D95;
+      font-weight: 600;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .orient-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid rgba(124, 58, 237, 0.28);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .orient-btn {
+      border: none;
+      background: transparent;
+      color: #4C1D95;
+      font-family: var(--font-ko);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .orient-btn.active {
+      background: #5B21B6;
+      color: #FFFFFF;
+    }
+
+    .res-body {
+      padding: 18px 18px 28px;
+    }
+
+    /* 3포지션 스프레드 해석 */
+    .spread-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .spread-card {
+      background: #FAF5FF;
+      border: 1.5px solid #E9D5FF;
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .spread-pos {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 900;
+      color: #6B21A8;
+      background: #F3E8FF;
+      border-radius: 999px;
+      padding: 2px 7px;
+      margin-bottom: 4px;
+    }
+
+    .spread-em {
+      font-size: 1.45rem;
+      line-height: 1.15;
+      margin-bottom: 2px;
+    }
+
+    .spread-name {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #1E1B4B;
+      margin-bottom: 3px;
+    }
+
+    .spread-note {
+      font-size: 0.69rem;
+      color: #4B5563;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    .fortune-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .f-card {
+      background: #F5F3FF;
+      border: 1px solid #DDD6FE;
+      border-radius: 14px;
+      padding: 11px 14px;
+    }
+
+    .f-card strong {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #5B21B6;
+      margin-bottom: 3px;
+    }
+
+    .f-card p {
+      font-size: 0.84rem;
+      color: #1F2937;
+      word-break: keep-all;
+    }
+
+    /* 행운 컬러 스와치 & 숫자 */
+    .lucky-row {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .lucky-box {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lucky-box span.lbl {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #92400E;
+      margin-bottom: 3px;
+    }
+
+    .color-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: #1E1B4B;
+    }
+
+    .color-swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(30, 27, 75, 0.25);
+      flex-shrink: 0;
+    }
+
+    .lucky-box strong {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: #1E1B4B;
+    }
+
+    /* 시간대별 개운 액션 탭 */
+    .time-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 15px;
+      padding: 12px 13px;
+      margin-bottom: 14px;
+    }
+
+    .time-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 6px;
+    }
+
+    .time-head strong {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #1E1B4B;
+    }
+
+    .time-tabs {
+      display: flex;
+      gap: 4px;
+    }
+
+    .time-tab {
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #475569;
+      font-family: var(--font-ko);
+      font-size: 0.7rem;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 3px 9px;
+      cursor: pointer;
+    }
+
+    .time-tab.active {
+      background: #1E1B4B;
+      border-color: #1E1B4B;
+      color: #FFFFFF;
+    }
+
+    .time-desc {
+      font-size: 0.82rem;
+      color: #334155;
+      word-break: keep-all;
+    }
+
+    /* 친구·연인 궁합 비교 */
+    .compat-box {
+      background: #FDF2F8;
+      border: 1.5px solid #FBCFE8;
+      border-radius: 15px;
+      padding: 12px 13px;
+      margin-bottom: 14px;
+    }
+
+    .compat-box strong.c-title {
+      display: block;
+      font-size: 0.79rem;
+      font-weight: 900;
+      color: #9D174D;
+      margin-bottom: 6px;
+    }
+
+    .compat-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+
+    .compat-input {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #F9A8D4;
+      background: #FFFFFF;
+      font-family: var(--font-ko);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #1E1B4B;
+      user-select: text;
+    }
+
+    .compat-btn {
+      background: #DB2777;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-family: var(--font-ko);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .compat-result {
+      font-size: 0.8rem;
+      color: #831843;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 10px;
+      padding: 8px 10px;
+      word-break: keep-all;
+    }
+
+    /* 행운 아이템 상세 */
+    .item-detail-box {
+      background: #FAF5FF;
+      border: 1.5px solid #E9D5FF;
+      border-radius: 16px;
+      padding: 14px 15px;
+      margin-bottom: 10px;
+    }
+
+    .item-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 900;
+      color: #6B21A8;
+      background: #F3E8FF;
+      border-radius: 999px;
+      padding: 2px 9px;
+      margin-bottom: 4px;
+    }
+
+    .item-detail-title {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #1E1B4B;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .item-detail-sub {
+      font-size: 0.78rem;
+      color: #4B5563;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .item-tip-row {
+      background: #FFFFFF;
+      border: 1px dashed #D8B4FE;
+      border-radius: 11px;
+      padding: 8px 11px;
+      font-size: 0.76rem;
+      color: #4C1D95;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .aff-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .aff-disc {
+      font-size: 0.69rem;
+      color: #9CA3AF;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-sub {
+      padding: 13px 10px;
+      background: #F5F3FF;
+      color: #1E1B4B;
+      border: 1.5px solid #DDD6FE;
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover {
+      border-color: var(--primary);
+    }
+
+    .btn-save-img {
+      grid-column: 1 / -1;
+      background: #1E1B4B;
+      color: #FFFFFF;
+      border-color: #1E1B4B;
+    }
+
+    .btn-retry-full {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%);
+      color: #FFFFFF;
+      border-color: #5B21B6;
+      padding: 15px;
+      font-size: 0.95rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #1E1B4B;
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="tarot-shell">
+    <!-- 1. 14장 타로 덱 선택 화면 -->
+    <section class="screen active" id="scrDeck">
+      <div class="top-bar">
+        <span class="eyebrow">MYSTIC TAROT · 14 CARDS · 3 PICKS · 64 RESULTS</span>
+        <button type="button" class="sound-btn" id="btnSound">🔊 효과음 ON</button>
+      </div>
+
+      <h1>운명의 타로 &amp; 오늘의 별자리</h1>
+      <p class="lead">14장의 카드 중 <strong>3장(출발·흐름·열쇠)</strong>을 선택해<br />64가지 오늘의 운명 리딩과 행운 메시지를 열어보세요.</p>
+
+      <!-- 주간 7일 출석 스트릭 -->
+      <div class="streak-card">
+        <div class="streak-top">
+          <span>✨ 이번 주 타로 출석 스트릭</span>
+          <span class="streak-count" id="streakBadge">0일 연속</span>
+        </div>
+        <div class="week-dots" id="weekDots"></div>
+      </div>
+
+      <div class="zodiac-bar">
+        <label for="zodiacSelect">✨ 내 별자리</label>
+        <select id="zodiacSelect" class="zodiac-select">
+          <option value="양자리">♈ 양자리 (3.21~4.19)</option>
+          <option value="황소자리">♉ 황소자리 (4.20~5.20)</option>
+          <option value="쌍둥이자리">♊ 쌍둥이자리 (5.21~6.21)</option>
+          <option value="게자리">♋ 게자리 (6.22~7.22)</option>
+          <option value="사자자리">♌ 사자자리 (7.23~8.22)</option>
+          <option value="처녀자리">♍ 처녀자리 (8.23~9.23)</option>
+          <option value="천칭자리">♎ 천칭자리 (9.24~10.22)</option>
+          <option value="전갈자리">♏ 전갈자리 (10.23~11.22)</option>
+          <option value="사수자리" selected>♐ 사수자리 (11.23~12.24)</option>
+          <option value="염소자리">♑ 염소자리 (12.25~1.19)</option>
+          <option value="물병자리">♒ 물병자리 (1.20~2.18)</option>
+          <option value="물고기자리">♓ 물고기자리 (2.19~3.20)</option>
+        </select>
+      </div>
+
+      <div class="pick-status-bar">
+        <span id="pickGuideText">카드를 3장 선택해 주세요 (0 / 3)</span>
+        <div class="pick-slots">
+          <span class="pick-chip" id="chip1">1. 출발</span>
+          <span class="pick-chip" id="chip2">2. 흐름</span>
+          <span class="pick-chip" id="chip3">3. 열쇠</span>
+        </div>
+      </div>
+
+      <div class="today-actions" id="todayActions">
+        <span class="today-pill">🔮 오늘의 리딩 기록 저장됨</span>
+        <button type="button" class="btn-view-saved" id="btnViewSaved">결과 다시 보기 →</button>
+      </div>
+
+      <div class="deck-stage" id="deckStage">
+        <canvas id="sparkleCanvas" width="480" height="230"></canvas>
+        <div class="deck-grid" id="deckGrid"></div>
+        <p class="deck-caption" id="deckCaption">✦ 출발점 → 핵심 흐름 → 행운의 열쇠 순으로 3장을 터치하세요 ✦</p>
+      </div>
+    </section>
+
+    <!-- 2. 64가지 결과 화면 -->
+    <section class="screen" id="scrResult">
+      <div class="res-header" id="resHeader">
+        <span class="res-badge" id="resBadge">🔮 64가지 운명 리딩 #01</span>
+        <div class="res-emoji" id="resEmoji">☀️</div>
+        <h2 class="res-title" id="resTitle">찬란한 빛과 도약의 아침의 첫 빛</h2>
+        <p class="res-sub" id="resSub">한줄 요약</p>
+
+        <div class="orient-switch" role="group" aria-label="정방향 및 역방향 해석 전환">
+          <button type="button" class="orient-btn active" id="btnUpright" data-orient="upright">☀️ 정방향 (UPRIGHT)</button>
+          <button type="button" class="orient-btn" id="btnReversed" data-orient="reversed">🔄 역방향 (REVERSED)</button>
+        </div>
+      </div>
+
+      <div class="res-body">
+        <!-- 3장 포지션 의미 카드 -->
+        <div class="spread-grid" id="spreadGrid"></div>
+
+        <div class="fortune-grid">
+          <div class="f-card">
+            <strong>💖 오늘의 연애·인간관계</strong>
+            <p id="txtLove"></p>
+          </div>
+          <div class="f-card">
+            <strong>💰 오늘의 금전·일운</strong>
+            <p id="txtMoney"></p>
+          </div>
+          <div class="f-card">
+            <strong>🌟 별자리 &amp; 오늘의 행운 조언</strong>
+            <p id="txtZodiac"></p>
+          </div>
+        </div>
+
+        <!-- 행운 컬러 스와치 & 숫자 -->
+        <div class="lucky-row">
+          <div class="lucky-box">
+            <span class="lbl">🎨 행운의 컬러</span>
+            <div class="color-pill">
+              <span class="color-swatch" id="colorSwatch"></span>
+              <strong id="txtColor">골든 옐로우</strong>
+            </div>
+          </div>
+          <div class="lucky-box">
+            <span class="lbl">🍀 행운의 숫자</span>
+            <strong id="txtNumber">19번</strong>
+          </div>
+        </div>
+
+        <!-- 시간대별 개운 액션 -->
+        <div class="time-box">
+          <div class="time-head">
+            <strong>⏰ 시간대별 오늘의 개운 액션</strong>
+            <div class="time-tabs">
+              <button type="button" class="time-tab active" data-slot="morning">오전</button>
+              <button type="button" class="time-tab" data-slot="afternoon">오후</button>
+              <button type="button" class="time-tab" data-slot="evening">저녁</button>
+            </div>
+          </div>
+          <p class="time-desc" id="timeActionText"></p>
+        </div>
+
+        <!-- 친구·연인 궁합 비교 -->
+        <div class="compat-box">
+          <strong class="c-title">💞 친구·연인 결과 번호(#01~#64) 궁합 체크</strong>
+          <div class="compat-row">
+            <input type="number" id="partnerCodeInput" class="compat-input" min="1" max="64" placeholder="상대 결과 번호 입력 (예: 17)" />
+            <button type="button" id="btnCheckCompat" class="compat-btn">궁합 보기</button>
+          </div>
+          <div class="compat-result" id="compatResult">상대의 타로 결과 번호(#01~#64)를 입력하면 오늘의 케미 코멘트를 알려드려요!</div>
+        </div>
+
+        <!-- 행운 아이템 상세 & 제휴 배너 -->
+        <div class="item-detail-box">
+          <span class="item-tag" id="itemTag">64 ORACLE CURATION</span>
+          <div class="item-detail-title" id="itemTitle">행운 아이템 추천</div>
+          <p class="item-detail-sub" id="itemReason"></p>
+          <div class="item-tip-row" id="itemTip"></div>
+          <a class="aff-link-btn" id="affLink" href="https://coupang.com" target="_blank" rel="noopener noreferrer sponsored">
+            <span id="affCtaText">추천 행운 아이템 자세히 보기</span>
+            <span>보러가기 →</span>
+          </a>
+        </div>
+        <p class="aff-disc">※ 이 포스팅은 쿠팡 파트너스 등 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+        <div class="btn-group">
+          <button type="button" class="btn-sub btn-save-img" id="btnSaveImage">🖼️ 오늘의 타로 카드(PNG) 저장</button>
+          <button type="button" class="btn-sub" id="btnCopyOneLine">💬 한 줄 요약 복사</button>
+          <button type="button" class="btn-sub" id="btnCopy">🔗 상세 리딩 복사</button>
+          <button type="button" class="btn-sub btn-retry-full" id="btnRetry">🔮 14장 카드 다시 섞고 뽑기!</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initMysticTarotComplete() {
+      const TAROT_CARDS_14 = [
+        {
+          id: "sun", roman: "XIX", sigil: "☀", emoji: "☀️", ko: "태양",
+          accent: "#D97706", bg: "linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%)",
+          pos1: "맑은 자신감으로 하루를 여는 에너지",
+          pos2: "숨김없는 표현이 좋은 호응을 부르는 흐름",
+          pos3: "망설임을 거두고 밝게 웃으며 먼저 손 내밀기"
+        },
+        {
+          id: "moon", roman: "XVIII", sigil: "☽", emoji: "🌙", ko: "달",
+          accent: "#4F46E5", bg: "linear-gradient(135deg, #EEF2FF 0%, #DDD6FE 100%)",
+          pos1: "섬세한 감수성과 직감이 깨어나는 출발",
+          pos2: "속도를 늦추고 분위기를 살피는 신중한 흐름",
+          pos3: "감정의 결을 메모하고 충분한 수면·휴식 챙기기"
+        },
+        {
+          id: "star", roman: "XVII", sigil: "✦", emoji: "🌟", ko: "별",
+          accent: "#0284C7", bg: "linear-gradient(135deg, #E0F2FE 0%, #E0E7FF 100%)",
+          pos1: "새로운 영감과 희망이 반짝이는 시작",
+          pos2: "진심 어린 대화로 마음이 치유되는 흐름",
+          pos3: "오래 품어온 작은 목표를 구체적인 메모로 옮기기"
+        },
+        {
+          id: "world", roman: "XXI", sigil: "◎", emoji: "🌍", ko: "세계",
+          accent: "#059669", bg: "linear-gradient(135deg, #D1FAE5 0%, #CFFAFE 100%)",
+          pos1: "안정감과 균형 잡힌 시선으로 맞는 아침",
+          pos2: "진행 중인 일들이 깔끔하게 매듭지어지는 흐름",
+          pos3: "주변 공간을 정돈하고 다음 단계의 문 열기"
+        },
+        {
+          id: "lovers", roman: "VI", sigil: "♡", emoji: "💘", ko: "연인",
+          accent: "#DB2777", bg: "linear-gradient(135deg, #FCE7F3 0%, #FBCFE8 100%)",
+          pos1: "다정한 설렘과 공감이 피어나는 마음",
+          pos2: "함께 호흡을 맞출 때 시너지가 커지는 흐름",
+          pos3: "고마운 사람에게 짧은 안부 인사 건네기"
+        },
+        {
+          id: "wheel", roman: "X", sigil: "☸", emoji: "🎡", ko: "수레바퀴",
+          accent: "#7C3AED", bg: "linear-gradient(135deg, #EDE9FE 0%, #FCE7F3 100%)",
+          pos1: "기분 좋은 변화의 바람이 불어오는 출발",
+          pos2: "뜻밖의 연락이나 타이밍이 맞아떨어지는 흐름",
+          pos3: "변화를 유연하게 받아들이고 첫발 내딛기"
+        },
+        {
+          id: "strength", roman: "VIII", sigil: "∞", emoji: "🦁", ko: "힘",
+          accent: "#EA580C", bg: "linear-gradient(135deg, #FFEDD5 0%, #FEF3C7 100%)",
+          pos1: "차분하고 단단한 내면의 중심을 잡는 아침",
+          pos2: "부드러운 인내와 포용이 신뢰를 얻는 흐름",
+          pos3: "스스로를 다독이며 꾸준한 루틴 지켜내기"
+        },
+        {
+          id: "magician", roman: "I", sigil: "✧", emoji: "🪄", ko: "마법사",
+          accent: "#9333EA", bg: "linear-gradient(135deg, #F3E8FF 0%, #E0E7FF 100%)",
+          pos1: "아이디어와 실행력이 동시에 깨어나는 출발",
+          pos2: "가진 재능을 조합해 새로운 해법을 만드는 흐름",
+          pos3: "생각만 하던 일을 오늘 바로 작게 실행하기"
+        },
+        {
+          id: "empress", roman: "III", sigil: "❀", emoji: "🌸", ko: "여황제",
+          accent: "#E11D48", bg: "linear-gradient(135deg, #FFE4E6 0%, #FCE7F3 100%)",
+          pos1: "풍요롭고 따뜻한 여유가 감도는 아침",
+          pos2: "주변을 돌보고 배려할수록 복이 돌아오는 흐름",
+          pos3: "맛있는 식사와 향기로 나 자신에게 선물하기"
+        },
+        {
+          id: "hermit", roman: "IX", sigil: "🕯", emoji: "🏮", ko: "은둔자",
+          accent: "#4338CA", bg: "linear-gradient(135deg, #E0E7FF 0%, #F3F4F6 100%)",
+          pos1: "소음을 잠시 끄고 내면을 들여다보는 출발",
+          pos2: "깊은 집중과 사색 속에서 답을 찾는 흐름",
+          pos3: "혼자만의 조용한 15분을 확보해 우선순위 정리하기"
+        },
+        {
+          id: "justice", roman: "XI", sigil: "⚖", emoji: "💎", ko: "정의",
+          accent: "#0369A1", bg: "linear-gradient(135deg, #E0F2FE 0%, #CCFBF1 100%)",
+          pos1: "명쾌하고 객관적인 판단력이 서는 아침",
+          pos2: "공정한 기준과 약속이 좋은 결과를 부르는 흐름",
+          pos3: "감정보다 사실과 핵심 근거를 차분히 확인하기"
+        },
+        {
+          id: "temperance", roman: "XIV", sigil: "💧", emoji: "🫧", ko: "절제",
+          accent: "#0D9488", bg: "linear-gradient(135deg, #CCFBF1 0%, #E0F2FE 100%)",
+          pos1: "과하지도 모자라지도 않은 평온한 시작",
+          pos2: "서로 다른 의견을 조화롭게 섞어내는 흐름",
+          pos3: "물 한 잔과 깊은 호흡으로 컨디션 균형 맞추기"
+        },
+        {
+          id: "chariot", roman: "VII", sigil: "⚡", emoji: "🏹", ko: "전차",
+          accent: "#B45309", bg: "linear-gradient(135deg, #FEF3C7 0%, #FFEDD5 100%)",
+          pos1: "목표를 향해 힘차게 시동을 거는 출발",
+          pos2: "망설임을 돌파하며 속도를 높이는 추진의 흐름",
+          pos3: "한 가지 과녁을 정해 흔들림 없이 돌파하기"
+        },
+        {
+          id: "judgement", roman: "XX", sigil: "🔔", emoji: "✨", ko: "심판",
+          accent: "#6D28D9", bg: "linear-gradient(135deg, #EDE9FE 0%, #FEF3C7 100%)",
+          pos1: "반가운 소식과 새로운 깨달음이 울리는 아침",
+          pos2: "지나간 경험을 발판 삼아 도약하는 전환의 흐름",
+          pos3: "미뤄둔 연락이나 결정을 기분 좋게 매듭짓기"
+        }
+      ];
+
+      const THEMES_8 = [
+        {
+          key: "빛나는 도약",
+          titlePrefix: "찬란한 빛과 도약의",
+          color: "골든 옐로우",
+          swatch: "#F59E0B",
+          loveUpright: "솔직하고 따뜻한 표현이 상대의 마음을 단숨에 열게 만듭니다. 설레는 호응이 기대됩니다.",
+          loveReversed: "말보다 여유 있는 표정과 경청이 필요한 날입니다. 조급함을 내려놓으면 관계가 부드러워집니다.",
+          moneyUpright: "기회와 제안이 다가오는 날입니다. 준비된 만큼 당당하게 내 역량을 어필해 보세요.",
+          moneyReversed: "큰 지출은 한 템포 늦추고 기존 자산과 루틴을 탄탄하게 점검하는 편이 유리합니다.",
+          morning: "햇살이 드는 창가에서 물 한 잔을 마시며 오늘 가장 빛내고 싶은 목표 1가지를 적어보세요.",
+          afternoon: "오후 2~4시 사이 미뤄둔 연락이나 제안을 먼저 건네면 긍정적인 답변이 돌아오기 쉽습니다.",
+          evening: "노란빛 무드등을 켜고 오늘 잘 해낸 일 한 가지를 스스로 칭찬하며 하루를 마무리하세요.",
+          itemTitle: "골드 무드 캔들 워머 &amp; 웜톤 조명",
+          itemReason: "골든 옐로우 컬러의 따뜻한 빛 에너지를 더해 자존감과 긍정적인 흐름을 깨워 주는 아이템입니다.",
+          itemTip: "오후 3시 이후 공간 조명을 따뜻하게 바꾸고 핵심 목표 1가지를 마무리해 보세요."
+        },
+        {
+          key: "섬세한 직감",
+          titlePrefix: "달빛 직감과 통찰의",
+          color: "실버 라벤더",
+          swatch: "#A78BFA",
+          loveUpright: "미묘한 감정의 결을 잘 읽어내는 날입니다. 다정한 한마디가 깊은 신뢰로 이어집니다.",
+          loveReversed: "혼자만의 추측으로 마음을 단정 짓지 마세요. 가벼운 질문이 오해를 말끔히 없애 줍니다.",
+          moneyUpright: "남들이 놓친 디테일이나 힌트를 포착할 수 있습니다. 꼼꼼한 확인이 이득을 부릅니다.",
+          moneyReversed: "애매한 약속이나 불확실한 조건은 잠시 보류하고 명확한 근거를 확보하세요.",
+          morning: "출근·외출 전 3분간 조용히 호흡을 고르며 오늘 직감적으로 끌리는 우선순위를 정하세요.",
+          afternoon: "대화 중 상대의 말투보다 핵심 의도를 차분히 메모해 두면 실수를 막을 수 있습니다.",
+          evening: "라벤더 향이나 따뜻한 차와 함께 스마트폰을 잠시 내려놓고 감정을 정돈해 보세요.",
+          itemTitle: "라벤더 필로우 미스트 &amp; 실크 수면안대",
+          itemReason: "실버 라벤더 톤의 차분한 기운으로 예민해진 감각을 가라앉히고 깊은 휴식을 돕습니다.",
+          itemTip: "잠들기 전 3분간 호흡을 가다듬으며 오늘 느낀 고마운 순간 2가지를 떠올려 보세요."
+        },
+        {
+          key: "희망의 별빛",
+          titlePrefix: "별빛 영감과 치유의",
+          color: "스카이 블루",
+          swatch: "#38BDF8",
+          loveUpright: "서로의 꿈과 바람을 나누며 한층 깊어지는 날입니다. 오래된 서운함도 스르르 풀립니다.",
+          loveReversed: "완벽한 모습을 보이려 애쓰기보다 솔직한 컨디션을 공유할 때 더 편안해집니다.",
+          moneyUpright: "창의적인 아이디어와 기획력이 빛나는 날입니다. 떠오른 구상을 바로 메모해 두세요.",
+          moneyReversed: "당장의 성과보다 체력과 집중력 회복이 우선입니다. 무리한 스케줄은 줄여 보세요.",
+          morning: "하늘빛 소품이나 바탕화면을 보며 이번 주 이루고 싶은 작은 소망 하나를 떠올려 보세요.",
+          afternoon: "막히던 일은 산책이나 환기로 시선을 바꾸면 뜻밖의 아이디어가 번뜩입니다.",
+          evening: "오늘 떠오른 영감과 내일의 첫 행동을 노트에 세 줄로 정리해 두면 행운이 이어집니다.",
+          itemTitle: "하드커버 위클리 플래너 &amp; 부드러운 젤펜",
+          itemReason: "스카이 블루의 맑은 영감과 장기 비전을 놓치지 않고 구체적인 계획으로 옮겨 주는 기록 아이템입니다.",
+          itemTip: "오늘 해야 할 일 중 가장 중요한 한 가지를 노트에 크게 적어두고 시작하세요."
+        },
+        {
+          key: "완성과 조화",
+          titlePrefix: "조화와 완성의",
+          color: "에메랄드 그린",
+          swatch: "#10B981",
+          loveUpright: "편안하고 안정적인 호흡이 이어집니다. 함께하는 시간 속에서 자연스러운 유대감이 자랍니다.",
+          loveReversed: "마무리를 서두르기보다 서로의 속도와 합의점을 끝까지 조율해야 깔끔한 여운이 남습니다.",
+          moneyUpright: "진행 중이던 일과 정산이 깔끔하게 매듭지어집니다. 정리 정돈에 최적화된 날입니다.",
+          moneyReversed: "작은 누락이나 확인 실수를 막기 위해 결제·일정 체크리스트를 두 번 살펴보세요.",
+          morning: "책상 위 물건 3가지를 제자리에 정돈하며 상쾌한 균형 감각으로 하루를 시작하세요.",
+          afternoon: "진행 중이던 업무나 약속의 마무리 체크리스트를 점검하면 깔끔하게 결실을 맺습니다.",
+          evening: "초록 식물이나 가습기로 실내 공기를 촉촉하게 맞추고 편안한 휴식을 취하세요.",
+          itemTitle: "미니 초음파 가습기 &amp; 그린 플랜트 소품",
+          itemReason: "에메랄드 그린의 조화로운 에너지로 공간의 쾌적함을 높이고 기분 좋은 마무리를 돕습니다.",
+          itemTip: "책상 위 불필요한 물건 3가지를 정리하면 머릿속도 한결 가벼워집니다."
+        },
+        {
+          key: "진심의 교감",
+          titlePrefix: "진심 교감과 선택의",
+          color: "로즈 핑크",
+          swatch: "#F43F5E",
+          loveUpright: "다정함과 설렘이 살아나는 날입니다. 짧은 안부 인사 하나가 큰 온기를 전합니다.",
+          loveReversed: "상대에게 맞추느라 내 마음을 억누르지 마세요. 건강한 거리가 관계를 더 단단히 합니다.",
+          moneyUpright: "협업과 소통, 소개나 추천을 통한 좋은 인연·기회가 열리기 쉬운 흐름입니다.",
+          moneyReversed: "감정적 소비나 즉흥적인 장바구니 결제는 하루만 재워 두는 것이 좋습니다.",
+          morning: "거울을 보며 부드럽게 미소 짓고, 오늘 감사 인사를 전할 한 사람을 떠올려 보세요.",
+          afternoon: "둘 중 고민되는 선택지가 있다면 마음이 더 따뜻하고 자연스러운 쪽을 고르세요.",
+          evening: "향기로운 핸드케어나 따뜻한 차 한 잔으로 나 자신을 다정하게 돌보는 시간을 가지세요.",
+          itemTitle: "로즈 향 핸드크림 &amp; 감성 티 기프트 세트",
+          itemReason: "로즈 핑크 컬러의 부드러운 향기와 온기로 호감과 마음의 여유를 채워 주는 아이템입니다.",
+          itemTip: "손을 씻은 뒤 향기로운 핸드크림을 바르며 어깨 힘을 툭 풀어보세요."
+        },
+        {
+          key: "행운의 전환",
+          titlePrefix: "행운의 변속과 타이밍의",
+          color: "로열 퍼플",
+          swatch: "#8B5CF6",
+          loveUpright: "예상치 못한 반가운 연락이나 새로운 만남의 기운이 흐릅니다. 열린 마음으로 맞아보세요.",
+          loveReversed: "일정이나 답장이 조금 늦어져도 조급해하지 마세요. 흐름이 자리를 잡는 중입니다.",
+          moneyUpright: "타이밍이 중요한 날입니다. 미뤄둔 도전이나 제안에 가볍게 첫발을 떼어 보세요.",
+          moneyReversed: "급변하는 선택보다 안정적인 루틴과 현금 흐름을 지키는 것이 현명합니다.",
+          morning: "평소와 다른 출근길이나 새로운 플레이리스트로 기분 좋은 변화의 스위치를 켜보세요.",
+          afternoon: "갑작스러운 일정 변경이나 제안이 들어온다면 긍정적인 전환 기회로 살펴보세요.",
+          evening: "내일 필요한 소지품과 충전기를 미리 챙겨 두면 아침의 행운 타이밍을 놓치지 않습니다.",
+          itemTitle: "데일리 스마트 파우치 &amp; 멀티 충전 키트",
+          itemReason: "로열 퍼플의 직관적 감각과 함께 바쁜 이동과 변화의 순간에도 여유를 지켜 줍니다.",
+          itemTip: "외출 전 소지품을 한 번에 확인해 예상치 못한 변수에도 여유를 챙기세요."
+        },
+        {
+          key: "단단한 용기",
+          titlePrefix: "부드러운 카리스마와 용기의",
+          color: "선셋 코랄",
+          swatch: "#F97316",
+          loveUpright: "포용력 있는 태도가 주변의 신뢰를 얻습니다. 차분한 다정함이 가장 큰 매력입니다.",
+          loveReversed: "스스로를 과하게 몰아붙이지 마세요. 잠시 쉬어 가도 그동안 쌓은 힘은 사라지지 않습니다.",
+          moneyUpright: "꾸준함과 성실함이 확실한 결과로 이어집니다. 믿을 만한 기준을 끝까지 지키세요.",
+          moneyReversed: "에너지를 과도하게 소모하는 일은 줄이고 회복과 컨디션 관리에 투자하세요.",
+          morning: "어깨를 펴고 깊게 숨을 들이마시며 오늘 흔들리지 않을 나만의 기준 한 가지를 세우세요.",
+          afternoon: "누군가의 조급함에 휩쓸리지 않고 차분한 페이스를 유지할 때 주도권이 생깁니다.",
+          evening: "굳은 목과 어깨를 따뜻하게 마사지하며 하루 동안 버틴 몸에 충분한 휴식을 주세요.",
+          itemTitle: "목·어깨 온열 마사지기 &amp; 보온 텀블러",
+          itemReason: "선셋 코랄의 포근한 온기로 긴장을 부드럽게 풀어 주고 컨디션을 지켜 주는 아이템입니다.",
+          itemTip: "따뜻한 물을 한 잔 마신 뒤 목과 어깨를 천천히 돌려 긴장을 풀어보세요."
+        },
+        {
+          key: "새로운 서막",
+          titlePrefix: "새로운 서막과 각성의",
+          color: "크리스탈 민트",
+          swatch: "#14B8A6",
+          loveUpright: "관계의 새로운 국면이 열리며 한층 맑고 투명한 대화가 오가는 날입니다.",
+          loveReversed: "과거의 고민에 머무르기보다 지금 당장 할 수 있는 작은 변화부터 시작해 보세요.",
+          moneyUpright: "새로운 시작과 재정비에 길합니다. 불필요한 고정비를 줄이고 새 계획을 세워 보세요.",
+          moneyReversed: "결론을 성급히 내리기보다 한 걸음 물러서서 전체 그림을 다시 살펴보세요.",
+          morning: "창문을 열어 맑은 공기를 들이마시며 어제의 걱정을 비우고 산뜻하게 출발하세요.",
+          afternoon: "불필요한 알림이나 미뤄둔 구독·메모를 정리하면 새로운 기회가 들어올 자리가 생깁니다.",
+          evening: "향기로운 디퓨저와 함께 내일 새롭게 시도해 볼 작은 습관 하나를 정해 보세요.",
+          itemTitle: "데스크 아로마 디퓨저 &amp; 깔끔한 노트 패드",
+          itemReason: "크리스탈 민트의 상쾌한 기운으로 공기와 마음을 환기하며 새로운 집중력을 높여 줍니다.",
+          itemTip: "창문을 2분간 열어 공기를 환기한 뒤 오늘의 첫 목표를 실행해 보세요."
+        }
+      ];
+
+      const SUB_8 = [
+        { tag: "MORNING SPARK", noun: "아침의 첫 빛", tipSuffix: "오전 시간의 집중력을 믿고 핵심 일정을 먼저 처리하세요." },
+        { tag: "FLOW & RHYTHM", noun: "흐름의 리듬", tipSuffix: "억지로 속도를 내기보다 나만의 호흡을 유지하는 것이 핵심입니다." },
+        { tag: "HIDDEN GEM", noun: "숨겨진 보석", tipSuffix: "작은 디테일과 메모 속에 오늘의 행운 힌트가 숨어 있습니다." },
+        { tag: "WARM CONNECTION", noun: "따뜻한 연결", tipSuffix: "주변 사람들과의 다정한 소통이 예상치 못한 도움을 부릅니다." },
+        { tag: "CLEAR FOCUS", noun: "선명한 초점", tipSuffix: "한 번에 한 가지 일에 몰입할 때 만족도가 훨씬 높아집니다." },
+        { tag: "GENTLE RESET", noun: "다정한 리셋", tipSuffix: "지친 마음이 느껴질 때는 5분간의 호흡과 휴식을 허락해 주세요." },
+        { tag: "LUCKY TIMING", noun: "행운의 타이밍", tipSuffix: "기회가 왔을 때 망설임 없이 한 걸음 내딛는 용기가 빛납니다." },
+        { tag: "GOLDEN FINALE", noun: "빛나는 마무리", tipSuffix: "하루를 기분 좋게 닫는 작은 습관이 내일의 행운을 만듭니다." }
+      ];
+
+      // 8 × 8 = 64가지 결과지
+      const RESULTS_64 = [];
+      let seq = 1;
+      for (let t = 0; t < THEMES_8.length; t += 1) {
+        for (let s = 0; s < SUB_8.length; s += 1) {
+          const theme = THEMES_8[t];
+          const sub = SUB_8[s];
+          const code = String(seq).padStart(2, "0");
+          const luckyNum = ((seq * 3 + 5) % 27) + 1;
+          RESULTS_64.push({
+            index: seq - 1,
+            code,
+            themeIdx: t,
+            themeKey: theme.key,
+            badgeTitle: `🔮 64가지 운명 리딩 #${code} · ${theme.key}`,
+            title: `${theme.titlePrefix} ${sub.noun}`,
+            subtitle: `${theme.key}과 ${sub.noun}이 만나 오늘 하루의 방향을 선명하게 비춥니다.`,
+            color: theme.color,
+            swatch: theme.swatch,
+            number: `${luckyNum}번`,
+            loveUpright: theme.loveUpright,
+            loveReversed: theme.loveReversed,
+            moneyUpright: theme.moneyUpright,
+            moneyReversed: theme.moneyReversed,
+            adviceUpright: `${theme.key}의 기운이 살아나는 날입니다. ${sub.tipSuffix}`,
+            adviceReversed: `${theme.key}의 에너지가 잔잔히 가라앉는 날입니다. 서두르지 말고 ${sub.tipSuffix}`,
+            actions: {
+              morning: theme.morning,
+              afternoon: theme.afternoon,
+              evening: theme.evening
+            },
+            itemTag: `RESULT #${code} · ${sub.tag}`,
+            itemTitle: theme.itemTitle,
+            itemReason: theme.itemReason,
+            itemTip: `${theme.itemTip} (${sub.tipSuffix})`,
+            cta: `#${code} ${theme.color} 행운 아이템 보기`,
+            url: "https://coupang.com"
+          });
+          seq += 1;
+        }
+      }
+
+      const ZODIAC_TIPS = {
+        양자리: "불꽃 같은 추진력이 빛나는 날, 빠른 결단이 행운을 부릅니다.",
+        황소자리: "오감의 만족과 안정감이 핵심인 날, 믿음직한 선택이 유리합니다.",
+        쌍둥이자리: "대화와 정보 속에서 뜻밖의 힌트가 발견되는 날입니다.",
+        게자리: "소중한 사람들과의 정서적 유대가 깊어지는 날입니다.",
+        사자자리: "당당한 존재감이 자연스럽게 돋보이는 날입니다.",
+        처녀자리: "디테일을 살피는 안목이 빛나는 날, 작은 정리가 개운을 부릅니다.",
+        천칭자리: "조화와 균형 감각이 돋보이는 날, 대화의 품격이 빛납니다.",
+        전갈자리: "깊은 집중력과 통찰력이 살아나는 날입니다.",
+        사수자리: "자유로운 시야와 낙관적인 기운이 커지는 날입니다.",
+        염소자리: "책임감과 성실함이 신뢰로 돌아오는 날입니다.",
+        물병자리: "독창적인 발상과 새로운 시도가 반가운 날입니다.",
+        물고기자리: "풍부한 감수성과 직관이 열쇠인 날입니다."
+      };
+
+      const STORAGE_KEY = "dailycube_mystic_tarot_full_v1";
+      const STREAK_KEY = "dailycube_mystic_tarot_streak_v1";
+
+      let soundOn = true;
+      let audioCtx = null;
+      let toastTimer = null;
+      let pickedIndices = [];
+      let isBusy = false;
+      let currentReading = null;
+      let activeTimeSlot = "morning";
+
+      function getDateStr(offsetDays = 0) {
+        const d = new Date();
+        d.setDate(d.getDate() + offsetDays);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function getTodayKey() {
+        return getDateStr(0);
+      }
+
+      // 주간 7일 출석 스트릭 관리
+      function loadStreakDates() {
+        try {
+          const raw = localStorage.getItem(STREAK_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function markTodayStreak() {
+        const today = getTodayKey();
+        const dates = loadStreakDates();
+        if (!dates.includes(today)) {
+          dates.push(today);
+          const trimmed = dates.slice(-30);
+          try {
+            localStorage.setItem(STREAK_KEY, JSON.stringify(trimmed));
+          } catch (e) {
+            // 무시
+          }
+        }
+        renderWeekStreak();
+      }
+
+      function renderWeekStreak() {
+        const dates = new Set(loadStreakDates());
+        const weekDotsEl = document.getElementById("weekDots");
+        const streakBadgeEl = document.getElementById("streakBadge");
+        if (!weekDotsEl || !streakBadgeEl) return;
+
+        // 연속 일수 계산
+        let streak = 0;
+        for (let i = 0; i < 30; i += 1) {
+          const key = getDateStr(-i);
+          if (dates.has(key)) {
+            streak += 1;
+          } else if (i > 0) {
+            break;
+          }
+        }
+        streakBadgeEl.textContent = `${streak}일 연속 출석`;
+
+        // 이번 주(월~일) 표시
+        const now = new Date();
+        const dayOfWeek = (now.getDay() + 6) % 7; // 월=0 .. 일=6
+        const dayNames = ["월", "화", "수", "목", "금", "토", "일"];
+        const todayKey = getTodayKey();
+
+        weekDotsEl.innerHTML = dayNames.map((label, idx) => {
+          const diff = idx - dayOfWeek;
+          const dateKey = getDateStr(diff);
+          const checked = dates.has(dateKey);
+          const isToday = dateKey === todayKey;
+          return `
+            <div class="day-dot ${checked ? "checked" : ""} ${isToday ? "today" : ""}">
+              ${label}
+              <span>${checked ? "✦" : "·"}</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function getAudioCtx() {
+        if (!soundOn) return null;
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return null;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playPickSound(stepIndex, isReversed = false) {
+        const ctxAudio = getAudioCtx();
+        if (!ctxAudio) return;
+        const baseNotes = isReversed
+          ? [659.25, 523.25, 440.0]
+          : [523.25, 659.25, 783.99];
+        const freq = baseNotes[stepIndex % baseNotes.length];
+        const osc = ctxAudio.createOscillator();
+        const gain = ctxAudio.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, ctxAudio.currentTime);
+        gain.gain.setValueAtTime(0.1, ctxAudio.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctxAudio.currentTime + 0.36);
+        osc.connect(gain);
+        gain.connect(ctxAudio.destination);
+        osc.start();
+        osc.stop(ctxAudio.currentTime + 0.38);
+      }
+
+      const toastEl = document.getElementById("toast");
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 2300);
+      }
+
+      document.getElementById("btnSound").addEventListener("click", () => {
+        soundOn = !soundOn;
+        document.getElementById("btnSound").textContent = soundOn ? "🔊 효과음 ON" : "🔇 효과음 OFF";
+        showToast(soundOn ? "효과음이 켜졌습니다." : "효과음이 꺼졌습니다.");
+      });
+
+      const scrDeck = document.getElementById("scrDeck");
+      const scrResult = document.getElementById("scrResult");
+      const deckGrid = document.getElementById("deckGrid");
+      const zodiacSelect = document.getElementById("zodiacSelect");
+      const pickGuideText = document.getElementById("pickGuideText");
+      const todayActionsEl = document.getElementById("todayActions");
+      const sparkleCanvas = document.getElementById("sparkleCanvas");
+      const sCtx = sparkleCanvas.getContext("2d");
+
+      let sparkles = [];
+      let sparkleRaf = null;
+
+      function spawnSparkles(cx, cy) {
+        for (let i = 0; i < 28; i += 1) {
+          const angle = (Math.PI * 2 * i) / 28 + (Math.random() - 0.5) * 0.25;
+          const speed = 45 + Math.random() * 125;
+          sparkles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 15,
+            size: 2 + Math.random() * 3,
+            life: 0.7 + Math.random() * 0.3,
+            maxLife: 1.0,
+            color: i % 2 === 0 ? "#FDE047" : "#E9D5FF"
+          });
+        }
+        if (!sparkleRaf) {
+          let prev = performance.now();
+          function anim(now) {
+            const dt = Math.min(0.08, (now - prev) / 1000);
+            prev = now;
+            sCtx.clearRect(0, 0, sparkleCanvas.width, sparkleCanvas.height);
+
+            for (let i = sparkles.length - 1; i >= 0; i -= 1) {
+              const sp = sparkles[i];
+              sp.x += sp.vx * dt;
+              sp.y += sp.vy * dt;
+              sp.vy += 85 * dt;
+              sp.life -= dt;
+              if (sp.life <= 0) {
+                sparkles.splice(i, 1);
+                continue;
+              }
+              sCtx.fillStyle = sp.color;
+              sCtx.globalAlpha = Math.max(0, sp.life / sp.maxLife);
+              sCtx.beginPath();
+              sCtx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+              sCtx.fill();
+            }
+            sCtx.globalAlpha = 1;
+
+            if (sparkles.length > 0) {
+              sparkleRaf = requestAnimationFrame(anim);
+            } else {
+              sparkleRaf = null;
+            }
+          }
+          sparkleRaf = requestAnimationFrame(anim);
+        }
+      }
+
+      function drawRoundRect(g, x, y, w, h, r) {
+        if (typeof g.roundRect === "function") {
+          g.beginPath();
+          g.roundRect(x, y, w, h, r);
+          return;
+        }
+        const radius = Math.min(r, w / 2, h / 2);
+        g.beginPath();
+        g.moveTo(x + radius, y);
+        g.arcTo(x + w, y, x + w, y + h, radius);
+        g.arcTo(x + w, y + h, x, y + h, radius);
+        g.arcTo(x, y + h, x, y, radius);
+        g.arcTo(x, y, x + w, y, radius);
+        g.closePath();
+      }
+
+      function stripHtml(str) {
+        return String(str || "").replace(/<[^>]*>/g, "").replace(/&amp;/g, "&");
+      }
+
+      function updatePickChips() {
+        const count = pickedIndices.length;
+        const posLabels = ["1. 출발", "2. 흐름", "3. 열쇠"];
+        pickGuideText.textContent = `카드를 3장 선택해 주세요 (${count} / 3)`;
+        [0, 1, 2].forEach((idx) => {
+          const chip = document.getElementById(`chip${idx + 1}`);
+          if (idx < count) {
+            const card = TAROT_CARDS_14[pickedIndices[idx]];
+            chip.textContent = `${card.emoji} ${card.ko}`;
+            chip.classList.add("done");
+          } else {
+            chip.textContent = posLabels[idx];
+            chip.classList.remove("done");
+          }
+        });
+      }
+
+      function resolve64Result(threeIndices) {
+        const [a, b, c] = threeIndices;
+        const zOffset = Math.max(0, zodiacSelect.selectedIndex || 0);
+        const hash = ((a * 19 + b * 7 + c * 3 + zOffset) % 64 + 64) % 64;
+        return RESULTS_64[hash];
+      }
+
+      function buildReading(threeIndices, zodiacName, orientation = "upright") {
+        const zName = zodiacName || "사수자리";
+        const zTip = ZODIAC_TIPS[zName] || ZODIAC_TIPS["사수자리"];
+        const orient = orientation === "reversed" ? "reversed" : "upright";
+        const pickedCards = threeIndices.map((i) => TAROT_CARDS_14[i]);
+        const leadCard = pickedCards[1] || pickedCards[0];
+        const resultItem = resolve64Result(threeIndices);
+        const isRev = orient === "reversed";
+
+        return {
+          dateKey: getTodayKey(),
+          indices: threeIndices,
+          pickedCards,
+          leadCard,
+          resultItem,
+          zodiac: zName,
+          orientation: orient,
+          love: isRev ? resultItem.loveReversed : resultItem.loveUpright,
+          money: isRev ? resultItem.moneyReversed : resultItem.moneyUpright,
+          zodiacAdvice: `${zName} · ${zTip} ${isRev ? resultItem.adviceReversed : resultItem.adviceUpright}`
+        };
+      }
+
+      function saveTodayReading(reading) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            dateKey: reading.dateKey,
+            indices: reading.indices,
+            zodiac: reading.zodiac,
+            orientation: reading.orientation
+          }));
+        } catch (e) {
+          // 무시
+        }
+      }
+
+      function loadTodayReading() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || parsed.dateKey !== getTodayKey() || !Array.isArray(parsed.indices) || parsed.indices.length !== 3) {
+            return null;
+          }
+          const valid = parsed.indices.every((idx) => typeof idx === "number" && idx >= 0 && idx < TAROT_CARDS_14.length);
+          if (!valid) return null;
+          return buildReading(
+            parsed.indices,
+            parsed.zodiac || zodiacSelect.value,
+            parsed.orientation === "reversed" ? "reversed" : "upright"
+          );
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function renderTimeAction() {
+        if (!currentReading) return;
+        const { resultItem } = currentReading;
+        const text = resultItem.actions[activeTimeSlot] || resultItem.actions.morning;
+        document.getElementById("timeActionText").textContent = text;
+        document.querySelectorAll(".time-tab").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.slot === activeTimeSlot);
+        });
+      }
+
+      document.querySelectorAll(".time-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeTimeSlot = btn.dataset.slot || "morning";
+          renderTimeAction();
+        });
+      });
+
+      function checkCompatibility() {
+        if (!currentReading) return;
+        const rawVal = Number(document.getElementById("partnerCodeInput").value);
+        const outEl = document.getElementById("compatResult");
+        if (!Number.isInteger(rawVal) || rawVal < 1 || rawVal > 64) {
+          outEl.textContent = "1부터 64 사이의 결과 번호를 입력해 주세요!";
+          return;
+        }
+        const partnerItem = RESULTS_64[rawVal - 1];
+        const myItem = currentReading.resultItem;
+
+        if (partnerItem.code === myItem.code) {
+          outEl.textContent = `💘 [완벽 쌍둥이 공명! #${myItem.code} ↔ #${partnerItem.code}] 오늘 같은 에너지 파동을 뽑았습니다! 말하지 않아도 통하는 텔레파시 케미입니다.`;
+        } else if (partnerItem.themeIdx === myItem.themeIdx) {
+          outEl.textContent = `✨ [찰떡 테마 시너지! '${myItem.themeKey}' 공명] 서로 같은 방향의 행운을 보고 있어 함께 대화하거나 움직일 때 기운이 두 배가 됩니다.`;
+        } else if ((partnerItem.themeIdx + myItem.themeIdx) % 2 === 1) {
+          outEl.textContent = `🌟 [서로 채워주는 보완 케미! #${myItem.code} × #${partnerItem.code}] 한 명이 놓친 디테일을 다른 한 명이 채워 주는 환상의 파트너십입니다.`;
+        } else {
+          outEl.textContent = `🎈 [유쾌한 자극 케미! #${myItem.code} × #${partnerItem.code}] 서로 다른 컬러(${myItem.color} & ${partnerItem.color})가 만나 새로운 영감과 웃음을 만들어 냅니다.`;
+        }
+      }
+
+      document.getElementById("btnCheckCompat").addEventListener("click", checkCompatibility);
+
+      function syncOrientButtons(orient) {
+        const isRev = orient === "reversed";
+        document.getElementById("btnUpright").classList.toggle("active", !isRev);
+        document.getElementById("btnReversed").classList.toggle("active", isRev);
+        document.getElementById("resEmoji").classList.toggle("reversed", isRev);
+      }
+
+      function displayResult(reading) {
+        currentReading = reading;
+        const { pickedCards, leadCard, resultItem, zodiac, orientation, love, money, zodiacAdvice } = reading;
+        const isRev = orientation === "reversed";
+
+        document.getElementById("resHeader").style.background = leadCard.bg;
+        const badgeEl = document.getElementById("resBadge");
+        badgeEl.textContent = `${resultItem.badgeTitle} · ${isRev ? "역방향" : "정방향"} · ${zodiac}`;
+        badgeEl.style.color = leadCard.accent;
+
+        document.getElementById("resEmoji").textContent = leadCard.emoji;
+        document.getElementById("resTitle").textContent = resultItem.title;
+        document.getElementById("resSub").textContent = resultItem.subtitle;
+
+        // 3포지션 스프레드 카드 렌더링
+        const posMeta = [
+          { badge: "1장 · 오늘의 출발점", key: "pos1" },
+          { badge: "2장 · 핵심 흐름", key: "pos2" },
+          { badge: "3장 · 행운의 열쇠", key: "pos3" }
+        ];
+        document.getElementById("spreadGrid").innerHTML = pickedCards.map((pc, idx) => `
+          <div class="spread-card">
+            <span class="spread-pos">${posMeta[idx].badge}</span>
+            <div class="spread-em">${pc.emoji}</div>
+            <div class="spread-name">${pc.ko}</div>
+            <p class="spread-note">${pc[posMeta[idx].key]}</p>
+          </div>
+        `).join("");
+
+        syncOrientButtons(orientation);
+
+        document.getElementById("txtLove").textContent = love;
+        document.getElementById("txtMoney").textContent = money;
+        document.getElementById("txtZodiac").textContent = zodiacAdvice;
+        document.getElementById("txtColor").textContent = resultItem.color;
+        document.getElementById("colorSwatch").style.background = resultItem.swatch;
+        document.getElementById("txtNumber").textContent = resultItem.number;
+
+        renderTimeAction();
+
+        document.getElementById("itemTag").textContent = resultItem.itemTag;
+        document.getElementById("itemTitle").innerHTML = resultItem.itemTitle;
+        document.getElementById("itemReason").textContent = resultItem.itemReason;
+        document.getElementById("itemTip").textContent = `💡 오늘의 활용 팁: ${resultItem.itemTip}`;
+        document.getElementById("affCtaText").textContent = resultItem.cta;
+        document.getElementById("affLink").href = resultItem.url;
+
+        scrDeck.classList.remove("active");
+        scrResult.classList.add("active");
+      }
+
+      function renderDeck14() {
+        pickedIndices = [];
+        isBusy = false;
+        updatePickChips();
+        deckGrid.innerHTML = "";
+
+        TAROT_CARDS_14.forEach((card, idx) => {
+          const slot = document.createElement("div");
+          slot.className = "tarot-slot";
+          slot.setAttribute("role", "button");
+          slot.setAttribute("tabindex", "0");
+          slot.setAttribute("aria-label", `${idx + 1}번째 카드 선택`);
+          slot.innerHTML = `
+            <div class="tarot-inner">
+              <div class="tarot-face tarot-back">
+                <span class="pick-badge"></span>
+                <span class="card-num">${card.roman}</span>
+                <span class="card-sigil">${card.sigil}</span>
+                <span class="card-back-sub">${idx + 1}</span>
+              </div>
+              <div class="tarot-face tarot-front">
+                <span class="f-em">${card.emoji}</span>
+                <span class="f-name">${card.ko}</span>
+              </div>
+            </div>
+          `;
+
+          const onSelect = () => {
+            if (isBusy) return;
+            if (pickedIndices.includes(idx)) {
+              showToast("이미 선택한 카드입니다. 다른 카드를 골라보세요!");
+              return;
+            }
+            if (pickedIndices.length >= 3) return;
+
+            const step = pickedIndices.length;
+            pickedIndices.push(idx);
+            slot.classList.add("selected");
+            slot.classList.add("flipped");
+            const badge = slot.querySelector(".pick-badge");
+            if (badge) badge.textContent = String(step + 1);
+
+            updatePickChips();
+            playPickSound(step, false);
+
+            const stageRect = document.getElementById("deckStage").getBoundingClientRect();
+            const slotRect = slot.getBoundingClientRect();
+            const scaleX = sparkleCanvas.width / Math.max(1, stageRect.width);
+            const scaleY = sparkleCanvas.height / Math.max(1, stageRect.height);
+            spawnSparkles(
+              (slotRect.left + slotRect.width / 2 - stageRect.left) * scaleX,
+              (slotRect.top + slotRect.height / 2 - stageRect.top) * scaleY
+            );
+
+            if (pickedIndices.length === 3) {
+              isBusy = true;
+              const reading = buildReading(pickedIndices.slice(), zodiacSelect.value, "upright");
+              saveTodayReading(reading);
+              markTodayStreak();
+              todayActionsEl.classList.add("show");
+              setTimeout(() => {
+                displayResult(reading);
+                isBusy = false;
+              }, 680);
+            }
+          };
+
+          slot.addEventListener("click", onSelect);
+          slot.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onSelect();
+            }
+          });
+
+          deckGrid.appendChild(slot);
+        });
+      }
+
+      function switchOrientation(targetOrient) {
+        if (!currentReading || currentReading.orientation === targetOrient) return;
+        const updated = buildReading(currentReading.indices, currentReading.zodiac, targetOrient);
+        saveTodayReading(updated);
+        playPickSound(1, targetOrient === "reversed");
+        displayResult(updated);
+      }
+
+      document.getElementById("btnUpright").addEventListener("click", () => switchOrientation("upright"));
+      document.getElementById("btnReversed").addEventListener("click", () => switchOrientation("reversed"));
+
+      document.getElementById("btnViewSaved").addEventListener("click", () => {
+        const saved = loadTodayReading();
+        if (saved) {
+          zodiacSelect.value = saved.zodiac;
+          displayResult(saved);
+        } else {
+          showToast("저장된 오늘의 리딩이 없습니다.");
+        }
+      });
+
+      function saveTarotPng() {
+        if (!currentReading) {
+          showToast("먼저 3장의 타로 카드를 선택해 주세요!");
+          return;
+        }
+        const { pickedCards, leadCard, resultItem, zodiac, orientation, love, money, zodiacAdvice } = currentReading;
+        const isRev = orientation === "reversed";
+
+        const c = document.createElement("canvas");
+        c.width = 840;
+        c.height = 1140;
+        const g = c.getContext("2d");
+
+        const grad = g.createLinearGradient(0, 0, 840, 1140);
+        grad.addColorStop(0, "#3B0764");
+        grad.addColorStop(1, "#1E1B4B");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 840, 1140);
+
+        g.fillStyle = "#FFFFFF";
+        drawRoundRect(g, 44, 44, 752, 1052, 36);
+        g.fill();
+        g.lineWidth = 3;
+        g.strokeStyle = leadCard.accent || "#7C3AED";
+        g.stroke();
+
+        g.textAlign = "center";
+        g.fillStyle = leadCard.accent || "#7C3AED";
+        g.font = "800 20px 'Noto Sans KR', sans-serif";
+        g.fillText(`${resultItem.badgeTitle} · ${isRev ? "역방향" : "정방향"} · ${zodiac}`, 420, 110);
+
+        g.save();
+        g.translate(420, 202);
+        if (isRev) g.rotate(Math.PI);
+        g.font = "84px 'Noto Sans KR', sans-serif";
+        g.textBaseline = "middle";
+        g.fillText(leadCard.emoji, 0, 0);
+        g.restore();
+
+        g.fillStyle = "#1E1B4B";
+        g.font = "900 33px 'Noto Sans KR', sans-serif";
+        g.fillText(resultItem.title, 420, 288);
+
+        g.fillStyle = "#4C1D95";
+        g.font = "700 18px 'Noto Sans KR', sans-serif";
+        const posNames = ["출발", "흐름", "열쇠"];
+        const picksText = pickedCards.map((pc, i) => `${posNames[i]}: ${pc.emoji}${pc.ko}`).join("  |  ");
+        g.fillText(picksText, 420, 330);
+
+        const blocks = [
+          { title: "💖 연애·인간관계", body: love },
+          { title: "💰 금전·일운", body: money },
+          { title: "🌟 별자리 & 행운 조언", body: zodiacAdvice },
+          { title: `🎁 행운 아이템: ${stripHtml(resultItem.itemTitle)}`, body: resultItem.itemReason }
+        ];
+
+        let curY = 362;
+        blocks.forEach((b) => {
+          g.fillStyle = "#F5F3FF";
+          drawRoundRect(g, 84, curY, 672, 126, 16);
+          g.fill();
+
+          g.textAlign = "left";
+          g.fillStyle = "#5B21B6";
+          g.font = "800 17px 'Noto Sans KR', sans-serif";
+          g.fillText(b.title, 110, curY + 30);
+
+          g.fillStyle = "#1F2937";
+          g.font = "600 17px 'Noto Sans KR', sans-serif";
+          const chars = Array.from(b.body);
+          let line = "";
+          let ty = curY + 58;
+          for (let i = 0; i < chars.length; i += 1) {
+            const test = line + chars[i];
+            if (g.measureText(test).width > 618 && line !== "") {
+              g.fillText(line, 110, ty);
+              line = chars[i];
+              ty += 26;
+            } else {
+              line = test;
+            }
+          }
+          if (line) g.fillText(line, 110, ty);
+          curY += 136;
+        });
+
+        g.textAlign = "center";
+        g.fillStyle = "#FFFBEB";
+        drawRoundRect(g, 84, 916, 326, 74, 16);
+        g.fill();
+        g.strokeStyle = "#FDE68A";
+        g.lineWidth = 2;
+        g.stroke();
+
+        drawRoundRect(g, 430, 916, 326, 74, 16);
+        g.fill();
+        g.stroke();
+
+        g.fillStyle = "#92400E";
+        g.font = "700 15px 'Noto Sans KR', sans-serif";
+        g.fillText("🎨 행운의 컬러", 247, 942);
+        g.fillText("🍀 행운의 숫자", 593, 942);
+
+        g.fillStyle = resultItem.swatch || "#F59E0B";
+        g.beginPath();
+        g.arc(165, 967, 10, 0, Math.PI * 2);
+        g.fill();
+
+        g.fillStyle = "#1E1B4B";
+        g.font = "900 21px 'Noto Sans KR', sans-serif";
+        g.fillText(resultItem.color, 258, 974);
+        g.fillText(resultItem.number, 593, 974);
+
+        g.fillStyle = "#7C3AED";
+        g.font = "700 16px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText(`DailyCube · Mystic Tarot 64 (#${resultItem.code} · ${currentReading.dateKey})`, 420, 1042);
+
+        const link = document.createElement("a");
+        link.download = `mystic-tarot-64-${resultItem.code}-${currentReading.dateKey}.png`;
+        link.href = c.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast("오늘의 타로 카드(PNG)가 저장되었습니다!");
+      }
+
+      async function copyText(text, msg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast(msg);
+            return;
+          }
+        } catch (e) {
+          // 폴백
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(msg);
+        } catch (err) {
+          showToast("복사를 지원하지 않는 환경입니다.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById("btnSaveImage").addEventListener("click", saveTarotPng);
+
+      document.getElementById("btnCopyOneLine").addEventListener("click", () => {
+        if (!currentReading) return;
+        const { resultItem, zodiac, orientation } = currentReading;
+        const dirLabel = orientation === "reversed" ? "역방향" : "정방향";
+        const oneLine = `🔮 [#${resultItem.code}·${zodiac}·${dirLabel}] ${resultItem.title} · 행운컬러 '${resultItem.color}' 👉 ${window.location.href}`;
+        copyText(oneLine, "한 줄 요약이 복사되었습니다!");
+      });
+
+      document.getElementById("btnCopy").addEventListener("click", () => {
+        if (!currentReading) return;
+        const { pickedCards, resultItem, zodiac, orientation, love, money, zodiacAdvice } = currentReading;
+        const dirLabel = orientation === "reversed" ? "역방향" : "정방향";
+        const posNames = ["출발", "흐름", "열쇠"];
+        const picksText = pickedCards.map((pc, i) => `${posNames[i]}(${pc.emoji}${pc.ko})`).join(" · ");
+        const full = [
+          `🔮 [DailyCube 운명의 타로 64] #${resultItem.code} ${resultItem.title} (${dirLabel} · ${zodiac})`,
+          `• 3포지션 카드: ${picksText}`,
+          `• 연애·관계: ${love}`,
+          `• 금전·일운: ${money}`,
+          `• 별자리 조언: ${zodiacAdvice}`,
+          `• 행운의 컬러: ${resultItem.color} / 행운의 숫자: ${resultItem.number}`,
+          `• 추천 행운 아이템: ${stripHtml(resultItem.itemTitle)}`,
+          `👉 나도 3장 타로 뽑고 #${resultItem.code}와 궁합 보기: ${window.location.href}`
+        ].join("\n");
+        copyText(full, "상세 리딩이 복사되었습니다!");
+      });
+
+      document.getElementById("btnRetry").addEventListener("click", () => {
+        scrResult.classList.remove("active");
+        scrDeck.classList.add("active");
+        renderDeck14();
+        playPickSound(0, false);
+      });
+
+      renderWeekStreak();
+      renderDeck14();
+      const savedToday = loadTodayReading();
+      if (savedToday) {
+        zodiacSelect.value = savedToday.zodiac;
+        todayActionsEl.classList.add("show");
+      }
+    })();
+  </script>
+</body>
+</html>
