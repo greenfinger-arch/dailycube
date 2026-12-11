@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>운명의 타로 &amp; 오늘의 별자리 카드 뒤집기 · Mystic Tarot Flip | DailyCube</title>
-  <meta name="description" content="14장의 신비로운 타로 카드 중 3장을 뒤집어 64가지 오늘의 운명 리딩, 3포지션 해석, 주간 스트릭, 궁합 비교, 행운 컬러와 아이템을 확인해 보세요." />
+  <meta name="description"
+    content="14장의 신비로운 타로 카드 중 3장을 뒤집어 64가지 오늘의 운명 리딩, 3포지션 해석, 주간 스트릭, 궁합 비교, 행운 컬러와 아이템을 확인해 보세요." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="운명의 타로 &amp; 오늘의 별자리 카드 뒤집기 · Mystic Tarot Flip | DailyCube" />
   <meta property="og:description" content="14장의 타로 카드 중 3장을 선택해 64가지 오늘의 타로 결과지와 별자리 행운 메시지를 확인해 보세요!" />
@@ -12,7 +14,9 @@
   <meta property="og:image" content="https://dailycube.kr/mystic-tarot/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
       --bg: #0F0A24;
@@ -28,11 +32,23 @@
       --font-en: 'Plus Jakarta Sans', sans-serif;
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .res-body,
+    .res-body * {
+      user-select: text;
+    }
+
+    .res-body button,
+    .res-body a {
       user-select: none;
     }
 
@@ -71,8 +87,15 @@
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .top-bar {
@@ -318,9 +341,11 @@
         grid-template-columns: repeat(4, 1fr);
         gap: 8px;
       }
+
       .deck-grid .tarot-slot:nth-child(13) {
         grid-column: 2 / 3;
       }
+
       .deck-grid .tarot-slot:nth-child(14) {
         grid-column: 3 / 4;
       }
@@ -339,13 +364,28 @@
       }
     }
 
-    .tarot-slot:nth-child(2n) { animation-delay: -0.75s; }
-    .tarot-slot:nth-child(3n) { animation-delay: -1.5s; }
-    .tarot-slot:nth-child(4n) { animation-delay: -2.25s; }
+    .tarot-slot:nth-child(2n) {
+      animation-delay: -0.75s;
+    }
+
+    .tarot-slot:nth-child(3n) {
+      animation-delay: -1.5s;
+    }
+
+    .tarot-slot:nth-child(4n) {
+      animation-delay: -2.25s;
+    }
 
     @keyframes floatCard {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-5px);
+      }
     }
 
     .tarot-slot:hover .tarot-inner {
@@ -903,6 +943,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <a href="../" aria-label="데일리큐브 홈으로 이동" style="
@@ -997,7 +1038,8 @@
         <p class="res-sub" id="resSub">한줄 요약</p>
 
         <div class="orient-switch" role="group" aria-label="정방향 및 역방향 해석 전환">
-          <button type="button" class="orient-btn active" id="btnUpright" data-orient="upright">☀️ 정방향 (UPRIGHT)</button>
+          <button type="button" class="orient-btn active" id="btnUpright" data-orient="upright">☀️ 정방향
+            (UPRIGHT)</button>
           <button type="button" class="orient-btn" id="btnReversed" data-orient="reversed">🔄 역방향 (REVERSED)</button>
         </div>
       </div>
@@ -1053,7 +1095,8 @@
         <div class="compat-box">
           <strong class="c-title">💞 친구·연인 결과 번호(#01~#64) 궁합 체크</strong>
           <div class="compat-row">
-            <input type="number" id="partnerCodeInput" class="compat-input" min="1" max="64" placeholder="상대 결과 번호 입력 (예: 17)" />
+            <input type="number" id="partnerCodeInput" class="compat-input" min="1" max="64"
+              placeholder="상대 결과 번호 입력 (예: 17)" />
             <button type="button" id="btnCheckCompat" class="compat-btn">궁합 보기</button>
           </div>
           <div class="compat-result" id="compatResult">상대의 타로 결과 번호(#01~#64)를 입력하면 오늘의 케미 코멘트를 알려드려요!</div>
@@ -1065,7 +1108,8 @@
           <div class="item-detail-title" id="itemTitle">행운 아이템 추천</div>
           <p class="item-detail-sub" id="itemReason"></p>
           <div class="item-tip-row" id="itemTip"></div>
-          <a class="aff-link-btn" id="affLink" href="https://link.coupang.com/a/jogyfPrhE4" target="_blank" rel="noopener noreferrer sponsored">
+          <a class="aff-link-btn" id="affLink" href="https://link.coupang.com/a/jogDhRUuu4" target="_blank"
+            rel="noopener noreferrer sponsored">
             <span id="affCtaText">추천 행운 아이템 자세히 보기</span>
             <span>보러가기 →</span>
           </a>
@@ -1086,6 +1130,8 @@
 
   <script>
     (function initMysticTarotComplete() {
+      const PARTNER_URL = "https://link.coupang.com/a/jogDhRUuu4";
+
       const TAROT_CARDS_14 = [
         {
           id: "sun", roman: "XIX", sigil: "☀", emoji: "☀️", ko: "태양",
@@ -1365,7 +1411,7 @@
             itemReason: theme.itemReason,
             itemTip: `${theme.itemTip} (${sub.tipSuffix})`,
             cta: `#${code} ${theme.color} 행운 아이템 보기`,
-            url: "https://link.coupang.com/a/jogDhRUuu4"
+            url: PARTNER_URL
           });
           seq += 1;
         }
@@ -1410,7 +1456,6 @@
         return getDateStr(0);
       }
 
-      // 주간 7일 출석 스트릭 관리
       function loadStreakDates() {
         try {
           const raw = localStorage.getItem(STREAK_KEY);
@@ -1442,7 +1487,6 @@
         const streakBadgeEl = document.getElementById("streakBadge");
         if (!weekDotsEl || !streakBadgeEl) return;
 
-        // 연속 일수 계산
         let streak = 0;
         for (let i = 0; i < 30; i += 1) {
           const key = getDateStr(-i);
@@ -1454,9 +1498,8 @@
         }
         streakBadgeEl.textContent = `${streak}일 연속 출석`;
 
-        // 이번 주(월~일) 표시
         const now = new Date();
-        const dayOfWeek = (now.getDay() + 6) % 7; // 월=0 .. 일=6
+        const dayOfWeek = (now.getDay() + 6) % 7;
         const dayNames = ["월", "화", "수", "목", "금", "토", "일"];
         const todayKey = getTodayKey();
 
@@ -1479,7 +1522,7 @@
         const AudioCtor = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtor) return null;
         if (!audioCtx) audioCtx = new AudioCtor();
-        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => { });
         return audioCtx;
       }
 
@@ -1721,6 +1764,12 @@
       }
 
       document.getElementById("btnCheckCompat").addEventListener("click", checkCompatibility);
+      document.getElementById("partnerCodeInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          checkCompatibility();
+        }
+      });
 
       function syncOrientButtons(orient) {
         const isRev = orient === "reversed";
@@ -1743,7 +1792,6 @@
         document.getElementById("resTitle").textContent = resultItem.title;
         document.getElementById("resSub").textContent = resultItem.subtitle;
 
-        // 3포지션 스프레드 카드 렌더링
         const posMeta = [
           { badge: "1장 · 오늘의 출발점", key: "pos1" },
           { badge: "2장 · 핵심 흐름", key: "pos2" },
@@ -1774,7 +1822,7 @@
         document.getElementById("itemReason").textContent = resultItem.itemReason;
         document.getElementById("itemTip").textContent = `💡 오늘의 활용 팁: ${resultItem.itemTip}`;
         document.getElementById("affCtaText").textContent = resultItem.cta;
-        document.getElementById("affLink").href = resultItem.url;
+        document.getElementById("affLink").href = resultItem.url || PARTNER_URL;
 
         scrDeck.classList.remove("active");
         scrResult.classList.add("active");
@@ -1966,7 +2014,6 @@
           curY += 136;
         });
 
-        g.textAlign = "center";
         g.fillStyle = "#FFFBEB";
         drawRoundRect(g, 84, 916, 326, 74, 16);
         g.fill();
@@ -1978,20 +2025,33 @@
         g.fill();
         g.stroke();
 
+        g.textAlign = "center";
         g.fillStyle = "#92400E";
         g.font = "700 15px 'Noto Sans KR', sans-serif";
         g.fillText("🎨 행운의 컬러", 247, 942);
         g.fillText("🍀 행운의 숫자", 593, 942);
 
+        g.font = "900 20px 'Noto Sans KR', sans-serif";
+        const colorWidth = g.measureText(resultItem.color).width;
+        const swatchRadius = 9;
+        const gap = 8;
+        const totalColorGroupW = swatchRadius * 2 + gap + colorWidth;
+        const groupStartX = 247 - totalColorGroupW / 2;
+
         g.fillStyle = resultItem.swatch || "#F59E0B";
         g.beginPath();
-        g.arc(165, 967, 10, 0, Math.PI * 2);
+        g.arc(groupStartX + swatchRadius, 968, swatchRadius, 0, Math.PI * 2);
         g.fill();
+        g.lineWidth = 1.5;
+        g.strokeStyle = "rgba(30, 27, 75, 0.25)";
+        g.stroke();
 
+        g.textAlign = "left";
         g.fillStyle = "#1E1B4B";
-        g.font = "900 21px 'Noto Sans KR', sans-serif";
-        g.fillText(resultItem.color, 258, 974);
-        g.fillText(resultItem.number, 593, 974);
+        g.fillText(resultItem.color, groupStartX + swatchRadius * 2 + gap, 975);
+
+        g.textAlign = "center";
+        g.fillText(resultItem.number, 593, 975);
 
         g.fillStyle = "#7C3AED";
         g.font = "700 16px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
@@ -2077,4 +2137,5 @@
     })();
   </script>
 </body>
+
 </html>
