@@ -142,6 +142,19 @@
     "path": "./stress-pop/",
     "featured": false
   },
+    {
+    "id": "stopwatch-master",
+    "title": "0.00초를 잡아라! 초정밀 스톱워치 챌린지",
+    "description": "5.00초, 7.77초, 그리고 숫자가 사라지는 블라인드 10.00초까지! 0.01초 오차를 다투는 초정밀 스톱워치 챌린지로 나의 체내 시계를 테스트해 보세요.",
+    "category": "brain",
+    "categoryLabel": "🧩 두뇌·감각 퀴즈",
+    "duration": "30초",
+    "tag": "스톱워치게임",
+    "emoji": "⏱️",
+    "accentBg": "#e0f2fe",
+    "path": "./stopwatch-master/",
+    "featured": false
+  },
   {
     "id": "past-life",
     "title": "나의 엉뚱 전생 & 전생 유물 판독기 (12유형)",
