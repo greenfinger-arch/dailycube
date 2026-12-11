@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>15초 광클! 붕어빵 타이쿤 &amp; 야식 뒤집기 챌린지 · Snack Tycoon | DailyCube</title>
+  <meta name="description" content="제한 시간 15초 동안 철판 위에서 노릇노릇 익어가는 팥·슈크림·고구마 붕어빵이 황금빛일 때 타이밍 맞춰 뒤집어 보세요! 전설의 포장마차 장인에 도전하세요." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFBEB;
+      --card: #FFFFFF;
+      --text: #1C1917;
+      --sub: #57534E;
+      --muted: #A8A29E;
+      --border: #FDE68A;
+      --primary: #D97706;
+      --grill: #292524;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #FEF3C7 0%, #FFFBEB 60%, #FFEDD5 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 68px 16px 48px;
+      line-height: 1.6;
+    }
+
+    .tycoon-shell {
+      width: 100%;
+      max-width: 490px;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 30px;
+      box-shadow: 0 24px 55px -15px rgba(217, 119, 6, 0.2);
+      overflow: hidden;
+    }
+
+    .tycoon-shell.shake {
+      animation: boardShake 0.22s ease;
+    }
+
+    @keyframes boardShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px) rotate(-0.5deg); }
+      75% { transform: translateX(5px) rotate(0.5deg); }
+    }
+
+    .screen {
+      display: none;
+      padding: 32px 22px 28px;
+      animation: fadeUp 0.35s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-en);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .sound-btn {
+      background: #FFFBEB;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--sub);
+      cursor: pointer;
+    }
+
+    h1 {
+      font-size: 1.62rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.9rem;
+      color: var(--sub);
+      text-align: center;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .best-pill {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #92400E;
+      background: #FEF3C7;
+      border: 1px solid #FDE68A;
+      border-radius: 999px;
+      padding: 6px 14px;
+      width: fit-content;
+      margin: 0 auto 14px;
+    }
+
+    .flavor-legend {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .flv-chip {
+      background: #FAFAF9;
+      border: 1px solid #E7E5E4;
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--sub);
+    }
+
+    .flv-chip strong {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .guide-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .g-step {
+      background: #FFFBEB;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+
+    .g-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      margin: 0 auto 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+    }
+
+    .g-step strong {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .g-step span {
+      font-size: 0.72rem;
+      color: var(--sub);
+    }
+
+    .btn-start {
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 18px;
+      font-family: var(--font-ko);
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #B45309;
+      transition: transform 0.12s ease;
+    }
+
+    .btn-start:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #B45309;
+    }
+
+    .hud-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hud-box {
+      background: #FFFBEB;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .hud-box span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--sub);
+    }
+
+    .hud-box strong {
+      font-family: var(--font-en);
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .fever-banner {
+      display: none;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      background: linear-gradient(90deg, #EF4444, #F59E0B);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 10px;
+      animation: feverBlink 0.45s infinite alternate;
+    }
+
+    .fever-banner.active {
+      display: block;
+    }
+
+    @keyframes feverBlink {
+      from { opacity: 0.85; transform: scale(0.99); }
+      to { opacity: 1; transform: scale(1.02); }
+    }
+
+    .grill-board {
+      background: linear-gradient(180deg, #44403C 0%, #1C1917 100%);
+      border: 4px solid #57534E;
+      border-radius: 24px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      box-shadow: inset 0 6px 16px rgba(0, 0, 0, 0.65);
+    }
+
+    .mold-slot {
+      height: 114px;
+      border-radius: 18px;
+      background: #292524;
+      border: 2px solid #44403C;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: transform 0.08s ease, box-shadow 0.15s ease;
+    }
+
+    .mold-slot:active {
+      transform: scale(0.95);
+    }
+
+    .mold-slot.cooking {
+      background: #FEF3C7;
+      border-color: #FCD34D;
+    }
+
+    .mold-slot.golden {
+      background: radial-gradient(circle, #FBBF24 0%, #D97706 100%);
+      border-color: #FFFFFF;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.85);
+      animation: pulseGold 0.35s infinite alternate;
+    }
+
+    .mold-slot.golden.flv-cream {
+      background: radial-gradient(circle, #FDE68A 0%, #EA580C 100%);
+      box-shadow: 0 0 20px rgba(251, 146, 60, 0.95);
+    }
+
+    .mold-slot.golden.flv-sweetpotato {
+      background: radial-gradient(circle, #F472B6 0%, #9333EA 100%);
+      box-shadow: 0 0 22px rgba(192, 132, 252, 0.95);
+    }
+
+    .mold-slot.burnt {
+      background: #18181B;
+      border-color: #EF4444;
+    }
+
+    @keyframes pulseGold {
+      from { transform: scale(1); }
+      to { transform: scale(1.03); }
+    }
+
+    .flavor-tag {
+      position: absolute;
+      top: 7px;
+      left: 8px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(28, 25, 23, 0.78);
+      color: #FEF3C7;
+    }
+
+    .snack-icon {
+      font-size: 2.35rem;
+      line-height: 1;
+      margin-bottom: 4px;
+      transition: transform 0.2s;
+    }
+
+    .snack-status {
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #1C1917;
+    }
+
+    .mold-slot.burnt .snack-status {
+      background: #EF4444;
+      color: #FFFFFF;
+    }
+
+    .cook-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 6px;
+      background: #EF4444;
+      width: 0%;
+    }
+
+    .pop-float {
+      position: absolute;
+      font-family: var(--font-en);
+      font-weight: 900;
+      font-size: 0.96rem;
+      pointer-events: none;
+      animation: floatScore 0.68s ease-out forwards;
+      z-index: 4;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    @keyframes floatScore {
+      0% { opacity: 1; transform: translateY(0) scale(0.9); }
+      100% { opacity: 0; transform: translateY(-34px) scale(1.15); }
+    }
+
+    #scrResult {
+      padding: 0;
+    }
+
+    .res-header {
+      padding: 32px 22px 24px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rank-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .res-emoji {
+      font-size: 3.3rem;
+      margin-bottom: 6px;
+    }
+
+    .res-title {
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .res-sub {
+      font-size: 0.88rem;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    .res-body {
+      padding: 22px 22px 28px;
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .st-box {
+      background: #FFFBEB;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+
+    .st-box span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--sub);
+      margin-bottom: 3px;
+    }
+
+    .st-box strong {
+      font-family: var(--font-en);
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .flavor-breakdown {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 12px;
+      padding: 9px 12px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #92400E;
+      margin-bottom: 14px;
+    }
+
+    .desc-box {
+      background: #F5F5F4;
+      border-radius: 14px;
+      padding: 15px 16px;
+      font-size: 0.88rem;
+      color: var(--sub);
+      line-height: 1.65;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .aff-banner {
+      background: #FFFBEB;
+      border: 1.5px solid #FDE68A;
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .aff-banner strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #92400E;
+    }
+
+    .aff-banner span {
+      font-size: 0.76rem;
+      color: var(--sub);
+      display: block;
+      word-break: keep-all;
+    }
+
+    .aff-btn {
+      background: #D97706;
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 8px 11px;
+      border-radius: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .aff-disc {
+      font-size: 0.69rem;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-sub {
+      padding: 13px 10px;
+      background: #F5F5F4;
+      color: var(--text);
+      border: 1.5px solid #E7E5E4;
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover {
+      border-color: var(--primary);
+    }
+
+    .btn-save-img {
+      grid-column: 1 / -1;
+      background: #1C1917;
+      color: #FFFFFF;
+      border-color: #1C1917;
+    }
+
+    .btn-retry-full {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+      color: #FFFFFF;
+      border-color: #D97706;
+      padding: 15px;
+      font-size: 0.96rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #1C1917;
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="tycoon-shell" id="tycoonShell">
+    <section class="screen active" id="scrIntro">
+      <div class="top-bar">
+        <span class="eyebrow">15-SEC ARCADE · SNACK TYCOON</span>
+        <button type="button" class="sound-btn" id="btnSound">🔊 효과음 ON</button>
+      </div>
+
+      <h1>15초 광클! 붕어빵 타이쿤<br />&amp; 황금 야식 뒤집기</h1>
+      <p class="lead">철판 위에서 노릇노릇 익어가는 붕어빵이<br />황금빛이 되는 찰나를 놓치지 말고 터치해 뒤집으세요!</p>
+      <div class="best-pill" id="bestScoreBadge">🏆 최고 매출 기록: 0점</div>
+
+      <div class="flavor-legend">
+        <div class="flv-chip">
+          <strong>🫘 팥붕 (+200)</strong>
+          기본 굽기 · 정통
+        </div>
+        <div class="flv-chip">
+          <strong>🍮 슈붕 (+260)</strong>
+          빠른 불판 · 크림
+        </div>
+        <div class="flv-chip">
+          <strong>🍠 고구마 (+320)</strong>
+          고득점 · 보라빛 글로우
+        </div>
+      </div>
+
+      <div class="guide-strip">
+        <div class="g-step">
+          <div class="g-dot">🥟</div>
+          <strong>반죽 굽는 중</strong>
+          <span>덜 익음 (-50점)</span>
+        </div>
+        <div class="g-step">
+          <div class="g-dot">🐟</div>
+          <strong>황금빛 타이밍</strong>
+          <span>지금 터치! (맛별 보너스)</span>
+        </div>
+        <div class="g-step">
+          <div class="g-dot">🪨</div>
+          <strong>새까맣게 탄 붕어</strong>
+          <span>치우기 (-100점)</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-start" id="btnStart">🔥 15초 영업 시작하기!</button>
+    </section>
+
+    <section class="screen" id="scrPlay">
+      <div class="top-bar">
+        <span class="eyebrow">6-MOLD GRILL · LIVE</span>
+        <button type="button" class="sound-btn" id="btnSoundPlay">🔊 효과음 ON</button>
+      </div>
+
+      <div class="hud-row">
+        <div class="hud-box">
+          <span>남은 시간</span>
+          <strong id="hudTime">15.0s</strong>
+        </div>
+        <div class="hud-box">
+          <span>현재 매출</span>
+          <strong id="hudScore">0점</strong>
+        </div>
+        <div class="hud-box">
+          <span>황금 콤보</span>
+          <strong id="hudCombo">0 COMBO</strong>
+        </div>
+      </div>
+
+      <div class="fever-banner" id="feverBanner">🔥 라스트 4초 피버 타임! 황금 보너스 1.5배! 🔥</div>
+
+      <div class="grill-board" id="grillBoard"></div>
+    </section>
+
+    <section class="screen" id="scrResult">
+      <div class="res-header" id="resHeader">
+        <span class="rank-badge" id="resBadge">👑 등급</span>
+        <div class="res-emoji" id="resEmoji">👑</div>
+        <h2 class="res-title" id="resTitle">전설의 포장마차 장인</h2>
+        <p class="res-sub" id="resSub">한줄 평가</p>
+      </div>
+
+      <div class="res-body">
+        <div class="stat-strip">
+          <div class="st-box">
+            <span>최종 점수</span>
+            <strong id="finScore">0점</strong>
+          </div>
+          <div class="st-box">
+            <span>황금 성공</span>
+            <strong id="finGold">0마리</strong>
+          </div>
+          <div class="st-box">
+            <span>태운 개수</span>
+            <strong id="finBurn">0마리</strong>
+          </div>
+        </div>
+
+        <div class="flavor-breakdown" id="flavorBreakdown">🫘 팥붕 0 · 🍮 슈붕 0 · 🍠 고구마 0</div>
+
+        <div class="desc-box" id="resDesc"></div>
+
+        <a class="aff-banner" id="affBanner" href="https://coupang.com" target="_blank" rel="noopener noreferrer sponsored">
+          <div>
+            <strong id="affTitle">집에서도 바삭하게! 미니 붕어빵 팬 &amp; 간식 메이커</strong>
+            <span id="affSub">따끈한 겨울 간식 홈베이킹 인기 아이템 구경하기</span>
+          </div>
+          <span class="aff-btn">구경하기 →</span>
+        </a>
+        <p class="aff-disc">※ 이 포스팅은 쿠팡 파트너스 등 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+        <div class="btn-group">
+          <button type="button" class="btn-sub btn-save-img" id="btnSaveImage">🖼️ 영업 성적표 이미지(PNG) 저장</button>
+          <button type="button" class="btn-sub" id="btnCopyOneLine">💬 한 줄 요약 복사</button>
+          <button type="button" class="btn-sub" id="btnCopy">🔗 상세 기록 복사</button>
+          <button type="button" class="btn-sub btn-retry-full" id="btnRetry">🔥 다시 굽기!</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initSnackTycoon() {
+      const TYCOON_DATA = {
+        flavors: [
+          {
+            id: "redbean",
+            cssClass: "flv-redbean",
+            badge: "🫘 팥",
+            label: "팥붕",
+            rawIcon: "🥟",
+            goldIcon: "🐟",
+            baseScore: 200,
+            speedMult: 1.0,
+            goldenEnd: 0.92,
+            toneBase: 660,
+            toneType: "triangle",
+            floatColor: "#FFFFFF"
+          },
+          {
+            id: "cream",
+            cssClass: "flv-cream",
+            badge: "🍮 슈",
+            label: "슈붕",
+            rawIcon: "🥐",
+            goldIcon: "🐠",
+            baseScore: 260,
+            speedMult: 1.18,
+            goldenEnd: 0.91,
+            toneBase: 784,
+            toneType: "sine",
+            floatColor: "#FEF08A"
+          },
+          {
+            id: "sweetpotato",
+            cssClass: "flv-sweetpotato",
+            badge: "🍠 고구마",
+            label: "고구마붕",
+            rawIcon: "🍠",
+            goldIcon: "🐡",
+            baseScore: 320,
+            speedMult: 1.12,
+            goldenEnd: 0.89,
+            toneBase: 880,
+            toneType: "square",
+            floatColor: "#FDE68A"
+          }
+        ],
+        ranks: [
+          {
+            minScore: 3400,
+            badge: "👑 상위 1% · 신의 손 타이밍",
+            emoji: "👑",
+            title: "전설의 포장마차 장인",
+            subtitle: "팥·슈크림·고구마 붕어빵을 완벽히 지배한 절대 미각의 소유자입니다!",
+            accent: "#D97706",
+            bg: "linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%)",
+            desc: "단 한 마리도 태우지 않는 초인적인 동체시력과 손놀림으로 동네 줄 서는 명물 포장마차를 탄생시켰습니다. 겉은 바삭하고 속은 팥·슈크림·고구마로 꽉 찬 황금 붕어빵의 신으로 등극하셨습니다!",
+            affiliateTitle: "장인의 손맛 재현! 가정용 프리미엄 붕어빵 팬 & 팥앙금 세트",
+            affiliateSub: "집에서도 바삭하게 구워 먹는 인기 홈베이킹 간식 메이커를 확인해 보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            minScore: 2200,
+            badge: "🥇 S등급 · 베테랑 야식 마스터",
+            emoji: "🐟",
+            title: "동네 단골 몰고 다니는 황금손 사장님",
+            subtitle: "노릇노릇한 황금빛 타이밍을 기가 막히게 포착하는 실력파입니다.",
+            accent: "#EA580C",
+            bg: "linear-gradient(135deg, #FFEDD5 0%, #FED7AA 100%)",
+            desc: "불 조절과 맛별 타이밍이 매우 안정적입니다. 고구마와 슈크림 보너스까지 깔끔하게 챙기는 베테랑 포장마차 사장님 스타일이네요!",
+            affiliateTitle: "겨울 간식 필수템! 에어프라이어용 미니 붕어빵 & 호떡 모음",
+            affiliateSub: "간편하게 데워 먹는 따끈따끈한 인기 간식 베스트 상품을 구경해 보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            minScore: 1100,
+            badge: "🥈 A등급 · 성실한 견습 제빵사",
+            emoji: "🥟",
+            title: "초보 티를 벗어난 열정 알바생",
+            subtitle: "조금 급한 마음만 다스리면 금방 장인이 될 잠재력이 보입니다!",
+            accent: "#059669",
+            bg: "linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%)",
+            desc: "기본적인 굽기 감각은 훌륭하지만, 고구마·슈크림 철판이 빨라질 때 살짝 엇박자가 났네요. 한 템포만 여유를 갖고 황금빛 반짝임을 노려보세요!",
+            affiliateTitle: "주방 요리 초보도 실패 없는 논스틱 와플·붕어빵 메이커",
+            affiliateSub: "눌어붙지 않고 깔끔하게 뒤집히는 주방 인기 아이템을 확인해 보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            minScore: 0,
+            badge: "🔥 C등급 · 화력 조절 실패",
+            emoji: "🪨",
+            title: "자비 없는 숯불 연금술사",
+            subtitle: "붕어빵 대신 단단하고 까만 화석 연료를 연성해 내셨습니다...",
+            accent: "#DC2626",
+            bg: "linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%)",
+            desc: "불판 위 반죽들이 황금빛을 지나 순식간에 숯덩이로 변해버렸습니다! 하지만 실망하지 마세요. 불의 세기를 익혔으니 '다시 굽기!'를 누르면 바로 명예 회복이 가능합니다.",
+            affiliateTitle: "요리 대신 클릭 한 번! 간편 밀키트 & 야식 베스트 모음",
+            affiliateSub: "불 앞에서 태울 걱정 없이 바로 즐기는 인기 야식 메뉴를 만나보세요.",
+            affiliateUrl: "https://coupang.com"
+          }
+        ]
+      };
+
+      const BEST_STORAGE_KEY = "dailycube_snack_tycoon_best_v2";
+      let bestScore = Number(localStorage.getItem(BEST_STORAGE_KEY) || "0") || 0;
+
+      let soundOn = true;
+      let audioCtx = null;
+      let toastTimer = null;
+
+      function getAudioCtx() {
+        if (!soundOn) return null;
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return null;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playSound(freq, type, dur) {
+        const ctxAudio = getAudioCtx();
+        if (!ctxAudio) return;
+        const osc = ctxAudio.createOscillator();
+        const gain = ctxAudio.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctxAudio.currentTime);
+        const vol = type === "square" ? 0.06 : 0.12;
+        gain.gain.setValueAtTime(vol, ctxAudio.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctxAudio.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(ctxAudio.destination);
+        osc.start();
+        osc.stop(ctxAudio.currentTime + dur);
+      }
+
+      const toastEl = document.getElementById("toast");
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 2300);
+      }
+
+      function syncSoundButtons() {
+        const label = soundOn ? "🔊 효과음 ON" : "🔇 효과음 OFF";
+        document.getElementById("btnSound").textContent = label;
+        document.getElementById("btnSoundPlay").textContent = label;
+      }
+
+      function toggleSound() {
+        soundOn = !soundOn;
+        syncSoundButtons();
+        showToast(soundOn ? "효과음이 켜졌습니다." : "효과음이 꺼졌습니다.");
+      }
+
+      document.getElementById("btnSound").addEventListener("click", toggleSound);
+      document.getElementById("btnSoundPlay").addEventListener("click", toggleSound);
+
+      function updateBestBadge() {
+        document.getElementById("bestScoreBadge").textContent =
+          `🏆 최고 매출 기록: ${bestScore.toLocaleString()}점`;
+      }
+      updateBestBadge();
+
+      const tycoonShell = document.getElementById("tycoonShell");
+      const scrIntro = document.getElementById("scrIntro");
+      const scrPlay = document.getElementById("scrPlay");
+      const scrResult = document.getElementById("scrResult");
+      const grillBoard = document.getElementById("grillBoard");
+      const feverBanner = document.getElementById("feverBanner");
+
+      function show(target) {
+        [scrIntro, scrPlay, scrResult].forEach((s) => s.classList.remove("active"));
+        target.classList.add("active");
+      }
+
+      function triggerShake() {
+        tycoonShell.classList.remove("shake");
+        void tycoonShell.offsetWidth;
+        tycoonShell.classList.add("shake");
+      }
+
+      let timeLeft = 15.0;
+      let score = 0;
+      let combo = 0;
+      let goldCount = 0;
+      let burnCount = 0;
+      let flavorCounts = { redbean: 0, cream: 0, sweetpotato: 0 };
+      let gameLoopId = null;
+      let slots = [];
+      let latestResult = null;
+
+      function pickFlavor() {
+        const list = TYCOON_DATA.flavors;
+        return list[Math.floor(Math.random() * list.length)];
+      }
+
+      function createSlotBaseSpeed(flavor) {
+        return (0.42 + Math.random() * 0.32) * (flavor ? flavor.speedMult : 1);
+      }
+
+      function initBoard() {
+        grillBoard.innerHTML = "";
+        slots = [];
+        for (let i = 0; i < 6; i += 1) {
+          const flv = pickFlavor();
+          const el = document.createElement("div");
+          el.className = "mold-slot";
+          el.innerHTML =
+            `<span class="flavor-tag">${flv.badge}</span>` +
+            '<div class="snack-icon">🔥</div><span class="snack-status">반죽 준비 중</span><div class="cook-bar"></div>';
+          el.addEventListener("click", () => handleSlotClick(i));
+          grillBoard.appendChild(el);
+          slots.push({
+            el,
+            state: "empty",
+            progress: 0,
+            speed: createSlotBaseSpeed(flv),
+            waitTimer: Math.random() * 1.0,
+            flavor: flv
+          });
+        }
+      }
+
+      function spawnFloat(slotEl, text, color) {
+        const tag = document.createElement("div");
+        tag.className = "pop-float";
+        tag.textContent = text;
+        tag.style.color = color;
+        slotEl.appendChild(tag);
+        setTimeout(() => tag.remove(), 680);
+      }
+
+      function handleSlotClick(i) {
+        const s = slots[i];
+        if (!s || timeLeft <= 0) return;
+        const isFever = timeLeft <= 4.0;
+        const flv = s.flavor || TYCOON_DATA.flavors[0];
+
+        if (s.state === "empty") {
+          s.state = "cooking";
+          s.progress = 0;
+          s.flavor = pickFlavor();
+          s.speed = createSlotBaseSpeed(s.flavor);
+          const tagEl = s.el.querySelector(".flavor-tag");
+          if (tagEl) tagEl.textContent = s.flavor.badge;
+          playSound(420, "sine", 0.08);
+          spawnFloat(s.el, `${s.flavor.label} 투하!`, "#FEF08A");
+        } else if (s.state === "golden") {
+          combo += 1;
+          goldCount += 1;
+          flavorCounts[flv.id] = (flavorCounts[flv.id] || 0) + 1;
+
+          const comboBonus = (combo - 1) * 30;
+          const rawTotal = flv.baseScore + comboBonus;
+          const gained = isFever ? Math.round(rawTotal * 1.5) : rawTotal;
+          score += gained;
+
+          const pitch = flv.toneBase + Math.min(combo, 12) * 22;
+          playSound(pitch, flv.toneType, 0.14);
+          if (flv.id === "sweetpotato") {
+            playSound(pitch * 1.25, "sine", 0.12);
+          }
+
+          spawnFloat(s.el, `${flv.label} +${gained}`, flv.floatColor);
+          resetSlot(s, 0.25);
+        } else if (s.state === "cooking") {
+          combo = 0;
+          score = Math.max(0, score - 50);
+          playSound(210, "sawtooth", 0.12);
+          triggerShake();
+          spawnFloat(s.el, "덜 익음 -50", "#FCA5A5");
+        } else if (s.state === "burnt") {
+          combo = 0;
+          burnCount += 1;
+          score = Math.max(0, score - 100);
+          playSound(150, "sawtooth", 0.18);
+          triggerShake();
+          spawnFloat(s.el, "탔다! -100", "#F87171");
+          resetSlot(s, 0.35);
+        }
+        updateHud();
+      }
+
+      function resetSlot(s, delay) {
+        s.state = "empty";
+        s.progress = 0;
+        s.waitTimer = delay;
+        s.flavor = pickFlavor();
+        s.speed = createSlotBaseSpeed(s.flavor);
+        const tagEl = s.el.querySelector(".flavor-tag");
+        if (tagEl) tagEl.textContent = s.flavor.badge;
+      }
+
+      function updateHud() {
+        document.getElementById("hudTime").textContent = `${Math.max(0, timeLeft).toFixed(1)}s`;
+        document.getElementById("hudScore").textContent = `${score.toLocaleString()}점`;
+        document.getElementById("hudCombo").textContent = `${combo} COMBO`;
+        if (timeLeft > 0 && timeLeft <= 4.0) {
+          feverBanner.classList.add("active");
+        } else {
+          feverBanner.classList.remove("active");
+        }
+      }
+
+      function formatFlavorSummary(counts) {
+        const c = counts || { redbean: 0, cream: 0, sweetpotato: 0 };
+        return `🫘 팥붕 ${c.redbean}마리 · 🍮 슈붕 ${c.cream}마리 · 🍠 고구마붕 ${c.sweetpotato}마리`;
+      }
+
+      function startGame() {
+        cancelAnimationFrame(gameLoopId);
+        timeLeft = 15.0;
+        score = 0;
+        combo = 0;
+        goldCount = 0;
+        burnCount = 0;
+        flavorCounts = { redbean: 0, cream: 0, sweetpotato: 0 };
+        initBoard();
+        updateHud();
+        show(scrPlay);
+
+        let lastTime = performance.now();
+        function tick(now) {
+          const dt = Math.min(0.1, (now - lastTime) / 1000);
+          lastTime = now;
+          timeLeft -= dt;
+
+          if (timeLeft <= 0) {
+            timeLeft = 0;
+            updateHud();
+            endGame();
+            return;
+          }
+
+          slots.forEach((s) => {
+            const iconEl = s.el.querySelector(".snack-icon");
+            const statEl = s.el.querySelector(".snack-status");
+            const barEl = s.el.querySelector(".cook-bar");
+            const tagEl = s.el.querySelector(".flavor-tag");
+            const flv = s.flavor || TYCOON_DATA.flavors[0];
+
+            if (tagEl) {
+              tagEl.textContent = flv.badge;
+            }
+
+            if (s.state === "empty") {
+              s.waitTimer -= dt;
+              if (s.waitTimer <= 0) {
+                s.state = "cooking";
+                s.progress = 0;
+                s.speed = createSlotBaseSpeed(flv);
+              } else {
+                s.el.className = "mold-slot";
+                iconEl.textContent = "🔥";
+                statEl.textContent = `${flv.label} 준비 중`;
+                barEl.style.width = "0%";
+              }
+            } else {
+              s.progress += dt * s.speed;
+              barEl.style.width = `${Math.min(100, s.progress * 100)}%`;
+
+              const goldenThreshold = flv.goldenEnd || 0.92;
+              if (s.progress < 0.56) {
+                s.state = "cooking";
+                s.el.className = `mold-slot cooking ${flv.cssClass}`;
+                iconEl.textContent = flv.rawIcon;
+                statEl.textContent = `${flv.label} 굽는 중`;
+              } else if (s.progress < goldenThreshold) {
+                s.state = "golden";
+                s.el.className = `mold-slot golden ${flv.cssClass}`;
+                iconEl.textContent = flv.goldIcon;
+                statEl.textContent = `+${flv.baseScore} 황금 타이밍!`;
+              } else {
+                if (s.state !== "burnt") {
+                  burnCount += 1;
+                  combo = 0;
+                }
+                s.state = "burnt";
+                s.el.className = `mold-slot burnt ${flv.cssClass}`;
+                iconEl.textContent = "🪨";
+                statEl.textContent = "탔음! 치우기";
+              }
+            }
+          });
+
+          updateHud();
+          gameLoopId = requestAnimationFrame(tick);
+        }
+
+        gameLoopId = requestAnimationFrame(tick);
+      }
+
+      function endGame() {
+        cancelAnimationFrame(gameLoopId);
+        feverBanner.classList.remove("active");
+        playSound(523, "triangle", 0.2);
+
+        if (score > bestScore) {
+          bestScore = score;
+          try {
+            localStorage.setItem(BEST_STORAGE_KEY, String(bestScore));
+          } catch (e) {
+            // 저장소 접근 불가 시 무시
+          }
+          updateBestBadge();
+        }
+
+        const rank = TYCOON_DATA.ranks.find((r) => score >= r.minScore) || TYCOON_DATA.ranks[TYCOON_DATA.ranks.length - 1];
+
+        document.getElementById("resHeader").style.background = rank.bg;
+        const badgeEl = document.getElementById("resBadge");
+        badgeEl.textContent = rank.badge;
+        badgeEl.style.color = rank.accent;
+
+        document.getElementById("resEmoji").textContent = rank.emoji;
+        document.getElementById("resTitle").textContent = rank.title;
+        document.getElementById("resSub").textContent = rank.subtitle;
+        document.getElementById("resDesc").textContent = rank.desc;
+
+        document.getElementById("finScore").textContent = `${score.toLocaleString()}점`;
+        document.getElementById("finGold").textContent = `${goldCount}마리`;
+        document.getElementById("finBurn").textContent = `${burnCount}마리`;
+        document.getElementById("flavorBreakdown").textContent = formatFlavorSummary(flavorCounts);
+
+        document.getElementById("affBanner").href = rank.affiliateUrl;
+        document.getElementById("affTitle").textContent = rank.affiliateTitle;
+        document.getElementById("affSub").textContent = rank.affiliateSub;
+
+        latestResult = {
+          rank,
+          score,
+          goldCount,
+          burnCount,
+          flavorCounts: { ...flavorCounts },
+          bestScore
+        };
+
+        show(scrResult);
+      }
+
+      function saveScorePng() {
+        if (!latestResult) {
+          showToast("먼저 게임을 한 판 플레이해 주세요!");
+          return;
+        }
+        const r = latestResult;
+        const c = document.createElement("canvas");
+        c.width = 840;
+        c.height = 1080;
+        const g = c.getContext("2d");
+
+        const grad = g.createLinearGradient(0, 0, 840, 1080);
+        grad.addColorStop(0, "#FEF3C7");
+        grad.addColorStop(1, "#FFEDD5");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 840, 1080);
+
+        g.fillStyle = "#FFFFFF";
+        g.beginPath();
+        g.roundRect(44, 44, 752, 992, 36);
+        g.fill();
+        g.lineWidth = 3;
+        g.strokeStyle = r.rank.accent || "#D97706";
+        g.stroke();
+
+        g.textAlign = "center";
+        g.fillStyle = r.rank.accent || "#D97706";
+        g.font = "800 22px 'Noto Sans KR', sans-serif";
+        g.fillText(r.rank.badge, 420, 122);
+
+        g.font = "104px 'Noto Sans KR', sans-serif";
+        g.fillText(r.rank.emoji, 420, 252);
+
+        g.fillStyle = "#1C1917";
+        g.font = "900 42px 'Noto Sans KR', sans-serif";
+        g.fillText(r.rank.title, 420, 332);
+
+        g.fillStyle = "#57534E";
+        g.font = "600 22px 'Noto Sans KR', sans-serif";
+        g.fillText(r.rank.subtitle, 420, 382);
+
+        const stats = [
+          { label: "최종 매출", val: `${r.score.toLocaleString()}점` },
+          { label: "황금 성공", val: `${r.goldCount}마리` },
+          { label: "태운 개수", val: `${r.burnCount}마리` }
+        ];
+        stats.forEach((st, idx) => {
+          const bx = 92 + idx * 224;
+          g.fillStyle = "#FFFBEB";
+          g.beginPath();
+          g.roundRect(bx, 424, 208, 132, 20);
+          g.fill();
+          g.strokeStyle = "#FDE68A";
+          g.lineWidth = 2;
+          g.stroke();
+
+          g.fillStyle = "#57534E";
+          g.font = "700 19px 'Noto Sans KR', sans-serif";
+          g.fillText(st.label, bx + 104, 468);
+
+          g.fillStyle = "#1C1917";
+          g.font = "900 30px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+          g.fillText(st.val, bx + 104, 518);
+        });
+
+        g.fillStyle = "#FFFBEB";
+        g.beginPath();
+        g.roundRect(92, 574, 656, 54, 14);
+        g.fill();
+        g.fillStyle = "#92400E";
+        g.font = "800 20px 'Noto Sans KR', sans-serif";
+        g.fillText(formatFlavorSummary(r.flavorCounts), 420, 608);
+
+        g.fillStyle = "#F5F5F4";
+        g.beginPath();
+        g.roundRect(92, 646, 656, 200, 22);
+        g.fill();
+
+        g.fillStyle = "#44403C";
+        g.font = "600 21px 'Noto Sans KR', sans-serif";
+        const chars = Array.from(r.rank.desc || "");
+        let line = "";
+        let y = 696;
+        for (let i = 0; i < chars.length; i += 1) {
+          const test = line + chars[i];
+          if (g.measureText(test).width > 590 && line !== "") {
+            g.fillText(line, 420, y);
+            line = chars[i];
+            y += 34;
+          } else {
+            line = test;
+          }
+        }
+        if (line) g.fillText(line, 420, y);
+
+        g.fillStyle = "#92400E";
+        g.font = "800 20px 'Noto Sans KR', sans-serif";
+        g.fillText(`🏆 역대 최고 매출: ${r.bestScore.toLocaleString()}점`, 420, 912);
+
+        g.fillStyle = "#A8A29E";
+        g.font = "700 18px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("DailyCube · 15s Snack Tycoon", 420, 976);
+
+        const link = document.createElement("a");
+        link.download = `snack-tycoon-${r.score}.png`;
+        link.href = c.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast("맛별 기록이 담긴 영업 성적표 PNG가 저장되었습니다!");
+      }
+
+      async function copyText(text, msg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast(msg);
+            return;
+          }
+        } catch (e) {
+          // 폴백
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(msg);
+        } catch (err) {
+          showToast("복사를 지원하지 않는 환경입니다.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById("btnStart").addEventListener("click", startGame);
+      document.getElementById("btnRetry").addEventListener("click", startGame);
+      document.getElementById("btnSaveImage").addEventListener("click", saveScorePng);
+
+      document.getElementById("btnCopyOneLine").addEventListener("click", () => {
+        if (!latestResult) return;
+        const fc = latestResult.flavorCounts;
+        const oneLine = `🐟 [15초 붕어빵 타이쿤] ${latestResult.score.toLocaleString()}점 (${latestResult.rank.title}) · 팥${fc.redbean}/슈${fc.cream}/고${fc.sweetpotato} 👉 ${window.location.href}`;
+        copyText(oneLine, "한 줄 요약이 복사되었습니다!");
+      });
+
+      document.getElementById("btnCopy").addEventListener("click", () => {
+        if (!latestResult) return;
+        const full = [
+          `🐟 [DailyCube 15초 붕어빵 타이쿤] 기록 공개!`,
+          `• 칭호: ${latestResult.rank.emoji} ${latestResult.rank.title}`,
+          `• 최종 점수: ${latestResult.score.toLocaleString()}점 (최고 ${latestResult.bestScore.toLocaleString()}점)`,
+          `• 맛별 성공: ${formatFlavorSummary(latestResult.flavorCounts)} (탄 붕어빵 ${latestResult.burnCount}마리)`,
+          `👉 나도 굽기: ${window.location.href}`
+        ].join("\n");
+        copyText(full, "상세 기록이 복사되었습니다!");
+      });
+    })();
+  </script>
+</body>
+</html>

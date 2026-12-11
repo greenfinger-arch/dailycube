@@ -116,6 +116,19 @@
     "path": "./gacha-capsule/",
     "featured": false
   },
+    {
+    "id": "snack-tycoon",
+    "title": "15초 광클! 붕어빵 타이쿤 & 야식 뒤집기 챌린지",
+    "description": "제한 시간 15초 동안 철판 위에서 노릇노릇 익어가는 붕어빵이 타기 직전 황금빛일 때 타이밍 맞춰 뒤집어 보세요! 전설의 포장마차 장인에 도전하세요.",
+    "category": "brain",
+    "categoryLabel": "🧩 두뇌·감각 퀴즈",
+    "duration": "15초",
+    "tag": "붕어빵타이쿤",
+    "emoji": "🐟",
+    "accentBg": "#fef3c7",
+    "path": "./snack-tycoon/",
+    "featured": false
+  },
   {
     "id": "past-life",
     "title": "나의 엉뚱 전생 & 전생 유물 판독기 (12유형)",
