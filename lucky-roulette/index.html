@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>오늘의 행운 &amp; 기분 전환 룰렛 · Daily Lucky Roulette | DailyCube</title>
+  <meta name="description" content="오늘 하루의 행운 지수와 기분 전환 미션, 행운 컬러와 힐링 아이템을 룰렛으로 돌려 확인해 보세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="오늘의 행운 &amp; 기분 전환 룰렛 · Daily Lucky Roulette | DailyCube" />
+  <meta property="og:description" content="룰렛을 돌려 오늘의 행운 지수와 기분 전환 미션을 확인해 보세요!" />
+  <meta property="og:url" content="https://dailycube.kr/lucky-roulette/" />
+  <meta property="og:image" content="https://dailycube.kr/lucky-roulette/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --sub: #475569;
+      --muted: #94A3B8;
+      --border: #E2E8F0;
+      --primary: #6366F1;
+      --primary-dark: #4F46E5;
+      --accent: #EC4899;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #E0E7FF 0%, #F8FAFC 55%, #FCE7F3 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 68px 16px 48px;
+      line-height: 1.6;
+    }
+
+    .cube-shell {
+      width: 100%;
+      max-width: 500px;
+      background: var(--card);
+      border: 2px solid #E0E7FF;
+      border-radius: 30px;
+      box-shadow: 0 24px 55px -15px rgba(79, 70, 229, 0.2);
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      padding: 28px 20px 28px;
+      animation: fadeUp 0.32s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-en);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .sound-btn {
+      background: #EEF2FF;
+      border: 1px solid #C7D2FE;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #3730A3;
+      cursor: pointer;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.88rem;
+      color: var(--sub);
+      text-align: center;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .streak-bar {
+      background: #EEF2FF;
+      border: 1.5px solid #C7D2FE;
+      border-radius: 16px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+    }
+
+    .streak-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #312E81;
+      margin-bottom: 6px;
+    }
+
+    .streak-pill {
+      background: #4F46E5;
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.7rem;
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .w-day {
+      background: #FFFFFF;
+      border: 1px solid #E0E7FF;
+      border-radius: 10px;
+      padding: 4px 2px;
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #64748B;
+    }
+
+    .w-day span {
+      display: block;
+      font-size: 0.82rem;
+      margin-top: 1px;
+    }
+
+    .w-day.on {
+      background: #4F46E5;
+      border-color: #4F46E5;
+      color: #FFFFFF;
+    }
+
+    .w-day.today {
+      border: 1.5px solid #EC4899;
+    }
+
+    .wheel-stage {
+      position: relative;
+      width: 310px;
+      height: 310px;
+      margin: 8px auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pointer-top {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 26px solid #EC4899;
+      filter: drop-shadow(0 4px 8px rgba(236, 72, 153, 0.35));
+      z-index: 6;
+    }
+
+    #wheelCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.16);
+    }
+
+    .btn-spin {
+      width: 100%;
+      padding: 17px;
+      background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 18px;
+      font-family: var(--font-ko);
+      font-size: 1.04rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #312E81;
+      transition: transform 0.12s ease;
+    }
+
+    .btn-spin:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #312E81;
+    }
+
+    .btn-spin:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .today-note {
+      display: none;
+      text-align: center;
+      margin-top: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #4F46E5;
+    }
+
+    .today-note.show {
+      display: block;
+    }
+
+    .today-note button {
+      border: none;
+      background: transparent;
+      color: #EC4899;
+      font-family: var(--font-ko);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+
+    /* 결과 화면 */
+    #scrResult {
+      padding: 0;
+    }
+
+    .res-header {
+      padding: 28px 20px 22px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .res-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .res-emoji {
+      font-size: 3.2rem;
+      margin-bottom: 4px;
+    }
+
+    .res-title {
+      font-size: 1.46rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .res-sub {
+      font-size: 0.86rem;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    .res-body {
+      padding: 20px 20px 28px;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .st-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 10px;
+      text-align: center;
+    }
+
+    .st-box span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--sub);
+      margin-bottom: 2px;
+    }
+
+    .st-box strong {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .mission-box {
+      background: #EEF2FF;
+      border: 1.5px solid #C7D2FE;
+      border-radius: 15px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+
+    .mission-box strong {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #3730A3;
+      margin-bottom: 3px;
+    }
+
+    .mission-box p {
+      font-size: 0.85rem;
+      color: #1E293B;
+      word-break: keep-all;
+    }
+
+    .aff-card {
+      background: #FDF2F8;
+      border: 1.5px solid #FBCFE8;
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .aff-card strong {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #9D174D;
+    }
+
+    .aff-card span {
+      font-size: 0.75rem;
+      color: var(--sub);
+      display: block;
+      word-break: keep-all;
+    }
+
+    .aff-btn {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 8px 11px;
+      border-radius: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .aff-disc {
+      font-size: 0.69rem;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-sub {
+      padding: 13px 10px;
+      background: #F8FAFC;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover {
+      border-color: var(--primary);
+    }
+
+    .btn-save-img {
+      grid-column: 1 / -1;
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+
+    .btn-retry-full {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+      color: #FFFFFF;
+      border-color: #4F46E5;
+      padding: 15px;
+      font-size: 0.95rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="cube-shell">
+    <section class="screen active" id="scrWheel">
+      <div class="top-bar">
+        <span class="eyebrow">DAILY LUCKY ROULETTE · 8 SEGMENTS</span>
+        <button type="button" class="sound-btn" id="btnSound">🔊 효과음 ON</button>
+      </div>
+
+      <h1>오늘의 행운 &amp;<br />기분 전환 룰렛</h1>
+      <p class="lead">룰렛을 돌려 오늘의 행운 지수와 기분 전환 미션,<br />추천 힐링 아이템을 확인해 보세요.</p>
+
+      <div class="streak-bar">
+        <div class="streak-meta">
+          <span>🗓️ 주간 룰렛 출석 기록</span>
+          <span class="streak-pill" id="streakPill">0일 연속</span>
+        </div>
+        <div class="week-grid" id="weekGrid"></div>
+      </div>
+
+      <div class="wheel-stage">
+        <div class="pointer-top" aria-hidden="true"></div>
+        <canvas id="wheelCanvas" width="310" height="310"></canvas>
+      </div>
+
+      <button type="button" class="btn-spin" id="btnSpin">🎡 오늘의 룰렛 돌리기!</button>
+
+      <div class="today-note" id="todayNote">
+        <span>✨ 오늘 뽑은 룰렛 기록이 있습니다.</span>
+        <button type="button" id="btnShowSaved">결과 보기 →</button>
+      </div>
+    </section>
+
+    <section class="screen" id="scrResult">
+      <div class="res-header" id="resHeader">
+        <span class="res-badge" id="resBadge">🎉 오늘의 룰렛 결과</span>
+        <div class="res-emoji" id="resEmoji">🎉</div>
+        <h2 class="res-title" id="resTitle">초대박 행운 폭발!</h2>
+        <p class="res-sub" id="resSub">한줄 요약</p>
+      </div>
+
+      <div class="res-body">
+        <div class="stat-row">
+          <div class="st-box">
+            <span>오늘의 행운 지수</span>
+            <strong id="txtLuck">92%</strong>
+          </div>
+          <div class="st-box">
+            <span>행운 컬러</span>
+            <strong id="txtColor">코발트 블루</strong>
+          </div>
+        </div>
+
+        <div class="mission-box">
+          <strong>🎯 오늘의 기분 전환 미션</strong>
+          <p id="txtMission"></p>
+        </div>
+
+        <a class="aff-card" id="affCard" href="https://link.coupang.com/a/jojIxooAy4" target="_blank" rel="noopener noreferrer sponsored">
+          <div>
+            <strong id="affTitle">오늘의 기분 전환 아이템</strong>
+            <span id="affSub">추천 아이템을 확인해 보세요</span>
+          </div>
+          <span class="aff-btn">보러가기 →</span>
+        </a>
+        <p class="aff-disc">※ 이 포스팅은 쿠팡 파트너스 등 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+        <div class="btn-group">
+          <button type="button" class="btn-sub btn-save-img" id="btnSaveImage">🖼️ 오늘의 룰렛 카드(PNG) 저장</button>
+          <button type="button" class="btn-sub" id="btnCopyOneLine">💬 한 줄 요약 복사</button>
+          <button type="button" class="btn-sub" id="btnCopy">🔗 상세 결과 복사</button>
+          <button type="button" class="btn-sub btn-retry-full" id="btnRetry">🎡 한 번 더 돌리기!</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initDailyLuckyRoulette() {
+      const SEGMENTS = [
+        {
+          label: "대박행운",
+          short: "대박행운",
+          color: "#6366F1",
+          bg: "linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%)",
+          badge: "🎉 골든 럭키 · 행운 지수 최상",
+          emoji: "🎉",
+          title: "기분 좋은 반전과 행운의 날!",
+          subtitle: "작은 선택들이 기분 좋은 결과로 이어지는 흐름입니다.",
+          luck: "96%",
+          luckyColor: "인디고 블루",
+          mission: "오늘 미뤄둔 연락이나 작은 도전 1가지를 10분 안에 먼저 시작해 보세요.",
+          affTitle: "집중력과 기분을 끌어올리는 데스크 무드 조명",
+          affSub: "작업 공간이나 방 분위기를 산뜻하게 바꿔주는 인기 소품입니다.",
+          affUrl: "https://link.coupang.com/a/jojNuvuhoq"
+        },
+        {
+          label: "반짝영감",
+          short: "반짝영감",
+          color: "#EC4899",
+          bg: "linear-gradient(135deg, #FCE7F3 0%, #FBCFE8 100%)",
+          badge: "💡 스파크 아이디어 · 영감 충전",
+          emoji: "💡",
+          title: "반짝이는 아이디어가 피어나는 날!",
+          subtitle: "평소와 다른 시선에서 기분 좋은 힌트를 발견할 수 있습니다.",
+          luck: "89%",
+          luckyColor: "로즈 핑크",
+          mission: "떠오르는 생각이나 문장을 메모장에 3줄 이상 바로 적어 두세요.",
+          affTitle: "아이디어 정리를 돕는 감성 위클리 노트 & 펜",
+          affSub: "생각을 깔끔하게 기록하고 정리하기 좋은 데일리 문구입니다.",
+          affUrl: "https://link.coupang.com/a/jojY9H7Tlk"
+        },
+        {
+          label: "힐링휴식",
+          short: "힐링휴식",
+          color: "#10B981",
+          bg: "linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%)",
+          badge: "🌿 릴렉스 처방 · 마음의 여유",
+          emoji: "🌿",
+          title: "어깨 힘을 툭 내려놓아야 할 날!",
+          subtitle: "열심히 달려온 만큼 잠시 쉬어 가며 호흡을 고르세요.",
+          luck: "84%",
+          luckyColor: "에메랄드 그린",
+          mission: "따뜻한 차나 물 한 잔을 마시며 5분간 화면에서 눈을 떼고 쉬어 보세요.",
+          affTitle: "긴장을 풀어주는 허브티 & 보온 텀블러 세트",
+          affSub: "하루 중 따뜻한 여유 한 잔을 챙길 수 있는 인기 아이템입니다.",
+          affUrl: "https://link.coupang.com/a/joj5M4u1YW"
+        },
+        {
+          label: "황금기회",
+          short: "황금기회",
+          color: "#F59E0B",
+          bg: "linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%)",
+          badge: "✨ 찬스 포착 · 타이밍 행운",
+          emoji: "✨",
+          title: "기분 좋은 타이밍이 찾아오는 날!",
+          subtitle: "타이밍을 믿고 가볍게 움직일 때 뜻밖의 소득이 생깁니다.",
+          luck: "93%",
+          luckyColor: "골든 옐로우",
+          mission: "오늘 하루 가장 중요한 할 일 1개를 정해 오전에 먼저 매듭지어 보세요.",
+          affTitle: "일정과 소지품을 깔끔하게 챙기는 데일리 파우치",
+          affSub: "외출과 이동이 많은 날 유용한 깔끔한 수납 아이템입니다.",
+          affUrl: "https://link.coupang.com/a/jokbTDGjRc"
+        },
+        {
+          label: "설렘시그널",
+          short: "설렘시그널",
+          color: "#F43F5E",
+          bg: "linear-gradient(135deg, #FFE4E6 0%, #FECDD3 100%)",
+          badge: "💌 따뜻한 온기 · 관계 케미",
+          emoji: "💌",
+          title: "다정한 한마디가 빛을 발하는 날!",
+          subtitle: "주변 사람들과의 따뜻한 소통이 기분 좋은 에너지를 전합니다.",
+          luck: "88%",
+          luckyColor: "코랄 핑크",
+          mission: "고마웠던 사람에게 짧은 안부 인사나 칭찬 메시지를 보내 보세요.",
+          affTitle: "마음을 전하는 작은 선물 하나",
+          affSub: "가벼운 모바일 쿠폰·선물 보러 가기",
+          affUrl: "https://link.coupang.com/a/jolc3AqwIS"
+        },
+        {
+          label: "집중부스트",
+          short: "집중부스트",
+          color: "#3B82F6",
+          bg: "linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%)",
+          badge: "⚡ 몰입 모드 · 깔끔한 실행력",
+          emoji: "⚡",
+          title: "순식간에 해치우는 몰입의 날!",
+          subtitle: "복잡한 생각을 줄이고 한 가지에 집중하면 속도가 붙습니다.",
+          luck: "86%",
+          luckyColor: "스카이 블루",
+          mission: "25분간 알림을 끄고 눈앞의 작업 한 가지만 깔끔하게 끝내 보세요.",
+          affTitle: "장시간 작업 피로를 줄여 주는 목·어깨 릴렉스 아이템",
+          affSub: "집중 후 굳은 근육을 부드럽게 풀어 주는 인기 휴식 용품입니다.",
+          affUrl: "https://link.coupang.com/a/joknhsOB3c"
+        },
+        {
+          label: "리셋타임",
+          short: "리셋타임",
+          color: "#8B5CF6",
+          bg: "linear-gradient(135deg, #EDE9FE 0%, #DDD6FE 100%)",
+          badge: "🔄 산뜻한 환기 · 새로운 호흡",
+          emoji: "🔄",
+          title: "공기와 기분을 새로 고침할 날!",
+          subtitle: "작은 정리 정돈과 환기만으로도 하루의 공기가 달라집니다.",
+          luck: "82%",
+          luckyColor: "라벤더 퍼플",
+          mission: "책상 위나 주변 공간에서 불필요한 물건 3가지를 정리해 보세요.",
+          affTitle: "공간을 쾌적하게 만들어 주는 미니 가습기 & 디퓨저",
+          affSub: "실내 공기와 분위기를 산뜻하게 유지해 주는 아이템입니다.",
+          affUrl: "https://link.coupang.com/a/jokq2AesG4"
+        },
+        {
+          label: "스페셜보너스",
+          short: "스페셜보너스",
+          color: "#06B6D4",
+          bg: "linear-gradient(135deg, #CFFAFE 0%, #A5F3FC 100%)",
+          badge: "🎁 보너스 행운 · 기분 업",
+          emoji: "🎁",
+          title: "작지만 확실한 기쁨이 찾아오는 날!",
+          subtitle: "소소한 즐거움을 스스로 챙길 때 오늘의 만족도가 올라갑니다.",
+          luck: "91%",
+          luckyColor: "아쿠아 민트",
+          mission: "오늘 먹고 싶었던 간식이나 음료 한 가지를 기분 좋게 즐겨 보세요.",
+          affTitle: "오늘의 기분 좋은 달콤한 한 입",
+          affSub: "끌리는 간식·음료 구경하러 가기",
+          affUrl: "https://link.coupang.com/a/jokZ5fs4Ki"
+        }
+      ];
+
+      const TODAY_KEY = "dailycube_lucky_roulette_today_v1";
+      const STREAK_KEY = "dailycube_lucky_roulette_streak_v1";
+
+      let soundOn = true;
+      let audioCtx = null;
+      let toastTimer = null;
+      let currentAngle = 0;
+      let isSpinning = false;
+      let currentResult = null;
+
+      function getDateStr(offsetDays = 0) {
+        const d = new Date();
+        d.setDate(d.getDate() + offsetDays);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function getAudioCtx() {
+        if (!soundOn) return null;
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return null;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playTick(freq = 640, dur = 0.05) {
+        const ctxAudio = getAudioCtx();
+        if (!ctxAudio) return;
+        const osc = ctxAudio.createOscillator();
+        const gain = ctxAudio.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, ctxAudio.currentTime);
+        gain.gain.setValueAtTime(0.08, ctxAudio.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctxAudio.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(ctxAudio.destination);
+        osc.start();
+        osc.stop(ctxAudio.currentTime + dur);
+      }
+
+      const toastEl = document.getElementById("toast");
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 2300);
+      }
+
+      document.getElementById("btnSound").addEventListener("click", () => {
+        soundOn = !soundOn;
+        document.getElementById("btnSound").textContent = soundOn ? "🔊 효과음 ON" : "🔇 효과음 OFF";
+        showToast(soundOn ? "효과음이 켜졌습니다." : "효과음이 꺼졌습니다.");
+      });
+
+      function loadStreak() {
+        try {
+          const raw = localStorage.getItem(STREAK_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function markStreakToday() {
+        const today = getDateStr(0);
+        const list = loadStreak();
+        if (!list.includes(today)) {
+          list.push(today);
+          try {
+            localStorage.setItem(STREAK_KEY, JSON.stringify(list.slice(-30)));
+          } catch (e) {
+            // 무시
+          }
+        }
+        renderStreak();
+      }
+
+      function renderStreak() {
+        const set = new Set(loadStreak());
+        let streak = 0;
+        for (let i = 0; i < 30; i += 1) {
+          if (set.has(getDateStr(-i))) streak += 1;
+          else if (i > 0) break;
+        }
+        document.getElementById("streakPill").textContent = `${streak}일 연속`;
+
+        const now = new Date();
+        const dow = (now.getDay() + 6) % 7;
+        const labels = ["월", "화", "수", "목", "금", "토", "일"];
+        const todayStr = getDateStr(0);
+
+        document.getElementById("weekGrid").innerHTML = labels.map((lbl, idx) => {
+          const key = getDateStr(idx - dow);
+          const on = set.has(key);
+          const isToday = key === todayStr;
+          return `<div class="w-day ${on ? "on" : ""} ${isToday ? "today" : ""}">${lbl}<span>${on ? "✦" : "·"}</span></div>`;
+        }).join("");
+      }
+
+      const wheelCanvas = document.getElementById("wheelCanvas");
+      const wCtx = wheelCanvas.getContext("2d");
+      const scrWheel = document.getElementById("scrWheel");
+      const scrResult = document.getElementById("scrResult");
+      const btnSpin = document.getElementById("btnSpin");
+
+      function drawWheel(angleRad) {
+        const size = wheelCanvas.width;
+        const cx = size / 2;
+        const cy = size / 2;
+        const r = size / 2 - 6;
+        const count = SEGMENTS.length;
+        const step = (Math.PI * 2) / count;
+
+        wCtx.clearRect(0, 0, size, size);
+
+        for (let i = 0; i < count; i += 1) {
+          const start = angleRad + i * step;
+          const end = start + step;
+          const seg = SEGMENTS[i];
+
+          wCtx.beginPath();
+          wCtx.moveTo(cx, cy);
+          wCtx.arc(cx, cy, r, start, end);
+          wCtx.closePath();
+          wCtx.fillStyle = seg.color;
+          wCtx.fill();
+
+          wCtx.lineWidth = 2;
+          wCtx.strokeStyle = "#FFFFFF";
+          wCtx.stroke();
+
+          wCtx.save();
+          wCtx.translate(cx, cy);
+          wCtx.rotate(start + step / 2);
+          wCtx.textAlign = "right";
+          wCtx.fillStyle = "#FFFFFF";
+          wCtx.font = "800 13px 'Noto Sans KR', sans-serif";
+          wCtx.fillText(`${seg.emoji} ${seg.short}`, r - 14, 5);
+          wCtx.restore();
+        }
+
+        wCtx.beginPath();
+        wCtx.arc(cx, cy, 24, 0, Math.PI * 2);
+        wCtx.fillStyle = "#0F172A";
+        wCtx.fill();
+        wCtx.lineWidth = 3;
+        wCtx.strokeStyle = "#FFFFFF";
+        wCtx.stroke();
+
+        wCtx.fillStyle = "#FDE047";
+        wCtx.font = "900 11px 'Plus Jakarta Sans', sans-serif";
+        wCtx.textAlign = "center";
+        wCtx.textBaseline = "middle";
+        wCtx.fillText("GO", cx, cy + 1);
+      }
+
+      drawWheel(currentAngle);
+
+      function getSegmentAtPointer(angleRad) {
+        // 상단 포인터(-Math.PI / 2) 기준 각도 정규화
+        const count = SEGMENTS.length;
+        const step = (Math.PI * 2) / count;
+        const pointerAngle = (-Math.PI / 2 - angleRad) % (Math.PI * 2);
+        const normalized = (pointerAngle + Math.PI * 2) % (Math.PI * 2);
+        return Math.floor(normalized / step) % count;
+      }
+
+      function saveTodayResult(seg) {
+        try {
+          localStorage.setItem(TODAY_KEY, JSON.stringify({
+            date: getDateStr(0),
+            label: seg.label
+          }));
+        } catch (e) {
+          // 무시
+        }
+      }
+
+      function loadTodayResult() {
+        try {
+          const raw = localStorage.getItem(TODAY_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || parsed.date !== getDateStr(0)) return null;
+          return SEGMENTS.find((s) => s.label === parsed.label) || null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function openResult(seg) {
+        currentResult = seg;
+        document.getElementById("resHeader").style.background = seg.bg;
+        const badge = document.getElementById("resBadge");
+        badge.textContent = seg.badge;
+        badge.style.color = seg.color;
+
+        document.getElementById("resEmoji").textContent = seg.emoji;
+        document.getElementById("resTitle").textContent = seg.title;
+        document.getElementById("resSub").textContent = seg.subtitle;
+        document.getElementById("txtLuck").textContent = seg.luck;
+        document.getElementById("txtColor").textContent = seg.luckyColor;
+        document.getElementById("txtMission").textContent = seg.mission;
+
+        document.getElementById("affCard").href = seg.affUrl;
+        document.getElementById("affTitle").textContent = seg.affTitle;
+        document.getElementById("affSub").textContent = seg.affSub;
+
+        scrWheel.classList.remove("active");
+        scrResult.classList.add("active");
+      }
+
+      function spinRoulette() {
+        if (isSpinning) return;
+        isSpinning = true;
+        btnSpin.disabled = true;
+
+        const duration = 2800;
+        const extraSpins = Math.PI * 2 * (5 + Math.floor(Math.random() * 3));
+        const randomOffset = Math.random() * Math.PI * 2;
+        const startAngle = currentAngle;
+        const targetAngle = startAngle + extraSpins + randomOffset;
+        const startTime = performance.now();
+        let lastSlice = getSegmentAtPointer(startAngle);
+
+        function step(now) {
+          const elapsed = now - startTime;
+          const t = Math.min(1, elapsed / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          currentAngle = startAngle + (targetAngle - startAngle) * eased;
+          drawWheel(currentAngle);
+
+          const curSlice = getSegmentAtPointer(currentAngle);
+          if (curSlice !== lastSlice) {
+            lastSlice = curSlice;
+            playTick(560 + curSlice * 45, 0.045);
+          }
+
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else {
+            const finalIdx = getSegmentAtPointer(currentAngle);
+            const chosen = SEGMENTS[finalIdx];
+            playTick(880, 0.16);
+            saveTodayResult(chosen);
+            markStreakToday();
+            document.getElementById("todayNote").classList.add("show");
+            setTimeout(() => {
+              openResult(chosen);
+              isSpinning = false;
+              btnSpin.disabled = false;
+            }, 350);
+          }
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      btnSpin.addEventListener("click", spinRoulette);
+
+      document.getElementById("btnShowSaved").addEventListener("click", () => {
+        const saved = loadTodayResult();
+        if (saved) openResult(saved);
+      });
+
+      document.getElementById("btnRetry").addEventListener("click", () => {
+        scrResult.classList.remove("active");
+        scrWheel.classList.add("active");
+        spinRoulette();
+      });
+
+      function drawRoundRect(g, x, y, w, h, r) {
+        if (typeof g.roundRect === "function") {
+          g.beginPath();
+          g.roundRect(x, y, w, h, r);
+          return;
+        }
+        const radius = Math.min(r, w / 2, h / 2);
+        g.beginPath();
+        g.moveTo(x + radius, y);
+        g.arcTo(x + w, y, x + w, y + h, radius);
+        g.arcTo(x + w, y + h, x, y + h, radius);
+        g.arcTo(x, y + h, x, y, radius);
+        g.arcTo(x, y, x + w, y, radius);
+        g.closePath();
+      }
+
+      function saveResultPng() {
+        if (!currentResult) {
+          showToast("먼저 룰렛을 돌려 주세요!");
+          return;
+        }
+        const s = currentResult;
+        const c = document.createElement("canvas");
+        c.width = 840;
+        c.height = 1040;
+        const g = c.getContext("2d");
+
+        const grad = g.createLinearGradient(0, 0, 840, 1040);
+        grad.addColorStop(0, "#E0E7FF");
+        grad.addColorStop(1, "#FCE7F3");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 840, 1040);
+
+        g.fillStyle = "#FFFFFF";
+        drawRoundRect(g, 44, 44, 752, 952, 36);
+        g.fill();
+        g.lineWidth = 3;
+        g.strokeStyle = s.color || "#6366F1";
+        g.stroke();
+
+        g.textAlign = "center";
+        g.fillStyle = s.color || "#6366F1";
+        g.font = "800 22px 'Noto Sans KR', sans-serif";
+        g.fillText(s.badge, 420, 122);
+
+        g.font = "102px 'Noto Sans KR', sans-serif";
+        g.fillText(s.emoji, 420, 248);
+
+        g.fillStyle = "#0F172A";
+        g.font = "900 38px 'Noto Sans KR', sans-serif";
+        g.fillText(s.title, 420, 328);
+
+        g.fillStyle = "#475569";
+        g.font = "600 21px 'Noto Sans KR', sans-serif";
+        g.fillText(s.subtitle, 420, 376);
+
+        const boxes = [
+          { label: "오늘의 행운 지수", val: s.luck },
+          { label: "행운 컬러", val: s.luckyColor }
+        ];
+        boxes.forEach((b, idx) => {
+          const bx = 92 + idx * 336;
+          g.fillStyle = "#F8FAFC";
+          drawRoundRect(g, bx, 424, 320, 126, 20);
+          g.fill();
+          g.strokeStyle = "#E2E8F0";
+          g.lineWidth = 2;
+          g.stroke();
+
+          g.fillStyle = "#475569";
+          g.font = "700 18px 'Noto Sans KR', sans-serif";
+          g.fillText(b.label, bx + 160, 468);
+
+          g.fillStyle = "#0F172A";
+          g.font = "900 28px 'Noto Sans KR', sans-serif";
+          g.fillText(b.val, bx + 160, 516);
+        });
+
+        g.fillStyle = "#EEF2FF";
+        drawRoundRect(g, 92, 586, 656, 210, 22);
+        g.fill();
+
+        g.fillStyle = "#3730A3";
+        g.font = "800 20px 'Noto Sans KR', sans-serif";
+        g.fillText("🎯 오늘의 기분 전환 미션", 420, 634);
+
+        g.fillStyle = "#1E293B";
+        g.font = "600 21px 'Noto Sans KR', sans-serif";
+        const chars = Array.from(s.mission);
+        let line = "";
+        let y = 682;
+        for (let i = 0; i < chars.length; i += 1) {
+          const test = line + chars[i];
+          if (g.measureText(test).width > 590 && line !== "") {
+            g.fillText(line, 420, y);
+            line = chars[i];
+            y += 34;
+          } else {
+            line = test;
+          }
+        }
+        if (line) g.fillText(line, 420, y);
+
+        g.fillStyle = "#94A3B8";
+        g.font = "700 18px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText(`DailyCube · Daily Lucky Roulette (${getDateStr(0)})`, 420, 938);
+
+        const link = document.createElement("a");
+        link.download = `daily-roulette-${getDateStr(0)}.png`;
+        link.href = c.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast("오늘의 룰렛 카드(PNG)가 저장되었습니다!");
+      }
+
+      async function copyText(text, msg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast(msg);
+            return;
+          }
+        } catch (e) {
+          // 폴백
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(msg);
+        } catch (err) {
+          showToast("복사를 지원하지 않는 환경입니다.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById("btnSaveImage").addEventListener("click", saveResultPng);
+
+      document.getElementById("btnCopyOneLine").addEventListener("click", () => {
+        if (!currentResult) return;
+        const oneLine = `🎡 [오늘의 행운 룰렛] ${currentResult.emoji} ${currentResult.title} (행운지수 ${currentResult.luck} · 컬러 ${currentResult.luckyColor}) 👉 ${window.location.href}`;
+        copyText(oneLine, "한 줄 요약이 복사되었습니다!");
+      });
+
+      document.getElementById("btnCopy").addEventListener("click", () => {
+        if (!currentResult) return;
+        const full = [
+          `🎡 [DailyCube 오늘의 행운 룰렛] 결과 공개!`,
+          `• 결과: ${currentResult.emoji} ${currentResult.title}`,
+          `• 행운 지수: ${currentResult.luck} / 행운 컬러: ${currentResult.luckyColor}`,
+          `• 기분 전환 미션: ${currentResult.mission}`,
+          `👉 나도 룰렛 돌리기: ${window.location.href}`
+        ].join("\n");
+        copyText(full, "상세 결과가 복사되었습니다!");
+      });
+
+      renderStreak();
+      if (loadTodayResult()) {
+        document.getElementById("todayNote").classList.add("show");
+      }
+    })();
+  </script>
+</body>
+</html>

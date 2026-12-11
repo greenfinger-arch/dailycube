@@ -376,6 +376,19 @@
     "path": "./dalgona-lab/",
     "featured": false
   },
+    {
+    "id": "lucky-roulette",
+    "title": "오늘의 행운 & 기분 전환 룰렛 · Daily Lucky Roulette",
+    "description": "하루 한 번 행운 룰렛을 돌려 오늘의 행운 지수, 기분 처방, 럭키 컬러와 추천 아이템을 확인하고 결과 카드 이미지(PNG)까지 소장해 보세요.",
+    "category": "arcade",
+    "categoryLabel": "🕹️ 아케이드 · 미니게임",
+    "duration": "즉시 확인",
+    "tag": "오늘의행운룰렛",
+    "emoji": "🎡",
+    "accentBg": "#fef3c7",
+    "path": "./lucky-roulette/",
+    "featured": false
+  },
   {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
