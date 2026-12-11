@@ -363,6 +363,19 @@
     "path": "./mystic-tarot/",
     "featured": false
   },
+    {
+    "id": "dalgona-lab",
+    "title": "달고나 바늘 뽑기 & 집중력 한계 챌린지",
+    "description": "제한 시간 25초 내에 하트·별·우산 모양의 달고나 선을 바늘로 조심스럽게 긁어내세요! 설탕 공예 인간문화재 인증에 도전해 보세요.",
+    "category": "arcade",
+    "categoryLabel": "🕹️ 아케이드 · 미니게임",
+    "duration": "25초",
+    "tag": "달고나뽑기",
+    "emoji": "🪡",
+    "accentBg": "#fef3c7",
+    "path": "./dalgona-lab/",
+    "featured": false
+  },
   {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",

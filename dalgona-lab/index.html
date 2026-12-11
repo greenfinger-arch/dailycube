@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>달고나 바늘 뽑기 &amp; 집중력 한계 챌린지 · Dalgona Needle Lab | DailyCube</title>
+  <meta name="description" content="하트·별·우산·왕관 모양의 달고나 선을 따라 바늘로 정밀하게 긁어내세요! 제한 시간 내 완주하면 설탕 공예 인간문화재 인증 카드를 발급합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="달고나 바늘 뽑기 &amp; 집중력 한계 챌린지 · Dalgona Needle Lab | DailyCube" />
+  <meta property="og:description" content="손떨림 한계 챌린지! 바삭 깨지기 전에 모양을 깔끔하게 떼어내고 설탕 공예 인간문화재 인증 카드를 받아보세요." />
+  <meta property="og:url" content="https://dailycube.kr/dalgona-lab/" />
+  <meta property="og:image" content="https://dailycube.kr/dalgona-lab/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFBEB;
+      --card: #FFFFFF;
+      --text: #27170A;
+      --sub: #6B4423;
+      --muted: #9A7B56;
+      --border: #FDE68A;
+      --primary: #D97706;
+      --primary-dark: #92400E;
+      --danger: #DC2626;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #FEF3C7 0%, #FDE68A 48%, #F59E0B 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 68px 16px 48px;
+      line-height: 1.6;
+    }
+
+    .lab-shell {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.98);
+      border: 2px solid #FBBF24;
+      border-radius: 30px;
+      box-shadow: 0 26px 60px -15px rgba(120, 53, 15, 0.35);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .screen {
+      display: none;
+      padding: 26px 18px 28px;
+      animation: fadeUp 0.32s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .sound-btn {
+      background: #FEF3C7;
+      border: 1px solid #FCD34D;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #78350F;
+      cursor: pointer;
+    }
+
+    h1 {
+      font-size: 1.56rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: -0.03em;
+      line-height: 1.28;
+      color: #27170A;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.85rem;
+      color: var(--sub);
+      text-align: center;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    /* 모양 선택 카드 4종 */
+    .shape-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .shape-card {
+      background: #FFFBEB;
+      border: 2px solid #FDE68A;
+      border-radius: 18px;
+      padding: 13px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .shape-card:hover {
+      transform: translateY(-2px);
+      border-color: #D97706;
+    }
+
+    .shape-card.selected {
+      background: linear-gradient(145deg, #FEF3C7 0%, #FDE68A 100%);
+      border-color: #B45309;
+      box-shadow: 0 8px 18px rgba(180, 83, 9, 0.18);
+    }
+
+    .s-icon {
+      font-size: 1.9rem;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .s-name {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: #27170A;
+    }
+
+    .s-meta {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #92400E;
+      margin-top: 2px;
+    }
+
+    .s-best {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 0.67rem;
+      font-weight: 800;
+      color: #78350F;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+
+    .rule-box {
+      background: #FEF3C7;
+      border: 1.5px solid #FCD34D;
+      border-radius: 16px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      font-size: 0.78rem;
+      color: #78350F;
+      word-break: keep-all;
+    }
+
+    .rule-box strong {
+      display: block;
+      font-weight: 900;
+      margin-bottom: 3px;
+      color: #451A03;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 17px;
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 18px;
+      font-family: var(--font-ko);
+      font-size: 1.04rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #78350F;
+      transition: transform 0.12s ease;
+    }
+
+    .btn-primary:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #78350F;
+    }
+
+    /* 플레이 화면 */
+    #scrPlay {
+      padding: 20px 16px 24px;
+    }
+
+    .hud-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .hud-box {
+      background: #FFFBEB;
+      border: 1.5px solid #FDE68A;
+      border-radius: 14px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .hud-box span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #92400E;
+    }
+
+    .hud-box strong {
+      font-family: var(--font-en);
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #27170A;
+    }
+
+    .hud-box strong.warn {
+      color: #DC2626;
+    }
+
+    .progress-wrap {
+      background: #FEF3C7;
+      border: 1px solid #FCD34D;
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #F59E0B 0%, #10B981 100%);
+      border-radius: 999px;
+      transition: width 0.08s linear;
+    }
+
+    .tin-stage {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #E2E8F0 0%, #94A3B8 72%, #64748B 100%);
+      padding: 12px;
+      box-shadow: 0 16px 32px rgba(69, 26, 3, 0.25), inset 0 3px 8px rgba(255, 255, 255, 0.7);
+      touch-action: none;
+    }
+
+    .tin-stage.shake {
+      animation: tinShake 0.28s ease;
+    }
+
+    @keyframes tinShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px) rotate(-1deg); }
+      50% { transform: translateX(6px) rotate(1deg); }
+      75% { transform: translateX(-4px); }
+    }
+
+    #dalgonaCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .helper-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .helper-btn {
+      background: #FFFBEB;
+      border: 1.5px solid #FBBF24;
+      border-radius: 14px;
+      padding: 9px 8px;
+      font-family: var(--font-ko);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #78350F;
+      cursor: pointer;
+    }
+
+    .helper-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .play-tip {
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #78350F;
+    }
+
+    /* 결과 화면 */
+    #scrResult {
+      padding: 0;
+    }
+
+    .res-header {
+      padding: 26px 18px 20px;
+      text-align: center;
+      border-bottom: 1px solid #FDE68A;
+    }
+
+    .res-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .res-emoji {
+      font-size: 3.1rem;
+      margin-bottom: 4px;
+    }
+
+    .res-title {
+      font-size: 1.42rem;
+      font-weight: 900;
+      color: #27170A;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .res-sub {
+      font-size: 0.84rem;
+      color: #6B4423;
+      word-break: keep-all;
+    }
+
+    .res-body {
+      padding: 18px 18px 26px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .st-card {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .st-card span {
+      display: block;
+      font-size: 0.68rem;
+      color: #92400E;
+      margin-bottom: 2px;
+    }
+
+    .st-card strong {
+      font-family: var(--font-en);
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #27170A;
+    }
+
+    .cert-note {
+      background: #FEF3C7;
+      border: 1.5px dashed #F59E0B;
+      border-radius: 15px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: #451A03;
+      word-break: keep-all;
+    }
+
+    .cert-note strong {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #92400E;
+      margin-bottom: 3px;
+    }
+
+    .aff-card {
+      background: #FFF7ED;
+      border: 1.5px solid #FED7AA;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .aff-card strong {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: #9A3412;
+    }
+
+    .aff-card span {
+      font-size: 0.74rem;
+      color: var(--sub);
+      display: block;
+      word-break: keep-all;
+    }
+
+    .aff-btn {
+      background: #EA580C;
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 8px 11px;
+      border-radius: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .aff-disc {
+      font-size: 0.69rem;
+      color: #9CA3AF;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-sub {
+      padding: 13px 10px;
+      background: #FFFBEB;
+      color: #27170A;
+      border: 1.5px solid #FDE68A;
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover {
+      border-color: #D97706;
+    }
+
+    .btn-save-img {
+      grid-column: 1 / -1;
+      background: #27170A;
+      color: #FDE68A;
+      border-color: #27170A;
+    }
+
+    .btn-retry-full {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+      color: #FFFFFF;
+      border-color: #D97706;
+      padding: 15px;
+      font-size: 0.95rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #27170A;
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="lab-shell">
+    <!-- 1. 시작 및 모양 선택 화면 -->
+    <section class="screen active" id="scrStart">
+      <div class="top-bar">
+        <span class="eyebrow">DALGONA NEEDLE LAB · ARCADE</span>
+        <button type="button" class="sound-btn" id="btnSound">🔊 효과음 ON</button>
+      </div>
+
+      <h1>달고나 바늘 뽑기 &amp;<br />집중력 한계 챌린지</h1>
+      <p class="lead">금 간 선을 따라 바늘로 조심스럽게 긁어내세요!<br />제한 시간 내 완주하면 <strong>설탕 공예 인간문화재</strong> 인증서를 드립니다.</p>
+
+      <div class="shape-grid" id="shapeGrid">
+        <div class="shape-card selected" data-shape="heart">
+          <div class="s-icon">❤️</div>
+          <div class="s-name">하트 달고나</div>
+          <div class="s-meta">입문 · 제한 28초</div>
+          <span class="s-best" id="best-heart">최고 기록: 없음</span>
+        </div>
+        <div class="shape-card" data-shape="star">
+          <div class="s-icon">⭐</div>
+          <div class="s-name">별 달고나</div>
+          <div class="s-meta">중급 · 제한 32초</div>
+          <span class="s-best" id="best-star">최고 기록: 없음</span>
+        </div>
+        <div class="shape-card" data-shape="umbrella">
+          <div class="s-icon">☂️</div>
+          <div class="s-name">우산 달고나</div>
+          <div class="s-meta">상급 · 제한 38초</div>
+          <span class="s-best" id="best-umbrella">최고 기록: 없음</span>
+        </div>
+        <div class="shape-card" data-shape="crown">
+          <div class="s-icon">👑</div>
+          <div class="s-name">왕관 달고나</div>
+          <div class="s-meta">극한 · 제한 42초</div>
+          <span class="s-best" id="best-crown">최고 기록: 없음</span>
+        </div>
+      </div>
+
+      <div class="rule-box">
+        <strong>📌 바늘 뽑기 규칙 &amp; 생존 아이템</strong>
+        • 노란 점선 트랙 위를 누른 채로 드래그해 전체 테두리를 긁어내세요.<br />
+        • 선을 <strong>3번</strong> 벗어나면 달고나가 바삭 깨지며 즉시 탈락합니다!<br />
+        • 위기 시 <strong>🔥 불꽃 달구기</strong>(허용폭 확대)와 <strong>💧 침 바르기</strong>(+12% 진행)를 각 1회 쓸 수 있습니다.
+      </div>
+
+      <button type="button" class="btn-primary" id="btnStart">🪡 바늘 들고 달고나 뽑기 시작!</button>
+    </section>
+
+    <!-- 2. 달고나 바늘 뽑기 플레이 화면 -->
+    <section class="screen" id="scrPlay">
+      <div class="hud-row">
+        <div class="hud-box">
+          <span>남은 시간</span>
+          <strong id="hudTime">28.0s</strong>
+        </div>
+        <div class="hud-box">
+          <span>균열 한계</span>
+          <strong id="hudCracks">0 / 3</strong>
+        </div>
+        <div class="hud-box">
+          <span>긁기 진행률</span>
+          <strong id="hudPct">0%</strong>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="tin-stage" id="tinStage">
+        <canvas id="dalgonaCanvas" width="360" height="360"></canvas>
+      </div>
+
+      <div class="helper-bar">
+        <button type="button" class="helper-btn" id="btnHeat">🔥 불꽃 달구기 (1회)</button>
+        <button type="button" class="helper-btn" id="btnLick">💧 침 바르기 +12% (1회)</button>
+      </div>
+
+      <p class="play-tip" id="playTip">선 위의 빛나는 시작점부터 손가락·마우스로 꾹 누른 채 따라가세요!</p>
+    </section>
+
+    <!-- 3. 인증 카드 및 결과 화면 -->
+    <section class="screen" id="scrResult">
+      <div class="res-header" id="resHeader">
+        <span class="res-badge" id="resBadge">🏆 설탕 공예 인간문화재 인증</span>
+        <div class="res-emoji" id="resEmoji">🏆</div>
+        <h2 class="res-title" id="resTitle">설탕 공예 인간문화재</h2>
+        <p class="res-sub" id="resSub">한 치의 손떨림도 없이 달고나를 완벽하게 분리했습니다!</p>
+      </div>
+
+      <div class="res-body">
+        <div class="stat-grid">
+          <div class="st-card">
+            <span>도전 모양</span>
+            <strong id="resShapeName">하트</strong>
+          </div>
+          <div class="st-card">
+            <span>소요 시간</span>
+            <strong id="resTime">14.2s</strong>
+          </div>
+          <div class="st-card">
+            <span>정밀도 점수</span>
+            <strong id="resAcc">98점</strong>
+          </div>
+        </div>
+
+        <div class="cert-note">
+          <strong id="certTitle">📜 공식 감정 소견서</strong>
+          <p id="certDesc"></p>
+        </div>
+
+        <a class="aff-card" href="https://link.coupang.com/a/johIpHu4Bg" target="_blank" rel="noopener noreferrer sponsored">
+          <div>
+            <strong>🍯 집에서 직접 만드는 추억의 달고나 뽑기 세트</strong>
+            <span>국자·누름판·모양틀 풀세트로 가족·친구와 진짜 뽑기 대결을 즐겨보세요!</span>
+          </div>
+          <span class="aff-btn">보러가기 →</span>
+        </a>
+        <p class="aff-disc">※ 이 포스팅은 쿠팡 파트너스 등 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+        <div class="btn-group">
+          <button type="button" class="btn-sub btn-save-img" id="btnSaveCard">🖼️ 인간문화재 인증 카드(PNG) 저장</button>
+          <button type="button" class="btn-sub" id="btnCopyOneLine">💬 한 줄 결과 복사</button>
+          <button type="button" class="btn-sub" id="btnCopyFull">🔗 상세 인증서 복사</button>
+          <button type="button" class="btn-sub btn-retry-full" id="btnRetry">🪡 다른 모양 달고나 도전하기!</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initDalgonaNeedleLab() {
+      const SHAPES = {
+        heart: {
+          key: "heart",
+          name: "하트 달고나",
+          shortName: "하트 ❤️",
+          timeLimit: 28,
+          tolerance: 21,
+          sampleCount: 150
+        },
+        star: {
+          key: "star",
+          name: "별 달고나",
+          shortName: "별 ⭐",
+          timeLimit: 32,
+          tolerance: 19,
+          sampleCount: 180
+        },
+        umbrella: {
+          key: "umbrella",
+          name: "우산 달고나",
+          shortName: "우산 ☂️",
+          timeLimit: 38,
+          tolerance: 17,
+          sampleCount: 210
+        },
+        crown: {
+          key: "crown",
+          name: "왕관 달고나",
+          shortName: "왕관 👑",
+          timeLimit: 42,
+          tolerance: 16,
+          sampleCount: 230
+        }
+      };
+
+      const BEST_KEY = "dailycube_dalgona_best_v1";
+
+      let selectedShapeKey = "heart";
+      let soundOn = true;
+      let audioCtx = null;
+      let toastTimer = null;
+
+      // 게임 상태
+      let pathPoints = [];
+      let clearedFlags = [];
+      let cracks = [];
+      let crumbs = [];
+      let crackCount = 0;
+      const MAX_CRACKS = 3;
+      let timeLeft = 28;
+      let elapsedTime = 0;
+      let isPlaying = false;
+      let isPointerDown = false;
+      let needlePos = { x: 180, y: 180 };
+      let heatTimer = 0;
+      let heatUsed = false;
+      let lickUsed = false;
+      let offTrackCooldown = 0;
+      let lastScrapeSoundAt = 0;
+      let rafId = null;
+      let lastFrameTs = 0;
+      let lastOutcome = null;
+
+      const scrStart = document.getElementById("scrStart");
+      const scrPlay = document.getElementById("scrPlay");
+      const scrResult = document.getElementById("scrResult");
+      const canvas = document.getElementById("dalgonaCanvas");
+      const ctx = canvas.getContext("2d");
+      const tinStage = document.getElementById("tinStage");
+
+      function getAudioCtx() {
+        if (!soundOn) return null;
+        const Ctor = window.AudioContext || window.webkitAudioContext;
+        if (!Ctor) return null;
+        if (!audioCtx) audioCtx = new Ctor();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playScrapeSound() {
+        const now = performance.now();
+        if (now - lastScrapeSoundAt < 55) return;
+        lastScrapeSoundAt = now;
+        const c = getAudioCtx();
+        if (!c) return;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(1350 + Math.random() * 450, c.currentTime);
+        gain.gain.setValueAtTime(0.035, c.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.04);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start();
+        osc.stop(c.currentTime + 0.045);
+      }
+
+      function playCrackSound(fatal = false) {
+        const c = getAudioCtx();
+        if (!c) return;
+        const freqs = fatal ? [260, 170, 110] : [420, 290];
+        freqs.forEach((f, idx) => {
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = "sawtooth";
+          const startAt = c.currentTime + idx * 0.045;
+          osc.frequency.setValueAtTime(f, startAt);
+          gain.gain.setValueAtTime(0.11, startAt);
+          gain.gain.exponentialRampToValueAtTime(0.001, startAt + 0.14);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(startAt);
+          osc.stop(startAt + 0.15);
+        });
+      }
+
+      function playFanfareSound() {
+        const c = getAudioCtx();
+        if (!c) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((f, idx) => {
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = "sine";
+          const t = c.currentTime + idx * 0.09;
+          osc.frequency.setValueAtTime(f, t);
+          gain.gain.setValueAtTime(0.11, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(t);
+          osc.stop(t + 0.36);
+        });
+      }
+
+      const toastEl = document.getElementById("toast");
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2300);
+      }
+
+      document.getElementById("btnSound").addEventListener("click", () => {
+        soundOn = !soundOn;
+        document.getElementById("btnSound").textContent = soundOn ? "🔊 효과음 ON" : "🔇 효과음 OFF";
+        showToast(soundOn ? "효과음이 켜졌습니다." : "효과음이 꺼졌습니다.");
+      });
+
+      function loadBestMap() {
+        try {
+          const raw = localStorage.getItem(BEST_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveBestRecord(shapeKey, timeSec, accScore) {
+        const map = loadBestMap();
+        const prev = map[shapeKey];
+        if (!prev || timeSec < prev.time || (timeSec === prev.time && accScore > prev.acc)) {
+          map[shapeKey] = { time: timeSec, acc: accScore };
+          try {
+            localStorage.setItem(BEST_KEY, JSON.stringify(map));
+          } catch (e) {
+            // 무시
+          }
+        }
+        renderBestBadges();
+      }
+
+      function renderBestBadges() {
+        const map = loadBestMap();
+        Object.keys(SHAPES).forEach((k) => {
+          const el = document.getElementById(`best-${k}`);
+          if (!el) return;
+          if (map[k]) {
+            el.textContent = `최고: ${map[k].time.toFixed(1)}초 (${map[k].acc}점)`;
+          } else {
+            el.textContent = "최고 기록: 없음";
+          }
+        });
+      }
+
+      document.querySelectorAll(".shape-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          document.querySelectorAll(".shape-card").forEach((c) => c.classList.remove("selected"));
+          card.classList.add("selected");
+          selectedShapeKey = card.dataset.shape || "heart";
+        });
+      });
+
+      // 폴리라인을 균일 간격 포인트 배열로 리샘플링
+      function resamplePolyline(vertices, count, closed = true) {
+        const pts = vertices.slice();
+        if (closed) pts.push({ ...vertices[0] });
+
+        const segLens = [];
+        let total = 0;
+        for (let i = 0; i < pts.length - 1; i += 1) {
+          const dx = pts[i + 1].x - pts[i].x;
+          const dy = pts[i + 1].y - pts[i].y;
+          const len = Math.hypot(dx, dy);
+          segLens.push(len);
+          total += len;
+        }
+
+        const out = [];
+        for (let s = 0; s < count; s += 1) {
+          const targetDist = (total * s) / count;
+          let acc = 0;
+          for (let i = 0; i < segLens.length; i += 1) {
+            if (acc + segLens[i] >= targetDist || i === segLens.length - 1) {
+              const localT = segLens[i] > 0 ? (targetDist - acc) / segLens[i] : 0;
+              out.push({
+                x: pts[i].x + (pts[i + 1].x - pts[i].x) * localT,
+                y: pts[i].y + (pts[i + 1].y - pts[i].y) * localT
+              });
+              break;
+            }
+            acc += segLens[i];
+          }
+        }
+        return out;
+      }
+
+      function buildShapePoints(key, count) {
+        const cx = 180;
+        const cy = 180;
+
+        if (key === "heart") {
+          const raw = [];
+          const steps = 160;
+          for (let i = 0; i < steps; i += 1) {
+            const t = (Math.PI * 2 * i) / steps;
+            const x = 16 * Math.pow(Math.sin(t), 3);
+            const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            raw.push({ x: cx + x * 5.6, y: cy + y * 5.6 - 6 });
+          }
+          return resamplePolyline(raw, count, true);
+        }
+
+        if (key === "star") {
+          const raw = [];
+          const outerR = 102;
+          const innerR = 44;
+          for (let i = 0; i < 10; i += 1) {
+            const angle = -Math.PI / 2 + (Math.PI * i) / 5;
+            const r = i % 2 === 0 ? outerR : innerR;
+            raw.push({
+              x: cx + Math.cos(angle) * r,
+              y: cy + Math.sin(angle) * r + 4
+            });
+          }
+          return resamplePolyline(raw, count, true);
+        }
+
+        if (key === "umbrella") {
+          const raw = [];
+          // 윗부분 반원 돔
+          for (let i = 0; i <= 36; i += 1) {
+            const a = Math.PI + (Math.PI * i) / 36;
+            raw.push({ x: cx + Math.cos(a) * 98, y: cy - 12 + Math.sin(a) * 86 });
+          }
+          // 우산 밑단 물결 4개 + 손잡이
+          raw.push({ x: cx + 65, y: cy - 26 });
+          raw.push({ x: cx + 32, y: cy - 12 });
+          raw.push({ x: cx + 10, y: cy - 24 });
+          raw.push({ x: cx + 10, y: cy + 76 });
+          for (let j = 0; j <= 16; j += 1) {
+            const a = (Math.PI * j) / 16;
+            raw.push({ x: cx - 8 + Math.cos(a) * 18, y: cy + 76 + Math.sin(a) * 18 });
+          }
+          raw.push({ x: cx - 12, y: cy + 72 });
+          raw.push({ x: cx - 12, y: cy - 24 });
+          raw.push({ x: cx - 34, y: cy - 12 });
+          raw.push({ x: cx - 66, y: cy - 26 });
+          return resamplePolyline(raw, count, true);
+        }
+
+        // crown
+        const rawCrown = [
+          { x: cx - 88, y: cy + 62 },
+          { x: cx - 98, y: cy - 42 },
+          { x: cx - 48, y: cy + 8 },
+          { x: cx, y: cy - 72 },
+          { x: cx + 48, y: cy + 8 },
+          { x: cx + 98, y: cy - 42 },
+          { x: cx + 88, y: cy + 62 }
+        ];
+        return resamplePolyline(rawCrown, count, true);
+      }
+
+      function spawnCrumbs(x, y, color = "#FDE68A", qty = 7) {
+        for (let i = 0; i < qty; i += 1) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 25 + Math.random() * 75;
+          crumbs.push({
+            x,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 12,
+            size: 1.8 + Math.random() * 2.4,
+            life: 0.45 + Math.random() * 0.25,
+            color
+          });
+        }
+      }
+
+      function addCrackLine(fromX, fromY) {
+        const segs = [{ x: fromX, y: fromY }];
+        let curX = fromX;
+        let curY = fromY;
+        const baseAng = Math.atan2(curY - 180, curX - 180) + (Math.random() - 0.5) * 0.8;
+        for (let i = 0; i < 6; i += 1) {
+          const a = baseAng + (Math.random() - 0.5) * 0.9;
+          curX += Math.cos(a) * 18;
+          curY += Math.sin(a) * 18;
+          segs.push({ x: curX, y: curY });
+        }
+        cracks.push(segs);
+      }
+
+      function getClearedRatio() {
+        if (!clearedFlags.length) return 0;
+        let cnt = 0;
+        for (let i = 0; i < clearedFlags.length; i += 1) {
+          if (clearedFlags[i]) cnt += 1;
+        }
+        return cnt / clearedFlags.length;
+      }
+
+      function updateHud() {
+        const pct = Math.min(100, Math.round(getClearedRatio() * 100));
+        const timeEl = document.getElementById("hudTime");
+        timeEl.textContent = `${Math.max(0, timeLeft).toFixed(1)}s`;
+        timeEl.classList.toggle("warn", timeLeft <= 6);
+
+        const crackEl = document.getElementById("hudCracks");
+        crackEl.textContent = `${crackCount} / ${MAX_CRACKS}`;
+        crackEl.classList.toggle("warn", crackCount >= 2);
+
+        document.getElementById("hudPct").textContent = `${pct}%`;
+        document.getElementById("progressFill").style.width = `${pct}%`;
+      }
+
+      function drawDalgonaScene() {
+        const w = canvas.width;
+        const h = canvas.height;
+        const cx = w / 2;
+        const cy = h / 2;
+        const shapeCfg = SHAPES[selectedShapeKey];
+
+        ctx.clearRect(0, 0, w, h);
+
+        // 달고나 판 본체
+        const sugarGrad = ctx.createRadialGradient(cx - 35, cy - 35, 18, cx, cy, 174);
+        sugarGrad.addColorStop(0, "#FBBF24");
+        sugarGrad.addColorStop(0.65, "#D97706");
+        sugarGrad.addColorStop(1, "#92400E");
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, 174, 0, Math.PI * 2);
+        ctx.fillStyle = sugarGrad;
+        ctx.fill();
+
+        // 설탕 기포 질감 점
+        ctx.fillStyle = "rgba(255, 251, 235, 0.14)";
+        for (let i = 0; i < 28; i += 1) {
+          const rx = cx + Math.cos(i * 2.1) * ((i * 19) % 145);
+          const ry = cy + Math.sin(i * 1.7) * ((i * 23) % 145);
+          ctx.beginPath();
+          ctx.arc(rx, ry, (i % 3) + 1.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (pathPoints.length > 2) {
+          // 허용 트랙 가이드 밴드
+          const activeTol = shapeCfg.tolerance * (heatTimer > 0 ? 1.55 : 1);
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(pathPoints[0].x, pathPoints[0].y);
+          for (let i = 1; i < pathPoints.length; i += 1) {
+            ctx.lineTo(pathPoints[i].x, pathPoints[i].y);
+          }
+          ctx.closePath();
+          ctx.lineJoin = "round";
+          ctx.lineCap = "round";
+          ctx.lineWidth = activeTol * 2;
+          ctx.strokeStyle = heatTimer > 0 ? "rgba(239, 68, 68, 0.24)" : "rgba(254, 243, 199, 0.22)";
+          ctx.stroke();
+
+          // 찍힌 기본 홈 선
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = "#78350F";
+          ctx.stroke();
+          ctx.restore();
+
+          // 이미 긁어낸 구간 표시
+          for (let i = 0; i < pathPoints.length; i += 1) {
+            if (!clearedFlags[i]) continue;
+            const p = pathPoints[i];
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 4.4, 0, Math.PI * 2);
+            ctx.fillStyle = "#FFFBEB";
+            ctx.fill();
+          }
+
+          // 아직 안 긁힌 첫 포인트 강조 펄스
+          const nextIdx = clearedFlags.findIndex((f) => !f);
+          if (nextIdx >= 0) {
+            const np = pathPoints[nextIdx];
+            ctx.beginPath();
+            ctx.arc(np.x, np.y, 9, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(16, 185, 129, 0.35)";
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(np.x, np.y, 4.5, 0, Math.PI * 2);
+            ctx.fillStyle = "#10B981";
+            ctx.fill();
+          }
+        }
+
+        // 균열(Crack) 선 렌더링
+        cracks.forEach((line) => {
+          if (line.length < 2) return;
+          ctx.beginPath();
+          ctx.moveTo(line[0].x, line[0].y);
+          for (let i = 1; i < line.length; i += 1) {
+            ctx.lineTo(line[i].x, line[i].y);
+          }
+          ctx.strokeStyle = "#450A0A";
+          ctx.lineWidth = 2.6;
+          ctx.stroke();
+        });
+
+        // 설탕 부스러기 파티클
+        crumbs.forEach((cb) => {
+          ctx.fillStyle = cb.color;
+          ctx.beginPath();
+          ctx.arc(cb.x, cb.y, cb.size, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 바늘 커서 렌더링
+        ctx.save();
+        ctx.translate(needlePos.x, needlePos.y);
+        // 바늘 끝 빛
+        ctx.beginPath();
+        ctx.arc(0, 0, heatTimer > 0 ? 8 : 5, 0, Math.PI * 2);
+        ctx.fillStyle = heatTimer > 0 ? "rgba(239, 68, 68, 0.55)" : "rgba(255, 255, 255, 0.75)";
+        ctx.fill();
+
+        // 대각선 금속 바늘
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(34, -38);
+        ctx.strokeStyle = heatTimer > 0 ? "#EF4444" : "#E2E8F0";
+        ctx.lineWidth = 3.5;
+        ctx.lineCap = "round";
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function handleScratchAt(x, y) {
+        if (!isPlaying) return;
+        needlePos = { x, y };
+
+        const shapeCfg = SHAPES[selectedShapeKey];
+        const tol = shapeCfg.tolerance * (heatTimer > 0 ? 1.55 : 1);
+
+        let minDist = Infinity;
+        for (let i = 0; i < pathPoints.length; i += 1) {
+          const p = pathPoints[i];
+          const d = Math.hypot(x - p.x, y - p.y);
+          if (d < minDist) minDist = d;
+          if (d <= tol && !clearedFlags[i]) {
+            clearedFlags[i] = true;
+          }
+        }
+
+        if (minDist <= tol) {
+          playScrapeSound();
+          if (Math.random() < 0.45) {
+            spawnCrumbs(x, y, heatTimer > 0 ? "#FCA5A5" : "#FEF3C7", 3);
+          }
+          updateHud();
+
+          if (getClearedRatio() >= 0.96) {
+            finishGame(true, "complete");
+          }
+        } else if (offTrackCooldown <= 0) {
+          // 달고나 내부 영역 안에서 선을 벗어났을 때 균열 발생
+          const distFromCenter = Math.hypot(x - 180, y - 180);
+          if (distFromCenter <= 170) {
+            offTrackCooldown = 0.65;
+            crackCount += 1;
+            addCrackLine(x, y);
+            spawnCrumbs(x, y, "#78350F", 12);
+            tinStage.classList.remove("shake");
+            void tinStage.offsetWidth;
+            tinStage.classList.add("shake");
+            updateHud();
+
+            if (crackCount >= MAX_CRACKS) {
+              playCrackSound(true);
+              finishGame(false, "broken");
+            } else {
+              playCrackSound(false);
+              showToast(`⚡ 쩍! 금이 갔습니다! (${crackCount} / ${MAX_CRACKS})`);
+            }
+          }
+        }
+      }
+
+      function getCanvasPoint(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / Math.max(1, rect.width);
+        const scaleY = canvas.height / Math.max(1, rect.height);
+        return {
+          x: (clientX - rect.left) * scaleX,
+          y: (clientY - rect.top) * scaleY
+        };
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (!isPlaying) return;
+        isPointerDown = true;
+        canvas.setPointerCapture(e.pointerId);
+        const pt = getCanvasPoint(e.clientX, e.clientY);
+        handleScratchAt(pt.x, pt.y);
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        const pt = getCanvasPoint(e.clientX, e.clientY);
+        needlePos = pt;
+        if (isPlaying && isPointerDown) {
+          handleScratchAt(pt.x, pt.y);
+        }
+      });
+
+      const stopPointer = () => {
+        isPointerDown = false;
+      };
+      canvas.addEventListener("pointerup", stopPointer);
+      canvas.addEventListener("pointercancel", stopPointer);
+
+      // 생존 아이템 1: 불꽃 달구기
+      document.getElementById("btnHeat").addEventListener("click", () => {
+        if (!isPlaying || heatUsed) return;
+        heatUsed = true;
+        heatTimer = 5.0;
+        const btn = document.getElementById("btnHeat");
+        btn.disabled = true;
+        btn.textContent = "🔥 달구기 발동 중!";
+        showToast("🔥 5초간 바늘이 달궈져 선 허용폭이 넓어집니다!");
+      });
+
+      // 생존 아이템 2: 침 바르기 (+12%)
+      document.getElementById("btnLick").addEventListener("click", () => {
+        if (!isPlaying || lickUsed) return;
+        lickUsed = true;
+        const btn = document.getElementById("btnLick");
+        btn.disabled = true;
+        btn.textContent = "💧 침 바르기 완료";
+
+        const boostCount = Math.ceil(clearedFlags.length * 0.12);
+        let added = 0;
+        for (let i = 0; i < clearedFlags.length && added < boostCount; i += 1) {
+          if (!clearedFlags[i]) {
+            clearedFlags[i] = true;
+            spawnCrumbs(pathPoints[i].x, pathPoints[i].y, "#BAE6FD", 2);
+            added += 1;
+          }
+        }
+        updateHud();
+        showToast("💧 침 바르기 신공! 진행률이 12% 녹아내렸습니다!");
+
+        if (getClearedRatio() >= 0.96) {
+          finishGame(true, "complete");
+        }
+      });
+
+      function gameLoop(now) {
+        if (!isPlaying) return;
+        const dt = Math.min(0.08, (now - lastFrameTs) / 1000);
+        lastFrameTs = now;
+
+        timeLeft -= dt;
+        elapsedTime += dt;
+        if (offTrackCooldown > 0) offTrackCooldown -= dt;
+
+        if (heatTimer > 0) {
+          heatTimer -= dt;
+          if (heatTimer <= 0) {
+            heatTimer = 0;
+            document.getElementById("btnHeat").textContent = "🔥 불꽃 달구기 (사용 완료)";
+          }
+        }
+
+        for (let i = crumbs.length - 1; i >= 0; i -= 1) {
+          const cb = crumbs[i];
+          cb.x += cb.vx * dt;
+          cb.y += cb.vy * dt;
+          cb.vy += 120 * dt;
+          cb.life -= dt;
+          if (cb.life <= 0) crumbs.splice(i, 1);
+        }
+
+        updateHud();
+        drawDalgonaScene();
+
+        if (timeLeft <= 0) {
+          timeLeft = 0;
+          updateHud();
+          playCrackSound(true);
+          finishGame(false, "timeout");
+          return;
+        }
+
+        rafId = requestAnimationFrame(gameLoop);
+      }
+
+      function startGame() {
+        const shapeCfg = SHAPES[selectedShapeKey];
+        pathPoints = buildShapePoints(selectedShapeKey, shapeCfg.sampleCount);
+        clearedFlags = new Array(pathPoints.length).fill(false);
+        cracks = [];
+        crumbs = [];
+        crackCount = 0;
+        timeLeft = shapeCfg.timeLimit;
+        elapsedTime = 0;
+        heatTimer = 0;
+        heatUsed = false;
+        lickUsed = false;
+        offTrackCooldown = 0;
+        isPointerDown = false;
+        needlePos = { ...pathPoints[0] };
+
+        const btnHeat = document.getElementById("btnHeat");
+        btnHeat.disabled = false;
+        btnHeat.textContent = "🔥 불꽃 달구기 (1회)";
+
+        const btnLick = document.getElementById("btnLick");
+        btnLick.disabled = false;
+        btnLick.textContent = "💧 침 바르기 +12% (1회)";
+
+        updateHud();
+        drawDalgonaScene();
+
+        scrStart.classList.remove("active");
+        scrResult.classList.remove("active");
+        scrPlay.classList.add("active");
+
+        isPlaying = true;
+        lastFrameTs = performance.now();
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(gameLoop);
+      }
+
+      function finishGame(success, reason) {
+        isPlaying = false;
+        cancelAnimationFrame(rafId);
+
+        const shapeCfg = SHAPES[selectedShapeKey];
+        const pct = Math.min(100, Math.round(getClearedRatio() * 100));
+        const spent = Math.min(shapeCfg.timeLimit, Math.max(1.2, elapsedTime));
+        const accScore = success
+          ? Math.max(70, Math.min(100, 100 - crackCount * 11))
+          : Math.max(10, Math.round(pct * 0.65));
+
+        let badge = "🏆 설탕 공예 인간문화재 인증";
+        let emoji = "🏆";
+        let title = "설탕 공예 인간문화재";
+        let sub = "단 한 번의 흔들림도 허용하지 않은 전설의 바늘 컨트롤!";
+        let bg = "linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%)";
+        let desc = `${shapeCfg.name} 테두리를 ${spent.toFixed(1)}초 만에 완벽하게 분리했습니다. 외과 의사급 초정밀 손끝 감각을 공식 인증합니다!`;
+
+        if (success) {
+          playFanfareSound();
+          saveBestRecord(selectedShapeKey, spent, accScore);
+          if (crackCount === 1) {
+            badge = "🥇 달고나 명인 인증";
+            emoji = "🥇";
+            title = "달고나 깎기 장인";
+            sub = "아슬아슬한 위기를 딛고 끝까지 모양을 지켜냈습니다!";
+            desc = `금 한 줄을 감수하면서도 집중력을 잃지 않고 ${spent.toFixed(1)}초 만에 ${shapeCfg.name} 분리에 성공했습니다.`;
+          } else if (crackCount >= 2) {
+            badge = "🥈 강심장 생존자 인증";
+            emoji = "🥈";
+            title = "극한의 강심장 생존자";
+            sub = "깨지기 직전의 공포를 이겨낸 진정한 강심장!";
+            desc = `균열 한계 직전(2/3)까지 몰렸지만 끝까지 침착하게 완주했습니다. 심장 박동수 최고 기록 달성!`;
+          }
+        } else {
+          bg = "linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%)";
+          if (reason === "timeout") {
+            badge = "⏰ 시간 초과 · 달고나 굳음";
+            emoji = "⏰";
+            title = "시간 초과! 달고나가 굳었습니다";
+            sub = `진행률 ${pct}%에서 제한 시간(${shapeCfg.timeLimit}초)이 종료되었습니다.`;
+            desc = "너무 신중하게 접근하다 시간이 부족했습니다. 불꽃 달구기와 침 바르기를 활용해 속도를 높여 보세요!";
+          } else {
+            badge = "💥 바삭! 달고나 파손 탈락";
+            emoji = "💥";
+            title = "바삭! 손떨림 한계 초과";
+            sub = `진행률 ${pct}% 지점에서 달고나가 두 동강 났습니다.`;
+            desc = "곡선 코너에서 바늘이 선을 벗어났습니다. 천천히 호흡을 고르고 재도전해 보세요!";
+          }
+        }
+
+        lastOutcome = {
+          success,
+          badge,
+          emoji,
+          title,
+          sub,
+          desc,
+          shapeName: shapeCfg.shortName,
+          spentText: `${spent.toFixed(1)}s`,
+          accText: `${accScore}점`,
+          pct
+        };
+
+        document.getElementById("resHeader").style.background = bg;
+        document.getElementById("resBadge").textContent = badge;
+        document.getElementById("resEmoji").textContent = emoji;
+        document.getElementById("resTitle").textContent = title;
+        document.getElementById("resSub").textContent = sub;
+        document.getElementById("resShapeName").textContent = shapeCfg.shortName;
+        document.getElementById("resTime").textContent = `${spent.toFixed(1)}s`;
+        document.getElementById("resAcc").textContent = `${accScore}점`;
+        document.getElementById("certDesc").textContent = desc;
+
+        scrPlay.classList.remove("active");
+        scrResult.classList.add("active");
+      }
+
+      function drawRoundRect(g, x, y, w, h, r) {
+        if (typeof g.roundRect === "function") {
+          g.beginPath();
+          g.roundRect(x, y, w, h, r);
+          return;
+        }
+        const radius = Math.min(r, w / 2, h / 2);
+        g.beginPath();
+        g.moveTo(x + radius, y);
+        g.arcTo(x + w, y, x + w, y + h, radius);
+        g.arcTo(x + w, y + h, x, y + h, radius);
+        g.arcTo(x, y + h, x, y, radius);
+        g.arcTo(x, y, x + w, y, radius);
+        g.closePath();
+      }
+
+      function saveCertPng() {
+        if (!lastOutcome) return;
+        const o = lastOutcome;
+        const c = document.createElement("canvas");
+        c.width = 840;
+        c.height = 1040;
+        const g = c.getContext("2d");
+
+        const grad = g.createLinearGradient(0, 0, 840, 1040);
+        grad.addColorStop(0, o.success ? "#FEF3C7" : "#FEE2E2");
+        grad.addColorStop(1, o.success ? "#F59E0B" : "#FCA5A5");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 840, 1040);
+
+        g.fillStyle = "#FFFFFF";
+        drawRoundRect(g, 44, 44, 752, 952, 36);
+        g.fill();
+        g.lineWidth = 4;
+        g.strokeStyle = o.success ? "#D97706" : "#DC2626";
+        g.stroke();
+
+        g.textAlign = "center";
+        g.fillStyle = o.success ? "#B45309" : "#DC2626";
+        g.font = "800 22px 'Noto Sans KR', sans-serif";
+        g.fillText(o.badge, 420, 122);
+
+        g.font = "102px 'Noto Sans KR', sans-serif";
+        g.fillText(o.emoji, 420, 246);
+
+        g.fillStyle = "#27170A";
+        g.font = "900 40px 'Noto Sans KR', sans-serif";
+        g.fillText(o.title, 420, 326);
+
+        g.fillStyle = "#6B4423";
+        g.font = "600 21px 'Noto Sans KR', sans-serif";
+        g.fillText(o.sub, 420, 374);
+
+        const stats = [
+          { lbl: "도전 모양", val: o.shapeName },
+          { lbl: "소요 시간", val: o.spentText },
+          { lbl: "정밀도 점수", val: o.accText }
+        ];
+        stats.forEach((st, i) => {
+          const bx = 84 + i * 228;
+          g.fillStyle = "#FFFBEB";
+          drawRoundRect(g, bx, 426, 216, 124, 20);
+          g.fill();
+          g.strokeStyle = "#FDE68A";
+          g.lineWidth = 2;
+          g.stroke();
+
+          g.fillStyle = "#92400E";
+          g.font = "700 17px 'Noto Sans KR', sans-serif";
+          g.fillText(st.lbl, bx + 108, 468);
+
+          g.fillStyle = "#27170A";
+          g.font = "900 27px 'Noto Sans KR', sans-serif";
+          g.fillText(st.val, bx + 108, 514);
+        });
+
+        g.fillStyle = "#FEF3C7";
+        drawRoundRect(g, 84, 586, 672, 224, 22);
+        g.fill();
+
+        g.fillStyle = "#92400E";
+        g.font = "800 20px 'Noto Sans KR', sans-serif";
+        g.fillText("📜 공식 감정 소견서", 420, 634);
+
+        g.fillStyle = "#451A03";
+        g.font = "600 20px 'Noto Sans KR', sans-serif";
+        const chars = Array.from(o.desc);
+        let line = "";
+        let y = 682;
+        for (let i = 0; i < chars.length; i += 1) {
+          const test = line + chars[i];
+          if (g.measureText(test).width > 600 && line !== "") {
+            g.fillText(line, 420, y);
+            line = chars[i];
+            y += 33;
+          } else {
+            line = test;
+          }
+        }
+        if (line) g.fillText(line, 420, y);
+
+        g.fillStyle = "#9A7B56";
+        g.font = "700 18px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("DailyCube · Dalgona Needle Lab", 420, 938);
+
+        const link = document.createElement("a");
+        link.download = `dalgona-cert-${selectedShapeKey}.png`;
+        link.href = c.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast("인증 카드(PNG)가 저장되었습니다!");
+      }
+
+      async function copyText(text, msg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast(msg);
+            return;
+          }
+        } catch (e) {
+          // 폴백
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(msg);
+        } catch (err) {
+          showToast("복사를 지원하지 않는 환경입니다.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById("btnStart").addEventListener("click", startGame);
+      document.getElementById("btnRetry").addEventListener("click", () => {
+        scrResult.classList.remove("active");
+        scrStart.classList.add("active");
+      });
+      document.getElementById("btnSaveCard").addEventListener("click", saveCertPng);
+
+      document.getElementById("btnCopyOneLine").addEventListener("click", () => {
+        if (!lastOutcome) return;
+        const o = lastOutcome;
+        const txt = `🪡 [달고나 바늘 뽑기] ${o.shapeName} 도전 → ${o.emoji} ${o.title} (${o.spentText} · ${o.accText}) 👉 ${window.location.href}`;
+        copyText(txt, "한 줄 결과가 복사되었습니다!");
+      });
+
+      document.getElementById("btnCopyFull").addEventListener("click", () => {
+        if (!lastOutcome) return;
+        const o = lastOutcome;
+        const full = [
+          `🪡 [DailyCube 달고나 바늘 뽑기 챌린지] 결과 인증!`,
+          `• 등급: ${o.emoji} ${o.title}`,
+          `• 도전 모양: ${o.shapeName} / 소요 시간: ${o.spentText} / 정밀도: ${o.accText}`,
+          `• 감정 소견: ${o.desc}`,
+          `👉 나도 달고나 뽑기 도전하기: ${window.location.href}`
+        ].join("\n");
+        copyText(full, "상세 인증서가 복사되었습니다!");
+      });
+
+      renderBestBadges();
+    })();
+  </script>
+</body>
+</html>
