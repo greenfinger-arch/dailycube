@@ -129,6 +129,19 @@
     "path": "./snack-tycoon/",
     "featured": false
   },
+    {
+    "id": "stress-pop",
+    "title": "나의 스트레스 팡팡! 풍선 터뜨리기 아케이드",
+    "description": "15초 동안 떠오르는 야근·잔소리·카드값·알람 스트레스 풍선을 터치로 팡팡 터뜨리고 오늘의 스트레스 해방 지수와 힐링 처방전을 확인해 보세요.",
+    "category": "brain",
+    "categoryLabel": "🧩 두뇌·감각 퀴즈",
+    "duration": "15초",
+    "tag": "스트레스격파",
+    "emoji": "💥",
+    "accentBg": "#fce7f3",
+    "path": "./stress-pop/",
+    "featured": false
+  },
   {
     "id": "past-life",
     "title": "나의 엉뚱 전생 & 전생 유물 판독기 (12유형)",

@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>나의 스트레스 팡팡! 풍선 터뜨리기 아케이드 · Stress Pop | DailyCube</title>
+  <meta name="description" content="15초 동안 떠오르는 야근·잔소리·카드값·알람 스트레스 풍선을 터치로 팡팡 터뜨리고 오늘의 스트레스 해방 지수와 힐링 처방전을 확인해 보세요." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F3F4F8;
+      --card: #FFFFFF;
+      --text: #111827;
+      --sub: #4B5563;
+      --muted: #9CA3AF;
+      --border: #E5E7EB;
+      --primary: #EC4899;
+      --primary-dark: #DB2777;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #FCE7F3 0%, #F3F4F8 55%, #E0E7FF 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 68px 16px 48px;
+      line-height: 1.6;
+    }
+
+    .pop-shell {
+      width: 100%;
+      max-width: 490px;
+      background: var(--card);
+      border: 2px solid #FBCFE8;
+      border-radius: 30px;
+      box-shadow: 0 24px 55px -15px rgba(236, 72, 153, 0.18);
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      padding: 34px 22px 30px;
+      animation: fadeUp 0.35s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-en);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .sound-btn {
+      background: #FDF2F8;
+      border: 1px solid #FBCFE8;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--sub);
+      cursor: pointer;
+    }
+
+    h1 {
+      font-size: 1.66rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.9rem;
+      color: var(--sub);
+      text-align: center;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .best-chip {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #9D174D;
+      background: #FCE7F3;
+      border: 1px solid #FBCFE8;
+      border-radius: 999px;
+      padding: 5px 14px;
+      width: fit-content;
+      margin: 0 auto 18px;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .g-box {
+      background: #FDF2F8;
+      border: 1px solid #FBCFE8;
+      border-radius: 14px;
+      padding: 11px 8px;
+      text-align: center;
+    }
+
+    .g-box .em {
+      font-size: 1.45rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .g-box strong {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .g-box span {
+      font-size: 0.72rem;
+      color: var(--sub);
+    }
+
+    .btn-main {
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(135deg, #EC4899 0%, #DB2777 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 18px;
+      font-family: var(--font-ko);
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #9D174D;
+      transition: transform 0.12s ease;
+    }
+
+    .btn-main:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #9D174D;
+    }
+
+    .hud-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .hud-box {
+      background: #FDF2F8;
+      border: 1.5px solid #FBCFE8;
+      border-radius: 14px;
+      padding: 9px 6px;
+      text-align: center;
+    }
+
+    .hud-box span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--sub);
+    }
+
+    .hud-box strong {
+      font-family: var(--font-en);
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .arena-wrap {
+      width: 100%;
+      height: 390px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #1E1B4B 0%, #312E81 60%, #4C1D95 100%);
+      border: 3px solid #C7D2FE;
+      position: relative;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    #popCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+
+    #scrResult {
+      padding: 0;
+    }
+
+    .res-header {
+      padding: 34px 22px 26px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .res-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .res-emoji {
+      font-size: 3.4rem;
+      margin-bottom: 6px;
+    }
+
+    .res-title {
+      font-size: 1.52rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .res-sub {
+      font-size: 0.88rem;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+
+    .res-body {
+      padding: 24px 22px 30px;
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .st-box {
+      background: #FDF2F8;
+      border: 1px solid #FBCFE8;
+      border-radius: 14px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+
+    .st-box span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--sub);
+      margin-bottom: 3px;
+    }
+
+    .st-box strong {
+      font-family: var(--font-en);
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .desc-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      font-size: 0.88rem;
+      color: var(--sub);
+      line-height: 1.65;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .aff-card {
+      background: #FDF2F8;
+      border: 1.5px solid #FBCFE8;
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .aff-card strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #9D174D;
+    }
+
+    .aff-card span {
+      font-size: 0.76rem;
+      color: var(--sub);
+      display: block;
+      word-break: keep-all;
+    }
+
+    .aff-btn {
+      background: #EC4899;
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 8px 11px;
+      border-radius: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .aff-disc {
+      font-size: 0.69rem;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-sub {
+      padding: 13px 10px;
+      background: #F8FAFC;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover {
+      border-color: var(--primary);
+    }
+
+    .btn-save-img {
+      grid-column: 1 / -1;
+      background: #111827;
+      color: #FFFFFF;
+      border-color: #111827;
+    }
+
+    .btn-retry-full {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #EC4899 0%, #DB2777 100%);
+      color: #FFFFFF;
+      border-color: #DB2777;
+      padding: 15px;
+      font-size: 0.96rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #111827;
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="pop-shell">
+    <section class="screen active" id="scrIntro">
+      <div class="top-bar">
+        <span class="eyebrow">STRESS POP ARCADE · 15 SEC</span>
+        <button type="button" class="sound-btn" id="btnSound">🔊 효과음 ON</button>
+      </div>
+      <h1>나의 스트레스 팡팡!<br />풍선 터뜨리기 아케이드</h1>
+      <p class="lead">15초 동안 떠오르는 야근·잔소리·카드값 풍선을 터치로 팡팡 터뜨리고<br />오늘 쌓인 스트레스를 시원하게 날려버리세요!</p>
+      <div class="best-chip" id="bestReliefChip">🏆 최고 스트레스 해방 지수: 0%</div>
+
+      <div class="guide-grid">
+        <div class="g-box">
+          <span class="em">🎈</span>
+          <strong>스트레스 풍선</strong>
+          <span>터치 시 +100점</span>
+        </div>
+        <div class="g-box">
+          <span class="em">⚡</span>
+          <strong>스피드 풍선</strong>
+          <span>작고 빠름 +250점!</span>
+        </div>
+        <div class="g-box">
+          <span class="em">💣</span>
+          <strong>황금 폭탄 풍선</strong>
+          <span>보너스 +300점!</span>
+        </div>
+        <div class="g-box">
+          <span class="em">🌵</span>
+          <strong>가시 함정 풍선</strong>
+          <span>터치 주의 (-150점)</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-main" id="btnStart">💥 15초 스트레스 격파 시작!</button>
+    </section>
+
+    <section class="screen" id="scrPlay" style="padding: 20px 18px 22px;">
+      <div class="top-bar">
+        <span class="eyebrow">BALLOON ARENA · SPEED +250</span>
+        <button type="button" class="sound-btn" id="btnSoundPlay">🔊 효과음 ON</button>
+      </div>
+      <div class="hud-row">
+        <div class="hud-box">
+          <span>남은 시간</span>
+          <strong id="hudTime">15.0s</strong>
+        </div>
+        <div class="hud-box">
+          <span>격파 점수</span>
+          <strong id="hudScore">0점</strong>
+        </div>
+        <div class="hud-box">
+          <span>터뜨린 스트레스</span>
+          <strong id="hudPop">0개</strong>
+        </div>
+      </div>
+
+      <div class="arena-wrap">
+        <canvas id="popCanvas" width="440" height="390"></canvas>
+      </div>
+    </section>
+
+    <section class="screen" id="scrResult">
+      <div class="res-header" id="resHeader">
+        <span class="res-badge" id="resBadge">🎆 스트레스 해방 등급</span>
+        <div class="res-emoji" id="resEmoji">🎆</div>
+        <h2 class="res-title" id="resTitle">스트레스 완전 소멸!</h2>
+        <p class="res-sub" id="resSub">한줄 요약</p>
+      </div>
+
+      <div class="res-body">
+        <div class="stat-strip">
+          <div class="st-box">
+            <span>해방 지수</span>
+            <strong id="finPct">0%</strong>
+          </div>
+          <div class="st-box">
+            <span>터뜨린 풍선</span>
+            <strong id="finCount">0개</strong>
+          </div>
+          <div class="st-box">
+            <span>최다 격파 항목</span>
+            <strong id="finTop">-</strong>
+          </div>
+        </div>
+
+        <div class="desc-box" id="resDesc"></div>
+
+        <a class="aff-card" id="affCard" href="https://coupang.com" target="_blank" rel="noopener noreferrer sponsored">
+          <div>
+            <strong id="affTitle">힐링 아이템 구경하기</strong>
+            <span id="affSub">스트레스를 날려주는 추천 아이템을 확인해 보세요</span>
+          </div>
+          <span class="aff-btn">보러가기 →</span>
+        </a>
+        <p class="aff-disc">※ 이 포스팅은 쿠팡 파트너스 등 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+        <div class="btn-group">
+          <button type="button" class="btn-sub btn-save-img" id="btnSaveImage">🖼️ 스트레스 해방 카드(PNG) 저장</button>
+          <button type="button" class="btn-sub" id="btnCopyOneLine">💬 한 줄 요약 복사</button>
+          <button type="button" class="btn-sub" id="btnCopy">🔗 상세 결과 복사</button>
+          <button type="button" class="btn-sub btn-retry-full" id="btnRetry">💥 한 판 더 터뜨리기!</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initStressPop() {
+      const POP_DATA = {
+        stressLabels: [
+          "야근",
+          "잔소리",
+          "카드값",
+          "아침알람",
+          "만원지하철",
+          "월요병",
+          "눈치보기",
+          "회식자리",
+          "불면증",
+          "다이어트",
+          "층간소음",
+          "밀린할일",
+          "폭염·한파",
+          "무한대기",
+          "보고서수정",
+          "배달비폭탄",
+          "배터리1%",
+          "톡읽씹",
+          "서류마감",
+          "알람스누즈",
+          "택배지연",
+          "주차난",
+          "스팸전화",
+          "정체구간"
+        ],
+        ranks: [
+          {
+            minScore: 2800,
+            badge: "👑 SS등급 · 스트레스 박멸 신",
+            emoji: "👑",
+            title: "스트레스 전멸! 완벽 해방 레전드",
+            subtitle: "15초 만에 머릿속 스트레스 풍선을 모조리 터뜨린 초고속 쾌감러입니다!",
+            accent: "#BE185D",
+            bg: "linear-gradient(135deg, #FCE7F3 0%, #F5D0FE 100%)",
+            desc: "폭풍 같은 터치와 정확한 타격으로 스트레스 풍선을 흔적도 없이 날려버렸습니다! 오늘 하루 짓누르던 무거운 짐이 시원하게 풀렸으니, 가벼운 마음으로 나만의 힐링 타임이나 맛있는 한 끼를 즐겨보세요.",
+            affiliateTitle: "프리미엄 목·어깨 릴렉스 마사지기 & 힐링 세트",
+            affiliateSub: "쾌감 달성 후 긴장된 근육을 부드럽게 풀어주는 인기 아이템입니다.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            minScore: 2100,
+            badge: "🎆 S등급 · 스트레스 완전 소멸",
+            emoji: "🎆",
+            title: "스트레스 흔적조차 지워버린 쾌감 마스터",
+            subtitle: "쌓여 있던 답답함을 빛의 속도로 팡팡 터뜨려 날려버렸습니다!",
+            accent: "#DB2777",
+            bg: "linear-gradient(135deg, #FCE7F3 0%, #FBCFE8 100%)",
+            desc: "압도적인 순발력과 집중력으로 화면 위 스트레스 풍선을 통쾌하게 격파하셨습니다! 지금 머릿속을 짓누르던 잡념이 시원하게 비워졌으니, 가벼운 발걸음으로 오늘 하루를 기분 좋게 즐기세요.",
+            affiliateTitle: "시원한 목·어깨 마사지기 & 아로마 힐링 아이템",
+            affiliateSub: "쌓인 피로와 긴장을 한 번에 풀어주는 베스트 휴식 아이템을 구경해 보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            minScore: 1400,
+            badge: "💥 A등급 · 속 시원한 해방러",
+            emoji: "🎈",
+            title: "답답한 마음을 뻥 뚫어버린 스트레스 파이터",
+            subtitle: "가시 함정까지 피해 가며 핵심 스트레스만 정확히 격파했습니다!",
+            accent: "#7C3AED",
+            bg: "linear-gradient(135deg, #EDE9FE 0%, #DDD6FE 100%)",
+            desc: "일상 속 크고 작은 스트레스 요인들을 아주 통쾌하게 날려버리셨네요! 적당한 긴장 해소와 몰입 덕분에 상쾌한 기분이 충전된 상태입니다.",
+            affiliateTitle: "기분 전환 홈카페 스페셜티 드립백 & 허브티 세트",
+            affiliateSub: "향긋한 차 한 잔으로 마음의 여유를 채워주는 인기 아이템을 확인해 보세요.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            minScore: 900,
+            badge: "⚡ B등급 · 기분 전환 성공",
+            emoji: "💥",
+            title: "묵은 스트레스를 털어낸 산뜻한 도전자",
+            subtitle: "리듬을 타며 스트레스 풍선을 시원하게 정리해 냈습니다!",
+            accent: "#2563EB",
+            bg: "linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%)",
+            desc: "답답했던 마음이 조금씩 가벼워지고 있습니다. 스피드 풍선(+250점)과 황금 폭탄 풍선(+300점)을 노려 한 번 더 도전하시면 최고 해방 지수를 새로 쓸 수 있어요!",
+            affiliateTitle: "상쾌한 기분 전환을 돕는 데스크 아로마 & 디퓨저",
+            affiliateSub: "작업 공간이나 방 안 공기를 산뜻하게 바꿔주는 인기 소품입니다.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            minScore: 450,
+            badge: "✨ C등급 · 가벼운 워밍업 완료",
+            emoji: "🫧",
+            title: "소소하게 기분 전환 성공한 데일리 플레이어",
+            subtitle: "풍선 몇 개를 터뜨리며 굳어 있던 손가락과 마음을 풀었습니다.",
+            accent: "#0284C7",
+            bg: "linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%)",
+            desc: "가볍게 스트레스를 털어내는 워밍업을 마치셨습니다! 스피드 풍선(+250점)과 황금 폭탄 풍선(+300점)을 노려 한 판 더 도전하시면 해방 지수가 쑥 올라갈 거예요.",
+            affiliateTitle: "책상 위 말랑말랑 스퀴시 & 피젯 스트레스볼 모음",
+            affiliateSub: "손끝으로 조물조물 만지며 긴장을 풀어주는 귀여운 힐링 소품입니다.",
+            affiliateUrl: "https://coupang.com"
+          },
+          {
+            minScore: 0,
+            badge: "🌿 D등급 · 힐링 처방 필요",
+            emoji: "☁️",
+            title: "풍선마저 차마 못 터뜨린 순한 맛 힐링러",
+            subtitle: "지금은 게임보다 따뜻한 이불 속 휴식이 가장 필요한 상태입니다.",
+            accent: "#059669",
+            bg: "linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%)",
+            desc: "가시 풍선을 피하느라 조심스러웠거나 잠시 다른 생각을 하셨군요! 억지로 애쓰지 않아도 괜찮습니다. 따뜻한 물 한 잔 마시고 어깨 힘을 툭 풀어보세요.",
+            affiliateTitle: "포근한 극세사 바디필로우 & 숙면 수면안대",
+            affiliateSub: "아무 생각 없이 푹 쉬고 싶을 때 딱 좋은 숙면 아이템을 만나보세요.",
+            affiliateUrl: "https://coupang.com"
+          }
+        ]
+      };
+
+      const BEST_RELIEF_KEY = "dailycube_stress_pop_best_relief_v2";
+      let bestRelief = Number(localStorage.getItem(BEST_RELIEF_KEY) || "0") || 0;
+
+      let soundOn = true;
+      let audioCtx = null;
+      let toastTimer = null;
+
+      function getAudioCtx() {
+        if (!soundOn) return null;
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return null;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playPopSound(freq, type = "sine", dur = 0.12) {
+        const ctxAudio = getAudioCtx();
+        if (!ctxAudio) return;
+        const osc = ctxAudio.createOscillator();
+        const gain = ctxAudio.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctxAudio.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(40, freq * 1.4), ctxAudio.currentTime + dur);
+        gain.gain.setValueAtTime(0.14, ctxAudio.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctxAudio.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(ctxAudio.destination);
+        osc.start();
+        osc.stop(ctxAudio.currentTime + dur);
+      }
+
+      const toastEl = document.getElementById("toast");
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 2300);
+      }
+
+      function syncSoundButtons() {
+        const label = soundOn ? "🔊 효과음 ON" : "🔇 효과음 OFF";
+        document.getElementById("btnSound").textContent = label;
+        document.getElementById("btnSoundPlay").textContent = label;
+      }
+
+      function toggleSound() {
+        soundOn = !soundOn;
+        syncSoundButtons();
+        showToast(soundOn ? "효과음이 켜졌습니다." : "효과음이 꺼졌습니다.");
+      }
+
+      document.getElementById("btnSound").addEventListener("click", toggleSound);
+      document.getElementById("btnSoundPlay").addEventListener("click", toggleSound);
+
+      function updateBestChip() {
+        document.getElementById("bestReliefChip").textContent =
+          `🏆 최고 스트레스 해방 지수: ${bestRelief}%`;
+      }
+      updateBestChip();
+
+      const scrIntro = document.getElementById("scrIntro");
+      const scrPlay = document.getElementById("scrPlay");
+      const scrResult = document.getElementById("scrResult");
+      const canvas = document.getElementById("popCanvas");
+      const ctx = canvas.getContext("2d");
+
+      function show(target) {
+        [scrIntro, scrPlay, scrResult].forEach((s) => s.classList.remove("active"));
+        target.classList.add("active");
+      }
+
+      let timeLeft = 15.0;
+      let score = 0;
+      let popCount = 0;
+      let labelCounts = {};
+      let balloons = [];
+      let particles = [];
+      let floatTexts = [];
+      let spawnTimer = 0;
+      let animId = null;
+      let latestSummary = null;
+
+      const palette = ["#EC4899", "#8B5CF6", "#3B82F6", "#10B981", "#F97316", "#EF4444"];
+
+      function spawnBalloon() {
+        const rand = Math.random();
+        let kind = "normal";
+        let label = POP_DATA.stressLabels[Math.floor(Math.random() * POP_DATA.stressLabels.length)];
+        let color = palette[Math.floor(Math.random() * palette.length)];
+        let r = 34;
+        let vy = -(118 + Math.random() * 88);
+
+        if (rand > 0.87) {
+          kind = "gold";
+          label = "보너스💥";
+          color = "#F59E0B";
+          r = 31;
+          vy = -(130 + Math.random() * 75);
+        } else if (rand > 0.71) {
+          kind = "speed";
+          label = "⚡스피드";
+          color = "#06B6D4";
+          r = 22;
+          vy = -(225 + Math.random() * 75);
+        } else if (rand < 0.14) {
+          kind = "trap";
+          label = "가시🌵";
+          color = "#334155";
+          r = 28;
+          vy = -(115 + Math.random() * 75);
+        }
+
+        balloons.push({
+          x: 42 + Math.random() * (canvas.width - 84),
+          y: canvas.height + 40,
+          vy,
+          wobble: Math.random() * Math.PI * 2,
+          r,
+          kind,
+          label,
+          color
+        });
+      }
+
+      function createExplosion(x, y, color, text, textColor) {
+        for (let i = 0; i < 16; i += 1) {
+          const angle = (Math.PI * 2 * i) / 16;
+          const spd = 80 + Math.random() * 140;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * spd,
+            vy: Math.sin(angle) * spd,
+            life: 0.45,
+            color
+          });
+        }
+        floatTexts.push({ x, y, text, color: textColor, life: 0.7 });
+      }
+
+      function handleTap(clientX, clientY) {
+        if (timeLeft <= 0) return;
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const mx = (clientX - rect.left) * scaleX;
+        const my = (clientY - rect.top) * scaleY;
+
+        for (let i = balloons.length - 1; i >= 0; i -= 1) {
+          const b = balloons[i];
+          const dist = Math.hypot(mx - b.x, my - b.y);
+          if (dist <= b.r + 10) {
+            balloons.splice(i, 1);
+            if (b.kind === "normal") {
+              score += 100;
+              popCount += 1;
+              labelCounts[b.label] = (labelCounts[b.label] || 0) + 1;
+              playPopSound(520, "sine", 0.1);
+              createExplosion(b.x, b.y, b.color, `+100 (${b.label})`, "#FFFFFF");
+            } else if (b.kind === "speed") {
+              score += 250;
+              popCount += 1;
+              labelCounts["스피드 풍선"] = (labelCounts["스피드 풍선"] || 0) + 1;
+              playPopSound(940, "sine", 0.09);
+              createExplosion(b.x, b.y, "#22D3EE", "⚡ +250!", "#67E8F9");
+            } else if (b.kind === "gold") {
+              score += 300;
+              popCount += 1;
+              labelCounts["황금 폭탄"] = (labelCounts["황금 폭탄"] || 0) + 1;
+              playPopSound(780, "triangle", 0.16);
+              createExplosion(b.x, b.y, "#FDE047", "BOOM +300!", "#FDE047");
+            } else {
+              score = Math.max(0, score - 150);
+              playPopSound(160, "sawtooth", 0.18);
+              createExplosion(b.x, b.y, "#EF4444", "앗! -150", "#FCA5A5");
+            }
+            updateHud();
+            break;
+          }
+        }
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        handleTap(e.clientX, e.clientY);
+      });
+
+      function updateHud() {
+        document.getElementById("hudTime").textContent = `${Math.max(0, timeLeft).toFixed(1)}s`;
+        document.getElementById("hudScore").textContent = `${score.toLocaleString()}점`;
+        document.getElementById("hudPop").textContent = `${popCount}개`;
+      }
+
+      function startGame() {
+        cancelAnimationFrame(animId);
+        timeLeft = 15.0;
+        score = 0;
+        popCount = 0;
+        labelCounts = {};
+        balloons = [];
+        particles = [];
+        floatTexts = [];
+        spawnTimer = 0;
+        updateHud();
+        show(scrPlay);
+
+        for (let i = 0; i < 4; i += 1) {
+          spawnBalloon();
+        }
+
+        let last = performance.now();
+        function loop(now) {
+          const dt = Math.min(0.1, (now - last) / 1000);
+          last = now;
+          timeLeft -= dt;
+
+          if (timeLeft <= 0) {
+            timeLeft = 0;
+            updateHud();
+            finishGame();
+            return;
+          }
+
+          spawnTimer -= dt;
+          if (spawnTimer <= 0) {
+            spawnBalloon();
+            spawnTimer = 0.38;
+          }
+
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          for (let i = balloons.length - 1; i >= 0; i -= 1) {
+            const b = balloons[i];
+            b.y += b.vy * dt;
+            b.wobble += dt * (b.kind === "speed" ? 7.5 : 4);
+            b.x += Math.sin(b.wobble) * (b.kind === "speed" ? 1.25 : 0.7);
+
+            if (b.y < -50) {
+              balloons.splice(i, 1);
+              continue;
+            }
+
+            ctx.beginPath();
+            ctx.moveTo(b.x, b.y + b.r);
+            ctx.lineTo(b.x + Math.sin(b.wobble) * 5, b.y + b.r + 16);
+            ctx.strokeStyle = b.kind === "speed" ? "rgba(103,232,249,0.75)" : "rgba(255,255,255,0.45)";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+            ctx.fillStyle = b.color;
+            ctx.fill();
+
+            if (b.kind === "gold") {
+              ctx.lineWidth = 3;
+              ctx.strokeStyle = "#FEF08A";
+              ctx.stroke();
+            } else if (b.kind === "speed") {
+              ctx.lineWidth = 2.5;
+              ctx.strokeStyle = "#A5F3FC";
+              ctx.stroke();
+            }
+
+            ctx.beginPath();
+            ctx.arc(b.x - b.r * 0.32, b.y - b.r * 0.32, b.r * 0.22, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(255,255,255,0.4)";
+            ctx.fill();
+
+            ctx.fillStyle = "#FFFFFF";
+            ctx.font = b.kind === "speed"
+              ? 'bold 10px "Noto Sans KR", sans-serif'
+              : (b.label.length >= 5 ? 'bold 12px "Noto Sans KR", sans-serif' : 'bold 14px "Noto Sans KR", sans-serif');
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(b.label, b.x, b.y);
+          }
+
+          for (let i = particles.length - 1; i >= 0; i -= 1) {
+            const p = particles[i];
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.life -= dt;
+            if (p.life <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          for (let i = floatTexts.length - 1; i >= 0; i -= 1) {
+            const ft = floatTexts[i];
+            ft.y -= 45 * dt;
+            ft.life -= dt;
+            if (ft.life <= 0) {
+              floatTexts.splice(i, 1);
+              continue;
+            }
+            ctx.fillStyle = ft.color;
+            ctx.font = '900 16px "Plus Jakarta Sans", "Noto Sans KR", sans-serif';
+            ctx.textAlign = "center";
+            ctx.fillText(ft.text, ft.x, ft.y);
+          }
+
+          updateHud();
+          animId = requestAnimationFrame(loop);
+        }
+
+        animId = requestAnimationFrame(loop);
+      }
+
+      function finishGame() {
+        cancelAnimationFrame(animId);
+        playPopSound(660, "triangle", 0.25);
+
+        const matched = POP_DATA.ranks.find((r) => score >= r.minScore) || POP_DATA.ranks[POP_DATA.ranks.length - 1];
+        const reliefPct = Math.min(100, Math.max(20, Math.round((score / 2800) * 100)));
+
+        if (reliefPct > bestRelief) {
+          bestRelief = reliefPct;
+          try {
+            localStorage.setItem(BEST_RELIEF_KEY, String(bestRelief));
+          } catch (e) {
+            // 저장소 접근 불가 시 무시
+          }
+          updateBestChip();
+        }
+
+        const keys = Object.keys(labelCounts);
+        const topLabel = keys.length > 0
+          ? keys.reduce((a, b) => (labelCounts[a] >= labelCounts[b] ? a : b))
+          : "만성 피로";
+
+        document.getElementById("resHeader").style.background = matched.bg;
+        const badgeEl = document.getElementById("resBadge");
+        badgeEl.textContent = matched.badge;
+        badgeEl.style.color = matched.accent;
+
+        document.getElementById("resEmoji").textContent = matched.emoji;
+        document.getElementById("resTitle").textContent = matched.title;
+        document.getElementById("resSub").textContent = matched.subtitle;
+        document.getElementById("resDesc").textContent = matched.desc;
+
+        document.getElementById("finPct").textContent = `${reliefPct}%`;
+        document.getElementById("finCount").textContent = `${popCount}개`;
+        document.getElementById("finTop").textContent = topLabel;
+
+        document.getElementById("affCard").href = matched.affiliateUrl;
+        document.getElementById("affTitle").textContent = matched.affiliateTitle;
+        document.getElementById("affSub").textContent = matched.affiliateSub;
+
+        latestSummary = {
+          matched,
+          reliefPct,
+          popCount,
+          topLabel,
+          score,
+          bestRelief
+        };
+
+        show(scrResult);
+      }
+
+      function saveReliefPng() {
+        if (!latestSummary) {
+          showToast("먼저 스트레스 풍선을 터뜨려 주세요!");
+          return;
+        }
+        const s = latestSummary;
+        const c = document.createElement("canvas");
+        c.width = 840;
+        c.height = 1040;
+        const g = c.getContext("2d");
+
+        const grad = g.createLinearGradient(0, 0, 840, 1040);
+        grad.addColorStop(0, "#FCE7F3");
+        grad.addColorStop(1, "#E0E7FF");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 840, 1040);
+
+        g.fillStyle = "#FFFFFF";
+        g.beginPath();
+        g.roundRect(44, 44, 752, 952, 36);
+        g.fill();
+        g.lineWidth = 3;
+        g.strokeStyle = s.matched.accent || "#EC4899";
+        g.stroke();
+
+        g.textAlign = "center";
+        g.fillStyle = s.matched.accent || "#EC4899";
+        g.font = "800 22px 'Noto Sans KR', sans-serif";
+        g.fillText(s.matched.badge, 420, 122);
+
+        g.font = "104px 'Noto Sans KR', sans-serif";
+        g.fillText(s.matched.emoji, 420, 252);
+
+        g.fillStyle = "#111827";
+        g.font = "900 40px 'Noto Sans KR', sans-serif";
+        g.fillText(s.matched.title, 420, 332);
+
+        g.fillStyle = "#4B5563";
+        g.font = "600 22px 'Noto Sans KR', sans-serif";
+        g.fillText(s.matched.subtitle, 420, 382);
+
+        const stats = [
+          { label: "해방 지수", val: `${s.reliefPct}%` },
+          { label: "터뜨린 풍선", val: `${s.popCount}개` },
+          { label: "최다 격파", val: s.topLabel }
+        ];
+        stats.forEach((st, idx) => {
+          const bx = 92 + idx * 224;
+          g.fillStyle = "#FDF2F8";
+          g.beginPath();
+          g.roundRect(bx, 430, 208, 136, 20);
+          g.fill();
+          g.strokeStyle = "#FBCFE8";
+          g.lineWidth = 2;
+          g.stroke();
+
+          g.fillStyle = "#4B5563";
+          g.font = "700 19px 'Noto Sans KR', sans-serif";
+          g.fillText(st.label, bx + 104, 475);
+
+          g.fillStyle = "#111827";
+          g.font = "900 28px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+          g.fillText(st.val, bx + 104, 526);
+        });
+
+        g.fillStyle = "#F8FAFC";
+        g.beginPath();
+        g.roundRect(92, 600, 656, 220, 22);
+        g.fill();
+
+        g.fillStyle = "#374151";
+        g.font = "600 21px 'Noto Sans KR', sans-serif";
+        const chars = Array.from(s.matched.desc || "");
+        let line = "";
+        let y = 652;
+        for (let i = 0; i < chars.length; i += 1) {
+          const test = line + chars[i];
+          if (g.measureText(test).width > 590 && line !== "") {
+            g.fillText(line, 420, y);
+            line = chars[i];
+            y += 34;
+          } else {
+            line = test;
+          }
+        }
+        if (line) g.fillText(line, 420, y);
+
+        g.fillStyle = "#9D174D";
+        g.font = "800 20px 'Noto Sans KR', sans-serif";
+        g.fillText(`🏆 최고 스트레스 해방 지수: ${s.bestRelief}% (${s.score.toLocaleString()}점)`, 420, 882);
+
+        g.fillStyle = "#9CA3AF";
+        g.font = "700 18px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("DailyCube · Stress Pop Arcade", 420, 944);
+
+        const link = document.createElement("a");
+        link.download = `stress-pop-${s.reliefPct}pct.png`;
+        link.href = c.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast("스트레스 해방 카드(PNG)가 저장되었습니다!");
+      }
+
+      async function copyText(text, msg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast(msg);
+            return;
+          }
+        } catch (e) {
+          // 폴백
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(msg);
+        } catch (err) {
+          showToast("복사를 지원하지 않는 환경입니다.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById("btnStart").addEventListener("click", startGame);
+      document.getElementById("btnRetry").addEventListener("click", startGame);
+      document.getElementById("btnSaveImage").addEventListener("click", saveReliefPng);
+
+      document.getElementById("btnCopyOneLine").addEventListener("click", () => {
+        if (!latestSummary) return;
+        const oneLine = `💥 [스트레스 풍선 격파] 해방 지수 ${latestSummary.reliefPct}% (${latestSummary.matched.title}) · 최다 '${latestSummary.topLabel}' 👉 ${window.location.href}`;
+        copyText(oneLine, "한 줄 요약이 복사되었습니다!");
+      });
+
+      document.getElementById("btnCopy").addEventListener("click", () => {
+        if (!latestSummary) return;
+        const full = [
+          `💥 [DailyCube 스트레스 풍선 격파] 결과 공개!`,
+          `• 등급: ${latestSummary.matched.emoji} ${latestSummary.matched.title}`,
+          `• 해방 지수: ${latestSummary.reliefPct}% (풍선 ${latestSummary.popCount}개 격파 / ${latestSummary.score.toLocaleString()}점)`,
+          `• 최다 격파 스트레스: ${latestSummary.topLabel}`,
+          `👉 나도 스트레스 날리기: ${window.location.href}`
+        ].join("\n");
+        copyText(full, "상세 결과가 복사되었습니다!");
+      });
+    })();
+  </script>
+</body>
+</html>
