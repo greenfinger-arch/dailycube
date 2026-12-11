@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>나만의 미니 테라리움 &amp; 반려이끼 꾸미기 · Pocket Terrarium | DailyCube</title>
+  <meta name="description" content="유리병 캔버스 안에 모래, 이끼, 작은 돌, 미니어처 피규어를 터치와 드래그로 자유롭게 배치해 나만의 힐링 테라리움을 만들고 현재 내 마음의 휴식 성향을 진단해 보세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="나만의 미니 테라리움 &amp; 반려이끼 꾸미기 · Pocket Terrarium | DailyCube" />
+  <meta property="og:description" content="모래, 이끼, 돌, 미니어처 피규어로 나만의 미니 테라리움을 꾸미고 휴식 성향 리포트와 이미지를 저장해 보세요!" />
+  <meta property="og:url" content="https://dailycube.kr/pocket-terrarium/" />
+  <meta property="og:image" content="https://dailycube.kr/pocket-terrarium/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #0B241E;
+      --bg-mid: #10352B;
+      --bg-bot: #071310;
+      --surface: #FFFFFF;
+      --surface-soft: #F2FAF6;
+      --surface-warm: #FFFDF7;
+      --text: #102A22;
+      --sub: #2C5E4F;
+      --muted: #647E75;
+      --border: #C9E4D8;
+      --accent: #15803D;
+      --accent-dark: #166534;
+      --accent-soft: #DCFCE7;
+      --amber: #D97706;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #1E5643 0%, var(--bg-mid) 48%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 56px;
+      line-height: 1.6;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255, 255, 255, 0.98);
+      border: 2px solid var(--border);
+      border-radius: 30px;
+      box-shadow: 0 28px 65px -16px rgba(5, 25, 18, 0.65);
+      overflow: hidden;
+    }
+
+    .app-inner {
+      padding: 24px 18px 28px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-family: var(--font-ko);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--sub);
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    h1 {
+      font-size: 1.52rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      color: var(--text);
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    /* 이름 & 분위기 바 */
+    .meta-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .input-box, .select-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .input-box label, .select-box label {
+      font-size: 0.69rem;
+      font-weight: 800;
+      color: var(--sub);
+    }
+
+    .input-box input, .select-box select {
+      border: none;
+      background: transparent;
+      font-family: var(--font-ko);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text);
+      outline: none;
+      width: 100%;
+    }
+
+    /* 유리병 캔버스 영역 */
+    .jar-stage {
+      background: radial-gradient(circle at 50% 20%, #244C3F 0%, #112A22 68%, #091813 100%);
+      border: 2px solid #86EFAC;
+      border-radius: 24px;
+      padding: 14px 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: inset 0 0 28px rgba(134, 239, 172, 0.16);
+    }
+
+    .jar-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: #D1FAE5;
+    }
+
+    .jar-count-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(167, 243, 208, 0.45);
+      color: #FEF08A;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.7rem;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      aspect-ratio: 340 / 390;
+      border-radius: 26px;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    #terrariumCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      border-radius: 26px;
+      user-select: none;
+    }
+
+    .jar-hint {
+      text-align: center;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #A7F3D0;
+      margin-top: 10px;
+      word-break: keep-all;
+    }
+
+    /* 선택 아이템 개별 편집 바 */
+    .selected-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: rgba(254, 249, 195, 0.14);
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      border-radius: 14px;
+      padding: 7px 10px;
+      margin-top: 9px;
+      flex-wrap: wrap;
+    }
+
+    .selected-bar.show {
+      display: flex;
+    }
+
+    .selected-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #FEF08A;
+    }
+
+    .selected-btns {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .sel-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(254, 240, 138, 0.45);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-family: var(--font-ko);
+      font-size: 0.69rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sel-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .sel-btn.danger {
+      background: rgba(239, 68, 68, 0.28);
+      border-color: rgba(252, 165, 165, 0.55);
+      color: #FECACA;
+    }
+
+    .jar-controls {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 9px;
+      flex-wrap: wrap;
+    }
+
+    .jar-mini-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(209, 250, 229, 0.35);
+      color: #ECFDF5;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .jar-mini-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* 재료 & 피규어 팔레트 */
+    .palette-section {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 13px 12px;
+      margin-bottom: 14px;
+    }
+
+    .palette-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 9px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .palette-head strong {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .palette-tabs {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .p-tab {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--sub);
+      font-family: var(--font-ko);
+      font-size: 0.7rem;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 3px 9px;
+      cursor: pointer;
+    }
+
+    .p-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .item-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      max-height: 255px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    @media (max-width: 420px) {
+      .item-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .brush-btn {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .brush-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .brush-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-dark);
+      box-shadow: 0 6px 14px rgba(21, 128, 61, 0.16);
+    }
+
+    .brush-em {
+      font-size: 1.25rem;
+      line-height: 1.15;
+    }
+
+    .brush-name {
+      font-size: 0.69rem;
+      font-weight: 900;
+      color: var(--text);
+      word-break: keep-all;
+      text-align: center;
+    }
+
+    .brush-sub {
+      font-size: 0.59rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* 휴식 성향 진단 리포트 */
+    .report-card {
+      background: linear-gradient(155deg, #F0FDF4 0%, #FFFDF7 100%);
+      border: 1.5px solid #BBF7D0;
+      border-radius: 22px;
+      padding: 16px 15px;
+      margin-bottom: 14px;
+    }
+
+    .report-badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .report-badge {
+      display: inline-block;
+      background: #DCFCE7;
+      color: #166534;
+      font-size: 0.71rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .balance-meter {
+      font-size: 0.71rem;
+      font-weight: 800;
+      color: var(--amber);
+    }
+
+    .report-title {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .report-summary {
+      font-size: 0.83rem;
+      color: #334155;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .care-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 450px) {
+      .care-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .care-box {
+      background: #FFFFFF;
+      border: 1px solid #D1FAE5;
+      border-radius: 13px;
+      padding: 9px 10px;
+    }
+
+    .care-box strong {
+      display: block;
+      font-size: 0.71rem;
+      font-weight: 900;
+      color: var(--accent-dark);
+      margin-bottom: 2px;
+    }
+
+    .care-box p {
+      font-size: 0.75rem;
+      color: #374151;
+      line-height: 1.42;
+      word-break: keep-all;
+    }
+
+    .recipe-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .r-tag {
+      background: #FFFFFF;
+      border: 1px solid #C9E4D8;
+      color: var(--sub);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.69rem;
+      font-weight: 800;
+    }
+
+    /* 추천 반려이끼 & 힐링 아이템 큐레이션 */
+    .curation-box {
+      background: #FAF5FF;
+      border: 1.5px solid #E9D5FF;
+      border-radius: 18px;
+      padding: 14px 15px;
+      margin-bottom: 10px;
+    }
+
+    .curation-tag {
+      display: inline-block;
+      background: #F3E8FF;
+      color: #6B21A8;
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .curation-title {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #1E1B4B;
+      margin-bottom: 5px;
+      word-break: keep-all;
+    }
+
+    .curation-desc {
+      font-size: 0.78rem;
+      color: #4B5563;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .aff-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, #15803D 0%, #166534 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .aff-disc {
+      font-size: 0.69rem;
+      color: #9CA3AF;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    /* 액션 버튼 그룹 */
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-action {
+      padding: 12px 10px;
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-action:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-save-png {
+      grid-column: 1 / -1;
+      background: var(--text);
+      color: #FFFFFF;
+      border-color: var(--text);
+      padding: 14px;
+      font-size: 0.92rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--text);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="app-shell">
+    <div class="app-inner">
+      <div class="top-bar">
+        <span class="eyebrow">POCKET TERRARIUM · MOSS &amp; MIND CARE</span>
+        <div class="top-actions">
+          <button type="button" class="pill-btn" id="btnSound">🔊 사운드 ON</button>
+          <button type="button" class="pill-btn" id="btnPreset">🎲 추천 조합</button>
+        </div>
+      </div>
+
+      <h1>나만의 미니 테라리움 &amp; 반려이끼 꾸미기</h1>
+      <p class="lead">유리병 캔버스에 모래·이끼·돌·피규어를 터치로 배치하고<br /><strong>드래그 이동과 크기 조절</strong>로 나만의 정원을 완성해 보세요.</p>
+
+      <!-- 이름 & 분위기 설정 -->
+      <div class="meta-row">
+        <div class="input-box">
+          <label for="jarTitleInput">🌿 내 테라리움 이름</label>
+          <input type="text" id="jarTitleInput" maxlength="20" value="숲속 고양이의 오후 정원" placeholder="테라리움 이름 입력" />
+        </div>
+        <div class="select-box">
+          <label for="moodSelect">✨ 오늘의 공간 무드</label>
+          <select id="moodSelect">
+            <option value="forest" selected>🌲 새벽 숲 안개</option>
+            <option value="sunset">🌅 노을빛 온실</option>
+            <option value="moonlight">🌙 달빛 이끼 정원</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 유리병 캔버스 스테이지 -->
+      <section class="jar-stage" aria-label="미니 테라리움 유리병 캔버스">
+        <div class="jar-top-meta">
+          <span id="jarCaptionName">🌿 숲속 고양이의 오후 정원</span>
+          <span class="jar-count-badge" id="itemCountBadge">배치 0 / 24</span>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="terrariumCanvas" width="340" height="390"></canvas>
+        </div>
+
+        <p class="jar-hint" id="jarHint">✦ 빈 곳을 터치하면 새 배치 · 기존 아이템을 누른 채 드래그하면 위치 이동 (최대 24개) ✦</p>
+
+        <!-- 선택 아이템 개별 편집 바 -->
+        <div class="selected-bar" id="selectedBar">
+          <span class="selected-label" id="selectedLabel">선택됨: 🌿 비단·쿠션 이끼</span>
+          <div class="selected-btns">
+            <button type="button" class="sel-btn" id="btnScaleUp">＋ 크게</button>
+            <button type="button" class="sel-btn" id="btnScaleDown">－ 작게</button>
+            <button type="button" class="sel-btn" id="btnBringFront">▲ 앞으로</button>
+            <button type="button" class="sel-btn danger" id="btnDeleteSelected">✕ 삭제</button>
+          </div>
+        </div>
+
+        <div class="jar-controls">
+          <button type="button" class="jar-mini-btn" id="btnUndo">↩ 한 단계 취소</button>
+          <button type="button" class="jar-mini-btn" id="btnAutoFill">✨ 감성 밸런스 채우기</button>
+          <button type="button" class="jar-mini-btn" id="btnClear">🧹 유리병 비우기</button>
+        </div>
+      </section>
+
+      <!-- 재료 & 피규어 선택 팔레트 -->
+      <section class="palette-section" aria-label="테라리움 꾸미기 팔레트">
+        <div class="palette-head">
+          <strong>🧰 꾸미기 브러시 (18종)</strong>
+          <div class="palette-tabs" role="tablist">
+            <button type="button" class="p-tab active" data-cat="all">전체</button>
+            <button type="button" class="p-tab" data-cat="base">토양·모래·돌</button>
+            <button type="button" class="p-tab" data-cat="flora">반려이끼·식물</button>
+            <button type="button" class="p-tab" data-cat="figurine">미니어처</button>
+          </div>
+        </div>
+        <div class="item-grid" id="paletteGrid"></div>
+      </section>
+
+      <!-- 마음 휴식 성향 진단 리포트 -->
+      <section class="report-card" id="reportCard" aria-live="polite">
+        <div class="report-badge-row">
+          <span class="report-badge" id="reportBadge">💚 휴식 성향 진단</span>
+          <span class="balance-meter" id="balanceMeter">자연 0 · 스토리 0</span>
+        </div>
+        <h2 class="report-title" id="reportTitle">고요한 숲속의 사색가</h2>
+        <p class="report-summary" id="reportSummary"></p>
+
+        <div class="care-grid">
+          <div class="care-box">
+            <strong>💧 수분·미스트 루틴</strong>
+            <p id="careMist"></p>
+          </div>
+          <div class="care-box">
+            <strong>☀️ 빛·통풍 케어</strong>
+            <p id="careLight"></p>
+          </div>
+          <div class="care-box">
+            <strong>🧘 오늘의 마음 처방</strong>
+            <p id="careMind"></p>
+          </div>
+        </div>
+
+        <div class="recipe-tags" id="recipeTags"></div>
+      </section>
+
+      <!-- 추천 반려이끼 & 힐링 아이템 큐레이션 -->
+      <section class="curation-box">
+        <span class="curation-tag" id="curTag">POCKET TERRARIUM CURATION</span>
+        <div class="curation-title" id="curTitle">반려이끼 &amp; 유리병 테라리움 키트</div>
+        <p class="curation-desc" id="curDesc">책상 위 작은 초록 정원으로 하루 5분 눈과 마음을 쉬어갈 수 있는 추천 아이템입니다.</p>
+        <a class="aff-btn" id="affLink" href="https://link.coupang.com/a/joI6YDLdam" target="_blank" rel="noopener noreferrer sponsored">
+          <span id="affCtaText">추천 테라리움·반려이끼 아이템 보기</span>
+          <span>보러가기 →</span>
+        </a>
+      </section>
+      <p class="aff-disc">※ 이 포스팅은 쿠팡 파트너스 등 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+      <div class="btn-grid">
+        <button type="button" class="btn-action btn-save-png" id="btnSavePng">🖼️ 내 테라리움 &amp; 휴식 카드(PNG) 저장</button>
+        <button type="button" class="btn-action" id="btnCopyShort">💬 한 줄 결과 복사</button>
+        <button type="button" class="btn-action" id="btnCopyFull">📋 진단 리포트 전체 복사</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initPocketTerrarium() {
+      const MAX_ITEMS = 24;
+      const STORAGE_KEY = "dailycube_pocket_terrarium_v2";
+      const DEFAULT_AFF_URL = "https://link.coupang.com/a/joJbGhRWbQ";
+
+      const PALETTE_ITEMS = [
+        // 토양 · 모래 · 돌 (5종)
+        {
+          id: "sand_gold", name: "화이트·골드 모래", emoji: "⏳", cat: "base", kind: "nature",
+          sub: "배수·바닥층",
+          url: "https://link.coupang.com/a/joHIxMLWh2"
+        },
+        {
+          id: "stone_river", name: "작은 강돌", emoji: "🪨", cat: "base", kind: "nature",
+          sub: "단단한 중심",
+          url: "https://link.coupang.com/a/joHNDxrPCm"
+        },
+        {
+          id: "volcanic_rock", name: "다공질 화산석", emoji: "🌋", cat: "base", kind: "nature",
+          sub: "습도·통기성",
+          url: "https://link.coupang.com/a/joHRenbZcW"
+        },
+        {
+          id: "bark_wood", name: "유목·바크 조각", emoji: "🪵", cat: "base", kind: "nature",
+          sub: "자연 질감",
+          url: "https://link.coupang.com/a/joHWM7L9Ge"
+        },
+        {
+          id: "crystal_pebble", name: "투명 원석 자갈", emoji: "💎", cat: "base", kind: "story",
+          sub: "맑은 정화",
+          url: "https://link.coupang.com/a/joHZL4FTvo"
+        },
+
+        // 반려이끼 · 식물 (6종)
+        {
+          id: "moss_cushion", name: "비단·쿠션 이끼", emoji: "🌿", cat: "flora", kind: "nature",
+          sub: "푹신한 초록",
+          url: "https://link.coupang.com/a/joH2QxwaNo"
+        },
+        {
+          id: "marimo_ball", name: "동글동글 마리모", emoji: "🟢", cat: "flora", kind: "nature",
+          sub: "행운의 물이끼",
+          url: "https://link.coupang.com/a/joH6maJ9Wf"
+        },
+        {
+          id: "fern_leaf", name: "미니 고사리", emoji: "🌱", cat: "flora", kind: "nature",
+          sub: "생기·활력",
+          url: "https://link.coupang.com/a/joIaRPj4a5"
+        },
+        {
+          id: "fittonia_leaf", name: "무늬 피토니아", emoji: "🍃", cat: "flora", kind: "nature",
+          sub: "섬세한 잎맥",
+          url: "https://link.coupang.com/a/joIeh5kfsW"
+        },
+        {
+          id: "clover_patch", name: "행운 클로버", emoji: "🍀", cat: "flora", kind: "nature",
+          sub: "작은 행운",
+          url: "https://link.coupang.com/a/joIieRuFXw"
+        },
+        {
+          id: "pine_tree", name: "미니 소나무", emoji: "🌲", cat: "flora", kind: "nature",
+          sub: "깊은 숲향",
+          url: "https://link.coupang.com/a/joInGEnda8"
+        },
+
+        // 미니어처 피규어 & 오브제 (7종)
+        {
+          id: "cat_mini", name: "잠자는 고양이", emoji: "🐱", cat: "figurine", kind: "story",
+          sub: "포근한 안식",
+          url: "https://link.coupang.com/a/joIteDTOKa"
+        },
+        {
+          id: "mushroom_red", name: "점박이 버섯", emoji: "🍄", cat: "figurine", kind: "story",
+          sub: "동화 감성",
+          url: "https://link.coupang.com/a/joIysIJPFs"
+        },
+        {
+          id: "cabin_house", name: "통나무 오두막", emoji: "🏡", cat: "figurine", kind: "story",
+          sub: "나만의 쉼터",
+          url: "https://link.coupang.com/a/joIB6nVmuG"
+        },
+        {
+          id: "lighthouse_mini", name: "작은 등대", emoji: "🗼", cat: "figurine", kind: "story",
+          sub: "방향·희망",
+          url: "https://link.coupang.com/a/joIGALtprU"
+        },
+        {
+          id: "owl_mini", name: "숲속 부엉이", emoji: "🦉", cat: "figurine", kind: "story",
+          sub: "지혜·평온",
+          url: "https://link.coupang.com/a/joIJQqnbl6"
+        },
+        {
+          id: "snail_mini", name: "느긋한 달팽이", emoji: "🐌", cat: "figurine", kind: "story",
+          sub: "천천히 가기",
+          url: "https://link.coupang.com/a/joINU5IRlQ"
+        },
+        {
+          id: "fairy_lamp", name: "반딧불 조명", emoji: "✨", cat: "figurine", kind: "story",
+          sub: "따뜻한 잔광",
+          url: "https://link.coupang.com/a/joIUER7s2m"
+        }
+      ];
+
+      const MOOD_THEMES = {
+        forest: {
+          label: "새벽 숲 안개",
+          skyTop: "#134E4A",
+          skyBot: "#0F2922",
+          mistColor: "rgba(209, 250, 229, 0.16)",
+          glassTint: "rgba(167, 243, 208, 0.10)"
+        },
+        sunset: {
+          label: "노을빛 온실",
+          skyTop: "#7C2D12",
+          skyBot: "#291512",
+          mistColor: "rgba(254, 215, 170, 0.16)",
+          glassTint: "rgba(253, 186, 116, 0.11)"
+        },
+        moonlight: {
+          label: "달빛 이끼 정원",
+          skyTop: "#1E1B4B",
+          skyBot: "#0F172A",
+          mistColor: "rgba(221, 214, 254, 0.15)",
+          glassTint: "rgba(196, 181, 253, 0.10)"
+        }
+      };
+
+      const canvas = document.getElementById("terrariumCanvas");
+      const ctx = canvas.getContext("2d");
+      const paletteGrid = document.getElementById("paletteGrid");
+      const jarTitleInput = document.getElementById("jarTitleInput");
+      const moodSelect = document.getElementById("moodSelect");
+      const selectedBar = document.getElementById("selectedBar");
+      const selectedLabel = document.getElementById("selectedLabel");
+
+      let selectedBrushId = "moss_cushion";
+      let activeCategory = "all";
+      let placedItems = [];
+      let selectedIndex = -1;
+      let dragState = null;
+      let soundOn = true;
+      let audioCtx = null;
+      let toastTimer = null;
+
+      function getAudioCtx() {
+        if (!soundOn) return null;
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return null;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playChime(freq = 587.33) {
+        const ac = getAudioCtx();
+        if (!ac) return;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, ac.currentTime);
+        gain.gain.setValueAtTime(0.08, ac.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.25);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start();
+        osc.stop(ac.currentTime + 0.27);
+      }
+
+      const toastEl = document.getElementById("toast");
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      function getItemById(id) {
+        return PALETTE_ITEMS.find((it) => it.id === id) || PALETTE_ITEMS[5];
+      }
+
+      function clampToJar(x, y) {
+        return {
+          x: Math.max(82, Math.min(canvas.width - 82, x)),
+          y: Math.max(86, Math.min(canvas.height - 58, y))
+        };
+      }
+
+      function syncSelectedBar() {
+        if (selectedIndex >= 0 && selectedIndex < placedItems.length) {
+          const entry = placedItems[selectedIndex];
+          const info = getItemById(entry.itemId);
+          const pct = Math.round((entry.scale || 1) * 100);
+          selectedLabel.textContent = `선택 #${selectedIndex + 1}: ${info.emoji} ${info.name} (${pct}%)`;
+          selectedBar.classList.add("show");
+        } else {
+          selectedIndex = -1;
+          selectedBar.classList.remove("show");
+        }
+      }
+
+      function renderPalette() {
+        const list = activeCategory === "all"
+          ? PALETTE_ITEMS
+          : PALETTE_ITEMS.filter((it) => it.cat === activeCategory);
+
+        paletteGrid.innerHTML = list.map((it) => `
+          <button type="button" class="brush-btn ${it.id === selectedBrushId ? "active" : ""}" data-id="${it.id}">
+            <span class="brush-em">${it.emoji}</span>
+            <span class="brush-name">${it.name}</span>
+            <span class="brush-sub">${it.sub}</span>
+          </button>
+        `).join("");
+
+        paletteGrid.querySelectorAll(".brush-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedBrushId = btn.dataset.id;
+            renderPalette();
+            const chosen = getItemById(selectedBrushId);
+            playChime(659.25);
+            showToast(`'${chosen.name}' 브러시를 선택했습니다.`);
+          });
+        });
+      }
+
+      document.querySelectorAll(".p-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          activeCategory = tab.dataset.cat;
+          document.querySelectorAll(".p-tab").forEach((t) => t.classList.toggle("active", t === tab));
+          renderPalette();
+        });
+      });
+
+      function drawJarShape(g, w, h) {
+        const left = 54;
+        const right = w - 54;
+        const topNeck = 48;
+        const bottom = h - 24;
+
+        g.beginPath();
+        g.moveTo(left + 44, 24);
+        g.lineTo(right - 44, 24);
+        g.quadraticCurveTo(right - 34, topNeck, right - 12, topNeck + 22);
+        g.quadraticCurveTo(right + 6, topNeck + 52, right, bottom - 34);
+        g.quadraticCurveTo(right, bottom, right - 38, bottom);
+        g.lineTo(left + 38, bottom);
+        g.quadraticCurveTo(left, bottom, left, bottom - 34);
+        g.quadraticCurveTo(left - 6, topNeck + 52, left + 12, topNeck + 22);
+        g.quadraticCurveTo(left + 34, topNeck, left + 44, 24);
+        g.closePath();
+      }
+
+      function renderCanvas(forExport = false) {
+        const w = canvas.width;
+        const h = canvas.height;
+        const mood = MOOD_THEMES[moodSelect.value] || MOOD_THEMES.forest;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // 배경
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+        bgGrad.addColorStop(0, mood.skyTop);
+        bgGrad.addColorStop(1, mood.skyBot);
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // 유리병 내부 클리핑
+        ctx.save();
+        drawJarShape(ctx, w, h);
+        ctx.clip();
+
+        // 유리 내부 은은한 틴트 & 안개
+        ctx.fillStyle = mood.glassTint;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = mood.mistColor;
+        ctx.beginPath();
+        ctx.ellipse(w * 0.5, h * 0.44, 125, 42, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 하단 배수 자갈층 & 토양층
+        const soilTop = h - 96;
+        ctx.fillStyle = "#3E2723";
+        ctx.fillRect(0, soilTop + 44, w, 65);
+
+        ctx.fillStyle = "#5C4033";
+        ctx.fillRect(0, soilTop + 22, w, 26);
+
+        ctx.fillStyle = "#3F6212";
+        ctx.beginPath();
+        ctx.moveTo(0, soilTop + 14);
+        ctx.quadraticCurveTo(w * 0.3, soilTop - 8, w * 0.62, soilTop + 8);
+        ctx.quadraticCurveTo(w * 0.85, soilTop + 18, w, soilTop + 4);
+        ctx.lineTo(w, soilTop + 28);
+        ctx.lineTo(0, soilTop + 28);
+        ctx.closePath();
+        ctx.fill();
+
+        // 배치된 아이템 렌더링
+        placedItems.forEach((pt, idx) => {
+          const item = getItemById(pt.itemId);
+          const sc = pt.scale || 1;
+          const isSelected = !forExport && idx === selectedIndex;
+
+          ctx.save();
+          ctx.translate(pt.x, pt.y);
+
+          // 선택된 아이템 하이라이트 링
+          if (isSelected) {
+            ctx.strokeStyle = "#FDE047";
+            ctx.lineWidth = 2.2;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            ctx.arc(0, 0, 21 * sc, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+
+          // 은은한 접지 그림자
+          ctx.fillStyle = "rgba(0, 0, 0, 0.24)";
+          ctx.beginPath();
+          ctx.ellipse(0, 15 * sc, 14 * sc, 4.5 * sc, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          const fontSize = Math.round(28 * sc);
+          ctx.font = `${fontSize}px 'Noto Sans KR', sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(item.emoji, 0, 0);
+
+          if (!forExport) {
+            ctx.fillStyle = isSelected ? "#F59E0B" : "rgba(16, 42, 34, 0.72)";
+            ctx.beginPath();
+            ctx.arc(12 * sc, -13 * sc, 8, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = isSelected ? "#102A22" : "#FEF08A";
+            ctx.font = "800 9px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillText(String(idx + 1), 12 * sc, -12.5 * sc);
+          }
+
+          ctx.restore();
+        });
+
+        // 유리 하이라이트 반사광
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.24)";
+        ctx.lineWidth = 4;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(76, 86);
+        ctx.lineTo(72, h - 68);
+        ctx.stroke();
+
+        ctx.restore();
+
+        // 유리병 외곽선
+        drawJarShape(ctx, w, h);
+        ctx.strokeStyle = "rgba(220, 252, 231, 0.72)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        document.getElementById("itemCountBadge").textContent = `배치 ${placedItems.length} / ${MAX_ITEMS}`;
+        syncSelectedBar();
+      }
+
+      function saveStateToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            title: jarTitleInput.value,
+            mood: moodSelect.value,
+            brush: selectedBrushId,
+            items: placedItems
+          }));
+        } catch (e) {
+          // 저장소 접근 제한 시 무시
+        }
+      }
+
+      function analyzeAndRenderReport() {
+        const titleText = (jarTitleInput.value || "").trim() || "나만의 미니 테라리움";
+        document.getElementById("jarCaptionName").textContent = `🌿 ${titleText}`;
+
+        let natureCount = 0;
+        let storyCount = 0;
+        const counts = {};
+
+        placedItems.forEach((pt) => {
+          const item = getItemById(pt.itemId);
+          counts[item.id] = (counts[item.id] || 0) + 1;
+          if (item.kind === "nature") natureCount += 1;
+          else storyCount += 1;
+        });
+
+        document.getElementById("balanceMeter").textContent = `자연 ${natureCount} · 스토리 ${storyCount}`;
+
+        let persona = {
+          badge: "💚 고요한 숲속의 사색가",
+          title: "깊은 숨을 고르며 내면의 균형을 찾는 휴식형",
+          summary: "복잡한 소음에서 한 걸음 물러나 조용한 초록빛과 잔잔한 호흡 속에서 에너지를 채우는 성향입니다.",
+          mist: "아침·저녁 1~2회 가벼운 분무로 이끼의 촉촉함을 유지해 주세요.",
+          light: "직사광선을 피한 밝은 실내 창가 옆이 가장 좋습니다.",
+          mind: "오늘 10분간 알림을 끄고 따뜻한 차와 함께 천천히 숨을 내쉬어 보세요.",
+          affTitle: "초보자용 반려이끼 & 유리병 테라리움 입문 키트",
+          affDesc: "수분과 빛 관리가 비교적 수월한 이끼와 유리병 조합으로 책상 위 힐링 정원을 시작해 보세요.",
+          affUrl: DEFAULT_AFF_URL
+        };
+
+        if (placedItems.length === 0) {
+          persona = {
+            badge: "🌱 여백에서 시작하는 마음",
+            title: "비움과 기다림의 미니멀 휴식형",
+            summary: "아직 유리병이 비어 있는 상태예요. 지금 끌리는 재료나 피규어를 터치해 나만의 정원을 채워 보세요.",
+            mist: "배치 후에는 흙이 마르지 않도록 살짝 안개 분무해 주세요.",
+            light: "은은한 자연광이나 스탠드 조명 아래에서 감상하기 좋습니다.",
+            mind: "억지로 채우기보다 오늘 가장 필요한 감각 하나부터 골라 보세요.",
+            affTitle: "미니 유리병 & 인테리어 식물 소품 세트",
+            affDesc: "책상이나 선반 위에 올려두기 좋은 컴팩트한 유리병과 오브제 구성입니다.",
+            affUrl: DEFAULT_AFF_URL
+          };
+        } else if (storyCount > natureCount + 1) {
+          persona = {
+            badge: "✨ 이야기와 온기를 빚는 감성가",
+            title: "상상력과 따뜻한 교감으로 쉬는 스토리 휴식형",
+            summary: "작은 피규어와 빛의 장면 속에 의미를 담으며 마음을 환기할 때 가장 큰 즐거움과 위로를 얻는 성향입니다.",
+            mist: "피규어 주변에 물방울이 고이지 않도록 이끼 위주로 가볍게 분무하세요.",
+            light: "낮에는 부드러운 자연광, 저녁에는 따뜻한 무드등과 잘 어울립니다.",
+            mind: "오늘 나에게 다정한 말을 건네준 순간이나 고마운 사람을 떠올려 보세요.",
+            affTitle: "미니어처 피규어 & 무드 조명 테라리움 세트",
+            affDesc: "고양이·버섯·오두막·조명 등 감성 오브제를 더해 나만의 작은 세계관을 완성할 수 있습니다.",
+            affUrl: "https://link.coupang.com/a/joIXXAA2fc"
+          };
+        } else if (natureCount >= 4 && storyCount >= 2) {
+          persona = {
+            badge: "⚖️ 조화로운 숲의 정원사",
+            title: "자연의 리듬과 작은 설렘을 함께 챙기는 균형 휴식형",
+            summary: "초록 식물의 안정감과 미니어처의 아기자기함을 고루 담아 일과 휴식의 경계를 건강하게 지키는 성향입니다.",
+            mist: "뚜껑이 있는 유리병이라면 습도를 살피며 며칠 간격으로 조절하세요.",
+            light: "하루 3~4시간의 간접광과 규칙적인 공기 순환이 이끼를 건강하게 합니다.",
+            mind: "작은 성취 하나를 기록하고 오늘 수고한 나에게 가벼운 보상을 건네 보세요.",
+            affTitle: "반려이끼 · 자갈 · 흙 구성 테라리움 패키지",
+            affDesc: "레이어별 구성과 관리가 편리해 데스크 테라리움을 꾸준히 가꾸기 좋은 아이템입니다.",
+            affUrl: "https://link.coupang.com/a/joI1gd9jX2"
+          };
+        }
+
+        const topEntry = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+        const leadItem = topEntry ? getItemById(topEntry[0]) : null;
+
+        document.getElementById("reportBadge").textContent = persona.badge;
+        document.getElementById("reportTitle").textContent = persona.title;
+        document.getElementById("reportSummary").textContent = persona.summary;
+        document.getElementById("careMist").textContent = persona.mist;
+        document.getElementById("careLight").textContent = persona.light;
+        document.getElementById("careMind").textContent = persona.mind;
+
+        const tags = [
+          `무드: ${(MOOD_THEMES[moodSelect.value] || MOOD_THEMES.forest).label}`,
+          `총 ${placedItems.length}개 배치`
+        ];
+        if (leadItem) tags.push(`최다 선택: ${leadItem.emoji} ${leadItem.name}`);
+
+        document.getElementById("recipeTags").innerHTML = tags
+          .map((t) => `<span class="r-tag">${t}</span>`)
+          .join("");
+
+        document.getElementById("curTitle").textContent = leadItem
+          ? `${persona.affTitle} · (${leadItem.name} 중심 추천)`
+          : persona.affTitle;
+        document.getElementById("curDesc").textContent = persona.affDesc;
+        const linkEl = document.getElementById("affLink");
+        linkEl.href = (leadItem && leadItem.url) || persona.affUrl || DEFAULT_AFF_URL;
+        document.getElementById("affCtaText").textContent = leadItem
+          ? `'${leadItem.name}' 관련 테라리움 아이템 보기`
+          : "추천 테라리움·반려이끼 아이템 보기";
+
+        saveStateToStorage();
+      }
+
+      function getCanvasPoint(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        return {
+          x: (clientX - rect.left) * scaleX,
+          y: (clientY - rect.top) * scaleY
+        };
+      }
+
+      function findHitItemIndex(x, y) {
+        for (let i = placedItems.length - 1; i >= 0; i -= 1) {
+          const pt = placedItems[i];
+          const hitRadius = 22 * (pt.scale || 1);
+          const dx = x - pt.x;
+          const dy = y - pt.y;
+          if (dx * dx + dy * dy <= hitRadius * hitRadius) {
+            return i;
+          }
+        }
+        return -1;
+      }
+
+      function addItemAt(x, y) {
+        if (placedItems.length >= MAX_ITEMS) {
+          showToast(`유리병에는 최대 ${MAX_ITEMS}개까지 배치할 수 있습니다.`);
+          return;
+        }
+        const pos = clampToJar(x, y);
+        placedItems.push({ itemId: selectedBrushId, x: pos.x, y: pos.y, scale: 1 });
+        selectedIndex = placedItems.length - 1;
+        renderCanvas();
+        analyzeAndRenderReport();
+        playChime(523.25 + (placedItems.length % 5) * 65);
+      }
+
+      // 포인터 기반 터치/마우스 드래그 이동 및 신규 배치
+      canvas.addEventListener("pointerdown", (e) => {
+        const pt = getCanvasPoint(e.clientX, e.clientY);
+        const hitIdx = findHitItemIndex(pt.x, pt.y);
+
+        if (hitIdx >= 0) {
+          selectedIndex = hitIdx;
+          const target = placedItems[hitIdx];
+          dragState = {
+            index: hitIdx,
+            offsetX: pt.x - target.x,
+            offsetY: pt.y - target.y,
+            moved: false
+          };
+          canvas.setPointerCapture(e.pointerId);
+          canvas.style.cursor = "grabbing";
+          renderCanvas();
+          playChime(659.25);
+        } else {
+          addItemAt(pt.x, pt.y);
+        }
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        const pt = getCanvasPoint(e.clientX, e.clientY);
+
+        if (dragState && dragState.index >= 0 && dragState.index < placedItems.length) {
+          const clamped = clampToJar(pt.x - dragState.offsetX, pt.y - dragState.offsetY);
+          placedItems[dragState.index].x = clamped.x;
+          placedItems[dragState.index].y = clamped.y;
+          dragState.moved = true;
+          renderCanvas();
+          return;
+        }
+
+        const hoverIdx = findHitItemIndex(pt.x, pt.y);
+        canvas.style.cursor = hoverIdx >= 0 ? "grab" : "crosshair";
+      });
+
+      function endDrag(e) {
+        if (!dragState) return;
+        if (e && e.pointerId !== undefined && canvas.hasPointerCapture(e.pointerId)) {
+          canvas.releasePointerCapture(e.pointerId);
+        }
+        if (dragState.moved) {
+          saveStateToStorage();
+        }
+        dragState = null;
+        canvas.style.cursor = "grab";
+      }
+
+      canvas.addEventListener("pointerup", endDrag);
+      canvas.addEventListener("pointercancel", endDrag);
+
+      // 선택 아이템 개별 컨트롤
+      document.getElementById("btnScaleUp").addEventListener("click", () => {
+        if (selectedIndex < 0 || selectedIndex >= placedItems.length) return;
+        const cur = placedItems[selectedIndex].scale || 1;
+        placedItems[selectedIndex].scale = Math.min(1.55, Number((cur + 0.15).toFixed(2)));
+        renderCanvas();
+        saveStateToStorage();
+        playChime(740);
+      });
+
+      document.getElementById("btnScaleDown").addEventListener("click", () => {
+        if (selectedIndex < 0 || selectedIndex >= placedItems.length) return;
+        const cur = placedItems[selectedIndex].scale || 1;
+        placedItems[selectedIndex].scale = Math.max(0.7, Number((cur - 0.15).toFixed(2)));
+        renderCanvas();
+        saveStateToStorage();
+        playChime(587.33);
+      });
+
+      document.getElementById("btnBringFront").addEventListener("click", () => {
+        if (selectedIndex < 0 || selectedIndex >= placedItems.length - 1) return;
+        const [picked] = placedItems.splice(selectedIndex, 1);
+        placedItems.push(picked);
+        selectedIndex = placedItems.length - 1;
+        renderCanvas();
+        saveStateToStorage();
+        showToast("선택한 아이템을 맨 앞으로 가져왔습니다.");
+      });
+
+      document.getElementById("btnDeleteSelected").addEventListener("click", () => {
+        if (selectedIndex < 0 || selectedIndex >= placedItems.length) return;
+        placedItems.splice(selectedIndex, 1);
+        selectedIndex = -1;
+        renderCanvas();
+        analyzeAndRenderReport();
+        playChime(440);
+        showToast("선택한 아이템을 삭제했습니다.");
+      });
+
+      document.getElementById("btnUndo").addEventListener("click", () => {
+        if (!placedItems.length) {
+          showToast("되돌릴 배치 내역이 없습니다.");
+          return;
+        }
+        placedItems.pop();
+        if (selectedIndex >= placedItems.length) selectedIndex = -1;
+        renderCanvas();
+        analyzeAndRenderReport();
+        playChime(440);
+        showToast("마지막 배치를 취소했습니다.");
+      });
+
+      document.getElementById("btnClear").addEventListener("click", () => {
+        placedItems = [];
+        selectedIndex = -1;
+        renderCanvas();
+        analyzeAndRenderReport();
+        playChime(392);
+        showToast("유리병을 깨끗하게 비웠습니다.");
+      });
+
+      function applyPresetLayout() {
+        placedItems = [
+          { itemId: "sand_gold", x: 116, y: 314, scale: 1 },
+          { itemId: "volcanic_rock", x: 224, y: 312, scale: 1 },
+          { itemId: "bark_wood", x: 170, y: 300, scale: 1 },
+          { itemId: "moss_cushion", x: 128, y: 274, scale: 1.1 },
+          { itemId: "marimo_ball", x: 212, y: 280, scale: 1 },
+          { itemId: "fern_leaf", x: 98, y: 226, scale: 1.05 },
+          { itemId: "cabin_house", x: 226, y: 234, scale: 1.1 },
+          { itemId: "cat_mini", x: 158, y: 256, scale: 1.05 },
+          { itemId: "mushroom_red", x: 118, y: 256, scale: 0.9 },
+          { itemId: "fairy_lamp", x: 184, y: 172, scale: 1 }
+        ];
+        selectedIndex = -1;
+        renderCanvas();
+        analyzeAndRenderReport();
+        playChime(783.99);
+        showToast("감성 밸런스 테라리움을 배치했습니다!");
+      }
+
+      document.getElementById("btnAutoFill").addEventListener("click", applyPresetLayout);
+      document.getElementById("btnPreset").addEventListener("click", () => {
+        const moods = Object.keys(MOOD_THEMES);
+        const curIdx = moods.indexOf(moodSelect.value);
+        moodSelect.value = moods[(curIdx + 1) % moods.length];
+        applyPresetLayout();
+      });
+
+      jarTitleInput.addEventListener("input", analyzeAndRenderReport);
+      moodSelect.addEventListener("change", () => {
+        renderCanvas();
+        analyzeAndRenderReport();
+      });
+
+      document.getElementById("btnSound").addEventListener("click", () => {
+        soundOn = !soundOn;
+        document.getElementById("btnSound").textContent = soundOn ? "🔊 사운드 ON" : "🔇 사운드 OFF";
+        showToast(soundOn ? "사운드가 켜졌습니다." : "사운드가 꺼졌습니다.");
+      });
+
+      function savePngCard() {
+        // 내보내기 시 선택 점선/번호 숨긴 깔끔한 유리병 이미지 생성
+        renderCanvas(true);
+        const jarSnapshot = canvas.toDataURL("image/png");
+        renderCanvas(false);
+
+        const img = new Image();
+        img.onload = () => {
+          const out = document.createElement("canvas");
+          out.width = 800;
+          out.height = 1040;
+          const g = out.getContext("2d");
+
+          const grad = g.createLinearGradient(0, 0, 800, 1040);
+          grad.addColorStop(0, "#14532D");
+          grad.addColorStop(1, "#091813");
+          g.fillStyle = grad;
+          g.fillRect(0, 0, 800, 1040);
+
+          g.fillStyle = "#FFFFFF";
+          g.beginPath();
+          g.roundRect(40, 40, 720, 960, 32);
+          g.fill();
+
+          g.textAlign = "center";
+          g.fillStyle = "#15803D";
+          g.font = "800 18px 'Noto Sans KR', sans-serif";
+          g.fillText("POCKET TERRARIUM · MIND CARE REPORT", 400, 94);
+
+          const jTitle = (jarTitleInput.value || "").trim() || "나만의 미니 테라리움";
+          g.fillStyle = "#102A22";
+          g.font = "900 30px 'Noto Sans KR', sans-serif";
+          g.fillText(jTitle, 400, 136);
+
+          g.drawImage(img, 230, 162, 340, 390);
+
+          const badge = document.getElementById("reportBadge").textContent;
+          const rTitle = document.getElementById("reportTitle").textContent;
+          const rSum = document.getElementById("reportSummary").textContent;
+
+          g.fillStyle = "#F0FDF4";
+          g.beginPath();
+          g.roundRect(76, 578, 648, 320, 20);
+          g.fill();
+
+          g.fillStyle = "#166534";
+          g.font = "800 18px 'Noto Sans KR', sans-serif";
+          g.fillText(badge, 400, 616);
+
+          g.fillStyle = "#102A22";
+          g.font = "900 24px 'Noto Sans KR', sans-serif";
+          g.fillText(rTitle, 400, 654);
+
+          g.fillStyle = "#334155";
+          g.font = "600 17px 'Noto Sans KR', sans-serif";
+          const chars = Array.from(rSum);
+          let line = "";
+          let y = 696;
+          for (let i = 0; i < chars.length; i += 1) {
+            const test = line + chars[i];
+            if (g.measureText(test).width > 580 && line !== "") {
+              g.fillText(line, 400, y);
+              line = chars[i];
+              y += 26;
+            } else {
+              line = test;
+            }
+          }
+          if (line) g.fillText(line, 400, y);
+
+          g.fillStyle = "#15803D";
+          g.font = "700 15px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+          g.fillText("DailyCube · Pocket Terrarium", 400, 956);
+
+          const a = document.createElement("a");
+          a.download = "pocket-terrarium-report.png";
+          a.href = out.toDataURL("image/png");
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast("테라리움 & 휴식 리포트 PNG가 저장되었습니다!");
+        };
+        img.src = jarSnapshot;
+      }
+
+      document.getElementById("btnSavePng").addEventListener("click", savePngCard);
+
+      async function copyToClipboard(text, msg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast(msg);
+            return;
+          }
+        } catch (e) {
+          // 폴백
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(msg);
+      }
+
+      document.getElementById("btnCopyShort").addEventListener("click", () => {
+        const jTitle = (jarTitleInput.value || "").trim() || "나만의 미니 테라리움";
+        const badge = document.getElementById("reportBadge").textContent;
+        const shortTxt = `🌿 [${jTitle}] ${badge} (${placedItems.length}개 배치) 👉 ${window.location.href}`;
+        copyToClipboard(shortTxt, "한 줄 결과가 복사되었습니다!");
+      });
+
+      document.getElementById("btnCopyFull").addEventListener("click", () => {
+        const jTitle = (jarTitleInput.value || "").trim() || "나만의 미니 테라리움";
+        const badge = document.getElementById("reportBadge").textContent;
+        const rTitle = document.getElementById("reportTitle").textContent;
+        const rSum = document.getElementById("reportSummary").textContent;
+        const mist = document.getElementById("careMist").textContent;
+        const light = document.getElementById("careLight").textContent;
+        const mind = document.getElementById("careMind").textContent;
+        const fullTxt = [
+          `🌿 [DailyCube 포켓 테라리움] ${jTitle}`,
+          `• 휴식 성향: ${badge} — ${rTitle}`,
+          `• 진단: ${rSum}`,
+          `• 수분 케어: ${mist}`,
+          `• 빛·통풍: ${light}`,
+          `• 마음 처방: ${mind}`,
+          `👉 나만의 테라리움 만들기: ${window.location.href}`
+        ].join("\n");
+        copyToClipboard(fullTxt, "진단 리포트 전체가 복사되었습니다!");
+      });
+
+      // 초기 로드
+      let restored = false;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.items)) {
+            if (typeof parsed.title === "string") jarTitleInput.value = parsed.title;
+            if (parsed.mood && MOOD_THEMES[parsed.mood]) moodSelect.value = parsed.mood;
+            if (parsed.brush && PALETTE_ITEMS.some((p) => p.id === parsed.brush)) {
+              selectedBrushId = parsed.brush;
+            }
+            placedItems = parsed.items.slice(0, MAX_ITEMS).map((it) => ({
+              itemId: it.itemId,
+              x: it.x,
+              y: it.y,
+              scale: typeof it.scale === "number" ? it.scale : 1
+            }));
+            restored = true;
+          }
+        }
+      } catch (e) {
+        // 무시
+      }
+
+      if (!restored) {
+        applyPresetLayout();
+      } else {
+        renderPalette();
+        renderCanvas();
+        analyzeAndRenderReport();
+      }
+      renderPalette();
+    })();
+  </script>
+</body>
+</html>

@@ -77,6 +77,19 @@
     "path": "./major-compass/",
     "featured": false
   },
+    {
+    "id": "pocket-terrarium",
+    "title": "나만의 미니 테라리움 & 반려이끼 꾸미기",
+    "description": "유리병 속에 모래, 반려이끼, 조약돌, 귀여운 미니어처 피규어를 직접 배치해 나만의 힐링 테라리움을 만들고 현재 내 마음의 휴식 성향을 진단해 보세요.",
+    "category": "curation",
+    "categoryLabel": "✨ 취향·라이프 큐레이션",
+    "duration": "1분",
+    "tag": "미니테라리움",
+    "emoji": "🪴",
+    "accentBg": "#dcfce7",
+    "path": "./pocket-terrarium/",
+    "featured": false
+  },
   {
     "id": "time-worth",
     "title": "내 시간의 진짜 가치 · 시급 & 소비 환산 계산기",
