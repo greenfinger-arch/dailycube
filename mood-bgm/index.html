@@ -1419,14 +1419,36 @@
           });
 
           const qy = ry + 14;
+          const qText = `🔍 검색 키워드: ${currentRx.queries.join(" / ")}`;
+          g.textAlign = "left";
+          g.font = "800 16px 'Noto Sans KR', sans-serif";
+
+          const qChars = Array.from(qText);
+          const qLines = [];
+          let qLine = "";
+          const qMaxWidth = 584;
+
+          for (let i = 0; i < qChars.length; i += 1) {
+            const test = qLine + qChars[i];
+            if (g.measureText(test).width > qMaxWidth && qLine !== "") {
+              qLines.push(qLine);
+              qLine = qChars[i];
+            } else {
+              qLine = test;
+            }
+          }
+          if (qLine) qLines.push(qLine);
+
+          const qBoxHeight = Math.max(76, 28 + qLines.length * 24);
           g.fillStyle = "rgba(16, 185, 129, 0.14)";
           g.beginPath();
-          g.roundRect(84, qy, 632, 92, 16);
+          g.roundRect(84, qy, 632, qBoxHeight, 16);
           g.fill();
 
           g.fillStyle = "#6EE7B7";
-          g.font = "800 16px 'Noto Sans KR', sans-serif";
-          g.fillText(`🔍 검색 키워드: ${currentRx.queries.join(" / ")}`, 108, qy + 52);
+          qLines.forEach((line, idx) => {
+            g.fillText(line, 108, qy + 34 + idx * 24);
+          });
 
           g.textAlign = "center";
           g.fillStyle = "#C4B5FD";
