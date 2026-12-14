@@ -467,6 +467,19 @@
     "path": "./watch-eliminator/",
     "featured": false
   },
+    {
+    "id": "outfit-compass",
+    "title": "오늘 뭐 입지? · 체감온도 & 일정별 OOTD 나침반",
+    "description": "오늘 체감 날씨와 실내·외 활동 비중, 만남 일정(TPO)만 고르세요! 상·하의 레이어링 공식과 실패 없는 컬러 조합, 외출 전 코디 팁까지 10초 만에 처방해 드립니다.",
+    "category": "curation",
+    "categoryLabel": "✨ 취향·라이프 큐레이션",
+    "duration": "10초",
+    "tag": "오늘뭐입지",
+    "emoji": "👔",
+    "accentBg": "#e0e7ff",
+    "path": "./outfit-compass/",
+    "featured": false
+  },
   {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",

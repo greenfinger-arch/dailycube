@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>오늘 뭐 입지? · 체감온도 &amp; 일정별 OOTD 나침반 (Outfit Compass) | DailyCube</title>
+  <meta name="description" content="매일 아침 옷장 앞 10초 컷! 8가지 체감 날씨와 실내·야외 비중, 6가지 오늘의 TPO를 선택하면 레이어링 공식, 포인트 컬러 조합, 기본템 추천, OOTD 카드 PNG 저장까지 처방해 드립니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="오늘 뭐 입지? · 체감온도 &amp; 일정별 OOTD 나침반 (Outfit Compass) | DailyCube" />
+  <meta property="og:description" content="체감 날씨 8종 + 실내외 비중 + TPO 6종 조합으로 매일 다른 OOTD 레이어링과 컬러 처방을 받아보세요." />
+  <meta property="og:url" content="https://dailycube.kr/outfit-compass/" />
+  <meta property="og:image" content="https://dailycube.kr/outfit-compass/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #1E293B;
+      --bg-mid: #0F172A;
+      --bg-bot: #020617;
+      --surface: #FFFDF9;
+      --surface-warm: #FFFBEB;
+      --surface-cool: #F8FAFC;
+      --text: #0F172A;
+      --sub: #334155;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --accent: #D97706;
+      --accent-dark: #92400E;
+      --rose: #E11D48;
+      --indigo: #4F46E5;
+      --emerald: #059669;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #334155 0%, var(--bg-mid) 54%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 64px;
+      line-height: 1.6;
+    }
+
+    .ootd-shell {
+      width: 100%;
+      max-width: 580px;
+      background: var(--surface);
+      border: 2px solid #E2E8F0;
+      border-radius: 30px;
+      box-shadow: 0 28px 68px -16px rgba(2, 6, 23, 0.85);
+      overflow: hidden;
+    }
+
+    .ootd-header {
+      background: linear-gradient(135deg, #1E293B 0%, #92400E 100%);
+      color: #FFFFFF;
+      padding: 16px 20px;
+    }
+
+    .head-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .app-badge {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      background: rgba(15, 23, 42, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .head-sub {
+      font-size: 0.76rem;
+      color: #FDE68A;
+      font-weight: 600;
+    }
+
+    .screen {
+      display: none;
+      padding: 20px 18px 26px;
+      animation: fadeUp 0.26s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.42rem;
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      margin-bottom: 5px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .sec-block {
+      margin-bottom: 16px;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: var(--sub);
+      margin-bottom: 8px;
+    }
+
+    .sec-pill {
+      font-family: var(--font-en);
+      font-size: 0.68rem;
+      background: #FEF3C7;
+      color: var(--accent-dark);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .weather-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    @media (min-width: 480px) {
+      .weather-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .w-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: var(--font-ko);
+    }
+
+    .w-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .w-card .w-emo {
+      display: block;
+      font-size: 1.45rem;
+      line-height: 1.15;
+      margin-bottom: 3px;
+    }
+
+    .w-card .w-title {
+      display: block;
+      font-size: 0.77rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+
+    .w-card .w-sub {
+      display: block;
+      font-size: 0.64rem;
+      color: var(--muted);
+      margin-top: 2px;
+      word-break: keep-all;
+    }
+
+    .w-card.active {
+      background: linear-gradient(145deg, #D97706 0%, #B45309 100%);
+      border-color: #92400E;
+      box-shadow: 0 8px 18px -6px rgba(217, 119, 6, 0.45);
+    }
+
+    .w-card.active .w-title {
+      color: #FFFFFF;
+    }
+
+    .w-card.active .w-sub {
+      color: #FEF3C7;
+    }
+
+    .env-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    @media (max-width: 430px) {
+      .env-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .env-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: var(--font-ko);
+    }
+
+    .env-card:hover {
+      border-color: var(--indigo);
+    }
+
+    .env-card .e-title {
+      display: block;
+      font-size: 0.79rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .env-card .e-sub {
+      display: block;
+      font-size: 0.66rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .env-card.active {
+      background: #1E293B;
+      border-color: #0F172A;
+    }
+
+    .env-card.active .e-title {
+      color: #FFFFFF;
+    }
+
+    .env-card.active .e-sub {
+      color: #CBD5E1;
+    }
+
+    .tpo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    @media (min-width: 480px) {
+      .tpo-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .tpo-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: var(--font-ko);
+    }
+
+    .tpo-card:hover {
+      border-color: var(--rose);
+      transform: translateY(-1px);
+    }
+
+    .tpo-card .t-emo {
+      display: block;
+      font-size: 1.35rem;
+      line-height: 1.15;
+      margin-bottom: 2px;
+    }
+
+    .tpo-card .t-title {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .tpo-card .t-sub {
+      display: block;
+      font-size: 0.64rem;
+      color: var(--muted);
+      margin-top: 1px;
+      word-break: keep-all;
+    }
+
+    .tpo-card.active {
+      background: linear-gradient(145deg, #E11D48 0%, #BE123C 100%);
+      border-color: #9F1239;
+      box-shadow: 0 8px 18px -6px rgba(225, 29, 72, 0.42);
+    }
+
+    .tpo-card.active .t-title {
+      color: #FFFFFF;
+    }
+
+    .tpo-card.active .t-sub {
+      color: #FFE4E6;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #1E293B 0%, #D97706 100%);
+      color: #FFFFFF;
+      font-family: var(--font-ko);
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 26px -8px rgba(217, 119, 6, 0.5);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .rx-card {
+      background: #FFFFFF;
+      border: 2px solid #E2E8F0;
+      border-radius: 24px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.16);
+    }
+
+    .rx-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .rx-badge {
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .rx-var {
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .look-headline {
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.35;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .look-summary {
+      font-size: 0.82rem;
+      color: #475569;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .layer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .layer-row {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .layer-part {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #0F172A;
+      background: #E2E8F0;
+      padding: 3px 7px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .layer-item {
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: #1E293B;
+      word-break: keep-all;
+    }
+
+    .palette-box {
+      background: #FFFBEB;
+      border: 1.5px solid #FDE68A;
+      border-radius: 16px;
+      padding: 12px 13px;
+      margin-bottom: 12px;
+    }
+
+    .pal-title {
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: #92400E;
+      margin-bottom: 8px;
+    }
+
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 1px solid #FDE68A;
+      border-radius: 999px;
+      padding: 4px 10px 4px 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #1E293B;
+    }
+
+    .color-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(15, 23, 42, 0.22);
+      flex-shrink: 0;
+    }
+
+    .tip-note {
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #166534;
+      word-break: keep-all;
+    }
+
+    .item-box {
+      background: linear-gradient(145deg, #EEF2FF 0%, #E0E7FF 100%);
+      border: 1.5px solid #A5B4FC;
+      border-radius: 18px;
+      padding: 14px 15px;
+      margin-bottom: 8px;
+    }
+
+    .item-tag {
+      display: inline-block;
+      background: #4F46E5;
+      color: #FFFFFF;
+      font-size: 0.67rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .item-title {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #1E1B4B;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .item-desc {
+      font-size: 0.77rem;
+      color: #3730A3;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .item-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #4F46E5 0%, #D97706 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+
+    .aff-disc {
+      font-size: 0.68rem;
+      color: #94A3B8;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-sub {
+      padding: 12px 10px;
+      background: #F8FAFC;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.81rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-png {
+      grid-column: 1 / -1;
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+      padding: 13px;
+    }
+
+    .btn-alt {
+      background: #FEF3C7;
+      color: #92400E;
+      border-color: #FCD34D;
+    }
+
+    .btn-back {
+      background: #FFFFFF;
+      color: #475569;
+      border-color: #CBD5E1;
+    }
+
+    .closet-panel {
+      display: none;
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 18px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+    }
+
+    .closet-panel.open {
+      display: block;
+    }
+
+    .cp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: #0F172A;
+      margin-bottom: 8px;
+    }
+
+    .cp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: #334155;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="ootd-shell">
+    <header class="ootd-header">
+      <div class="head-top">
+        <span class="app-badge">OUTFIT COMPASS · 10S OOTD RX</span>
+        <div class="header-actions">
+          <button type="button" class="mini-btn" id="btnToggleCloset">🗂️ 최근 OOTD (<span id="closetCnt">0</span>)</button>
+          <button type="button" class="mini-btn" id="btnSound">🔊 ON</button>
+        </div>
+      </div>
+      <p class="head-sub">체감 날씨 8종 × 실내·야외 비중 × TPO 6종 조합으로 매일 다른 OOTD 처방</p>
+    </header>
+
+    <section class="screen active" id="scrSetup">
+      <h1>오늘 뭐 입지? 10초 OOTD 착장 나침반</h1>
+      <p class="lead">옷장 앞에서 고민할 필요 없어요! <strong>체감 날씨 8종, 실내·야외 비중, 오늘의 TPO 6종</strong>을 고르면 레이어링 공식과 컬러 조합을 처방합니다.</p>
+
+      <div class="closet-panel" id="closetPanel">
+        <div class="cp-head">
+          <span>🗂️ 최근 저장·처방된 OOTD 기록 (중복 회피용)</span>
+          <button type="button" class="mini-btn" id="btnCloseCloset" style="color:#0F172A;background:#E2E8F0;">닫기</button>
+        </div>
+        <div class="cp-list" id="closetList"></div>
+      </div>
+
+      <div class="sec-block">
+        <div class="sec-head">
+          <span>① 오늘의 체감 날씨 (8종)</span>
+          <span class="sec-pill">WEATHER 8</span>
+        </div>
+        <div class="weather-grid" id="weatherGrid">
+          <button type="button" class="w-card active" data-val="spring_mild">
+            <span class="w-emo">🌸</span>
+            <span class="w-title">포근한 봄·가을</span>
+            <span class="w-sub">15~21℃ 산들바람</span>
+          </button>
+          <button type="button" class="w-card" data-val="big_gap">
+            <span class="w-emo">🌓</span>
+            <span class="w-title">일교차 10℃+</span>
+            <span class="w-sub">아침쌀쌀·낮온화</span>
+          </button>
+          <button type="button" class="w-card" data-val="summer_hot">
+            <span class="w-emo">☀️</span>
+            <span class="w-title">무더운 여름</span>
+            <span class="w-sub">28℃+ 땀·냉방병</span>
+          </button>
+          <button type="button" class="w-card" data-val="rain_snow">
+            <span class="w-emo">🌧️</span>
+            <span class="w-title">비·눈·습기</span>
+            <span class="w-sub">밑단 젖음 주의</span>
+          </button>
+          <button type="button" class="w-card" data-val="windy_cool">
+            <span class="w-emo">🍃</span>
+            <span class="w-title">강풍·선선한 바람</span>
+            <span class="w-sub">체감온도 급하강</span>
+          </button>
+          <button type="button" class="w-card" data-val="chilly_fall">
+            <span class="w-emo">🍂</span>
+            <span class="w-title">쌀쌀한 초겨울</span>
+            <span class="w-sub">6~11℃ 아우터 필수</span>
+          </button>
+          <button type="button" class="w-card" data-val="deep_cold">
+            <span class="w-emo">🥶</span>
+            <span class="w-title">매서운 한파</span>
+            <span class="w-sub">영하권 방풍·보온</span>
+          </button>
+          <button type="button" class="w-card" data-val="humid_cloudy">
+            <span class="w-emo">☁️</span>
+            <span class="w-title">흐림·꿉꿉한 날</span>
+            <span class="w-sub">통기성·밝은 톤</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sec-block">
+        <div class="sec-head">
+          <span>② 실내 vs 야외 활동 비중</span>
+          <span class="sec-pill">INDOOR / OUTDOOR</span>
+        </div>
+        <div class="env-grid" id="envGrid">
+          <button type="button" class="env-card active" data-val="indoor90">
+            <span class="e-title">🏢 실내 90% 위주</span>
+            <span class="e-sub">오피스·강의실·카페 상주</span>
+          </button>
+          <button type="button" class="env-card" data-val="half_half">
+            <span class="e-title">⚖️ 실내외 반반</span>
+            <span class="e-sub">이동·미팅·산책 균형</span>
+          </button>
+          <button type="button" class="env-card" data-val="outdoor80">
+            <span class="e-title">🚶 야외 산책·이동 많음</span>
+            <span class="e-sub">도보·나들이·야외 활동</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sec-block">
+        <div class="sec-head">
+          <span>③ 오늘의 TPO · 만남 대상 (6종)</span>
+          <span class="sec-pill">TPO 6</span>
+        </div>
+        <div class="tpo-grid" id="tpoGrid">
+          <button type="button" class="tpo-card active" data-val="work_campus">
+            <span class="t-emo">💼</span>
+            <span class="t-title">출근·캠퍼스</span>
+            <span class="t-sub">무난 깔끔·단정</span>
+          </button>
+          <button type="button" class="tpo-card" data-val="date_crush">
+            <span class="t-emo">💘</span>
+            <span class="t-title">썸·데이트</span>
+            <span class="t-sub">호감 상승·소프트</span>
+          </button>
+          <button type="button" class="tpo-card" data-val="hood_cafe">
+            <span class="t-emo">☕</span>
+            <span class="t-title">동네 마실·카페</span>
+            <span class="t-sub">꾸안꾸·편안함</span>
+          </button>
+          <button type="button" class="tpo-card" data-val="friends_party">
+            <span class="t-emo">🍻</span>
+            <span class="t-title">친구 모임·저녁약속</span>
+            <span class="t-sub">감각적·사진 잘 받는</span>
+          </button>
+          <button type="button" class="tpo-card" data-val="family_ceremony">
+            <span class="t-emo">🎁</span>
+            <span class="t-title">가족·격식 자리</span>
+            <span class="t-sub">단정한 클래식 무드</span>
+          </button>
+          <button type="button" class="tpo-card" data-val="active_walk">
+            <span class="t-emo">🏃</span>
+            <span class="t-title">산책·원데이 나들이</span>
+            <span class="t-sub">활동성·가벼운 기동력</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" id="btnMakeOotd">✨ 오늘의 OOTD 착장 처방전 뽑기</button>
+    </section>
+
+    <section class="screen" id="scrResult">
+      <div class="rx-card">
+        <div class="rx-top">
+          <span class="rx-badge" id="rxCondBadge">🌸 포근한 봄·가을 · 실내 90% 위주 · 출근·캠퍼스</span>
+          <span class="rx-var" id="rxVarCode">OC-V1</span>
+        </div>
+
+        <h2 class="look-headline" id="lookHeadline">단정함 100%! 크롭 카디건 + 슬랙스 클린 레이어링</h2>
+        <p class="look-summary" id="lookSummary"></p>
+
+        <div class="layer-stack" id="layerStack"></div>
+
+        <div class="palette-box">
+          <div class="pal-title">🎨 오늘의 컬러 조합 &amp; 포인트 컬러</div>
+          <div class="swatches" id="paletteSwatches"></div>
+        </div>
+
+        <div class="tip-note" id="styleTipTxt">💡 10초 코디 팁</div>
+      </div>
+
+      <section class="item-box">
+        <span class="item-tag">WARDROBE ESSENTIAL · 기본템 업그레이드</span>
+        <div class="item-title" id="itemTitle">어제랑 똑같아 보이지 않게 살려줄 기본템</div>
+        <p class="item-desc" id="itemDesc">경량 패딩, 머플러, 에코백 등 활용도 높은 기본 아이템을 확인해 보세요.</p>
+        <a class="item-cta" id="itemLink" href="https://link.coupang.com/a/jtoJYkd1zw" target="_blank" rel="noopener noreferrer sponsored">
+          <span id="itemCtaTxt">추천 기본템 최저가 보기</span>
+          <span>보러가기 →</span>
+        </a>
+      </section>
+      <p class="aff-disc">※ 이 포스팅은 쿠팡 파트너스 등 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+      <div class="action-grid">
+        <button type="button" class="btn-sub btn-png" id="btnSavePng">🖼️ 오늘의 OOTD 처방 카드(PNG) 저장</button>
+        <button type="button" class="btn-sub btn-alt" id="btnOtherLook">🎲 같은 조건 다른 룩 뽑기</button>
+        <button type="button" class="btn-sub btn-back" id="btnBackSetup">🎛️ 날씨·TPO 다시 고르기</button>
+        <button type="button" class="btn-sub" id="btnCopyShort">💬 한 줄 OOTD 복사</button>
+        <button type="button" class="btn-sub" id="btnCopyFull">📋 처방전 전체 복사</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initOutfitCompass() {
+      const STORAGE_KEY = "dailycube_outfit_compass_v1";
+
+      const WEATHER_INFO = {
+        spring_mild: { label: "포근한 봄·가을", temp: "15~21℃" },
+        big_gap: { label: "일교차 10℃+", temp: "아침쌀쌀·낮온화" },
+        summer_hot: { label: "무더운 여름", temp: "28℃+ 폭염" },
+        rain_snow: { label: "비·눈·습기", temp: "강수·습도높음" },
+        windy_cool: { label: "강풍·선선바람", temp: "체감온도하강" },
+        chilly_fall: { label: "쌀쌀한 초겨울", temp: "6~11℃ 초겨울" },
+        deep_cold: { label: "매서운 한파", temp: "영하권 한파" },
+        humid_cloudy: { label: "흐림·꿉꿉함", temp: "구름많음·무난기온" }
+      };
+
+      const ENV_INFO = {
+        indoor90: "실내 90% 위주",
+        half_half: "실내외 반반",
+        outdoor80: "야외 산책·이동 많음"
+      };
+
+      const TPO_INFO = {
+        work_campus: "출근·캠퍼스",
+        date_crush: "썸·데이트",
+        hood_cafe: "동네 마실·카페",
+        friends_party: "친구 모임·저녁약속",
+        family_ceremony: "가족·격식 자리",
+        active_walk: "산책·원데이 나들이"
+      };
+
+      const OUTFIT_POOL = [
+        {
+          weathers: ["spring_mild", "big_gap", "humid_cloudy"],
+          envs: ["indoor90", "half_half"],
+          tpos: ["work_campus", "family_ceremony"],
+          headline: "단정함 100%! 크롭 카디건 + 슬랙스 클린 레이어링",
+          summary: "실내 냉난방과 일교차에 유연하게 대처하면서도 첫인상이 깔끔하게 정돈되는 오피스·캠퍼스 정석 조합입니다.",
+          layers: [
+            { part: "상의", text: "면 혼방 크루넥 티셔츠 또는 얇은 긴팔 이너" },
+            { part: "아우터", text: "허리선 길이의 텍스처 카디건(어깨에 걸쳐도 예쁜 기장)" },
+            { part: "하의", text: "구김이 덜 가는 핀턱 스트레이트 슬랙스" },
+            { part: "신발·백", text: "깔끔한 로퍼 또는 스니커즈 + A4 수납 토트백" }
+          ],
+          colors: [
+            { name: "오트밀(베이스)", hex: "#F5F5DC" },
+            { name: "차콜 그레이(하의)", hex: "#374151" },
+            { name: "버터 옐로우(포인트)", hex: "#FBBF24" }
+          ],
+          tip: "카디건 단추를 2~3개만 잠그고 목걸이나 시계로 포인트를 주면 단조로움이 사라집니다.",
+          gearTitle: "일교차·냉방병 대비용 얇은 립스탑 경량 바람막이·조끼",
+          gearQuery: "경량 바람막이 점퍼"
+        },
+        {
+          weathers: ["spring_mild", "big_gap", "windy_cool"],
+          envs: ["half_half", "outdoor80"],
+          tpos: ["date_crush", "hood_cafe"],
+          headline: "부드러운 호감도 상승! 소프트 니트 + 와이드 데님 룩",
+          summary: "과하게 꾸민 느낌 없이 얼굴 톤을 밝혀주는 따뜻한 컬러와 편안한 핏으로 카페 데이트나 마실에 어울립니다.",
+          layers: [
+            { part: "상의", text: "보풀 관리된 소프트 하찌 니트 또는 가벼운 셔츠" },
+            { part: "아우터", text: "바람을 막아주는 코튼 트러커 재킷 또는 트렌치 하프코트" },
+            { part: "하의", text: "발등을 살짝 덮는 중청·워시드 와이드 데님" },
+            { part: "신발·백", text: "쿠션감 좋은 클래식 스니커즈 + 미니 크로스백" }
+          ],
+          colors: [
+            { name: "크림 아이보리(상의)", hex: "#FFFBEB" },
+            { name: "미디엄 인디고(데님)", hex: "#3B82F6" },
+            { name: "로즈 코랄(포인트)", hex: "#FB7185" }
+          ],
+          tip: "상의 소매를 한 번 살짝 걷어 손목을 드러내면 전체 실루엣이 한층 가벼워 보입니다.",
+          gearTitle: "꾸안꾸 데이트·카페 산책용 캔버스 에코백 & 미니백",
+          gearQuery: "캔버스 에코백 데일리백"
+        },
+        {
+          weathers: ["summer_hot", "humid_cloudy"],
+          envs: ["indoor90", "half_half"],
+          tpos: ["work_campus", "date_crush", "friends_party"],
+          headline: "쿨링 & 쾌적함! 린넨 셔츠 + 쿨톤 와이드 팬츠 룩",
+          summary: "야외에서는 시원하고 실내 에어컨 바람 앞에서는 체온을 지켜주는 여름철 스마트 레이어링입니다.",
+          layers: [
+            { part: "상의", text: "통기성 좋은 린넨·레이온 오픈카라 셔츠(민소매 이너 위 착장)" },
+            { part: "아우터", text: "가방에 접어 넣기 좋은 초박형 쿨링 카디건(실내 냉방용)" },
+            { part: "하의", text: "바람이 통하는 얇은 쿨링 슬랙스 또는 버뮤다 팬츠" },
+            { part: "신발·백", text: "통풍 잘 되는 로퍼·샌들 + 가벼운 나일론 숄더백" }
+          ],
+          colors: [
+            { name: "스카이 화이트(상의)", hex: "#F0F9FF" },
+            { name: "스톤 그레이(하의)", hex: "#94A3B8" },
+            { name: "코발트 블루(포인트)", hex: "#2563EB" }
+          ],
+          tip: "땀이 찼을 때 티가 덜 나는 라이트 그레이·화이트·네이비 톤 위주로 고르면 하루 종일 단정합니다.",
+          gearTitle: "무더위 출근·외출 필수품 휴대용 선풍기 & 쿨링 시트",
+          gearQuery: "휴대용 미니 선풍기 고속충전"
+        },
+        {
+          weathers: ["summer_hot", "humid_cloudy"],
+          envs: ["outdoor80", "half_half"],
+          tpos: ["hood_cafe", "active_walk", "friends_party"],
+          headline: "땀 걱정 없는 10초 컷! 드라이 티셔츠 + 나일론 팬츠 룩",
+          summary: "강한 햇빛과 습도 속에서도 가볍게 움직일 수 있도록 기능성과 컬러 포인트를 살린 활동형 착장입니다.",
+          layers: [
+            { part: "상의", text: "탄탄한 헤비 코튼 반팔 티셔츠 또는 기능성 드라이 티" },
+            { part: "아우터", text: "자외선 차단·바람막이 기능의 초경량 윈드브레이커" },
+            { part: "하의", text: "속건성 나일론 조거·파라슈트 팬츠" },
+            { part: "신발·백", text: "러닝화·스니커즈 + 캡모자 + 텀블러 백" }
+          ],
+          colors: [
+            { name: "퓨어 화이트(상의)", hex: "#FFFFFF" },
+            { name: "올리브 카키(하의)", hex: "#4D7C0F" },
+            { name: "탠저린 오렌지(포인트)", hex: "#F97316" }
+          ],
+          tip: "전신 무채색이 심심할 때는 모자나 양말 한 가지만 선명한 컬러로 포인트를 주세요.",
+          gearTitle: "야외 활동·산책용 자외선 차단 볼캡 & 스포츠 양말",
+          gearQuery: "자외선 차단 볼캡 모자"
+        },
+        {
+          weathers: ["rain_snow", "humid_cloudy"],
+          envs: ["indoor90", "half_half", "outdoor80"],
+          tpos: ["work_campus", "hood_cafe", "active_walk"],
+          headline: "밑단 젖음 방어! 크롭 기장 팬츠 + 방수 아우터 룩",
+          summary: "비나 눈이 오는 날 바짓단이 질척거리는 스트레스를 줄이고 실용성을 극대화한 날씨 대응 착장입니다.",
+          layers: [
+            { part: "상의", text: "습기에 강한 면·폴리 혼방 긴팔 티셔츠 또는 니트" },
+            { part: "아우터", text: "발수 코팅된 후드 점퍼 또는 짧은 트렌치·바람막이" },
+            { part: "하의", text: "복숭아뼈 위 크롭 팬츠 또는 밑단 조임 조거 팬츠" },
+            { part: "신발·백", text: "방수 소재 슈즈·레인부츠 + 방수 지퍼 백팩/토트백" }
+          ],
+          colors: [
+            { name: "미드나잇 네이비(아우터)", hex: "#1E3A8A" },
+            { name: "웜 그레이(하의)", hex: "#64748B" },
+            { name: "머스타드 옐로우(포인트)", hex: "#EAB308" }
+          ],
+          tip: "비가 오는 날엔 밝은 스웨이드·화이트 스니커즈 대신 어두운 톤이나 고무 밑창 신발이 훨씬 편합니다.",
+          gearTitle: "비·눈 오는 날 필수품 초경량 3단 우산 & 방수 파우치",
+          gearQuery: "초경량 자동 3단 우산"
+        },
+        {
+          weathers: ["chilly_fall", "windy_cool", "big_gap"],
+          envs: ["indoor90", "half_half"],
+          tpos: ["work_campus", "date_crush", "family_ceremony"],
+          headline: "실내에서도 포근! 터틀넥·셔츠 + 울 블렌드 재킷 룩",
+          summary: "쌀쌀한 바람이 부는 날에도 실내에서 답답하지 않고 단정한 실루엣을 유지하는 가을·초겨울 밸런스 룩입니다.",
+          layers: [
+            { part: "상의", text: "얇은 모크넥·터틀넥 이너 또는 옥스포드 셔츠" },
+            { part: "아우터", text: "울 블렌드 블레이저 또는 경량 패딩 이너 자켓" },
+            { part: "하의", text: "스트레이트 울 슬랙스 또는 다크 생지 데님" },
+            { part: "신발·백", text: "로퍼·앵클부츠 + 가죽/레더 숄더백" }
+          ],
+          colors: [
+            { name: "카멜 브라운(아우터)", hex: "#B45309" },
+            { name: "딥 네이비(하의)", hex: "#172554" },
+            { name: "버건디 와인(포인트)", hex: "#881337" }
+          ],
+          tip: "아우터와 하의가 어두운 톤일 때 이너를 크림·아이보리 계열로 두면 얼굴이 훨씬 화사해집니다.",
+          gearTitle: "간절기·초겨울 이너 및 아우터로 만능인 경량 패딩",
+          gearQuery: "경량 패딩 자켓"
+        },
+        {
+          weathers: ["deep_cold", "chilly_fall", "windy_cool"],
+          envs: ["half_half", "outdoor80"],
+          tpos: ["work_campus", "hood_cafe", "active_walk", "friends_party"],
+          headline: "한파 철벽 방어! 기모 이너 + 경량 패딩 + 롱코트/다운 룩",
+          summary: "영하권 칼바람 속에서도 체온을 꽉 잡아주는 보온 중심 레이어링! 실내에서는 아우터만 벗어도 깔끔하게 떨어집니다.",
+          layers: [
+            { part: "상의", text: "보온 기모·발열 이너 + 도톰한 울 니트" },
+            { part: "아우터", text: "1차 경량 패딩 조끼/자켓 + 2차 방풍 롱코트 또는 덕다운 패딩" },
+            { part: "하의", text: "기모 안감 팬츠 또는 두툼한 코듀로이·울 팬츠" },
+            { part: "신발·백", text: "방한 부츠·쿠션 스니커즈 + 울 머플러·장갑" }
+          ],
+          colors: [
+            { name: "차콜 블랙(아우터)", hex: "#111827" },
+            { name: "오트 그레이(니트)", hex: "#D1D5DB" },
+            { name: "포레스트 그린(머플러 포인트)", hex: "#065F46" }
+          ],
+          tip: "두꺼운 옷 한 벌보다 얇은 발열 이너 + 니트 + 아우터 3겹 레이어링이 보온력과 활동성 모두 뛰어납니다.",
+          gearTitle: "한파 칼바람 막아주는 포근한 울 머플러 & 방한 장갑",
+          gearQuery: "겨울 울 머플러 목도리"
+        },
+        {
+          weathers: ["spring_mild", "chilly_fall", "humid_cloudy"],
+          envs: ["outdoor80", "half_half"],
+          tpos: ["friends_party", "date_crush", "hood_cafe"],
+          headline: "사진빨 잘 받는 꾸안꾸! 크롭 집업·후드 + 원피스/팬츠 룩",
+          summary: "여럿이 모여 사진을 찍거나 카페에서 오래 머물 때도 세련된 비율이 살아나는 감각적인 데일리 룩입니다.",
+          layers: [
+            { part: "상의", text: "핏이 깔끔한 크롭 티셔츠 또는 슬림 롱슬리브" },
+            { part: "아우터", text: "투웨이 지퍼 니트 집업 또는 크롭 레더·스웨이드 자켓" },
+            { part: "하의", text: "체형 보완이 되는 세미 와이드 팬츠 또는 미디 스커트" },
+            { part: "신발·백", text: "트렌디한 스니커즈·메리제인 슈즈 + 미니 숄더백" }
+          ],
+          colors: [
+            { name: "모카 브라운(아우터)", hex: "#78350F" },
+            { name: "라떼 베이지(하의)", hex: "#E7E5E4" },
+            { name: "체리 레드(포인트)", hex: "#E11D48" }
+          ],
+          tip: "투웨이 지퍼 아우터는 위·아래 지퍼를 조금씩 열어주면 허리선이 길어 보이고 답답함이 줄어듭니다.",
+          gearTitle: "데일리 코디 완성용 미니 숄더백 & 크로스백",
+          gearQuery: "데일리 미니 크로스백"
+        }
+      ];
+
+      let weatherVal = "spring_mild";
+      let envVal = "indoor90";
+      let tpoVal = "work_campus";
+      let soundOn = true;
+      let audioCtx = null;
+      let toastTimer = null;
+      let currentLook = null;
+      let historyList = [];
+
+      const scrSetup = document.getElementById("scrSetup");
+      const scrResult = document.getElementById("scrResult");
+
+      function setText(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+
+      function setHref(id, url) {
+        const el = document.getElementById(id);
+        if (el) el.href = url;
+      }
+
+      function loadHistory() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) historyList = JSON.parse(raw).history || [];
+        } catch (e) {}
+        renderClosetHistory();
+      }
+
+      function saveHistory(entry) {
+        historyList.unshift(entry);
+        historyList = historyList.slice(0, 8);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ history: historyList }));
+        } catch (e) {}
+        renderClosetHistory();
+      }
+
+      function renderClosetHistory() {
+        setText("closetCnt", String(historyList.length));
+        const listEl = document.getElementById("closetList");
+        if (!listEl) return;
+        if (!historyList.length) {
+          listEl.textContent = "아직 저장된 최근 OOTD 기록이 없습니다. 처방을 뽑으면 여기에 기록됩니다.";
+          return;
+        }
+        listEl.innerHTML = historyList
+          .map((h) => `<div>• <strong>${h.cond}</strong> — ${h.headline}</div>`)
+          .join("");
+      }
+
+      function getAudioCtx() {
+        if (!soundOn) return null;
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return null;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playTone(freq, type = "sine", duration = 0.14) {
+        try {
+          const ac = getAudioCtx();
+          if (!ac) return;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ac.currentTime);
+          gain.gain.setValueAtTime(0.08, ac.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start();
+          osc.stop(ac.currentTime + duration + 0.02);
+        } catch (e) {}
+      }
+
+      const toastEl = document.getElementById("toast");
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      const btnSound = document.getElementById("btnSound");
+      if (btnSound) {
+        btnSound.addEventListener("click", () => {
+          soundOn = !soundOn;
+          btnSound.textContent = soundOn ? "🔊 ON" : "🔇 OFF";
+          showToast(soundOn ? "효과음이 켜졌습니다." : "효과음이 꺼졌습니다.");
+        });
+      }
+
+      const closetPanel = document.getElementById("closetPanel");
+      const btnToggleCloset = document.getElementById("btnToggleCloset");
+      if (btnToggleCloset && closetPanel) {
+        btnToggleCloset.addEventListener("click", () => {
+          closetPanel.classList.toggle("open");
+        });
+      }
+      const btnCloseCloset = document.getElementById("btnCloseCloset");
+      if (btnCloseCloset && closetPanel) {
+        btnCloseCloset.addEventListener("click", () => {
+          closetPanel.classList.remove("open");
+        });
+      }
+
+      document.querySelectorAll("#weatherGrid .w-card").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          weatherVal = btn.dataset.val;
+          document.querySelectorAll("#weatherGrid .w-card").forEach((b) => b.classList.toggle("active", b === btn));
+          playTone(520, "sine", 0.1);
+        });
+      });
+
+      document.querySelectorAll("#envGrid .env-card").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          envVal = btn.dataset.val;
+          document.querySelectorAll("#envGrid .env-card").forEach((b) => b.classList.toggle("active", b === btn));
+          playTone(580, "sine", 0.1);
+        });
+      });
+
+      document.querySelectorAll("#tpoGrid .tpo-card").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tpoVal = btn.dataset.val;
+          document.querySelectorAll("#tpoGrid .tpo-card").forEach((b) => b.classList.toggle("active", b === btn));
+          playTone(660, "sine", 0.1);
+        });
+      });
+
+      function pickOutfit(excludeHeadline = "") {
+        const recentHeadlines = new Set(historyList.slice(0, 3).map((x) => x.headline));
+        const scored = OUTFIT_POOL.map((item) => {
+          let score = 20;
+          if (item.weathers.includes(weatherVal)) score += 35;
+          if (item.envs.includes(envVal)) score += 22;
+          if (item.tpos.includes(tpoVal)) score += 26;
+          if (item.headline === excludeHeadline) score -= 40;
+          if (recentHeadlines.has(item.headline)) score -= 25;
+          score += Math.random() * 14;
+          return { item, score };
+        });
+
+        scored.sort((a, b) => b.score - a.score);
+        const topSlice = scored.slice(0, 3);
+        return topSlice[Math.floor(Math.random() * topSlice.length)].item;
+      }
+
+      function renderLook(look, variantNum = 1) {
+        currentLook = { look, variantNum };
+        const wObj = WEATHER_INFO[weatherVal] || WEATHER_INFO.spring_mild;
+        const eTxt = ENV_INFO[envVal] || ENV_INFO.indoor90;
+        const tTxt = TPO_INFO[tpoVal] || TPO_INFO.work_campus;
+        const condSummary = `${wObj.label} · ${eTxt} · ${tTxt}`;
+
+        setText("rxCondBadge", condSummary);
+        setText("rxVarCode", `OC-V${variantNum}`);
+        setText("lookHeadline", look.headline);
+        setText("lookSummary", look.summary);
+
+        const stackEl = document.getElementById("layerStack");
+        if (stackEl) {
+          stackEl.innerHTML = look.layers
+            .map(
+              (l) => `
+              <div class="layer-row">
+                <span class="layer-part">${l.part}</span>
+                <span class="layer-item">${l.text}</span>
+              </div>
+            `
+            )
+            .join("");
+        }
+
+        const palEl = document.getElementById("paletteSwatches");
+        if (palEl) {
+          palEl.innerHTML = look.colors
+            .map(
+              (c) => `
+              <span class="swatch-chip">
+                <span class="color-dot" style="background:${c.hex};"></span>
+                <span>${c.name}</span>
+              </span>
+            `
+            )
+            .join("");
+        }
+
+        setText("styleTipTxt", `💡 10초 코디 팁: ${look.tip}`);
+        setText("itemTitle", look.gearTitle);
+        setText("itemDesc", `'${look.headline}' 착장을 완성하거나 어제와 다르게 변주할 수 있는 기본템입니다.`);
+        setHrefSafe("itemLink", look.affiliateUrl || `https://www.coupang.com/np/search?q=${encodeURIComponent(look.gearQuery)}&lptag=AF0932946&subid=dailycube`);
+        setText("itemCtaTxt", `${look.gearQuery} 보기`);
+
+        saveHistory({
+          cond: condSummary,
+          headline: look.headline
+        });
+      }
+
+      function showResultScreen() {
+        if (scrSetup) {
+          scrSetup.classList.remove("active");
+          scrSetup.style.display = "none";
+        }
+        if (scrResult) {
+          scrResult.classList.add("active");
+          scrResult.style.display = "block";
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      const btnMakeOotd = document.getElementById("btnMakeOotd");
+      if (btnMakeOotd) {
+        btnMakeOotd.addEventListener("click", () => {
+          const picked = pickOutfit();
+          renderLook(picked, 1);
+          playTone(783.99, "triangle", 0.2);
+          showResultScreen();
+        });
+      }
+
+      const btnOtherLook = document.getElementById("btnOtherLook");
+      if (btnOtherLook) {
+        btnOtherLook.addEventListener("click", () => {
+          const prev = currentLook ? currentLook.look.headline : "";
+          const nextNum = currentLook ? currentLook.variantNum + 1 : 2;
+          const nextLook = pickOutfit(prev);
+          renderLook(nextLook, nextNum);
+          playTone(698.46, "sine", 0.16);
+          showToast("같은 조건의 다른 OOTD 조합을 뽑았습니다!");
+        });
+      }
+
+      const btnBackSetup = document.getElementById("btnBackSetup");
+      if (btnBackSetup) {
+        btnBackSetup.addEventListener("click", () => {
+          if (scrResult) {
+            scrResult.classList.remove("active");
+            scrResult.style.display = "none";
+          }
+          if (scrSetup) {
+            scrSetup.classList.add("active");
+            scrSetup.style.display = "block";
+          }
+        });
+      }
+
+      async function copyText(text, msg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast(msg);
+            return;
+          }
+        } catch (e) {}
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(msg);
+      }
+
+      const btnCopyShort = document.getElementById("btnCopyShort");
+      if (btnCopyShort) {
+        btnCopyShort.addEventListener("click", () => {
+          if (!currentLook) return;
+          const wObj = WEATHER_INFO[weatherVal];
+          const tTxt = TPO_INFO[tpoVal];
+          const txt = `🧥 [오늘 뭐 입지? · ${wObj.label}/${tTxt}] ${currentLook.look.headline} 👉 ${window.location.href}`;
+          copyText(txt, "한 줄 OOTD 처방이 복사되었습니다!");
+        });
+      }
+
+      const btnCopyFull = document.getElementById("btnCopyFull");
+      if (btnCopyFull) {
+        btnCopyFull.addEventListener("click", () => {
+          if (!currentLook) return;
+          const { look } = currentLook;
+          const wObj = WEATHER_INFO[weatherVal];
+          const eTxt = ENV_INFO[envVal];
+          const tTxt = TPO_INFO[tpoVal];
+          const layerLines = look.layers.map((l) => `  - ${l.part}: ${l.text}`).join("\n");
+          const colorLines = look.colors.map((c) => c.name).join(" + ");
+          const full = [
+            `🧥 [DailyCube Outfit Compass · ${wObj.label} / ${eTxt} / ${tTxt}]`,
+            `• 착장 컨셉: ${look.headline}`,
+            `• 레이어링 공식:`,
+            layerLines,
+            `• 컬러 조합: ${colorLines}`,
+            `• 10초 코디 팁: ${look.tip}`,
+            `👉 오늘 아침 10초 OOTD 처방받기: ${window.location.href}`
+          ].join("\n");
+          copyText(full, "OOTD 처방전 전체 내용이 복사되었습니다!");
+        });
+      }
+
+      const btnSavePng = document.getElementById("btnSavePng");
+      if (btnSavePng) {
+        btnSavePng.addEventListener("click", () => {
+          if (!currentLook) return;
+          const { look } = currentLook;
+          const wObj = WEATHER_INFO[weatherVal];
+          const eTxt = ENV_INFO[envVal];
+          const tTxt = TPO_INFO[tpoVal];
+
+          const out = document.createElement("canvas");
+          out.width = 800;
+          out.height = 980;
+          const g = out.getContext("2d");
+
+          const grad = g.createLinearGradient(0, 0, 800, 980);
+          grad.addColorStop(0, "#1E293B");
+          grad.addColorStop(1, "#92400E");
+          g.fillStyle = grad;
+          g.fillRect(0, 0, 800, 980);
+
+          g.fillStyle = "#FFFDF9";
+          g.beginPath();
+          g.roundRect(42, 42, 716, 896, 30);
+          g.fill();
+
+          g.textAlign = "center";
+          g.fillStyle = "#B45309";
+          g.font = "800 17px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+          g.fillText("OUTFIT COMPASS · 10S OOTD PRESCRIPTION", 400, 108);
+
+          g.fillStyle = "#334155";
+          g.font = "800 20px 'Noto Sans KR', sans-serif";
+          g.fillText(`${wObj.label} · ${eTxt} · ${tTxt}`, 400, 148);
+
+          g.fillStyle = "#0F172A";
+          g.font = "900 28px 'Noto Sans KR', sans-serif";
+          const hChars = Array.from(look.headline);
+          let hLine = "";
+          let hy = 205;
+          for (let i = 0; i < hChars.length; i += 1) {
+            const test = hLine + hChars[i];
+            if (g.measureText(test).width > 610 && hLine !== "") {
+              g.fillText(hLine, 400, hy);
+              hLine = hChars[i];
+              hy += 38;
+            } else {
+              hLine = test;
+            }
+          }
+          if (hLine) g.fillText(hLine, 400, hy);
+
+          let ly = hy + 34;
+          g.textAlign = "left";
+          look.layers.forEach((l) => {
+            g.fillStyle = "#F8FAFC";
+            g.beginPath();
+            g.roundRect(84, ly, 632, 68, 14);
+            g.fill();
+
+            g.fillStyle = "#92400E";
+            g.font = "900 16px 'Noto Sans KR', sans-serif";
+            g.fillText(`[${l.part}]`, 106, ly + 40);
+
+            g.fillStyle = "#1E293B";
+            g.font = "700 16px 'Noto Sans KR', sans-serif";
+            g.fillText(l.text, 186, ly + 40);
+            ly += 80;
+          });
+
+          const py = ly + 10;
+          g.fillStyle = "#FFFBEB";
+          g.beginPath();
+          g.roundRect(84, py, 632, 106, 16);
+          g.fill();
+
+          g.fillStyle = "#92400E";
+          g.font = "900 16px 'Noto Sans KR', sans-serif";
+          g.fillText("🎨 컬러 조합", 106, py + 34);
+
+          let sx = 106;
+          look.colors.forEach((c) => {
+            g.fillStyle = c.hex;
+            g.beginPath();
+            g.arc(sx + 9, py + 68, 9, 0, Math.PI * 2);
+            g.fill();
+            g.strokeStyle = "#CBD5E1";
+            g.lineWidth = 1.5;
+            g.stroke();
+
+            g.fillStyle = "#0F172A";
+            g.font = "700 15px 'Noto Sans KR', sans-serif";
+            g.fillText(c.name, sx + 24, py + 73);
+            sx += 205;
+          });
+
+          g.textAlign = "center";
+          g.fillStyle = "#64748B";
+          g.font = "700 15px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+          g.fillText("DailyCube · Outfit Compass", 400, 902);
+
+          const a = document.createElement("a");
+          a.download = "outfit-compass-ootd.png";
+          a.href = out.toDataURL("image/png");
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast("오늘의 OOTD 처방 카드(PNG)가 저장되었습니다!");
+        });
+      }
+
+      loadHistory();
+    })();
+  </script>
+</body>
+</html>
