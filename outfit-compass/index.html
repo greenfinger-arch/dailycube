@@ -1263,7 +1263,7 @@
         setText("styleTipTxt", `💡 10초 코디 팁: ${look.tip}`);
         setText("itemTitle", look.gearTitle);
         setText("itemDesc", `'${look.headline}' 착장을 완성하거나 어제와 다르게 변주할 수 있는 기본템입니다.`);
-        setHrefSafe("itemLink", look.affiliateUrl || `https://www.coupang.com/np/search?q=${encodeURIComponent(look.gearQuery)}&lptag=AF0932946&subid=dailycube`);
+        setHref("itemLink", look.affiliateUrl || `https://www.coupang.com/np/search?q=${encodeURIComponent(look.gearQuery)}&lptag=AF0932946&subid=dailycube`);
         setText("itemCtaTxt", `${look.gearQuery} 보기`);
 
         saveHistory({
