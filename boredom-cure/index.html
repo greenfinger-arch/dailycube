@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>귀찮음 지수별 도파민 처방기 · Boredom Cure Lab | DailyCube</title>
+  <meta name="description" content="귀찮음 레벨(Lv.1 침대 합체 ~ Lv.5 현관문 박차기)과 동행·시간 조건에 맞춰 뻔하지 않은 도파민 놀이 미션 티켓을 발급해 주는 Boredom Cure Lab!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="귀찮음 지수별 도파민 처방기 · Boredom Cure Lab | DailyCube" />
+  <meta property="og:description" content="체력 잔량에 딱 맞는 엉뚱하고 구체적인 오늘의 도파민 미션 티켓을 뽑아보세요!" />
+  <meta property="og:url" content="https://dailycube.kr/boredom-cure/" />
+  <meta property="og:image" content="https://dailycube.kr/boredom-cure/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #311042;
+      --bg-mid: #160B24;
+      --bg-bot: #090510;
+      --surface: #FFFDF9;
+      --surface-soft: #FAF5FF;
+      --surface-pink: #FDF2F8;
+      --surface-amber: #FFFBEB;
+      --text: #1E102E;
+      --sub: #7E22CE;
+      --muted: #6B5B7B;
+      --border: #E9D5FF;
+      --accent: #9333EA;
+      --accent-dark: #6B21A8;
+      --pink: #EC4899;
+      --gold: #F59E0B;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #6B21A8 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 60px;
+      line-height: 1.6;
+    }
+
+    .lab-shell {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255, 253, 249, 0.99);
+      border: 2px solid #E9D5FF;
+      border-radius: 30px;
+      box-shadow: 0 28px 65px -16px rgba(9, 5, 16, 0.82);
+      overflow: hidden;
+    }
+
+    .lab-header {
+      background: linear-gradient(135deg, #7E22CE 0%, #DB2777 100%);
+      color: #FFFFFF;
+      padding: 16px 20px;
+    }
+
+    .lab-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .lab-badge {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .sound-btn {
+      background: rgba(15, 23, 42, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .lab-sub {
+      font-size: 0.76rem;
+      color: #FCE7F3;
+      font-weight: 600;
+    }
+
+    .screen {
+      display: none;
+      padding: 22px 18px 26px;
+      animation: fadeSlide 0.28s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.44rem;
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      margin-bottom: 5px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    /* 귀찮음 게이지 슬라이더 박스 */
+    .gauge-box {
+      background: linear-gradient(145deg, #FAF5FF 0%, #FDF2F8 100%);
+      border: 1.5px solid #D8B4FE;
+      border-radius: 22px;
+      padding: 16px 15px 14px;
+      margin-bottom: 16px;
+    }
+
+    .gauge-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .gauge-label {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--accent-dark);
+    }
+
+    .lv-pill {
+      font-family: var(--font-en);
+      font-size: 0.78rem;
+      font-weight: 900;
+      background: #7E22CE;
+      color: #FFFFFF;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .lv-headline {
+      font-size: 1.04rem;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    input[type="range"].laziness-slider {
+      width: 100%;
+      accent-color: #9333EA;
+      height: 10px;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .lv-scale-ticks {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .lv-tick-btn {
+      background: transparent;
+      border: none;
+      font-family: var(--font-ko);
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 3px 2px;
+      border-radius: 8px;
+    }
+
+    .lv-tick-btn.active {
+      background: #EDE9FE;
+      color: var(--accent-dark);
+      font-weight: 900;
+    }
+
+    /* 동행 & 시간 선택 그룹 */
+    .cond-group {
+      margin-bottom: 14px;
+    }
+
+    .cond-title {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--sub);
+      margin-bottom: 7px;
+    }
+
+    .cond-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .cond-btn {
+      padding: 12px 10px;
+      border-radius: 15px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-family: var(--font-ko);
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      word-break: keep-all;
+    }
+
+    .cond-btn.active {
+      background: linear-gradient(135deg, #9333EA 0%, #DB2777 100%);
+      color: #FFFFFF;
+      border-color: #9333EA;
+      box-shadow: 0 8px 18px -6px rgba(147, 51, 234, 0.45);
+    }
+
+    .btn-issue {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #7E22CE 0%, #EC4899 100%);
+      color: #FFFFFF;
+      font-family: var(--font-ko);
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 26px -8px rgba(219, 39, 119, 0.52);
+      transition: transform 0.15s ease;
+      margin-top: 6px;
+    }
+
+    .btn-issue:hover {
+      transform: translateY(-2px);
+    }
+
+    /* 미션 티켓 화면 */
+    .ticket-card {
+      background: #FFFFFF;
+      border: 2px dashed #9333EA;
+      border-radius: 24px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 26px -12px rgba(107, 33, 168, 0.22);
+    }
+
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .ticket-tag {
+      background: #F3E8FF;
+      color: #6B21A8;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .ticket-no {
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .mission-hero-emo {
+      font-size: 2.3rem;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .mission-title {
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.35;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .mission-desc {
+      font-size: 0.84rem;
+      color: #374151;
+      line-height: 1.55;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .mission-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .m-chip {
+      background: #FAF5FF;
+      border: 1px solid #E9D5FF;
+      color: #581C87;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .dopamine-tip {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      color: #78350F;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    /* 타이머 / 체크리스트 미니 위젯 */
+    .mini-widget {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mw-status {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #1E293B;
+    }
+
+    .mw-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: none;
+      background: #7E22CE;
+      color: #FFFFFF;
+      font-family: var(--font-ko);
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mw-btn.done {
+      background: #059669;
+    }
+
+    /* 도파민 소품 추천 제휴 박스 */
+    .curation-box {
+      background: linear-gradient(145deg, #FDF2F8 0%, #FCE7F3 100%);
+      border: 1.5px solid #F9A8D4;
+      border-radius: 18px;
+      padding: 14px 15px;
+      margin-bottom: 8px;
+    }
+
+    .cur-tag {
+      display: inline-block;
+      background: #DB2777;
+      color: #FFFFFF;
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .cur-title {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #500724;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .cur-desc {
+      font-size: 0.77rem;
+      color: #831843;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .cur-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #9333EA 0%, #DB2777 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+
+    .aff-disc {
+      font-size: 0.69rem;
+      color: #94A3B8;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-sub {
+      padding: 12px 10px;
+      background: #FAF5FF;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-png {
+      grid-column: 1 / -1;
+      background: #1E102E;
+      color: #FFFFFF;
+      border-color: #1E102E;
+      padding: 13px;
+    }
+
+    .btn-reroll {
+      background: #F3E8FF;
+      color: #6B21A8;
+      border-color: #D8B4FE;
+    }
+
+    .btn-back {
+      background: #FFFFFF;
+      color: #475569;
+      border-color: #CBD5E1;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #1E102E;
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="lab-shell">
+    <header class="lab-header">
+      <div class="lab-top-row">
+        <span class="lab-badge">BOREDOM CURE LAB · DOPAMINE RX</span>
+        <button type="button" class="sound-btn" id="btnSound">🔊 효과음 ON</button>
+      </div>
+      <p class="lab-sub">체력 잔량(귀찮음 Lv.1~5)과 동행·시간에 맞춘 엉뚱 도파민 미션 티켓 처방소</p>
+    </header>
+
+    <!-- 1. 설정 화면 -->
+    <section class="screen active" id="scrSetup">
+      <h1>오늘 뭐 하고 놀지? 귀찮음 게이지를 맞추세요!</h1>
+      <p class="lead">뻔한 "영화 보기·산책하기" 대신 지금 내 체력과 상황에 딱 맞는 <strong>구체적이고 엉뚱한 도파민 미션</strong>을 처방합니다.</p>
+
+      <div class="gauge-box">
+        <div class="gauge-top">
+          <span class="gauge-label">🪫 귀찮음 게이지 슬라이더</span>
+          <span class="lv-pill" id="lvBadge">Lv.3 / 5</span>
+        </div>
+        <div class="lv-headline" id="lvHeadline">Lv.3 · 방 밖은 귀찮지만 소파에서 살짝 움직일 수 있음</div>
+        <input type="range" min="1" max="5" step="1" value="3" class="laziness-slider" id="lazinessSlider" aria-label="귀찮음 레벨 슬라이더" />
+        <div class="lv-scale-ticks" id="lvTicks">
+          <button type="button" class="lv-tick-btn" data-lv="1">Lv.1<br />침대합체</button>
+          <button type="button" class="lv-tick-btn" data-lv="2">Lv.2<br />방콕초저력</button>
+          <button type="button" class="lv-tick-btn active" data-lv="3">Lv.3<br />방구석중력</button>
+          <button type="button" class="lv-tick-btn" data-lv="4">Lv.4<br />동네마실</button>
+          <button type="button" class="lv-tick-btn" data-lv="5">Lv.5<br />현관문박차기</button>
+        </div>
+      </div>
+
+      <div class="cond-group">
+        <span class="cond-title">👥 누구와 함께 노나요?</span>
+        <div class="cond-grid" id="companionGrid">
+          <button type="button" class="cond-btn active" data-val="solo">🧍 혼자서 (솔로 도파민)</button>
+          <button type="button" class="cond-btn" data-val="together">💑 연인·친구와 (케미 도파민)</button>
+        </div>
+      </div>
+
+      <div class="cond-group">
+        <span class="cond-title">⏱️ 얼마나 시간이 남았나요?</span>
+        <div class="cond-grid" id="timeGrid">
+          <button type="button" class="cond-btn active" data-val="short">⚡ 자투리 30분 컷</button>
+          <button type="button" class="cond-btn" data-val="long">🌅 반나절 통째로</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-issue" id="btnIssueTicket">🎟️ 오늘의 도파민 미션 티켓 발급하기!</button>
+    </section>
+
+    <!-- 2. 미션 티켓 화면 -->
+    <section class="screen" id="scrTicket">
+      <div class="ticket-card">
+        <div class="ticket-top">
+          <span class="ticket-tag" id="ticketLevelTag">LV.3 · 방구석 중력</span>
+          <span class="ticket-no" id="ticketCodeTxt">BC-2026-01</span>
+        </div>
+
+        <div class="mission-hero-emo" id="missionEmo">🔦</div>
+        <h2 class="mission-title" id="missionTitle">방 불 끄고 편의점 신상 과자 3개 블라인드 리뷰하기</h2>
+        <p class="mission-desc" id="missionDesc"></p>
+
+        <div class="mission-meta-row" id="missionMetaRow"></div>
+
+        <div class="dopamine-tip" id="dopamineTipTxt"></div>
+
+        <div class="mini-widget">
+          <span class="mw-status" id="missionCheckStatus">⬜ 미션 도전 전 · 오늘 완료한 미션: <strong id="doneCountTxt">0</strong>회</span>
+          <button type="button" class="mw-btn" id="btnCompleteMission">✅ 미션 완료 체크</button>
+        </div>
+      </div>
+
+      <section class="curation-box">
+        <span class="cur-tag">DOPAMINE PLAY KIT · 추천 소품</span>
+        <div class="cur-title" id="curTitle">귀찮음 레벨을 살려줄 홈 도파민 아이템</div>
+        <p class="cur-desc" id="curDesc">미션을 더 재밌게 만들어 줄 간편 간식·무드 아이템을 확인해 보세요.</p>
+        <a class="cur-btn" id="curLink" href="https://link.coupang.com/a/js9KzUCujI" target="_blank" rel="noopener noreferrer sponsored">
+          <span id="curCtaTxt">추천 놀이 소품 보러가기</span>
+          <span>보러가기 →</span>
+        </a>
+      </section>
+      <p class="aff-disc">※ 이 포스팅은 쿠팡 파트너스 등 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+      <div class="btn-grid">
+        <button type="button" class="btn-sub btn-png" id="btnSavePng">🖼️ 오늘의 도파민 미션 티켓(PNG) 저장</button>
+        <button type="button" class="btn-sub btn-reroll" id="btnReroll">🎲 다른 미션 다시 뽑기</button>
+        <button type="button" class="btn-sub btn-back" id="btnBackSetup">🎛️ 귀찮음 레벨 다시 설정</button>
+        <button type="button" class="btn-sub" id="btnCopyShort">💬 한 줄 미션 복사</button>
+        <button type="button" class="btn-sub" id="btnCopyFull">📋 미션 티켓 전체 복사</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initBoredomCureLab() {
+      const STORAGE_KEY = "dailycube_boredom_cure_done_v1";
+
+      const LEVEL_META = {
+        1: {
+          badge: "Lv.1 / 5",
+          tag: "LV.1 · 침대 합체 모드",
+          headline: "Lv.1 · 손가락 하나 까딱하기 싫음(이불·침대 완전 합체)",
+          kitQuery: "침대 트레이 간식 무드등",
+          kitTitle: "침대 합체 상태 유지용 간식·무드 아이템"
+        },
+        2: {
+          badge: "Lv.2 / 5",
+          tag: "LV.2 · 초저전력 방콕 모드",
+          headline: "Lv.2 · 자리에서 일어나긴 귀찮지만 눈과 손은 살짝 움직임",
+          kitQuery: "방콕 미니 보드게임 간식",
+          kitTitle: "자리에서 바로 즐기는 초저전력 놀이 아이템"
+        },
+        3: {
+          badge: "Lv.3 / 5",
+          tag: "LV.3 · 방구석 중력 모드",
+          headline: "Lv.3 · 방 안에서는 꼼지락 가능, 현관문 밖은 살짝 고민됨",
+          kitQuery: "편의점 신상 과자 음료 세트",
+          kitTitle: "방구석 실험실 업그레이드 스낵·음료 아이템"
+        },
+        4: {
+          badge: "Lv.4 / 5",
+          tag: "LV.4 · 동네 마실 모드",
+          headline: "Lv.4 · 슬리퍼 끌고 동네 한 바퀴 돌며 기분 전환할 힘 있음",
+          kitQuery: "카메라 미니 삼각대 보냉백",
+          kitTitle: "동네 마실 미션용 가벼운 외출 아이템"
+        },
+        5: {
+          badge: "Lv.5 / 5",
+          tag: "LV.5 · 현관문 박차기 모드",
+          headline: "Lv.5 · 에너지 폭발! 당장 현관문 박차고 나가서 모험하고 싶음",
+          kitQuery: "피크닉 매트 텀블러 백팩",
+          kitTitle: "현관문 박차기 원정대용 액티비티 아이템"
+        }
+      };
+
+      const MISSIONS = [
+        // Lv.1 (침대 합체)
+        {
+          lv: 1, companion: "solo", time: "short", emoji: "🎧",
+          title: "천장 보며 '내가 만약 100억 당첨되면 첫날 할 일' 30분 시뮬레이션",
+          desc: "이불 속에서 눈을 감고 당첨 순간부터 건물주·여행·부모님 용돈 계획까지 디테일하게 머릿속 영화관 상영하기!",
+          dopamine: "몸은 0칼로리 소모지만 상상 속 도파민과 웃음이 뿜어져 나오는 초저전력 망상 놀이입니다."
+        },
+        {
+          lv: 1, companion: "solo", time: "long", emoji: "📱",
+          title: "갤러리 2년 전 사진 뒤지며 '그때 흑역사/추억 짤' 베스트 10 선별하기",
+          desc: "침대에 누워 과거 사진첩을 탐험하며 웃긴 표정이나 의외의 감성 컷을 골라 나만의 밈 폴더를 만들어 보세요.",
+          dopamine: "과거의 나와 마주하는 시간 여행 감각 덕분에 반나절이 순삭되는 방콕 꿀잼 미션입니다."
+        },
+        {
+          lv: 1, companion: "together", time: "short", emoji: "🗣️",
+          title: "각자 누운 채 '밸런스 게임 극단 버전' 10문 10답 이어달리기",
+          desc: "움직이지 않고 목소리만으로 10억 받고 평생 탄산수 금지 vs 0원 받고 탄산수 무제한 같은 극단적 질문을 던져보세요.",
+          dopamine: "체력 소모 제로 상태에서 서로의 엉뚱한 가치관을 발견하며 빵 터질 수 있습니다."
+        },
+        {
+          lv: 1, companion: "together", time: "long", emoji: "🍿",
+          title: "이불 요새 구축 후 '최악의 B급 영화 자막 없이 대사 더빙하기'",
+          desc: "이불을 끌어모아 아지트를 만들고, 화면 속 인물들의 대사를 둘이서 즉석 애드리브로 바꿔가며 시청해 보세요.",
+          dopamine: "누워 있어도 호흡과 애드리브 티키타카가 살아나면서 웃음 도파민이 차오릅니다."
+        },
+
+        // Lv.2 (초저전력 방콕)
+        {
+          lv: 2, companion: "solo", time: "short", emoji: "✍️",
+          title: "종이 한 장에 '오늘 하루 내 기분을 3단어 신문 헤드라인'으로 뽑기",
+          desc: "지금 내 상태를 '이불 밖은 위험해, 떡볶이 구출 작전' 같은 호외 신문 1면 제목처럼 굵게 적어보세요.",
+          dopamine: "일상의 권태를 유머러스한 뉴스 헤드라인으로 바꾸는 순간 기분이 확 환기됩니다."
+        },
+        {
+          lv: 2, companion: "solo", time: "long", emoji: "🎵",
+          title: "완전 반대 분위기의 플레이리스트 2개(새벽 감성 vs 축제 DJ) 교차 재생",
+          desc: "20분씩 번갈아 가며 음악 무드를 극단적으로 바꿔 틀고, 노래에 맞춰 컵이나 펜으로 책상 위 비트 연주를 해보세요.",
+          dopamine: "청각 자극의 급반전이 지루함을 깨뜨리고 방 안 분위기를 순식간에 바꿔줍니다."
+        },
+        {
+          lv: 2, companion: "together", time: "short", emoji: "✊",
+          title: "가위바위보 10판 연속 승부! 진 사람이 이긴 사람에게 '칭찬 3종 세트' 바치기",
+          desc: "자리에서 일어나지 않고 손만 움직여 10판 승부를 벌인 뒤, 패배자가 진심을 담아 극찬 리액션을 선보이세요.",
+          dopamine: "짧은 룰이지만 승부욕과 오글거리는 칭찬 벌칙이 묘한 중독성을 만듭니다."
+        },
+        {
+          lv: 2, companion: "together", time: "long", emoji: "🎲",
+          title: "집에 있는 물건 5개로 '즉석 룰 테이블 게임' 규칙 만들기",
+          desc: "리모컨·양말·쿠션·컵·노트 등을 활용해 둘만의 점수 규칙을 정하고 반나절 리그전을 펼쳐 보세요.",
+          dopamine: "새 게임을 사지 않고도 규칙을 발명하는 창작 재미가 큰 도파민을 줍니다."
+        },
+
+        // Lv.3 (방구석 중력)
+        {
+          lv: 3, companion: "solo", time: "short", emoji: "🔦",
+          title: "방 불 끄고 편의점 신상 과자 3개 블라인드 리뷰하기",
+          desc: "조명을 끄고 포장지를 보지 않은 채 과자 3개를 집어 식감·단짠 밸런스·재구매 의사를 5점 만점으로 채점해 보세요!",
+          dopamine: "시각을 차단하고 미각·청각에만 집중하면 평범한 과자 시식도 짜릿한 미식 실험이 됩니다."
+        },
+        {
+          lv: 3, companion: "solo", time: "long", emoji: "🧪",
+          title: "냉장고·찬장 재료로 '나만의 1인분 창작 레시피' 1종 실험하기",
+          desc: "있는 재료들을 조합해 이름까지 거창한 메뉴(예: 고추장 크림 계란덮밥)를 만들어 보고 시식평을 남겨보세요.",
+          dopamine: "요리 대회가 아닌 '실험실 플레이'로 접근하면 실패해도 웃음이 나는 재밌는 놀이가 됩니다."
+        },
+        {
+          lv: 3, companion: "together", time: "short", emoji: "🥤",
+          title: "음료 3종을 섞어 '시그니처 칵테일(무알콜)' 제조 후 상대에게 먹이기",
+          desc: "주스·탄산수·이온음료·우유 등을 비율대로 섞어 근사한 이름을 붙인 뒤 상대의 첫 모금 표정을 포착해 보세요.",
+          dopamine: "짧은 시간 안에 조합 긴장감과 리액션 재미를 동시에 즐길 수 있는 홈 파티 미션입니다."
+        },
+        {
+          lv: 3, companion: "together", time: "long", emoji: "📸",
+          title: "방 안 소품으로 '미니어처 영화 포스터 3장' 찍고 제목 짓기",
+          desc: "인형·조명·담요를 활용해 스릴러·로맨스·SF 포스터 콘셉트 사진을 찍고 서로 제목과 시놉시스를 붙여보세요.",
+          dopamine: "집 안의 평범한 공간이 영화 세트장으로 바뀌며 사진첩이 명작들로 채워집니다."
+        },
+
+        // Lv.4 (동네 마실)
+        {
+          lv: 4, companion: "solo", time: "short", emoji: "🚶",
+          title: "동네에서 한 번도 안 가본 골목 3곳만 골라 '보물 스팟' 1곳 찾기",
+          desc: "목적지 없이 걸어가다 눈에 띄는 골목 세 갈래 중 하나를 찍어 들어가 벤치·화분·예쁜 대문 등 나만의 스팟을 찾으세요.",
+          dopamine: "익숙한 동네를 낯선 탐험지처럼 바라보는 시선 전환이 가벼운 산책에 설렘을 더해줍니다."
+        },
+        {
+          lv: 4, companion: "solo", time: "long", emoji: "🌅",
+          title: "동네 가장 높은 언덕 카페 가서 노을 타임랩스 찍기",
+          desc: "조금 높은 곳에 자리 잡은 카페나 전망 스팟에 가서 하늘 색이 변하는 노을 구간을 타임랩스로 기록해 보세요.",
+          dopamine: "시간이 흐르며 빛이 바뀌는 장면을 지켜보는 몰입감이 머릿속 잡념을 맑게 씻어줍니다."
+        },
+        {
+          lv: 4, companion: "together", time: "short", emoji: "🏪",
+          title: "편의점·마트에서 '1인당 5천 원 제한'으로 서로의 간식 골라주기",
+          desc: "상대가 좋아할 만한 간식과 음료 조합을 5천 원 안에서 골라 선물하며 센스 대결을 펼쳐 보세요.",
+          dopamine: "짧은 쇼핑 미션이지만 상대를 생각하는 센스와 의외의 선물이 기분 좋은 텐션을 만듭니다."
+        },
+        {
+          lv: 4, companion: "together", time: "long", emoji: "🍦",
+          title: "동네 디저트·음료 3곳을 돌며 '우리만의 1등 메뉴' 투어하기",
+          desc: "한 곳에서 배를 채우기보다 세 곳을 가볍게 돌아다니며 맛·분위기·가성비를 평가하는 미식 투어를 즐겨보세요.",
+          dopamine: "이동 동선과 비교 평가가 이어져 반나절 데이트나 친구 나들이가 알차게 채워집니다."
+        },
+
+        // Lv.5 (현관문 박차기)
+        {
+          lv: 5, companion: "solo", time: "short", emoji: "🧭",
+          title: "버스·지하철 3정거장만 앞쪽으로 가서 '첫 내린 역' 동네 탐험하기",
+          desc: "계획 없이 세 정거장만 이동해 내린 뒤, 그 역 주변에서 가장 끌리는 빵집이나 서점 한 곳을 들러보세요.",
+          dopamine: "예측 불가능한 하차 지점이 일상 탈출의 짜릿한 모험 감각을 자극합니다."
+        },
+        {
+          lv: 5, companion: "solo", time: "long", emoji: "🚲",
+          title: "자전거·따릉이 또는 도보로 '물가·공원·언덕' 3포인트 찍고 1만 보 채우기",
+          desc: "바람을 맞으며 코스를 이어 달리다 마음에 드는 벤치에 멈춰 음악을 듣고 오늘의 기록을 남겨보세요.",
+          dopamine: "몸을 크게 움직이며 분비되는 엔도르핀과 성취감이 답답함을 시원하게 날려줍니다."
+        },
+        {
+          lv: 5, companion: "together", time: "short", emoji: "🎯",
+          title: "인생네컷·포토부스에서 '표정 4연타 테마(분노·감동·빙구·카리스마)' 찍기",
+          desc: "가까운 포토부스에 들어가 4컷마다 완전히 다른 극단 표정을 약속하고 한 번에 찍어 보세요.",
+          dopamine: "짧은 시간 안에 텐션을 최고조로 끌어올리고 웃음 보장 결과물까지 남길 수 있습니다."
+        },
+        {
+          lv: 5, companion: "together", time: "long", emoji: "🗺️",
+          title: "지도 앱 켜고 '현재 위치에서 가장 가까운 바다·강·산 스팟' 당일 원정",
+          desc: "망설임 없이 짐을 챙겨 물가나 탁 트인 전망 스팟으로 떠나 바람을 쐬며 반나절 원정 여행을 즐겨보세요.",
+          dopamine: "현관문을 박차고 나온 행동력이 큰 에너지를 만들어 내며 잊지 못할 하루를 완성합니다."
+        }
+      ];
+
+      let lazinessLv = 3;
+      let companion = "solo";
+      let timeSlot = "short";
+      let soundOn = true;
+      let audioCtx = null;
+      let toastTimer = null;
+      let doneCount = 0;
+      let currentMission = null;
+      let missionCompleted = false;
+
+      const scrSetup = document.getElementById("scrSetup");
+      const scrTicket = document.getElementById("scrTicket");
+
+      function loadDoneCount() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) doneCount = Number(JSON.parse(raw).doneCount) || 0;
+        } catch (e) {
+          // 무시
+        }
+        document.getElementById("doneCountTxt").textContent = String(doneCount);
+      }
+
+      function saveDoneCount() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ doneCount }));
+        } catch (e) {
+          // 무시
+        }
+        document.getElementById("doneCountTxt").textContent = String(doneCount);
+      }
+
+      function getAudioCtx() {
+        if (!soundOn) return null;
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return null;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playTone(freq, type = "sine", duration = 0.14) {
+        const ac = getAudioCtx();
+        if (!ac) return;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ac.currentTime);
+        gain.gain.setValueAtTime(0.08, ac.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start();
+        osc.stop(ac.currentTime + duration + 0.02);
+      }
+
+      const toastEl = document.getElementById("toast");
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      document.getElementById("btnSound").addEventListener("click", () => {
+        soundOn = !soundOn;
+        document.getElementById("btnSound").textContent = soundOn ? "🔊 효과음 ON" : "🔇 효과음 OFF";
+        showToast(soundOn ? "효과음이 켜졌습니다." : "효과음이 꺼졌습니다.");
+      });
+
+      function syncLevelUI(lv) {
+        lazinessLv = Number(lv);
+        const meta = LEVEL_META[lazinessLv] || LEVEL_META[3];
+        document.getElementById("lazinessSlider").value = String(lazinessLv);
+        document.getElementById("lvBadge").textContent = meta.badge;
+        document.getElementById("lvHeadline").textContent = meta.headline;
+        document.querySelectorAll(".lv-tick-btn").forEach((btn) => {
+          btn.classList.toggle("active", Number(btn.dataset.lv) === lazinessLv);
+        });
+      }
+
+      document.getElementById("lazinessSlider").addEventListener("input", (e) => {
+        syncLevelUI(e.target.value);
+        playTone(360 + lazinessLv * 75, "sine", 0.08);
+      });
+
+      document.querySelectorAll(".lv-tick-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          syncLevelUI(btn.dataset.lv);
+          playTone(420 + Number(btn.dataset.lv) * 70, "triangle", 0.11);
+        });
+      });
+
+      document.querySelectorAll("#companionGrid .cond-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          companion = btn.dataset.val;
+          document.querySelectorAll("#companionGrid .cond-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          playTone(580, "sine", 0.1);
+        });
+      });
+
+      document.querySelectorAll("#timeGrid .cond-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          timeSlot = btn.dataset.val;
+          document.querySelectorAll("#timeGrid .cond-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          playTone(640, "sine", 0.1);
+        });
+      });
+
+      function pickMission(excludeTitle = "") {
+        let pool = MISSIONS.filter(
+          (m) => m.lv === lazinessLv && m.companion === companion && m.time === timeSlot && m.title !== excludeTitle
+        );
+        if (!pool.length) {
+          pool = MISSIONS.filter((m) => m.lv === lazinessLv && m.title !== excludeTitle);
+        }
+        if (!pool.length) {
+          pool = MISSIONS.filter((m) => m.title !== excludeTitle);
+        }
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      function renderMissionTicket(mission) {
+        currentMission = mission;
+        missionCompleted = false;
+
+        const meta = LEVEL_META[lazinessLv] || LEVEL_META[3];
+        const compLabel = companion === "solo" ? "🧍 혼자서" : "💑 연인·친구와";
+        const timeLabel = timeSlot === "short" ? "⚡ 자투리 30분" : "🌅 반나절 통째로";
+        const randNo = `BC-${String(lazinessLv)}${Math.floor(100 + Math.random() * 900)}`;
+
+        document.getElementById("ticketLevelTag").textContent = meta.tag;
+        document.getElementById("ticketCodeTxt").textContent = randNo;
+        document.getElementById("missionEmo").textContent = mission.emoji;
+        document.getElementById("missionTitle").textContent = mission.title;
+        document.getElementById("missionDesc").textContent = mission.desc;
+
+        document.getElementById("missionMetaRow").innerHTML = `
+          <span class="m-chip">${meta.badge}</span>
+          <span class="m-chip">${compLabel}</span>
+          <span class="m-chip">${timeLabel}</span>
+        `;
+
+        document.getElementById("dopamineTipTxt").textContent = `💡 도파민 처방 메모: ${mission.dopamine}`;
+
+        const checkBtn = document.getElementById("btnCompleteMission");
+        checkBtn.classList.remove("done");
+        checkBtn.textContent = "✅ 미션 완료 체크";
+        document.getElementById("missionCheckStatus").innerHTML =
+          `⬜ 미션 도전 전 · 누적 완료: <strong id="doneCountTxt">${doneCount}</strong>회`;
+
+        document.getElementById("curTitle").textContent = meta.kitTitle;
+        document.getElementById("curDesc").textContent = `${meta.tag} 미션을 한층 더 재밌게 만들어 줄 추천 아이템을 살펴보세요.`;
+        document.getElementById("curLink").href = `https://www.coupang.com/np/search?q=${encodeURIComponent(meta.kitQuery)}&lptag=AF0932946&subid=dailycube`;
+        document.getElementById("curCtaTxt").textContent = `${meta.kitQuery} 아이템 보기`;
+      }
+
+      document.getElementById("btnIssueTicket").addEventListener("click", () => {
+        const m = pickMission();
+        renderMissionTicket(m);
+        scrSetup.classList.remove("active");
+        scrTicket.classList.add("active");
+        playTone(783.99, "triangle", 0.2);
+      });
+
+      document.getElementById("btnReroll").addEventListener("click", () => {
+        const prevTitle = currentMission ? currentMission.title : "";
+        const nextM = pickMission(prevTitle);
+        renderMissionTicket(nextM);
+        playTone(698.46, "sine", 0.15);
+        showToast("새로운 도파민 미션 티켓을 뽑았습니다!");
+      });
+
+      document.getElementById("btnBackSetup").addEventListener("click", () => {
+        scrTicket.classList.remove("active");
+        scrSetup.classList.add("active");
+      });
+
+      document.getElementById("btnCompleteMission").addEventListener("click", () => {
+        if (missionCompleted) return;
+        missionCompleted = true;
+        doneCount += 1;
+        saveDoneCount();
+        const btn = document.getElementById("btnCompleteMission");
+        btn.classList.add("done");
+        btn.textContent = "🎉 완료 기록됨!";
+        document.getElementById("missionCheckStatus").innerHTML =
+          `✅ 미션 달성 완료! · 누적 완료: <strong id="doneCountTxt">${doneCount}</strong>회`;
+        playTone(880, "triangle", 0.22);
+        showToast("도파민 미션 완료가 기록되었습니다!");
+      });
+
+      document.getElementById("btnSavePng").addEventListener("click", () => {
+        if (!currentMission) return;
+        const meta = LEVEL_META[lazinessLv] || LEVEL_META[3];
+        const out = document.createElement("canvas");
+        out.width = 800;
+        out.height = 960;
+        const g = out.getContext("2d");
+
+        const grad = g.createLinearGradient(0, 0, 800, 960);
+        grad.addColorStop(0, "#7E22CE");
+        grad.addColorStop(1, "#160B24");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 800, 960);
+
+        g.fillStyle = "#FFFDF9";
+        g.beginPath();
+        g.roundRect(42, 42, 716, 876, 30);
+        g.fill();
+
+        g.strokeStyle = "#9333EA";
+        g.lineWidth = 3;
+        g.setLineDash([10, 8]);
+        g.beginPath();
+        g.roundRect(58, 58, 684, 844, 22);
+        g.stroke();
+        g.setLineDash([]);
+
+        g.textAlign = "center";
+        g.fillStyle = "#9333EA";
+        g.font = "800 17px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("BOREDOM CURE LAB · DOPAMINE MISSION TICKET", 400, 112);
+
+        g.fillStyle = "#1E102E";
+        g.font = "900 28px 'Noto Sans KR', sans-serif";
+        g.fillText(`🎟️ ${meta.tag}`, 400, 160);
+
+        g.font = "72px 'Noto Sans KR', sans-serif";
+        g.fillText(currentMission.emoji, 400, 252);
+
+        g.fillStyle = "#1E102E";
+        g.font = "900 28px 'Noto Sans KR', sans-serif";
+        const titleChars = Array.from(currentMission.title);
+        let tLine = "";
+        let ty = 326;
+        for (let i = 0; i < titleChars.length; i += 1) {
+          const test = tLine + titleChars[i];
+          if (g.measureText(test).width > 600 && tLine !== "") {
+            g.fillText(tLine, 400, ty);
+            tLine = titleChars[i];
+            ty += 38;
+          } else {
+            tLine = test;
+          }
+        }
+        if (tLine) g.fillText(tLine, 400, ty);
+
+        g.fillStyle = "#FAF5FF";
+        g.beginPath();
+        g.roundRect(86, ty + 28, 628, 220, 20);
+        g.fill();
+
+        g.textAlign = "left";
+        g.fillStyle = "#374151";
+        g.font = "600 18px 'Noto Sans KR', sans-serif";
+        const descChars = Array.from(currentMission.desc);
+        let dLine = "";
+        let dy = ty + 68;
+        for (let i = 0; i < descChars.length; i += 1) {
+          const test = dLine + descChars[i];
+          if (g.measureText(test).width > 572 && dLine !== "") {
+            g.fillText(dLine, 114, dy);
+            dLine = descChars[i];
+            dy += 28;
+          } else {
+            dLine = test;
+          }
+        }
+        if (dLine) g.fillText(dLine, 114, dy);
+
+        g.textAlign = "center";
+        g.fillStyle = "#7E22CE";
+        g.font = "700 15px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("DailyCube · Boredom Cure Lab", 400, 876);
+
+        const a = document.createElement("a");
+        a.download = "boredom-cure-mission-ticket.png";
+        a.href = out.toDataURL("image/png");
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast("도파민 미션 티켓(PNG)이 저장되었습니다!");
+      });
+
+      async function copyText(text, msg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast(msg);
+            return;
+          }
+        } catch (e) {
+          // 폴백
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(msg);
+      }
+
+      document.getElementById("btnCopyShort").addEventListener("click", () => {
+        if (!currentMission) return;
+        const txt = `🎟️ [귀찮음 Lv.${lazinessLv} 도파민 미션] ${currentMission.emoji} ${currentMission.title} 👉 ${window.location.href}`;
+        copyText(txt, "한 줄 미션이 복사되었습니다!");
+      });
+
+      document.getElementById("btnCopyFull").addEventListener("click", () => {
+        if (!currentMission) return;
+        const meta = LEVEL_META[lazinessLv] || LEVEL_META[3];
+        const compLabel = companion === "solo" ? "혼자서" : "연인·친구와";
+        const timeLabel = timeSlot === "short" ? "자투리 30분" : "반나절 통째로";
+        const full = [
+          `🎟️ [DailyCube Boredom Cure Lab · ${meta.tag}]`,
+          `• 조건: ${compLabel} · ${timeLabel}`,
+          `• 오늘의 미션: ${currentMission.emoji} ${currentMission.title}`,
+          `• 놀이 가이드: ${currentMission.desc}`,
+          `• 처방 메모: ${currentMission.dopamine}`,
+          `👉 내 귀찮음 지수에 맞는 미션 뽑기: ${window.location.href}`
+        ].join("\n");
+        copyText(full, "미션 티켓 전체가 복사되었습니다!");
+      });
+
+      syncLevelUI(3);
+      loadDoneCount();
+    })();
+  </script>
+</body>
+</html>

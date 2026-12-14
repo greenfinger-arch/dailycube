@@ -428,6 +428,19 @@
     "path": "./menu-eliminator/",
     "featured": false
   },
+    {
+    "id": "boredom-cure",
+    "title": "귀찮음 지수별 도파민 처방기 · 오늘 뭐 하고 놀지?",
+    "description": "침대 밖 한 발짝도 싫은 날부터 당장 뛰쳐나가고 싶은 날까지! 현재 나의 귀찮음 레벨(Lv.1~5)과 남은 시간에 딱 맞는 오늘의 놀이 미션 티켓을 발급해 드립니다.",
+    "category": "curation",
+    "categoryLabel": "✨ 취향·라이프 큐레이션",
+    "duration": "30초",
+    "tag": "오늘뭐하고놀지",
+    "emoji": "🎟️",
+    "accentBg": "#ede9fe",
+    "path": "./boredom-cure/",
+    "featured": false
+  },
   {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
