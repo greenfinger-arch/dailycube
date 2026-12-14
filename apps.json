@@ -454,6 +454,19 @@
     "path": "./spot-compass/",
     "featured": false
   },
+    {
+    "id": "watch-eliminator",
+    "title": "오늘 밤 뭐 보지? · 기분별 OTT 도파민 소거기",
+    "description": "넷플릭스·유튜브·티빙 켜놓고 썸네일만 내리는 결정 장애 해결! 오늘 안 끌리는 장르부터 지우고 현재 뇌 피로도에 딱 맞는 콘텐츠와 야식 페어링까지 추천해 드립니다.",
+    "category": "curation",
+    "categoryLabel": "✨ 취향·라이프 큐레이션",
+    "duration": "30초",
+    "tag": "오늘밤뭐보지",
+    "emoji": "🎬",
+    "accentBg": "#ffe4e6",
+    "path": "./watch-eliminator/",
+    "featured": false
+  },
   {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
