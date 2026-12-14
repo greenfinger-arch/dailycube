@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>오늘 나에게 주는 작은 선물 · 소확행 소비 처방전 (Treat Myself Lab) | DailyCube</title>
+  <meta name="description" content="스트레스 받고 지를까 말까 고민될 때! 예산 슬라이더(5천 원 이하~5만 원대)와 6가지 결핍 유형으로 후회 없는 소확행 TOP 2와 맞춤형 아이템 큐레이션을 처방해 드립니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="오늘 나에게 주는 작은 선물 · 소확행 소비 처방전 (Treat Myself Lab) | DailyCube" />
+  <meta property="og:description" content="예산 슬라이더 + 6가지 결핍 유형 조합으로 지금 딱 필요한 소확행 소비 TOP 2를 처방받아보세요." />
+  <meta property="og:url" content="https://dailycube.kr/treat-myself/" />
+  <meta property="og:image" content="https://dailycube.kr/treat-myself/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #311042;
+      --bg-mid: #111827;
+      --bg-bot: #060913;
+      --surface: #111827;
+      --card: #1E293B;
+      --text: #F8FAFC;
+      --sub: #FBCFE8;
+      --muted: #94A3B8;
+      --border: #334155;
+      --rose: #F43F5E;
+      --amber: #F59E0B;
+      --violet: #A855F7;
+      --emerald: #10B981;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #500724 0%, var(--bg-mid) 54%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 64px;
+      line-height: 1.6;
+    }
+
+    .rx-shell {
+      width: 100%;
+      max-width: 580px;
+      background: rgba(17, 24, 39, 0.96);
+      border: 1.5px solid #334155;
+      border-radius: 30px;
+      box-shadow: 0 30px 70px -16px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(244, 63, 94, 0.22);
+      overflow: hidden;
+    }
+
+    .rx-header {
+      background: linear-gradient(135deg, #4C0519 0%, #311042 55%, #1E1B4B 100%);
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(251, 207, 232, 0.2);
+    }
+
+    .rx-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .app-badge {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      background: rgba(244, 63, 94, 0.26);
+      border: 1px solid rgba(253, 164, 175, 0.38);
+      color: #FFE4E6;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .mini-btn {
+      background: rgba(15, 23, 42, 0.52);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #F8FAFC;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .rx-sub {
+      font-size: 0.76rem;
+      color: #FBCFE8;
+      font-weight: 600;
+    }
+
+    .screen {
+      display: none;
+      padding: 20px 18px 26px;
+      animation: fadeUp 0.25s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      margin-bottom: 5px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .sec-block {
+      margin-bottom: 16px;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: #E2E8F0;
+      margin-bottom: 8px;
+    }
+
+    .sec-pill {
+      font-family: var(--font-en);
+      font-size: 0.68rem;
+      background: rgba(244, 63, 94, 0.22);
+      color: #FECDD3;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .budget-box {
+      background: linear-gradient(155deg, #1E293B 0%, #0F172A 100%);
+      border: 1.5px solid #475569;
+      border-radius: 20px;
+      padding: 15px 16px;
+    }
+
+    .budget-readout {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .budget-amount {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #FDE68A;
+    }
+
+    .budget-tier {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #FBCFE8;
+      background: rgba(244, 63, 94, 0.2);
+      border: 1px solid rgba(251, 207, 232, 0.28);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    input[type="range"].budget-slider {
+      width: 100%;
+      accent-color: #F43F5E;
+      height: 8px;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .budget-marks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      color: #94A3B8;
+      font-weight: 700;
+    }
+
+    .craving-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 480px) {
+      .craving-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .cr-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: var(--font-ko);
+    }
+
+    .cr-card:hover {
+      border-color: #FB7185;
+      transform: translateY(-1px);
+    }
+
+    .cr-card .c-emo {
+      display: block;
+      font-size: 1.4rem;
+      line-height: 1.15;
+      margin-bottom: 3px;
+    }
+
+    .cr-card .c-title {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #F8FAFC;
+      word-break: keep-all;
+    }
+
+    .cr-card .c-sub {
+      display: block;
+      font-size: 0.64rem;
+      color: #94A3B8;
+      margin-top: 2px;
+      word-break: keep-all;
+    }
+
+    .cr-card.active {
+      background: linear-gradient(145deg, #BE123C 0%, #F43F5E 100%);
+      border-color: #FFE4E6;
+      box-shadow: 0 8px 18px -6px rgba(244, 63, 94, 0.55);
+    }
+
+    .cr-card.active .c-sub {
+      color: #FFE4E6;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #E11D48 0%, #A855F7 100%);
+      color: #FFFFFF;
+      font-family: var(--font-ko);
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 26px -8px rgba(225, 29, 72, 0.55);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .summary-banner {
+      background: linear-gradient(155deg, #1E293B 0%, #0F172A 100%);
+      border: 1.5px solid #FB7185;
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .sum-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .sum-pill {
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.22);
+      border: 1px solid rgba(253, 164, 175, 0.4);
+      color: #FFE4E6;
+    }
+
+    .sum-budget {
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      color: #FDE68A;
+    }
+
+    .rx-headline {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 5px;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .rx-advice {
+      font-size: 0.8rem;
+      color: #CBD5E1;
+      word-break: keep-all;
+    }
+
+    .top2-item {
+      background: linear-gradient(160deg, #1E293B 0%, #111827 100%);
+      border: 1.5px solid #334155;
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 13px;
+    }
+
+    .top2-item.rank-1 {
+      border-color: #F59E0B;
+      box-shadow: 0 12px 26px -14px rgba(245, 158, 11, 0.45);
+    }
+
+    .top2-item.rank-2 {
+      border-color: #A855F7;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rank-tag {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.22);
+      color: #FDE68A;
+      border: 1px solid rgba(253, 230, 138, 0.4);
+    }
+
+    .rank-2 .rank-tag {
+      background: rgba(168, 85, 247, 0.24);
+      color: #E9D5FF;
+      border-color: rgba(216, 180, 254, 0.4);
+    }
+
+    .price-est {
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: #6EE7B7;
+    }
+
+    .item-title {
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 5px;
+      word-break: keep-all;
+    }
+
+    .item-why {
+      font-size: 0.8rem;
+      color: #CBD5E1;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .item-checklist {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid #334155;
+      border-radius: 13px;
+      padding: 9px 12px;
+      font-size: 0.75rem;
+      color: #E2E8F0;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .item-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      background: linear-gradient(135deg, #E11D48 0%, #F59E0B 100%);
+      color: #FFFFFF;
+      padding: 11px 14px;
+      border-radius: 13px;
+      font-size: 0.81rem;
+      font-weight: 900;
+    }
+
+    .rank-2 .item-cta {
+      background: linear-gradient(135deg, #7E22CE 0%, #EC4899 100%);
+    }
+
+    .aff-disc {
+      font-size: 0.68rem;
+      color: #64748B;
+      text-align: center;
+      margin: 4px 0 14px;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-sub {
+      padding: 12px 10px;
+      background: var(--card);
+      color: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.81rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover {
+      border-color: #FB7185;
+    }
+
+    .btn-png {
+      grid-column: 1 / -1;
+      background: #BE123C;
+      border-color: #FB7185;
+      color: #FFFFFF;
+      padding: 13px;
+    }
+
+    .btn-alt {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: #FBBF24;
+      color: #FEF3C7;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #F8FAFC;
+      color: #0F172A;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="rx-shell">
+    <header class="rx-header">
+      <div class="rx-top">
+        <span class="app-badge">TREAT MYSELF LAB · GUILT-FREE RX</span>
+        <button type="button" class="mini-btn" id="btnSound">🔊 효과음 ON</button>
+      </div>
+      <p class="rx-sub">예산 안에서 후회 없는 소확행 소비 TOP 2를 처방해 드립니다</p>
+    </header>
+
+    <section class="screen active" id="scrSetup">
+      <h1>오늘 나에게 주는 작은 선물 처방전</h1>
+      <p class="lead">스트레스 받을 때 무작정 지르기보다, 지금 예산과 결핍에 딱 맞는 만족도 높은 선물을 골라보세요.</p>
+
+      <div class="sec-block">
+        <div class="sec-head">
+          <span>① 오늘의 소확행 예산 설정</span>
+          <span class="sec-pill">BUDGET SLIDER</span>
+        </div>
+        <div class="budget-box">
+          <div class="budget-readout">
+            <span class="budget-amount" id="budgetAmountTxt">15,000원 이하</span>
+            <span class="budget-tier" id="budgetTierTxt">가벼운 디저트·소품 티어</span>
+          </div>
+          <input type="range" class="budget-slider" id="budgetSlider" min="5000" max="55000" step="5000" value="15000" aria-label="소확행 예산 슬라이더" />
+          <div class="budget-marks">
+            <span>5천 원 이하</span>
+            <span>1.5만 원</span>
+            <span>3만 원</span>
+            <span>5만 원대</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-block">
+        <div class="sec-head">
+          <span>② 지금 채우고 싶은 결핍 유형 (6종)</span>
+          <span class="sec-pill">CRAVING 6</span>
+        </div>
+        <div class="craving-grid" id="cravingGrid">
+          <button type="button" class="cr-card active" data-val="sugar">
+            <span class="c-emo">🍫</span>
+            <span class="c-title">당 충전 시급</span>
+            <span class="c-sub">달콤·바삭한 보상</span>
+          </button>
+          <button type="button" class="cr-card" data-val="room_vibe">
+            <span class="c-emo">🕯️</span>
+            <span class="c-title">방 분위기 전환</span>
+            <span class="c-sub">조명·향기·데스크</span>
+          </button>
+          <button type="button" class="cr-card" data-val="body_relief">
+            <span class="c-emo">💆</span>
+            <span class="c-title">몸의 피로 해소</span>
+            <span class="c-sub">목·어깨·발 휴식</span>
+          </button>
+          <button type="button" class="cr-card" data-val="mind_reset">
+            <span class="c-emo">📓</span>
+            <span class="c-title">복잡한 머리 정리</span>
+            <span class="c-sub">기록·차·산책 소품</span>
+          </button>
+          <button type="button" class="cr-card" data-val="work_boost">
+            <span class="c-emo">⚡</span>
+            <span class="c-title">업무·공부 텐션업</span>
+            <span class="c-sub">손맛·책상 리프레시</span>
+          </button>
+          <button type="button" class="cr-card" data-val="small_luxury">
+            <span class="c-emo">✨</span>
+            <span class="c-title">나를 위한 작은 사치</span>
+            <span class="c-sub">오래 쓰는 기분 선물</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" id="btnPrescribe">🎁 후회 없는 소확행 TOP 2 처방받기</button>
+    </section>
+
+    <section class="screen" id="scrResult">
+      <div class="summary-banner">
+        <div class="sum-badges">
+          <span class="sum-pill" id="sumCravingPill">🍫 당 충전 시급</span>
+          <span class="sum-budget" id="sumBudgetPill">예산 15,000원 이하</span>
+        </div>
+        <h2 class="rx-headline" id="rxHeadline"></h2>
+        <p class="rx-advice" id="rxAdvice"></p>
+      </div>
+
+      <article class="top2-item rank-1">
+        <div class="item-top">
+          <span class="rank-tag">BEST PICK · TOP 1</span>
+          <span class="price-est" id="p1Price"></span>
+        </div>
+        <h3 class="item-title" id="p1Title"></h3>
+        <p class="item-why" id="p1Why"></p>
+        <div class="item-checklist" id="p1Check"></div>
+        <a class="item-cta" id="p1Link" href="#" target="_blank" rel="noopener noreferrer sponsored">
+          <span id="p1CtaTxt">TOP 1 아이템 구경하기</span>
+          <span>바로 보기 →</span>
+        </a>
+      </article>
+
+      <article class="top2-item rank-2">
+        <div class="item-top">
+          <span class="rank-tag">RUNNER-UP · TOP 2</span>
+          <span class="price-est" id="p2Price"></span>
+        </div>
+        <h3 class="item-title" id="p2Title"></h3>
+        <p class="item-why" id="p2Why"></p>
+        <div class="item-checklist" id="p2Check"></div>
+        <a class="item-cta" id="p2Link" href="#" target="_blank" rel="noopener noreferrer sponsored">
+          <span id="p2CtaTxt">TOP 2 아이템 구경하기</span>
+          <span>바로 보기 →</span>
+        </a>
+      </article>
+
+      <p class="aff-disc">※ 이 포스팅은 쿠팡 파트너스 등 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+      <div class="action-grid">
+        <button type="button" class="btn-sub btn-png" id="btnSavePng">🖼️ 소확행 처방전 카드(PNG) 저장</button>
+        <button type="button" class="btn-sub btn-alt" id="btnAnotherRx">🎲 다른 조합 TOP 2 다시 뽑기</button>
+        <button type="button" class="btn-sub" id="btnBackSetup">🎛️ 예산·결핍 다시 고르기</button>
+        <button type="button" class="btn-sub" id="btnCopyShort">💬 한 줄 소확행 처방 복사</button>
+        <button type="button" class="btn-sub" id="btnCopyFull">📋 처방전 전체 복사</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initTreatMyselfLab() {
+      const CRAVING_INFO = {
+        sugar: { label: "당 충전 시급", icon: "🍫", headline: "급격히 떨어진 혈당과 기분을 달콤하게 끌어올릴 처방", advice: "과식·폭식으로 번지지 않도록 한 번에 즐기기 좋은 분량이나 기분 전환용 간식 위주로 골랐습니다." },
+        room_vibe: { label: "방 분위기 전환", icon: "🕯️", headline: "시선이 머무는 자리의 공기를 한 겹 바꿔줄 공간 처방", advice: "큰 가구 없이도 조명·향·패브릭 소품만으로 방 안 분위기를 산뜻하게 환기해 줍니다." },
+        body_relief: { label: "몸의 피로 해소", icon: "💆", headline: "뭉친 근육과 뻐근한 감각을 천천히 풀어줄 휴식 처방", advice: "앉아 있는 시간이 길거나 몸이 무거울 때 집에서 바로 체감되는 릴랙스 아이템입니다." },
+        mind_reset: { label: "복잡한 머리 정리", icon: "📓", headline: "생각의 소음을 가라앉히고 호흡을 고르게 할 정돈 처방", advice: "머릿속에 쌓인 할 일과 감정을 종이나 차·산책 루틴으로 내려놓도록 돕습니다." },
+        work_boost: { label: "업무·공부 텐션업", icon: "⚡", headline: "늘어진 흐름을 깨우고 책상 앞 집중력을 살릴 부스트 처방", advice: "작은 도구 교체나 상쾌한 리프레시로 작업 손맛을 되살리는 실용 아이템입니다." },
+        small_luxury: { label: "나를 위한 작은 사치", icon: "✨", headline: "오늘 하루 수고한 나에게 건네는 작지만 확실한 대접", advice: "충동구매가 아니라 '오늘 나를 아껴줬다'는 만족감이 오래 남는 품목으로 선별했습니다." }
+      };
+
+      const ITEM_POOL = [
+        {
+          craving: "sugar",
+          minBudget: 5000,
+          maxBudget: 15000,
+          title: "다크초콜릿 & 아몬드 스낵 셀렉션",
+          price: "4,000~9,000원대",
+          why: "너무 달기만 한 간식보다 쌉쌀한 카카오와 고소한 견과류가 곁들여져 당 충전과 포만감을 동시에 챙기기 좋습니다.",
+          check: "✔ 후회 방지 팁: 한 봉지 통째로 열기보다 접시·소분 그릇에 덜어 먹기",
+          query: "다크초콜릿 아몬드 간식"
+        },
+        {
+          craving: "sugar",
+          minBudget: 5000,
+          maxBudget: 25000,
+          title: "수제 쿠키·휘낭시에 디저트 박스",
+          price: "12,000~22,000원대",
+          why: "커피나 따뜻한 차 한 잔과 곁들이면 카페에 앉아 쉬는 듯한 기분 전환 효과를 낼 수 있습니다.",
+          check: "✔ 후회 방지 팁: 당일 다 먹기 부담스럽다면 냉동 보관 후 에어프라이어 데우기",
+          query: "휘낭시에 디저트 선물"
+        },
+        {
+          craving: "sugar",
+          minBudget: 15000,
+          maxBudget: 55000,
+          title: "프리미엄 티 & 디저트 페어링 세트",
+          price: "25,000~48,000원대",
+          why: "주말이나 퇴근 후 티타임을 특별하게 만들어 주는 구성으로, 스트레스 보상을 제대로 누릴 수 있습니다.",
+          check: "✔ 후회 방지 팁: 카페인 민감하다면 디카페인·허브티 구성인지 확인",
+          query: "프리미엄 티 디저트 세트"
+        },
+        {
+          craving: "room_vibe",
+          minBudget: 5000,
+          maxBudget: 20000,
+          title: "무드 인센스 스틱 & 세라믹 홀더 세트",
+          price: "8,000~16,000원대",
+          why: "불을 붙이고 향이 퍼지는 짧은 시간 동안 공간의 결이 달라지며 기분 전환 스위치 역할을 합니다.",
+          check: "✔ 후회 방지 팁: 좁은 방에서는 10~15분만 태우고 환기하기",
+          query: "인센스 스틱 홀더 세트"
+        },
+        {
+          craving: "room_vibe",
+          minBudget: 10000,
+          maxBudget: 35000,
+          title: "미니 무선 무드등·간접 조명",
+          price: "14,000~29,000원대",
+          why: "천장등을 끄고 따뜻한 색온도의 조명만 켜두어도 방 안 분위기가 훨씬 아늑하게 변합니다.",
+          check: "✔ 후회 방지 팁: 밝기 조절(조광) 기능과 USB 충전 방식 여부 체크",
+          query: "미니 무선 무드등"
+        },
+        {
+          craving: "room_vibe",
+          minBudget: 20000,
+          maxBudget: 55000,
+          title: "워셔블 패브릭 러그·발매트",
+          price: "22,000~49,000원대",
+          why: "발이 닿는 감촉과 시각적 면적이 커서 방 전체 인테리어가 바뀐 듯한 체감이 큰 아이템입니다.",
+          check: "✔ 후회 방지 팁: 미끄럼 방지 패드와 세탁기 물세탁 가능 여부 확인",
+          query: "워셔블 패브릭 러그"
+        },
+        {
+          craving: "body_relief",
+          minBudget: 5000,
+          maxBudget: 20000,
+          title: "스팀 아이마스크 & 온열 족욕·바디 패치",
+          price: "6,000~15,000원대",
+          why: "모니터와 스마트폰을 오래 본 날 눈과 목 뒤를 따뜻하게 감싸 주어 긴장을 빠르게 낮춰줍니다.",
+          check: "✔ 후회 방지 팁: 무향·순한 향 위주로 고르면 잠들기 전 부담이 적음",
+          query: "스팀 아이마스크 온열"
+        },
+        {
+          craving: "body_relief",
+          minBudget: 15000,
+          maxBudget: 40000,
+          title: "목·어깨 지압 마사저 또는 폼롤러",
+          price: "16,000~34,000원대",
+          why: "앉아서 일하거나 서서 움직인 뒤 뭉친 근육을 직접 풀어 주어 다음 날 컨디션 회복에 도움이 됩니다.",
+          check: "✔ 후회 방지 팁: 보관 공간이 넉넉한 크기인지, 소음은 크지 않은지 확인",
+          query: "목 어깨 마사저 폼롤러"
+        },
+        {
+          craving: "body_relief",
+          minBudget: 25000,
+          maxBudget: 55000,
+          title: "미니 진동 마사지건 또는 아로마 바스 솔트 세트",
+          price: "28,000~52,000원대",
+          why: "지친 몸을 깊숙이 풀어주며 스스로를 돌본다는 확실한 만족감을 주는 피로 회복 아이템입니다.",
+          check: "✔ 후회 방지 팁: 무게가 너무 무겁지 않아 한 손으로 다루기 편한지 체크",
+          query: "미니 마사지건 배스솔트"
+        },
+        {
+          craving: "mind_reset",
+          minBudget: 5000,
+          maxBudget: 20000,
+          title: "데일리 노트 & 부드러운 필기구 조합",
+          price: "5,000~14,000원대",
+          why: "머릿속에 맴도는 걱정과 생각을 글로 적어 내려가면 감정이 한결 객관화되고 정돈됩니다.",
+          check: "✔ 후회 방지 팁: 완벽하게 쓰려 하지 말고 3줄 메모부터 가볍게 시작",
+          query: "데일리 노트 볼펜 세트"
+        },
+        {
+          craving: "mind_reset",
+          minBudget: 10000,
+          maxBudget: 35000,
+          title: "허브티·루이보스 티백 셀렉션 & 머그",
+          price: "12,000~28,000원대",
+          why: "따뜻한 음료를 우리는 몇 분의 멈춤이 마음을 차분히 가라앉히는 리추얼이 됩니다.",
+          check: "✔ 후회 방지 팁: 저녁 시간대에는 카페인이 없는 허브 계열 추천",
+          query: "루이보스 허브티 세트"
+        },
+        {
+          craving: "work_boost",
+          minBudget: 5000,
+          maxBudget: 25000,
+          title: "데스크 패드 & 쿨링 롤온·민트 캔디",
+          price: "7,000~19,000원대",
+          why: "책상 위 작업 공간을 깔끔하게 정돈하고 상쾌한 향·맛으로 졸음과 처짐을 덜어줍니다.",
+          check: "✔ 후회 방지 팁: 키보드·마우스 움직임에 방해되지 않는 사이즈 선택",
+          query: "데스크 패드 쿨링 롤온"
+        },
+        {
+          craving: "work_boost",
+          minBudget: 15000,
+          maxBudget: 55000,
+          title: "무선 마우스·거치대 등 데스크 생산성 소품",
+          price: "18,000~48,000원대",
+          why: "매일 만지는 작업 도구를 업그레이드하면 손목 부담을 줄이고 작업 몰입도를 높일 수 있습니다.",
+          check: "✔ 후회 방지 팁: 현재 쓰는 노트북·PC 기종과 호환되는지 먼저 확인",
+          query: "무선 마우스 노트북 거치대"
+        },
+        {
+          craving: "small_luxury",
+          minBudget: 15000,
+          maxBudget: 55000,
+          title: "핸드크림·바디로션 기프트 에디션",
+          price: "16,000~45,000원대",
+          why: "매일 손을 씻고 바를 때마다 은은한 향과 보습감으로 '나를 챙기는 기분'을 오래 이어줍니다.",
+          check: "✔ 후회 방지 팁: 끈적임이 적고 흡수력이 빠른 텍스처인지 후기 확인",
+          query: "핸드크림 바디로션 선물"
+        }
+      ];
+
+      let budgetVal = 15000;
+      let cravingVal = "sugar";
+      let soundOn = true;
+      let audioCtx = null;
+      let toastTimer = null;
+      let currentPair = null;
+
+      const scrSetup = document.getElementById("scrSetup");
+      const scrResult = document.getElementById("scrResult");
+
+      function setText(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+
+      function setHref(id, url) {
+        const el = document.getElementById(id);
+        if (el) el.href = url;
+      }
+
+      function getAudioCtx() {
+        if (!soundOn) return null;
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return null;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playTone(freq, type = "sine", duration = 0.14) {
+        try {
+          const ac = getAudioCtx();
+          if (!ac) return;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ac.currentTime);
+          gain.gain.setValueAtTime(0.08, ac.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start();
+          osc.stop(ac.currentTime + duration + 0.02);
+        } catch (e) {}
+      }
+
+      const toastEl = document.getElementById("toast");
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      const btnSound = document.getElementById("btnSound");
+      if (btnSound) {
+        btnSound.addEventListener("click", () => {
+          soundOn = !soundOn;
+          btnSound.textContent = soundOn ? "🔊 효과음 ON" : "🔇 효과음 OFF";
+          showToast(soundOn ? "효과음이 켜졌습니다." : "효과음이 꺼졌습니다.");
+        });
+      }
+
+      function formatBudgetLabel(val) {
+        const num = Number(val);
+        if (num <= 5000) return { label: "5,000원 이하", tier: "초가성비 스낵·소품 티어" };
+        if (num <= 15000) return { label: `${num.toLocaleString("ko-KR")}원 이하`, tier: "가벼운 디저트·소품 티어" };
+        if (num <= 30000) return { label: `${num.toLocaleString("ko-KR")}원 이하`, tier: "알찬 기분 전환 티어" };
+        return { label: `${num.toLocaleString("ko-KR")}원 이하`, tier: "나를 위한 작은 사치 티어" };
+      }
+
+      function syncBudgetUI() {
+        const info = formatBudgetLabel(budgetVal);
+        setText("budgetAmountTxt", info.label);
+        setText("budgetTierTxt", info.tier);
+      }
+
+      const budgetSlider = document.getElementById("budgetSlider");
+      if (budgetSlider) {
+        budgetSlider.addEventListener("input", (e) => {
+          budgetVal = Number(e.target.value);
+          syncBudgetUI();
+        });
+        budgetSlider.addEventListener("change", () => {
+          playTone(587.33, "sine", 0.09);
+        });
+      }
+
+      document.querySelectorAll("#cravingGrid .cr-card").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          cravingVal = btn.dataset.val;
+          document.querySelectorAll("#cravingGrid .cr-card").forEach((b) => b.classList.toggle("active", b === btn));
+          playTone(659.25, "sine", 0.1);
+        });
+      });
+
+      function pickTop2(excludeTitles = []) {
+        const exact = ITEM_POOL.filter(
+          (item) => item.craving === cravingVal && item.minBudget <= budgetVal
+        );
+        const sameCraving = ITEM_POOL.filter((item) => item.craving === cravingVal);
+        const fallback = ITEM_POOL.filter((item) => item.minBudget <= budgetVal);
+
+        let pool = exact.length >= 2 ? exact : (sameCraving.length >= 2 ? sameCraving : (fallback.length >= 2 ? fallback : ITEM_POOL));
+
+        const ranked = pool
+          .map((item) => {
+            let score = 30;
+            if (item.craving === cravingVal) score += 40;
+            if (item.minBudget <= budgetVal && budgetVal <= item.maxBudget + 10000) score += 20;
+            if (excludeTitles.includes(item.title)) score -= 50;
+            score += Math.random() * 16;
+            return { item, score };
+          })
+          .sort((a, b) => b.score - a.score);
+
+        const first = ranked[0].item;
+        const second = ranked.find((r) => r.item.title !== first.title)?.item || ranked[1].item;
+        return [first, second];
+      }
+
+      async function copyText(text, msg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast(msg);
+            return;
+          }
+        } catch (e) {}
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(msg);
+      }
+
+      function renderTop2(pair) {
+        currentPair = pair;
+        const cr = CRAVING_INFO[cravingVal] || CRAVING_INFO.sugar;
+        const bInfo = formatBudgetLabel(budgetVal);
+
+        setText("sumCravingPill", `${cr.icon} ${cr.label}`);
+        setText("sumBudgetPill", `예산 ${bInfo.label}`);
+        setText("rxHeadline", cr.headline);
+        setText("rxAdvice", cr.advice);
+
+        const [p1, p2] = pair;
+        setText("p1Price", p1.price);
+        setText("p1Title", p1.title);
+        setText("p1Why", p1.why);
+        setText("p1Check", p1.check);
+        setHref("p1Link", p1.affiliateUrl || `https://www.coupang.com/np/search?q=${encodeURIComponent(p1.query)}&lptag=AF0932946&subid=dailycube`);
+        setText("p1CtaTxt", `${p1.query} 구경하기`);
+
+        setText("p2Price", p2.price);
+        setText("p2Title", p2.title);
+        setText("p2Why", p2.why);
+        setText("p2Check", p2.check);
+        setHref("p2Link", p2.affiliateUrl || `https://www.coupang.com/np/search?q=${encodeURIComponent(p2.query)}&lptag=AF0932946&subid=dailycube`);
+        setText("p2CtaTxt", `${p2.query} 구경하기`);
+      }
+
+      function openResultScreen() {
+        if (scrSetup) {
+          scrSetup.classList.remove("active");
+          scrSetup.style.display = "none";
+        }
+        if (scrResult) {
+          scrResult.classList.add("active");
+          scrResult.style.display = "block";
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      const btnPrescribe = document.getElementById("btnPrescribe");
+      if (btnPrescribe) {
+        btnPrescribe.addEventListener("click", () => {
+          const pair = pickTop2();
+          renderTop2(pair);
+          playTone(783.99, "triangle", 0.22);
+          openResultScreen();
+        });
+      }
+
+      const btnAnotherRx = document.getElementById("btnAnotherRx");
+      if (btnAnotherRx) {
+        btnAnotherRx.addEventListener("click", () => {
+          const prev = currentPair ? currentPair.map((x) => x.title) : [];
+          const nextPair = pickTop2(prev);
+          renderTop2(nextPair);
+          playTone(698.46, "sine", 0.16);
+          showToast("다른 소확행 TOP 2 조합을 뽑았습니다!");
+        });
+      }
+
+      const btnBackSetup = document.getElementById("btnBackSetup");
+      if (btnBackSetup) {
+        btnBackSetup.addEventListener("click", () => {
+          if (scrResult) {
+            scrResult.classList.remove("active");
+            scrResult.style.display = "none";
+          }
+          if (scrSetup) {
+            scrSetup.classList.add("active");
+            scrSetup.style.display = "block";
+          }
+        });
+      }
+
+      const btnCopyShort = document.getElementById("btnCopyShort");
+      if (btnCopyShort) {
+        btnCopyShort.addEventListener("click", () => {
+          if (!currentPair) return;
+          const cr = CRAVING_INFO[cravingVal];
+          const txt = `🎁 [소확행 처방 · ${cr.label}] TOP 1 ${currentPair[0].title} / TOP 2 ${currentPair[1].title} 👉 ${window.location.href}`;
+          copyText(txt, "한 줄 소확행 처방이 복사되었습니다!");
+        });
+      }
+
+      const btnCopyFull = document.getElementById("btnCopyFull");
+      if (btnCopyFull) {
+        btnCopyFull.addEventListener("click", () => {
+          if (!currentPair) return;
+          const cr = CRAVING_INFO[cravingVal];
+          const bInfo = formatBudgetLabel(budgetVal);
+          const full = [
+            `🎁 [DailyCube Treat Myself Lab · ${cr.label} / ${bInfo.label}]`,
+            `• TOP 1: ${currentPair[0].title} (${currentPair[0].price})`,
+            `• TOP 2: ${currentPair[1].title} (${currentPair[1].price})`,
+            `👉 나만의 소확행 처방받기: ${window.location.href}`
+          ].join("\n");
+          copyText(full, "소확행 처방전 전체 내용이 복사되었습니다!");
+        });
+      }
+
+      const btnSavePng = document.getElementById("btnSavePng");
+      if (btnSavePng) {
+        btnSavePng.addEventListener("click", () => {
+          if (!currentPair) return;
+          const cr = CRAVING_INFO[cravingVal];
+          const bInfo = formatBudgetLabel(budgetVal);
+
+          const out = document.createElement("canvas");
+          out.width = 800;
+          out.height = 960;
+          const g = out.getContext("2d");
+
+          const grad = g.createLinearGradient(0, 0, 800, 960);
+          grad.addColorStop(0, "#4C0519");
+          grad.addColorStop(1, "#090D16");
+          g.fillStyle = grad;
+          g.fillRect(0, 0, 800, 960);
+
+          g.fillStyle = "#111827";
+          g.beginPath();
+          g.roundRect(42, 42, 716, 876, 30);
+          g.fill();
+
+          g.strokeStyle = "#F43F5E";
+          g.lineWidth = 2.5;
+          g.beginPath();
+          g.roundRect(58, 58, 684, 844, 22);
+          g.stroke();
+
+          g.textAlign = "center";
+          g.fillStyle = "#FECDD3";
+          g.font = "800 17px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+          g.fillText("TREAT MYSELF LAB · GUILT-FREE RX", 400, 112);
+
+          g.fillStyle = "#FDE68A";
+          g.font = "800 20px 'Noto Sans KR', sans-serif";
+          g.fillText(`${cr.icon} ${cr.label} · 예산 ${bInfo.label}`, 400, 152);
+
+          [currentPair[0], currentPair[1]].forEach((item, idx) => {
+            const boxY = 192 + idx * 315;
+            g.fillStyle = "#1E293B";
+            g.beginPath();
+            g.roundRect(84, boxY, 632, 286, 20);
+            g.fill();
+
+            g.textAlign = "left";
+            g.fillStyle = idx === 0 ? "#FDE68A" : "#E9D5FF";
+            g.font = "800 16px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+            g.fillText(`${idx === 0 ? "TOP 1" : "TOP 2"} · ${item.price}`, 110, boxY + 42);
+
+            g.fillStyle = "#FFFFFF";
+            g.font = "900 24px 'Noto Sans KR', sans-serif";
+            g.fillText(item.title, 110, boxY + 84);
+
+            const wChars = Array.from(item.why);
+            const wLines = [];
+            let wLine = "";
+            for (let i = 0; i < wChars.length; i += 1) {
+              const test = wLine + wChars[i];
+              if (g.measureText(test).width > 576 && wLine !== "") {
+                wLines.push(wLine);
+                wLine = wChars[i];
+              } else {
+                wLine = test;
+              }
+            }
+            if (wLine) wLines.push(wLine);
+
+            g.fillStyle = "#CBD5E1";
+            g.font = "700 16px 'Noto Sans KR', sans-serif";
+            wLines.slice(0, 3).forEach((ln, lIdx) => {
+              g.fillText(ln, 110, boxY + 126 + lIdx * 25);
+            });
+
+            g.fillStyle = "#6EE7B7";
+            g.font = "700 15px 'Noto Sans KR', sans-serif";
+            g.fillText(item.check, 110, boxY + 236);
+          });
+
+          g.textAlign = "center";
+          g.fillStyle = "#FBCFE8";
+          g.font = "700 15px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+          g.fillText("DailyCube · Treat Myself Lab", 400, 876);
+
+          const a = document.createElement("a");
+          a.download = "treat-myself-rx.png";
+          a.href = out.toDataURL("image/png");
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast("소확행 처방전 카드(PNG)가 저장되었습니다!");
+        });
+      }
+
+      syncBudgetUI();
+    })();
+  </script>
+</body>
+</html>
