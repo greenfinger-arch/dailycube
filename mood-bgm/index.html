@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>오늘 무슨 노래 듣지? · 시간대·공간별 BGM 주크박스 (Mood BGM Lab) | DailyCube</title>
+  <meta name="description" content="LP 턴테이블 바늘을 올리고 8가지 공간과 6가지 기분·목적 효과를 선택하면 장르·BPM, 유튜브 뮤직·스포티파이 검색 키워드, 음향 기기 추천, 주크박스 PNG 저장까지 처방해 드립니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="오늘 무슨 노래 듣지? · 시간대·공간별 BGM 주크박스 (Mood BGM Lab) | DailyCube" />
+  <meta property="og:description" content="턴테이블 바늘 올리고 공간 8종 + 무드 효과 6종 조합으로 지금 딱 맞는 BGM 플레이리스트 처방을 받아보세요." />
+  <meta property="og:url" content="https://dailycube.kr/mood-bgm/" />
+  <meta property="og:image" content="https://dailycube.kr/mood-bgm/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #1E1B4B;
+      --bg-mid: #0B1020;
+      --bg-bot: #040711;
+      --surface: #111827;
+      --card: #1E293B;
+      --card-soft: #172033;
+      --text: #F8FAFC;
+      --sub: #C4B5FD;
+      --muted: #94A3B8;
+      --border: #334155;
+      --accent: #A855F7;
+      --accent-pink: #EC4899;
+      --cyan: #22D3EE;
+      --emerald: #10B981;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #3B0764 0%, var(--bg-mid) 54%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 64px;
+      line-height: 1.6;
+    }
+
+    .jukebox-shell {
+      width: 100%;
+      max-width: 580px;
+      background: rgba(17, 24, 39, 0.96);
+      border: 1.5px solid #334155;
+      border-radius: 30px;
+      box-shadow: 0 30px 70px -16px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(168, 85, 247, 0.2);
+      overflow: hidden;
+    }
+
+    .jb-header {
+      background: linear-gradient(135deg, #2E1065 0%, #1E1B4B 55%, #831843 100%);
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(196, 181, 253, 0.22);
+    }
+
+    .jb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .app-badge {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      background: rgba(168, 85, 247, 0.28);
+      border: 1px solid rgba(216, 180, 254, 0.35);
+      color: #F3E8FF;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .jb-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #F8FAFC;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .jb-sub {
+      font-size: 0.76rem;
+      color: #E9D5FF;
+      font-weight: 600;
+    }
+
+    .screen {
+      display: none;
+      padding: 20px 18px 26px;
+      animation: fadeUp 0.26s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      margin-bottom: 5px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .turntable-box {
+      position: relative;
+      background: linear-gradient(155deg, #1E293B 0%, #0F172A 100%);
+      border: 1.5px solid #475569;
+      border-radius: 22px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .lp-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+    }
+
+    .lp-disc {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: repeating-radial-gradient(
+        circle at center,
+        #090D16 0px,
+        #090D16 3px,
+        #1E293B 4px,
+        #090D16 6px
+      );
+      border: 2px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+      transition: transform 0.3s ease;
+    }
+
+    .lp-disc.spinning {
+      animation: spinLp 4.2s linear infinite;
+    }
+
+    @keyframes spinLp {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .lp-label {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #A855F7 0%, #EC4899 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      color: #FFFFFF;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25);
+    }
+
+    .tonearm {
+      position: absolute;
+      top: 4px;
+      right: 2px;
+      width: 44px;
+      height: 6px;
+      background: linear-gradient(90deg, #E2E8F0 0%, #94A3B8 100%);
+      border-radius: 999px;
+      transform-origin: 38px 3px;
+      transform: rotate(-34deg);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+      z-index: 2;
+      cursor: pointer;
+    }
+
+    .tonearm::after {
+      content: "";
+      position: absolute;
+      left: -3px;
+      top: -2px;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: #F43F5E;
+    }
+
+    .turntable-box.needle-up .tonearm {
+      transform: rotate(12deg);
+    }
+
+    .tt-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .tt-status {
+      display: inline-block;
+      font-family: var(--font-en);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.16);
+      color: #67E8F9;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      margin-bottom: 5px;
+    }
+
+    .tt-title {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 3px;
+      word-break: keep-all;
+    }
+
+    .tt-desc {
+      font-size: 0.73rem;
+      color: #CBD5E1;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .needle-btn {
+      background: linear-gradient(135deg, #A855F7 0%, #EC4899 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-family: var(--font-ko);
+      font-size: 0.74rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .sec-block {
+      margin-bottom: 15px;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: #E2E8F0;
+      margin-bottom: 8px;
+    }
+
+    .sec-pill {
+      font-family: var(--font-en);
+      font-size: 0.68rem;
+      background: rgba(168, 85, 247, 0.22);
+      color: #E9D5FF;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .space-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    @media (min-width: 480px) {
+      .space-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .sp-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 10px 7px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: var(--font-ko);
+    }
+
+    .sp-card:hover {
+      border-color: #C084FC;
+      transform: translateY(-1px);
+    }
+
+    .sp-card .s-emo {
+      display: block;
+      font-size: 1.4rem;
+      line-height: 1.15;
+      margin-bottom: 3px;
+    }
+
+    .sp-card .s-title {
+      display: block;
+      font-size: 0.77rem;
+      font-weight: 900;
+      color: #F8FAFC;
+      word-break: keep-all;
+    }
+
+    .sp-card .s-sub {
+      display: block;
+      font-size: 0.64rem;
+      color: #94A3B8;
+      margin-top: 2px;
+      word-break: keep-all;
+    }
+
+    .sp-card.active {
+      background: linear-gradient(145deg, #7E22CE 0%, #A855F7 100%);
+      border-color: #E9D5FF;
+      box-shadow: 0 8px 18px -6px rgba(168, 85, 247, 0.55);
+    }
+
+    .sp-card.active .s-sub {
+      color: #F3E8FF;
+    }
+
+    .effect-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    @media (min-width: 480px) {
+      .effect-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .ef-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: var(--font-ko);
+    }
+
+    .ef-card:hover {
+      border-color: #F472B6;
+      transform: translateY(-1px);
+    }
+
+    .ef-card .e-emo {
+      display: block;
+      font-size: 1.35rem;
+      line-height: 1.15;
+      margin-bottom: 2px;
+    }
+
+    .ef-card .e-title {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #F8FAFC;
+      word-break: keep-all;
+    }
+
+    .ef-card .e-sub {
+      display: block;
+      font-size: 0.64rem;
+      color: #94A3B8;
+      margin-top: 1px;
+      word-break: keep-all;
+    }
+
+    .ef-card.active {
+      background: linear-gradient(145deg, #BE185D 0%, #EC4899 100%);
+      border-color: #FBCFE8;
+      box-shadow: 0 8px 18px -6px rgba(236, 72, 153, 0.5);
+    }
+
+    .ef-card.active .e-sub {
+      color: #FCE7F3;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #7E22CE 0%, #EC4899 100%);
+      color: #FFFFFF;
+      font-family: var(--font-ko);
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 26px -8px rgba(236, 72, 153, 0.55);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .rx-card {
+      background: linear-gradient(160deg, #1E293B 0%, #0F172A 100%);
+      border: 1.5px solid #A855F7;
+      border-radius: 24px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 14px 32px -12px rgba(168, 85, 247, 0.35);
+    }
+
+    .rx-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .rx-pill {
+      background: rgba(168, 85, 247, 0.25);
+      border: 1px solid rgba(216, 180, 254, 0.45);
+      color: #F3E8FF;
+      font-size: 0.71rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .bpm-badge {
+      font-family: var(--font-en);
+      font-size: 0.74rem;
+      font-weight: 900;
+      background: rgba(34, 211, 238, 0.16);
+      color: #67E8F9;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .pl-title {
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1.35;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .pl-genre {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #F9A8D4;
+      margin-bottom: 8px;
+    }
+
+    .pl-desc {
+      font-size: 0.82rem;
+      color: #CBD5E1;
+      margin-bottom: 13px;
+      word-break: keep-all;
+    }
+
+    .track-list {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 11px 13px;
+      margin-bottom: 13px;
+    }
+
+    .tl-head {
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: #C4B5FD;
+      margin-bottom: 7px;
+    }
+
+    .tl-item {
+      font-size: 0.79rem;
+      color: #E2E8F0;
+      padding: 4px 0;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.2);
+      word-break: keep-all;
+    }
+
+    .tl-item:last-child {
+      border-bottom: none;
+    }
+
+    .query-box {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 15px;
+      padding: 11px 13px;
+      margin-bottom: 11px;
+    }
+
+    .q-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #6EE7B7;
+      margin-bottom: 6px;
+    }
+
+    .q-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .q-chip {
+      background: #0F172A;
+      border: 1px solid #10B981;
+      color: #ECFDF5;
+      font-family: var(--font-ko);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .q-chip:hover {
+      background: #065F46;
+    }
+
+    .platform-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .plat-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 8px;
+      border-radius: 11px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .plat-ytm {
+      background: #FF0033;
+      color: #FFFFFF;
+    }
+
+    .plat-sp {
+      background: #1DB954;
+      color: #052E16;
+    }
+
+    .audio-box {
+      background: linear-gradient(145deg, #2E1065 0%, #4C0519 100%);
+      border: 1px solid rgba(244, 114, 182, 0.42);
+      border-radius: 18px;
+      padding: 14px 15px;
+      margin-bottom: 8px;
+    }
+
+    .au-tag {
+      display: inline-block;
+      background: #EC4899;
+      color: #FFFFFF;
+      font-size: 0.67rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .au-title {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #FCE7F3;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .au-desc {
+      font-size: 0.77rem;
+      color: #FBCFE8;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .au-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #A855F7 0%, #EC4899 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+
+    .aff-disc {
+      font-size: 0.68rem;
+      color: #64748B;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-sub {
+      padding: 12px 10px;
+      background: var(--card);
+      color: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.81rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover {
+      border-color: #C084FC;
+    }
+
+    .btn-png {
+      grid-column: 1 / -1;
+      background: #7E22CE;
+      border-color: #A855F7;
+      color: #FFFFFF;
+      padding: 13px;
+    }
+
+    .btn-alt {
+      background: rgba(236, 72, 153, 0.2);
+      border-color: #F472B6;
+      color: #FBCFE8;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #F8FAFC;
+      color: #0F172A;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="jukebox-shell">
+    <header class="jb-header">
+      <div class="jb-top">
+        <span class="app-badge">MOOD BGM LAB · VINYL JUKEBOX</span>
+        <div class="jb-actions">
+          <button type="button" class="mini-btn" id="btnSound">🔊 효과음 ON</button>
+        </div>
+      </div>
+      <p class="jb-sub">LP 턴테이블 바늘을 올리고 지금 내 공간 8종 + 원하는 효과 6종을 고르세요</p>
+    </header>
+
+    <section class="screen active" id="scrSetup">
+      <h1>오늘 무슨 노래 듣지? BGM 주크박스</h1>
+      <p class="lead">공간과 기분에 딱 맞는 플레이리스트 컨셉, BPM, 검색 키워드, 음향 기기까지 처방합니다.</p>
+
+      <div class="turntable-box needle-up" id="turntableBox">
+        <div class="lp-wrap">
+          <div class="tonearm" id="tonearm" title="턴테이블 바늘 올리기/내리기"></div>
+          <div class="lp-disc spinning" id="lpDisc">
+            <div class="lp-label" id="lpCenterIcon">🚇</div>
+          </div>
+        </div>
+        <div class="tt-info">
+          <span class="tt-status" id="ttStatusPill">NEEDLE ON · LP SPINNING</span>
+          <div class="tt-title" id="ttSelectionTxt">지하철·출퇴근 · 집중력 부스트</div>
+          <p class="tt-desc" id="ttHintTxt">턴테이블 바늘을 터치해 톤암을 올리거나 내릴 수 있습니다.</p>
+          <button type="button" class="needle-btn" id="btnToggleNeedle">🎛️ 턴테이블 바늘 내리기/올리기</button>
+        </div>
+      </div>
+
+      <div class="sec-block">
+        <div class="sec-head">
+          <span>① 지금 내가 있는 공간 (8종)</span>
+          <span class="sec-pill">SPACE 8</span>
+        </div>
+        <div class="space-grid" id="spaceGrid">
+          <button type="button" class="sp-card active" data-val="subway">
+            <span class="s-emo">🚇</span>
+            <span class="s-title">지하철·출퇴근</span>
+            <span class="s-sub">소음 차단·리듬감</span>
+          </button>
+          <button type="button" class="sp-card" data-val="cafe">
+            <span class="s-emo">☕</span>
+            <span class="s-title">카페·작업실</span>
+            <span class="s-sub">잔잔한 몰입 무드</span>
+          </button>
+          <button type="button" class="sp-card" data-val="night_walk">
+            <span class="s-emo">🌙</span>
+            <span class="s-title">밤 산책·야경</span>
+            <span class="s-sub">선선한 공기·여운</span>
+          </button>
+          <button type="button" class="sp-card" data-val="bed">
+            <span class="s-emo">🛏️</span>
+            <span class="s-title">침대 위·새벽</span>
+            <span class="s-sub">조용한 휴식·수면</span>
+          </button>
+          <button type="button" class="sp-card" data-val="rain_road">
+            <span class="s-emo">🌧️</span>
+            <span class="s-title">비 오는 퇴근길</span>
+            <span class="s-sub">빗소리·감성 시티</span>
+          </button>
+          <button type="button" class="sp-card" data-val="desk_work">
+            <span class="s-emo">💻</span>
+            <span class="s-title">책상 앞·집중업무</span>
+            <span class="s-sub">가사 적은 인스트루</span>
+          </button>
+          <button type="button" class="sp-card" data-val="car_drive">
+            <span class="s-emo">🚗</span>
+            <span class="s-title">드라이브·이동중</span>
+            <span class="s-sub">도로 위 시원한 템포</span>
+          </button>
+          <button type="button" class="sp-card" data-val="home_lounge">
+            <span class="s-emo">🏠</span>
+            <span class="s-title">집 거실·주말</span>
+            <span class="s-sub">여유로운 브런치·홈</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sec-block">
+        <div class="sec-head">
+          <span>② 지금 원하는 기분·효과 (6종)</span>
+          <span class="sec-pill">MOOD EFFECT 6</span>
+        </div>
+        <div class="effect-grid" id="effectGrid">
+          <button type="button" class="ef-card active" data-val="focus">
+            <span class="e-emo">⚡</span>
+            <span class="e-title">집중력 부스트</span>
+            <span class="e-sub">흐름 끊기지 않는 템포</span>
+          </button>
+          <button type="button" class="ef-card" data-val="tension_up">
+            <span class="e-emo">🔥</span>
+            <span class="e-title">기분 텐션업</span>
+            <span class="e-sub">에너지·기운 충전</span>
+          </button>
+          <button type="button" class="ef-card" data-val="calm">
+            <span class="e-emo">🫧</span>
+            <span class="e-title">마음 진정</span>
+            <span class="e-sub">복잡한 생각 정리</span>
+          </button>
+          <button type="button" class="ef-card" data-val="nostalgia">
+            <span class="e-emo">📼</span>
+            <span class="e-title">새벽 감성·추억</span>
+            <span class="e-sub">아련하고 깊은 무드</span>
+          </button>
+          <button type="button" class="ef-card" data-val="refresh">
+            <span class="e-emo">🍋</span>
+            <span class="e-title">리프레시·환기</span>
+            <span class="e-sub">상쾌한 기분 전환</span>
+          </button>
+          <button type="button" class="ef-card" data-val="sleepy">
+            <span class="e-emo">💤</span>
+            <span class="e-title">노곤한 숙면 유도</span>
+            <span class="e-sub">느린 BPM·안정감</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" id="btnSpinRx">💿 LP 주크박스 BGM 처방받기</button>
+    </section>
+
+    <section class="screen" id="scrResult">
+      <div class="rx-card">
+        <div class="rx-top">
+          <span class="rx-pill" id="rxCondPill">🚇 지하철·출퇴근 · ⚡ 집중력 부스트</span>
+          <span class="bpm-badge" id="rxBpmBadge">102~118 BPM</span>
+        </div>
+
+        <h2 class="pl-title" id="plTitle">출근길 딴생각 차단! 미니멀 펄스 &amp; 포커스 일렉트로닉</h2>
+        <div class="pl-genre" id="plGenre">추천 장르: Minimal Electronic · Focus Synth · Instrumental</div>
+        <p class="pl-desc" id="plDesc"></p>
+
+        <div class="track-list">
+          <div class="tl-head">🎶 이런 분위기의 트랙 흐름을 추천합니다</div>
+          <div class="tl-item" id="tr1"></div>
+          <div class="tl-item" id="tr2"></div>
+          <div class="tl-item" id="tr3"></div>
+        </div>
+
+        <div class="query-box">
+          <span class="q-label">🔍 원클릭 검색 키워드 복사 (유튜브 뮤직 · 스포티파이 바로 검색용)</span>
+          <div class="q-chips" id="queryChips"></div>
+          <div class="platform-links">
+            <a class="plat-btn plat-ytm" id="btnOpenYtm" href="#" target="_blank" rel="noopener noreferrer">▶ 유튜브 뮤직 검색</a>
+            <a class="plat-btn plat-sp" id="btnOpenSp" href="#" target="_blank" rel="noopener noreferrer">🎧 스포티파이 검색</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="audio-box">
+        <span class="au-tag">AUDIO GEAR · 사운드 업그레이드</span>
+        <div class="au-title" id="auTitle">소음은 지우고 BGM 결만 살려줄 노이즈 캔슬링 헤드폰</div>
+        <p class="au-desc" id="auDesc">출퇴근길·작업실에서 주변 소음을 줄이고 플레이리스트의 공간감을 온전히 즐겨보세요.</p>
+        <a class="au-cta" id="auLink" href="https://link.coupang.com/a/jtDaKveglo" target="_blank" rel="noopener noreferrer sponsored">
+          <span id="auCtaTxt">노이즈 캔슬링 헤드폰 보러가기</span>
+          <span>보러가기 →</span>
+        </a>
+      </section>
+      <p class="aff-disc">※ 이 포스팅은 쿠팡 파트너스 등 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+      <div class="action-grid">
+        <button type="button" class="btn-sub btn-png" id="btnSavePng">🖼️ 오늘의 BGM 주크박스 티켓(PNG) 저장</button>
+        <button type="button" class="btn-sub btn-alt" id="btnAnotherPl">🎲 같은 조건 다른 플리 뽑기</button>
+        <button type="button" class="btn-sub" id="btnBackSetup">🎛️ 공간·무드 다시 고르기</button>
+        <button type="button" class="btn-sub" id="btnCopyShort">💬 한 줄 BGM 추천 복사</button>
+        <button type="button" class="btn-sub" id="btnCopyFull">📋 처방전 전체 복사</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initMoodBgmLab() {
+      const SPACE_INFO = {
+        subway: { label: "지하철·출퇴근", icon: "🚇" },
+        cafe: { label: "카페·작업실", icon: "☕" },
+        night_walk: { label: "밤 산책·야경", icon: "🌙" },
+        bed: { label: "침대 위·새벽", icon: "🛏️" },
+        rain_road: { label: "비 오는 퇴근길", icon: "🌧️" },
+        desk_work: { label: "책상 앞·집중업무", icon: "💻" },
+        car_drive: { label: "드라이브·이동중", icon: "🚗" },
+        home_lounge: { label: "집 거실·주말", icon: "🏠" }
+      };
+
+      const EFFECT_INFO = {
+        focus: { label: "집중력 부스트", icon: "⚡" },
+        tension_up: { label: "기분 텐션업", icon: "🔥" },
+        calm: { label: "마음 진정", icon: "🫧" },
+        nostalgia: { label: "새벽 감성·추억", icon: "📼" },
+        refresh: { label: "리프레시·환기", icon: "🍋" },
+        sleepy: { label: "노곤한 숙면 유도", icon: "💤" }
+      };
+
+      const PLAYLIST_POOL = [
+        {
+          spaces: ["subway", "desk_work"],
+          effects: ["focus", "refresh"],
+          title: "출근길 딴생각 차단! 미니멀 펄스 & 포커스 일렉트로닉",
+          genre: "Minimal Electronic · Focus Synth · Instrumental",
+          bpm: "102~118 BPM",
+          desc: "가사 방해 없이 일정한 비트와 맑은 신스 결이 이어져 이동 중이나 업무 시작 직후 집중 스위치를 켜기 좋습니다.",
+          tracks: [
+            "01 · 잔잔한 킥과 클린 신스로 시작하는 모닝 펄스",
+            "02 · 불필요한 고음 없이 리듬감만 유지하는 딥 포커스 트랙",
+            "03 · 목적지 도착 전까지 텐션을 깔끔하게 이어주는 아웃트로"
+          ],
+          queries: ["deep focus electronic instrumental", "minimal synth study bgm", "출근길 집중 연주곡"],
+          searchTerm: "deep focus electronic instrumental",
+          gearTitle: "지하철 소음까지 차분히 눌러주는 노이즈 캔슬링 헤드폰",
+          gearQuery: "노이즈 캔슬링 헤드폰"
+        },
+        {
+          spaces: ["cafe", "desk_work", "home_lounge"],
+          effects: ["focus", "calm"],
+          title: "원두 향과 어울리는 재즈 피아노 & 카페 로파이",
+          genre: "Jazz Lo-Fi · Acoustic Piano · Cafe BGM",
+          bpm: "72~88 BPM",
+          desc: "소란스럽지 않으면서도 적당한 온기를 더해 카페나 책상 앞에서 오래 앉아 작업할 때 귀가 피로하지 않은 플레이리스트입니다.",
+          tracks: [
+            "01 · 따뜻한 업라이트 피아노 코드로 여는 아침 카페 무드",
+            "02 · 브러시 드럼과 콘트라베이스가 어우러진 스무스 재즈",
+            "03 · 오후 나른함을 부드럽게 다독이는 로파이 피아노 루프"
+          ],
+          queries: ["cafe jazz piano lofi", "study with me jazz lofi", "카페 재즈 로파이 플레이리스트"],
+          searchTerm: "cafe jazz piano lofi",
+          gearTitle: "장시간 착석 작업에도 귀 압박이 적은 오픈형·오버이어 헤드폰",
+          gearQuery: "오버이어 블루투스 헤드폰"
+        },
+        {
+          spaces: ["night_walk", "rain_road", "bed"],
+          effects: ["nostalgia", "calm"],
+          title: "가로등 불빛 아래 새벽 감성 시티팝 & 몽환 신스",
+          genre: "Night City Pop · Dream Synth · Chillwave",
+          bpm: "78~94 BPM",
+          desc: "밤공기와 젖은 아스팔트 분위기에 잘 스며드는 멜로디 중심의 감성 트랙들로 하루의 여운을 차분히 정리해 줍니다.",
+          tracks: [
+            "01 · 젖은 도로 위 조명처럼 번지는 일렉트릭 피아노 인트로",
+            "02 · 속삭이듯 흐르는 신스 패드와 느긋한 베이스라인",
+            "03 · 밤 산책을 마무리하며 마음을 가라앉히는 페이드아웃"
+          ],
+          queries: ["night walk chillwave synth", "rainy night city pop instrumental", "새벽 감성 시티팝 플리"],
+          searchTerm: "night walk chillwave synth",
+          gearTitle: "밤 산책·실내 감상을 입체적으로 채워줄 블루투스 스피커",
+          gearQuery: "휴대용 블루투스 스피커"
+        },
+        {
+          spaces: ["bed", "home_lounge"],
+          effects: ["sleepy", "calm"],
+          title: "조명 끄고 누웠을 때! 앰비언트 패드 & 빗소리 사운드스케이프",
+          genre: "Ambient · Drone · Soft Rain Soundscape",
+          bpm: "55~68 BPM",
+          desc: "빠른 비트와 날카로운 고음을 배제해 호흡을 길게 내쉬게 돕는 수면·휴식 전용 사운드 처방입니다.",
+          tracks: [
+            "01 · 천천히 부풀었다 가라앉는 웜 앰비언트 패드",
+            "02 · 은은한 빗소리와 멀리서 들리는 피아노 잔향",
+            "03 · 의식의 경계를 부드럽게 낮추는 딥 릴랙스 루프"
+          ],
+          queries: ["deep sleep ambient rain", "calm ambient music for sleeping", "숙면 앰비언트 빗소리"],
+          searchTerm: "deep sleep ambient rain",
+          gearTitle: "누워서도 편안하게 듣는 저소음 무선 이어폰 & 침실 스피커",
+          gearQuery: "무선 이어폰 수면용"
+        },
+        {
+          spaces: ["car_drive", "subway", "home_lounge"],
+          effects: ["tension_up", "refresh"],
+          title: "기분 전환 100%! 업비트 펑크·디스코 & 햇살 팝",
+          genre: "Nu-Disco · Funk Pop · Upbeat Groove",
+          bpm: "118~128 BPM",
+          desc: "처진 기분을 한 번에 끌어올리고 싶을 때! 경쾌한 베이스 그루브와 밝은 브라스·신스가 에너지를 불어넣습니다.",
+          tracks: [
+            "01 · 시작부터 발끝을 두드리게 만드는 펑키 기타 & 베이스",
+            "02 · 창밖 풍경이 빠르게 스쳐 지나가는 업템포 디스코 팝",
+            "03 · 기분 좋은 탄산처럼 톡 쏘는 신스 훅 트랙"
+          ],
+          queries: ["upbeat nu disco funk playlist", "feel good drive music", "기분 전환 신나는 팝 플리"],
+          searchTerm: "upbeat nu disco funk playlist",
+          gearTitle: "드라이브·거실 파티 무드를 살려주는 고출력 블루투스 스피커",
+          gearQuery: "고출력 블루투스 스피커"
+        },
+        {
+          spaces: ["rain_road", "cafe", "night_walk"],
+          effects: ["refresh", "nostalgia"],
+          title: "빗방울과 어울리는 어쿠스틱 인디 & 미드템포 포크",
+          genre: "Acoustic Indie · Soft Folk · Mid-Tempo",
+          bpm: "84~100 BPM",
+          desc: "어쿠스틱 기타의 나무 울림과 담백한 멜로디가 눅눅한 기분을 산뜻하게 환기해 주는 플레이리스트입니다.",
+          tracks: [
+            "01 · 핑거스타일 어쿠스틱 기타로 여는 담백한 오후",
+            "02 · 빗소리와 자연스럽게 섞이는 따뜻한 보컬·연주 트랙",
+            "03 · 기분을 가볍게 털어내는 리드미컬 인디 트랙"
+          ],
+          queries: ["acoustic indie rainy day", "cozy acoustic folk playlist", "비 오는 날 어쿠스틱 인디"],
+          searchTerm: "acoustic indie rainy day",
+          gearTitle: "어쿠스틱 현악과 보컬 결이 선명한 무선 헤드폰",
+          gearQuery: "블루투스 헤드폰 음질"
+        },
+        {
+          spaces: ["desk_work", "subway", "car_drive"],
+          effects: ["focus", "tension_up"],
+          title: "마감·목표 달성 모드! 드라이빙 신스웨이브 & 프로그레시브 비트",
+          genre: "Synthwave · Driving Electronic · Focus Beat",
+          bpm: "112~124 BPM",
+          desc: "집중력을 유지하면서도 지루하지 않게 앞으로 밀어붙이는 추진력 있는 비트 위주의 플레이리스트입니다.",
+          tracks: [
+            "01 · 묵직한 아르페지오 신스로 몰입감을 끌어올리는 트랙",
+            "02 · 멈춤 없이 이어지는 그루브로 작업 속도를 높이는 비트",
+            "03 · 성취감을 더해주는 클린 일렉트로닉 피날레"
+          ],
+          queries: ["synthwave focus driving", "electronic work beat playlist", "작업 집중 신스웨이브"],
+          searchTerm: "synthwave focus driving",
+          gearTitle: "몰입감을 높여주는 액티브 노이즈 캔슬링 이어폰·헤드폰",
+          gearQuery: "액티브 노이즈캔슬링 헤드폰"
+        },
+        {
+          spaces: ["home_lounge", "night_walk", "cafe"],
+          effects: ["calm", "refresh"],
+          title: "주말 오후의 여백! 보사노바 · 시티 라운지 & 선샤인 칠",
+          genre: "Bossa Nova Lounge · Chill House · Sunny Soul",
+          bpm: "90~106 BPM",
+          desc: "서두르지 않는 라운지 리듬과 햇살 같은 코드 진행으로 집이나 카페의 공기를 여유롭게 바꿔줍니다.",
+          tracks: [
+            "01 · 나른한 오후 햇살을 닮은 보사노바 리듬",
+            "02 · 거실 전체를 부드럽게 감싸는 칠 하우스 그루브",
+            "03 · 기분 좋게 하루를 환기하는 웜 소울 트랙"
+          ],
+          queries: ["bossa nova lounge chill", "sunday morning chill house", "주말 오후 라운지 칠 플리"],
+          searchTerm: "bossa nova lounge chill",
+          gearTitle: "인테리어와 어울리는 데스크·거실용 블루투스 스피커",
+          gearQuery: "인테리어 블루투스 스피커"
+        }
+      ];
+
+      let spaceVal = "subway";
+      let effectVal = "focus";
+      let needleDown = true;
+      let soundOn = true;
+      let audioCtx = null;
+      let toastTimer = null;
+      let currentRx = null;
+
+      const scrSetup = document.getElementById("scrSetup");
+      const scrResult = document.getElementById("scrResult");
+      const turntableBox = document.getElementById("turntableBox");
+      const lpDisc = document.getElementById("lpDisc");
+
+      function setText(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+
+      function setHref(id, url) {
+        const el = document.getElementById(id);
+        if (el) el.href = url;
+      }
+
+      function getAudioCtx() {
+        if (!soundOn) return null;
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return null;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playTone(freq, type = "sine", duration = 0.14) {
+        try {
+          const ac = getAudioCtx();
+          if (!ac) return;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ac.currentTime);
+          gain.gain.setValueAtTime(0.08, ac.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start();
+          osc.stop(ac.currentTime + duration + 0.02);
+        } catch (e) {}
+      }
+
+      const toastEl = document.getElementById("toast");
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      const btnSound = document.getElementById("btnSound");
+      if (btnSound) {
+        btnSound.addEventListener("click", () => {
+          soundOn = !soundOn;
+          btnSound.textContent = soundOn ? "🔊 효과음 ON" : "🔇 효과음 OFF";
+          showToast(soundOn ? "효과음이 켜졌습니다." : "효과음이 꺼졌습니다.");
+        });
+      }
+
+      function syncTurntable() {
+        const sp = SPACE_INFO[spaceVal] || SPACE_INFO.subway;
+        const ef = EFFECT_INFO[effectVal] || EFFECT_INFO.focus;
+        setText("lpCenterIcon", sp.icon);
+        setText("ttSelectionTxt", `${sp.label} · ${ef.label}`);
+
+        if (turntableBox) {
+          turntableBox.classList.toggle("needle-up", needleDown);
+        }
+        if (lpDisc) {
+          lpDisc.classList.toggle("spinning", needleDown);
+        }
+        setText("ttStatusPill", needleDown ? "NEEDLE ON · LP SPINNING" : "NEEDLE LIFTED · STANDBY");
+      }
+
+      function toggleNeedle() {
+        needleDown = !needleDown;
+        syncTurntable();
+        playTone(needleDown ? 587.33 : 392.0, "triangle", 0.14);
+        showToast(needleDown ? "턴테이블 바늘을 LP 위에 올렸습니다!" : "턴테이블 바늘을 들었습니다.");
+      }
+
+      const btnToggleNeedle = document.getElementById("btnToggleNeedle");
+      if (btnToggleNeedle) {
+        btnToggleNeedle.addEventListener("click", toggleNeedle);
+      }
+      const tonearmEl = document.getElementById("tonearm");
+      if (tonearmEl) {
+        tonearmEl.addEventListener("click", toggleNeedle);
+      }
+
+      document.querySelectorAll("#spaceGrid .sp-card").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          spaceVal = btn.dataset.val;
+          document.querySelectorAll("#spaceGrid .sp-card").forEach((b) => b.classList.toggle("active", b === btn));
+          needleDown = true;
+          syncTurntable();
+          playTone(523.25, "sine", 0.1);
+        });
+      });
+
+      document.querySelectorAll("#effectGrid .ef-card").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          effectVal = btn.dataset.val;
+          document.querySelectorAll("#effectGrid .ef-card").forEach((b) => b.classList.toggle("active", b === btn));
+          needleDown = true;
+          syncTurntable();
+          playTone(659.25, "sine", 0.1);
+        });
+      });
+
+      function pickPlaylist(excludeTitle = "") {
+        const scored = PLAYLIST_POOL.map((item) => {
+          let score = 20;
+          if (item.spaces.includes(spaceVal)) score += 36;
+          if (item.effects.includes(effectVal)) score += 34;
+          if (item.title === excludeTitle) score -= 45;
+          score += Math.random() * 14;
+          return { item, score };
+        });
+
+        scored.sort((a, b) => b.score - a.score);
+        const pool = scored.slice(0, 3);
+        return pool[Math.floor(Math.random() * pool.length)].item;
+      }
+
+      async function copyText(text, msg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast(msg);
+            return;
+          }
+        } catch (e) {}
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(msg);
+      }
+
+      function renderPlaylist(pl) {
+        currentRx = pl;
+        const sp = SPACE_INFO[spaceVal] || SPACE_INFO.subway;
+        const ef = EFFECT_INFO[effectVal] || EFFECT_INFO.focus;
+
+        setText("rxCondPill", `${sp.icon} ${sp.label} · ${ef.icon} ${ef.label}`);
+        setText("rxBpmBadge", pl.bpm);
+        setText("plTitle", pl.title);
+        setText("plGenre", `추천 장르: ${pl.genre}`);
+        setText("plDesc", pl.desc);
+
+        setText("tr1", pl.tracks[0] || "");
+        setText("tr2", pl.tracks[1] || "");
+        setText("tr3", pl.tracks[2] || "");
+
+        const qWrap = document.getElementById("queryChips");
+        if (qWrap) {
+          qWrap.innerHTML = "";
+          pl.queries.forEach((q) => {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "q-chip";
+            chip.textContent = `📋 ${q}`;
+            chip.addEventListener("click", () => {
+              copyText(q, `검색 키워드 '${q}'가 복사되었습니다!`);
+            });
+            qWrap.appendChild(chip);
+          });
+        }
+
+        const enc = encodeURIComponent(pl.searchTerm);
+        setHref("btnOpenYtm", `https://music.youtube.com/search?q=${enc}`);
+        setHref("btnOpenSp", `https://open.spotify.com/search/${enc}`);
+
+        setText("auTitle", pl.gearTitle);
+        setText("auDesc", `'${pl.title}' 무드를 선명하게 살려줄 음향 기기를 확인해 보세요.`);
+        setHref("auLink", pl.affiliateUrl || `https://www.coupang.com/np/search?q=${encodeURIComponent(pl.gearQuery)}&lptag=AF0932946&subid=dailycube`);
+        setText("auCtaTxt", `${pl.gearQuery} 보러가기`);
+      }
+
+      function openResultScreen() {
+        if (scrSetup) {
+          scrSetup.classList.remove("active");
+          scrSetup.style.display = "none";
+        }
+        if (scrResult) {
+          scrResult.classList.add("active");
+          scrResult.style.display = "block";
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      const btnSpinRx = document.getElementById("btnSpinRx");
+      if (btnSpinRx) {
+        btnSpinRx.addEventListener("click", () => {
+          needleDown = true;
+          syncTurntable();
+          const picked = pickPlaylist();
+          renderPlaylist(picked);
+          playTone(783.99, "triangle", 0.22);
+          openResultScreen();
+        });
+      }
+
+      const btnAnotherPl = document.getElementById("btnAnotherPl");
+      if (btnAnotherPl) {
+        btnAnotherPl.addEventListener("click", () => {
+          const prev = currentRx ? currentRx.title : "";
+          const nextPl = pickPlaylist(prev);
+          renderPlaylist(nextPl);
+          playTone(698.46, "sine", 0.16);
+          showToast("같은 조건의 다른 BGM 플레이리스트를 뽑았습니다!");
+        });
+      }
+
+      const btnBackSetup = document.getElementById("btnBackSetup");
+      if (btnBackSetup) {
+        btnBackSetup.addEventListener("click", () => {
+          if (scrResult) {
+            scrResult.classList.remove("active");
+            scrResult.style.display = "none";
+          }
+          if (scrSetup) {
+            scrSetup.classList.add("active");
+            scrSetup.style.display = "block";
+          }
+        });
+      }
+
+      const btnCopyShort = document.getElementById("btnCopyShort");
+      if (btnCopyShort) {
+        btnCopyShort.addEventListener("click", () => {
+          if (!currentRx) return;
+          const sp = SPACE_INFO[spaceVal];
+          const ef = EFFECT_INFO[effectVal];
+          const txt = `💿 [오늘 BGM 처방 · ${sp.label}/${ef.label}] ${currentRx.title} (${currentRx.bpm}) 👉 ${window.location.href}`;
+          copyText(txt, "한 줄 BGM 추천이 복사되었습니다!");
+        });
+      }
+
+      const btnCopyFull = document.getElementById("btnCopyFull");
+      if (btnCopyFull) {
+        btnCopyFull.addEventListener("click", () => {
+          if (!currentRx) return;
+          const sp = SPACE_INFO[spaceVal];
+          const ef = EFFECT_INFO[effectVal];
+          const full = [
+            `💿 [DailyCube Mood BGM Lab · ${sp.label} / ${ef.label}]`,
+            `• 플리 컨셉: ${currentRx.title}`,
+            `• 장르 & BPM: ${currentRx.genre} (${currentRx.bpm})`,
+            `• 검색 키워드: ${currentRx.queries.join(", ")}`,
+            `• 트랙 흐름: ${currentRx.tracks.join(" / ")}`,
+            `👉 나만의 BGM 처방받기: ${window.location.href}`
+          ].join("\n");
+          copyText(full, "BGM 처방전 전체 내용이 복사되었습니다!");
+        });
+      }
+
+      const btnSavePng = document.getElementById("btnSavePng");
+      if (btnSavePng) {
+        btnSavePng.addEventListener("click", () => {
+          if (!currentRx) return;
+          const sp = SPACE_INFO[spaceVal];
+          const ef = EFFECT_INFO[effectVal];
+
+          const out = document.createElement("canvas");
+          out.width = 800;
+          out.height = 960;
+          const g = out.getContext("2d");
+
+          const grad = g.createLinearGradient(0, 0, 800, 960);
+          grad.addColorStop(0, "#2E1065");
+          grad.addColorStop(1, "#090D16");
+          g.fillStyle = grad;
+          g.fillRect(0, 0, 800, 960);
+
+          g.fillStyle = "#111827";
+          g.beginPath();
+          g.roundRect(42, 42, 716, 876, 30);
+          g.fill();
+
+          g.strokeStyle = "#A855F7";
+          g.lineWidth = 2.5;
+          g.beginPath();
+          g.roundRect(58, 58, 684, 844, 22);
+          g.stroke();
+
+          g.textAlign = "center";
+          g.fillStyle = "#E9D5FF";
+          g.font = "800 17px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+          g.fillText("MOOD BGM LAB · VINYL JUKEBOX RX", 400, 110);
+
+          g.fillStyle = "#67E8F9";
+          g.font = "800 20px 'Noto Sans KR', sans-serif";
+          g.fillText(`${sp.icon} ${sp.label} · ${ef.icon} ${ef.label} · ${currentRx.bpm}`, 400, 150);
+
+          g.fillStyle = "#FFFFFF";
+          g.font = "900 28px 'Noto Sans KR', sans-serif";
+          const tChars = Array.from(currentRx.title);
+          let tLine = "";
+          let ty = 212;
+          for (let i = 0; i < tChars.length; i += 1) {
+            const test = tLine + tChars[i];
+            if (g.measureText(test).width > 610 && tLine !== "") {
+              g.fillText(tLine, 400, ty);
+              tLine = tChars[i];
+              ty += 38;
+            } else {
+              tLine = test;
+            }
+          }
+          if (tLine) g.fillText(tLine, 400, ty);
+
+          g.fillStyle = "#F9A8D4";
+          g.font = "800 18px 'Noto Sans KR', sans-serif";
+          g.fillText(currentRx.genre, 400, ty + 38);
+
+          let ry = ty + 74;
+          g.textAlign = "left";
+          currentRx.tracks.forEach((tr) => {
+            g.fillStyle = "#1E293B";
+            g.beginPath();
+            g.roundRect(84, ry, 632, 62, 14);
+            g.fill();
+
+            g.fillStyle = "#E2E8F0";
+            g.font = "700 16px 'Noto Sans KR', sans-serif";
+            g.fillText(tr, 108, ry + 37);
+            ry += 74;
+          });
+
+          const qy = ry + 14;
+          g.fillStyle = "rgba(16, 185, 129, 0.14)";
+          g.beginPath();
+          g.roundRect(84, qy, 632, 92, 16);
+          g.fill();
+
+          g.fillStyle = "#6EE7B7";
+          g.font = "800 16px 'Noto Sans KR', sans-serif";
+          g.fillText(`🔍 검색 키워드: ${currentRx.queries.join(" / ")}`, 108, qy + 52);
+
+          g.textAlign = "center";
+          g.fillStyle = "#C4B5FD";
+          g.font = "700 15px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+          g.fillText("DailyCube · Mood BGM Lab", 400, 876);
+
+          const a = document.createElement("a");
+          a.download = "mood-bgm-jukebox.png";
+          a.href = out.toDataURL("image/png");
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast("오늘의 BGM 주크박스 티켓(PNG)이 저장되었습니다!");
+        });
+      }
+
+      syncTurntable();
+    })();
+  </script>
+</body>
+</html>
