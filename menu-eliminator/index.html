@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>오늘의 위장 처방전 · 기피 소거 & 상황 필터 메뉴 결정기 | DailyCube</title>
+  <meta name="description" content="먹기 싫은 16가지 음식 스타일을 터치해 깨뜨리고 5가지 상황 스위치를 토글하면, 오늘의 위장 처방전 1위·2위 메뉴와 네이버·카카오맵 주변 맛집 검색까지 한 번에 발급해 드립니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="오늘의 위장 처방전 · 기피 소거 & 상황 필터 메뉴 결정기 | DailyCube" />
+  <meta property="og:description" content="16개 음식 키워드 소거 + 5가지 상황 스위치로 10초 만에 오늘의 메뉴 1위·2위를 처방받으세요!" />
+  <meta property="og:url" content="https://dailycube.kr/menu-eliminator/" />
+  <meta property="og:image" content="https://dailycube.kr/menu-eliminator/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #042F2E;
+      --bg-mid: #0F172A;
+      --bg-bot: #020617;
+      --surface: #FFFFFF;
+      --surface-soft: #F0FDFA;
+      --surface-mint: #CCFBF1;
+      --surface-warm: #FFFBEB;
+      --text: #0F172A;
+      --sub: #0F766E;
+      --muted: #64748B;
+      --border: #CBD5E1;
+      --accent: #0D9488;
+      --accent-dark: #115E59;
+      --danger: #E11D48;
+      --gold: #D97706;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #115E59 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 60px;
+      line-height: 1.6;
+    }
+
+    .rx-shell {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255, 255, 255, 0.99);
+      border: 2px solid #99F6E4;
+      border-radius: 30px;
+      box-shadow: 0 28px 65px -16px rgba(2, 6, 23, 0.78);
+      overflow: hidden;
+    }
+
+    /* 상단 진행 스텝 바 */
+    .step-header {
+      background: linear-gradient(135deg, #0F766E 0%, #115E59 100%);
+      color: #FFFFFF;
+      padding: 16px 20px 14px;
+    }
+
+    .step-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .rx-badge {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .sound-toggle {
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #F0FDFA;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .step-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 6px 8px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #CCFBF1;
+      transition: all 0.2s ease;
+    }
+
+    .step-pill.active {
+      background: #FFFFFF;
+      color: #0F766E;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .step-pill.done {
+      background: rgba(45, 212, 191, 0.28);
+      color: #FFFFFF;
+    }
+
+    .screen {
+      display: none;
+      padding: 22px 18px 26px;
+      animation: fadeUp 0.28s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.42rem;
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      margin-bottom: 5px;
+      word-break: keep-all;
+    }
+
+    .sub-lead {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    /* STEP 1: 16가지 기피 음식 카드 그리드 */
+    .ban-counter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-soft);
+      border: 1.5px solid #99F6E4;
+      border-radius: 14px;
+      padding: 9px 13px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    .ban-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .ban-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #E2E8F0;
+      color: #64748B;
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .ban-dot.filled {
+      background: var(--danger);
+      color: #FFFFFF;
+      transform: scale(1.08);
+    }
+
+    .ban-dot.optional {
+      border: 1.5px dashed #94A3B8;
+      background: #F8FAFC;
+    }
+
+    .ban-dot.optional.filled {
+      border-style: solid;
+      border-color: var(--danger);
+      background: var(--danger);
+    }
+
+    .card-grid-16 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 440px) {
+      .card-grid-16 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .food-ban-card {
+      position: relative;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 6px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, opacity 0.2s ease;
+      overflow: hidden;
+      font-family: var(--font-ko);
+    }
+
+    .food-ban-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .food-ban-card .f-emoji {
+      display: block;
+      font-size: 1.55rem;
+      line-height: 1.15;
+      margin-bottom: 4px;
+      transition: transform 0.2s ease;
+    }
+
+    .food-ban-card .f-name {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+
+    .food-ban-card .f-tag {
+      display: block;
+      font-size: 0.64rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* 깨뜨려 제거된 카드 연출 */
+    .food-ban-card.shattered {
+      background: #FFF1F2;
+      border-color: #FDA4AF;
+      transform: scale(0.95) rotate(-1.5deg);
+      opacity: 0.72;
+    }
+
+    .food-ban-card.shattered .f-emoji {
+      filter: grayscale(0.75);
+      transform: scale(0.88);
+    }
+
+    .food-ban-card.shattered .f-name {
+      text-decoration: line-through;
+      color: #9F1239;
+    }
+
+    .food-ban-card.shattered::after {
+      content: "💥 제외됨";
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background: var(--danger);
+      color: #FFFFFF;
+      font-size: 0.6rem;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(225, 29, 72, 0.35);
+    }
+
+    @keyframes shatterShake {
+      0% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.06) rotate(-4deg); }
+      55% { transform: scale(0.92) rotate(3deg); }
+      100% { transform: scale(0.95) rotate(-1.5deg); }
+    }
+
+    .food-ban-card.just-shattered {
+      animation: shatterShake 0.28s ease;
+    }
+
+    /* STEP 2: 5가지 상황 스위치 */
+    .switch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .switch-row {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 10px 12px;
+    }
+
+    .switch-q {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--sub);
+      margin-bottom: 7px;
+    }
+
+    .switch-q span.q-num {
+      font-family: var(--font-en);
+      background: var(--surface-mint);
+      color: var(--accent-dark);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+    }
+
+    .toggle-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .tog-btn {
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #334155;
+      font-family: var(--font-ko);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      word-break: keep-all;
+    }
+
+    .tog-btn.active {
+      background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+      color: #FFFFFF;
+      border-color: #0F766E;
+      box-shadow: 0 6px 14px -4px rgba(13, 148, 136, 0.45);
+    }
+
+    /* 공통 CTA 버튼 */
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 14px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+      color: #FFFFFF;
+      font-family: var(--font-ko);
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 24px -8px rgba(13, 148, 136, 0.52);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-primary:not(:disabled):hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      padding: 14px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      background: #FFFFFF;
+      color: #475569;
+      font-family: var(--font-ko);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* STEP 3: 오늘의 위장 처방전 용지 스타일 */
+    .rx-paper {
+      background: #FFFDF9;
+      border: 2px dashed #0D9488;
+      border-radius: 22px;
+      padding: 16px 15px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .rx-paper-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid #CCFBF1;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .rx-paper-title {
+      font-size: 1.04rem;
+      font-weight: 900;
+      color: var(--accent-dark);
+    }
+
+    .rx-paper-code {
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .rx-filter-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 13px;
+    }
+
+    .rx-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #F0FDFA;
+      color: #0F766E;
+      border: 1px solid #99F6E4;
+    }
+
+    .rx-pill.banned {
+      background: #FFF1F2;
+      color: #BE123C;
+      border-color: #FECDD3;
+    }
+
+    /* 1위 & 2위 처방 카드 */
+    .rank-card {
+      border-radius: 18px;
+      padding: 14px 14px;
+      margin-bottom: 10px;
+    }
+
+    .rank-card.rank-1 {
+      background: linear-gradient(145deg, #F0FDFA 0%, #CCFBF1 100%);
+      border: 2px solid #14B8A6;
+    }
+
+    .rank-card.rank-2 {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+    }
+
+    .rank-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .rank-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .rank-1 .rank-badge {
+      background: #0F766E;
+      color: #FFFFFF;
+    }
+
+    .rank-2 .rank-badge {
+      background: #475569;
+      color: #FFFFFF;
+    }
+
+    .match-score {
+      font-family: var(--font-en);
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--accent-dark);
+    }
+
+    .menu-headline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.16rem;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .menu-headline .m-emo {
+      font-size: 1.5rem;
+    }
+
+    .menu-desc {
+      font-size: 0.8rem;
+      color: #334155;
+      line-height: 1.48;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    /* 네이버 / 카카오맵 주변 맛집 원클릭 검색 버튼 */
+    .map-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 8px;
+      border-radius: 11px;
+      font-size: 0.77rem;
+      font-weight: 900;
+      text-decoration: none;
+      transition: transform 0.14s ease;
+    }
+
+    .map-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .map-naver {
+      background: #03C75A;
+      color: #FFFFFF;
+    }
+
+    .map-kakao {
+      background: #FEE500;
+      color: #191919;
+    }
+
+    .rx-note {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      color: #78350F;
+      margin-top: 6px;
+      word-break: keep-all;
+    }
+
+    /* 밀키트·간편식 제휴 배너 */
+    .meal-kit-box {
+      background: linear-gradient(145deg, #FFF7ED 0%, #FFEDD5 100%);
+      border: 1.5px solid #FDBA74;
+      border-radius: 18px;
+      padding: 14px 15px;
+      margin-bottom: 8px;
+    }
+
+    .mk-tag {
+      display: inline-block;
+      background: #EA580C;
+      color: #FFFFFF;
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .mk-title {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #431407;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .mk-desc {
+      font-size: 0.77rem;
+      color: #7C2D12;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .mk-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #EA580C 0%, #C2410C 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+
+    .aff-disc {
+      font-size: 0.69rem;
+      color: #94A3B8;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-sub {
+      padding: 12px 10px;
+      background: #F8FAFC;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-png {
+      grid-column: 1 / -1;
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+      padding: 13px;
+    }
+
+    .btn-restart {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+      color: #FFFFFF;
+      border: none;
+      padding: 14px;
+      font-size: 0.92rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="rx-shell">
+    <!-- 상단 진행 헤더 -->
+    <header class="step-header">
+      <div class="step-top-row">
+        <span class="rx-badge">MENU ELIMINATOR · STOMACH RX</span>
+        <button type="button" class="sound-toggle" id="btnSound">🔊 효과음 ON</button>
+      </div>
+      <div class="stepper">
+        <div class="step-pill active" id="pillStep1">1. 기피 소거 (3~5개)</div>
+        <div class="step-pill" id="pillStep2">2. 상황 스위치 (5개)</div>
+        <div class="step-pill" id="pillStep3">3. 위장 처방전 발급</div>
+      </div>
+    </header>
+
+    <!-- STEP 1: 기피 재료/스타일 16종 중 3~5개 깨뜨리기 -->
+    <section class="screen active" id="scrStep1">
+      <h1>오늘 절대 먹기 싫은 3~5개를 깨뜨려 버리세요!</h1>
+      <p class="sub-lead">무엇을 먹을지 고르기 막막할 땐 <strong>먹기 싫은 것부터 소거</strong>하는 게 가장 빠릅니다. 16가지 카드 중 3~5개를 터치해 제거하세요.</p>
+
+      <div class="ban-counter-bar">
+        <span id="banStatusTxt">최소 3개 ~ 최대 5개 선택 (현재 0개 제거됨)</span>
+        <div class="ban-dots" id="banDots">
+          <span class="ban-dot">1</span>
+          <span class="ban-dot">2</span>
+          <span class="ban-dot">3</span>
+          <span class="ban-dot optional">4</span>
+          <span class="ban-dot optional">5</span>
+        </div>
+      </div>
+
+      <div class="card-grid-16" id="banGrid"></div>
+
+      <button type="button" class="btn-primary" id="btnToStep2" disabled>
+        💥 3개 이상 깨뜨리고 상황 필터로 이동 →
+      </button>
+    </section>
+
+    <!-- STEP 2: 5가지 상황 스위치 토글 -->
+    <section class="screen" id="scrStep2">
+      <h1>지금 내 식사 상황 5가지만 토글하세요</h1>
+      <p class="sub-lead">제외된 기피 요소를 걸러낸 뒤, 아래 5가지 조건에 딱 맞는 메뉴 1위와 차선책 2위를 계산합니다.</p>
+
+      <div class="switch-list" id="switchList">
+        <div class="switch-row">
+          <div class="switch-q">
+            <span>① 식사 인원 &amp; 분위기</span>
+            <span class="q-num">FILTER 01</span>
+          </div>
+          <div class="toggle-pair" data-filter="party">
+            <button type="button" class="tog-btn active" data-val="solo">🧍 깔끔한 혼밥</button>
+            <button type="button" class="tog-btn" data-val="group">👥 여럿이 함께</button>
+          </div>
+        </div>
+
+        <div class="switch-row">
+          <div class="switch-q">
+            <span>② 오늘의 예산 기준</span>
+            <span class="q-num">FILTER 02</span>
+          </div>
+          <div class="toggle-pair" data-filter="budget">
+            <button type="button" class="tog-btn active" data-val="value">🪙 가성비 (1만 원 이하)</button>
+            <button type="button" class="tog-btn" data-val="flex">💎 오늘만큼은 플렉스</button>
+          </div>
+        </div>
+
+        <div class="switch-row">
+          <div class="switch-q">
+            <span>③ 현재 컨디션 &amp; 위장 상태</span>
+            <span class="q-num">FILTER 03</span>
+          </div>
+          <div class="toggle-pair" data-filter="mood">
+            <button type="button" class="tog-btn active" data-val="soothe">🍵 해장 · 속풀이</button>
+            <button type="button" class="tog-btn" data-val="stress">🔥 스트레스 보상 · 폭식</button>
+          </div>
+        </div>
+
+        <div class="switch-row">
+          <div class="switch-q">
+            <span>④ 선호 온도 &amp; 식감</span>
+            <span class="q-num">FILTER 04</span>
+          </div>
+          <div class="toggle-pair" data-filter="temp">
+            <button type="button" class="tog-btn active" data-val="hot">♨️ 뜨끈하고 든든하게</button>
+            <button type="button" class="tog-btn" data-val="fresh">🥗 산뜻 · 시원·담백하게</button>
+          </div>
+        </div>
+
+        <div class="switch-row">
+          <div class="switch-q">
+            <span>⑤ 식사 속도 &amp; 간편함</span>
+            <span class="q-num">FILTER 05</span>
+          </div>
+          <div class="toggle-pair" data-filter="pace">
+            <button type="button" class="tog-btn active" data-val="quick">⚡ 15분 컷 스피드 식사</button>
+            <button type="button" class="tog-btn" data-val="leisure">🍷 여유롭게 즐기는 한 끼</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-ghost" id="btnBackStep1">← 기피 다시 고르기</button>
+        <button type="button" class="btn-primary" id="btnPrescribe">🩺 오늘의 위장 처방전 발급받기</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: 오늘의 위장 처방전 결과 화면 -->
+    <section class="screen" id="scrStep3">
+      <div class="rx-paper">
+        <div class="rx-paper-head">
+          <span class="rx-paper-title">🩺 오늘의 위장 처방전</span>
+          <span class="rx-paper-code" id="rxCodeTxt">ME-2026-DC</span>
+        </div>
+
+        <div class="rx-filter-summary" id="rxFilterSummary"></div>
+
+        <!-- 1위 최적 메뉴 -->
+        <div class="rank-card rank-1">
+          <div class="rank-top">
+            <span class="rank-badge">🥇 최적 처방 1위</span>
+            <span class="match-score" id="rank1ScoreTxt">적합도 98%</span>
+          </div>
+          <div class="menu-headline">
+            <span class="m-emo" id="rank1Emoji">🍲</span>
+            <span id="rank1Name">맑은 황태콩나물국밥</span>
+          </div>
+          <p class="menu-desc" id="rank1Desc"></p>
+          <div class="map-btn-grid">
+            <a class="map-btn map-naver" id="rank1Naver" href="#" target="_blank" rel="noopener noreferrer">
+              <span>N</span><span>네이버지도 주변 검색</span>
+            </a>
+            <a class="map-btn map-kakao" id="rank1Kakao" href="#" target="_blank" rel="noopener noreferrer">
+              <span>K</span><span>카카오맵 주변 검색</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 2위 차선책 메뉴 -->
+        <div class="rank-card rank-2">
+          <div class="rank-top">
+            <span class="rank-badge">🥈 차선책 처방 2위</span>
+            <span class="match-score" id="rank2ScoreTxt">적합도 91%</span>
+          </div>
+          <div class="menu-headline">
+            <span class="m-emo" id="rank2Emoji">🍚</span>
+            <span id="rank2Name">연어·아보카도 포케 덮밥</span>
+          </div>
+          <p class="menu-desc" id="rank2Desc"></p>
+          <div class="map-btn-grid">
+            <a class="map-btn map-naver" id="rank2Naver" href="#" target="_blank" rel="noopener noreferrer">
+              <span>N</span><span>네이버지도 주변 검색</span>
+            </a>
+            <a class="map-btn map-kakao" id="rank2Kakao" href="#" target="_blank" rel="noopener noreferrer">
+              <span>K</span><span>카카오맵 주변 검색</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="rx-note" id="rxDoctorNote"></div>
+      </div>
+
+      <!-- 밀키트·간편식 제휴 배너 -->
+      <section class="meal-kit-box">
+        <span class="mk-tag">HOME MEAL KIT · 간편식 처방</span>
+        <div class="mk-title" id="mkTitle">집에서도 10분 만에 완성하는 처방 밀키트</div>
+        <p class="mk-desc" id="mkDesc">외출이 귀찮거나 배달비가 부담될 땐 오늘 처방받은 메뉴의 밀키트·간편식으로 해결해 보세요.</p>
+        <a class="mk-cta" id="mkLink" href="https://www.coupang.com/np/search?q=%EB%B0%80%ED%82%A4%ED%8A%B8+%EA%B0%84%ED%8E%B8%EC%8B%9D" target="_blank" rel="noopener noreferrer sponsored">
+          <span id="mkCtaTxt">처방 메뉴 밀키트·간편식 보기</span>
+          <span>보러가기 →</span>
+        </a>
+      </section>
+      <p class="aff-disc">※ 이 포스팅은 쿠팡 파트너스 등 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+      <div class="action-grid">
+        <button type="button" class="btn-sub btn-png" id="btnSavePng">🖼️ 오늘의 위장 처방전 이미지(PNG) 저장</button>
+        <button type="button" class="btn-sub" id="btnCopyShort">💬 한 줄 처방 복사</button>
+        <button type="button" class="btn-sub" id="btnCopyFull">📋 처방전 전체 복사</button>
+        <button type="button" class="btn-sub btn-restart" id="btnRestart">🔄 기피 카드 다시 깨뜨려 재처방받기</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initStomachPrescriptionApp() {
+      // 16가지 기피 음식/스타일 카드
+      const BAN_CATEGORIES = [
+        { id: "noodle", name: "면류·파스타", emoji: "🍜", hint: "라면·국수·우동" },
+        { id: "soup", name: "뜨거운 국물", emoji: "🍲", hint: "찌개·탕·전골" },
+        { id: "spicy", name: "얼큰·매운맛", emoji: "🌶️", hint: "불닭·마라·매운탕" },
+        { id: "bread_snack", name: "빵·분식류", emoji: "🥖", hint: "떡볶이·샌드위치" },
+        { id: "greasy", name: "기름진·튀김", emoji: "🍤", hint: "돈까스·치킨·전" },
+        { id: "raw_fish", name: "날것·회·초밥", emoji: "🍣", hint: "사시미·육회·해물" },
+        { id: "pork_beef", name: "헤비한 육류", emoji: "🥩", hint: "삼겹살·스테이크" },
+        { id: "chicken", name: "닭·가금류", emoji: "🍗", hint: "치킨·찜닭·백숙" },
+        { id: "dairy_cheese", name: "치즈·크림류", emoji: "🧀", hint: "리조또·피자·그라탕" },
+        { id: "cold_salad", name: "차가운·생식", emoji: "🥗", hint: "냉면·샐러드·포케" },
+        { id: "rice_bowl", name: "일반 백반·밥", emoji: "🍚", hint: "정식·덮밥·비빔밥" },
+        { id: "fast_burger", name: "버거·패스트", emoji: "🍔", hint: "햄버거·타코·핫도그" },
+        { id: "chinese", name: "중식·향신료", emoji: "🥟", hint: "짜장·짬뽕·양꼬치" },
+        { id: "japanese", name: "일식·돈부리", emoji: "🍱", hint: "라멘·규동·소바" },
+        { id: "seafood", name: "갑각류·해산물", emoji: "🦐", hint: "새우·조개·낙지" },
+        { id: "sweet_heavy", name: "단짠·자극적", emoji: "🍯", hint: "양념갈비·달달소스" }
+      ];
+
+      // 풍부한 메뉴 데이터베이스 (기피 태그 + 5가지 상황 조건 매칭)
+      const MENU_DB = [
+        {
+          name: "맑은 황태콩나물국밥",
+          emoji: "🍲",
+          query: "황태콩나물국밥 맛집",
+          kitQuery: "황태해장국 밀키트",
+          tags: ["soup", "rice_bowl", "seafood"],
+          fit: { party: "solo", budget: "value", mood: "soothe", temp: "hot", pace: "quick" },
+          desc: "자극 없이 맑고 개운한 국물이 쓰린 속을 부드럽게 달래주며, 혼밥으로도 빠르게 든든함을 채울 수 있습니다."
+        },
+        {
+          name: "순두부백반 & 계란말이 정식",
+          emoji: "🥘",
+          query: "순두부찌개 백반 맛집",
+          kitQuery: "순두부찌개 밀키트",
+          tags: ["soup", "rice_bowl"],
+          fit: { party: "solo", budget: "value", mood: "soothe", temp: "hot", pace: "quick" },
+          desc: "부드러운 순두부와 고소한 계란말이 조합으로 위장에 부담을 덜 주면서도 포만감이 오래 유지됩니다."
+        },
+        {
+          name: "닭가슴살·연어 포케 보울",
+          emoji: "🥗",
+          query: "포케 샐러드 맛집",
+          kitQuery: "연어 포케 샐러드 밀키트",
+          tags: ["cold_salad", "raw_fish", "rice_bowl"],
+          fit: { party: "solo", budget: "value", mood: "soothe", temp: "fresh", pace: "quick" },
+          desc: "기름기와 뜨거운 국물을 피하고 싶을 때 최적의 선택! 신선한 채소와 단백질이 식곤증 없이 산뜻한 에너지를 줍니다."
+        },
+        {
+          name: "메밀소바 & 유부초밥 세트",
+          emoji: "🥢",
+          query: "메밀소바 맛집",
+          kitQuery: "메밀소바 밀키트",
+          tags: ["noodle", "japanese", "cold_salad"],
+          fit: { party: "solo", budget: "value", mood: "soothe", temp: "fresh", pace: "quick" },
+          desc: "시원하고 깔끔한 쯔유 육수에 담백한 메밀면과 유부초밥을 곁들여 더부룩함 없이 가볍게 완식할 수 있습니다."
+        },
+        {
+          name: "직화 제육덮밥 & 미소국",
+          emoji: "🍖",
+          query: "제육덮밥 맛집",
+          kitQuery: "직화 제육볶음 밀키트",
+          tags: ["spicy", "pork_beef", "rice_bowl", "sweet_heavy"],
+          fit: { party: "solo", budget: "value", mood: "stress", temp: "hot", pace: "quick" },
+          desc: "불향 가득한 매콤달콤한 제육이 쌓인 스트레스를 한 방에 날려주며, 1만 원대 가성비로 확실한 만족감을 줍니다."
+        },
+        {
+          name: "수제 치즈버거 & 감자튀김",
+          emoji: "🍔",
+          query: "수제버거 맛집",
+          kitQuery: "수제버거 패티 밀키트",
+          tags: ["bread_snack", "greasy", "pork_beef", "dairy_cheese", "fast_burger"],
+          fit: { party: "solo", budget: "value", mood: "stress", temp: "hot", pace: "quick" },
+          desc: "육즙 가득한 패티와 고소한 번의 조합이 뇌에 즉각적인 보상감을 전달해 기분 전환이 필요할 때 제격입니다."
+        },
+        {
+          name: "바질 크림 리조또 & 샐러드",
+          emoji: "🍝",
+          query: "바질 리조또 파스타 맛집",
+          kitQuery: "크림 리조또 밀키트",
+          tags: ["dairy_cheese", "rice_bowl"],
+          fit: { party: "group", budget: "flex", mood: "stress", temp: "hot", pace: "leisure" },
+          desc: "향긋한 바질 풍미와 꾸덕한 식감이 어우러져 대화하면서 여유롭게 즐기는 플렉스 식사 자리에 잘 어울립니다."
+        },
+        {
+          name: "숙성 삼겹살 & 묵은지 구이",
+          emoji: "🥓",
+          query: "숙성 삼겹살 맛집",
+          kitQuery: "숙성 삼겹살 구이 밀키트",
+          tags: ["pork_beef", "greasy"],
+          fit: { party: "group", budget: "flex", mood: "stress", temp: "hot", pace: "leisure" },
+          desc: "여럿이 둘러앉아 노릇하게 구워 먹는 고소한 삼겹살은 피로와 스트레스를 동시에 녹여주는 클래식 보상 메뉴입니다."
+        },
+        {
+          name: "담백한 한우 소고기 샤브샤브",
+          emoji: "🫕",
+          query: "소고기 샤브샤브 맛집",
+          kitQuery: "소고기 샤브샤브 밀키트",
+          tags: ["soup", "pork_beef"],
+          fit: { party: "group", budget: "flex", mood: "soothe", temp: "hot", pace: "leisure" },
+          desc: "채소와 소고기를 맑은 육수에 살짝 데쳐 먹어 기름기 부담이 적고, 모임 분위기와 속풀이 효과를 모두 잡습니다."
+        },
+        {
+          name: "모둠 숙성회 & 매운탕 한 상",
+          emoji: "🐟",
+          query: "숙성회 횟집 맛집",
+          kitQuery: "모둠 해물탕 밀키트",
+          tags: ["raw_fish", "seafood", "japanese"],
+          fit: { party: "group", budget: "flex", mood: "soothe", temp: "fresh", pace: "leisure" },
+          desc: "쫄깃하고 산뜻한 숙성회로 가볍게 시작해 대화를 나누기 좋으며, 속이 더부룩하지 않은 깔끔한 프리미엄 메뉴입니다."
+        },
+        {
+          name: "고등어구이 & 강된장 쌈밥정식",
+          emoji: "🐠",
+          query: "고등어구이 쌈밥 맛집",
+          kitQuery: "순살 고등어구이 밀키트",
+          tags: ["seafood", "rice_bowl"],
+          fit: { party: "group", budget: "value", mood: "soothe", temp: "hot", pace: "leisure" },
+          desc: "겉바속촉으로 구운 고등어와 신선한 쌈 채소, 구수한 강된장이 어우러져 호불호 없이 건강한 집밥 감성을 채워줍니다."
+        },
+        {
+          name: "담백한 닭곰탕 & 겉절이 한 그릇",
+          emoji: "🥣",
+          query: "닭곰탕 맛집",
+          kitQuery: "진한 닭곰탕 밀키트",
+          tags: ["soup", "chicken", "rice_bowl"],
+          fit: { party: "solo", budget: "value", mood: "soothe", temp: "hot", pace: "quick" },
+          desc: "기름기를 걷어낸 맑고 깊은 닭 육수와 결대로 찢은 닭고기가 기력을 보충해 주며 위장을 따뜻하게 감싸줍니다."
+        },
+        {
+          name: "월남쌈 & 쌀국수 라이트 세트",
+          emoji: "🌯",
+          query: "월남쌈 쌀국수 맛집",
+          kitQuery: "월남쌈 쌀국수 밀키트",
+          tags: ["noodle", "cold_salad"],
+          fit: { party: "group", budget: "value", mood: "soothe", temp: "fresh", pace: "leisure" },
+          desc: "라이스페이퍼에 신선한 채소와 고기를 싸 먹어 칼로리 부담이 낮고, 여럿이 취향대로 만들어 먹는 재미가 있습니다."
+        },
+        {
+          name: "트러플 한우 채끝 스테이크",
+          emoji: "🥩",
+          query: "채끝 스테이크 맛집",
+          kitQuery: "한우 채끝 스테이크 밀키트",
+          tags: ["pork_beef", "greasy"],
+          fit: { party: "solo", budget: "flex", mood: "stress", temp: "hot", pace: "leisure" },
+          desc: "나를 위한 확실한 플렉스 보상이 필요할 때, 깊은 풍미의 스테이크 한 접시가 최고의 만족감을 선사합니다."
+        },
+        {
+          name: "크랩·아보카도 오픈 샌드위치",
+          emoji: "🥪",
+          query: "브런치 오픈샌드위치 맛집",
+          kitQuery: "크랩 샌드위치 밀키트",
+          tags: ["bread_snack", "seafood", "cold_salad"],
+          fit: { party: "solo", budget: "flex", mood: "soothe", temp: "fresh", pace: "quick" },
+          desc: "무겁지 않으면서도 세련된 한 끼를 원할 때, 부드러운 아보카도와 게살의 담백한 조화가 기분 좋은 포만감을 줍니다."
+        },
+        {
+          name: "마라샹궈 & 꿔바로우 콤보",
+          emoji: "🌶️",
+          query: "마라샹궈 꿔바로우 맛집",
+          kitQuery: "마라샹궈 밀키트",
+          tags: ["spicy", "chinese", "greasy", "sweet_heavy"],
+          fit: { party: "group", budget: "flex", mood: "stress", temp: "hot", pace: "leisure" },
+          desc: "얼얼한 향신료와 바삭새콤한 꿔바로우의 조합으로 여럿이 함께 스트레스를 화끈하게 풀기에 최적화된 메뉴입니다."
+        }
+      ];
+
+      const bannedSet = new Set();
+      const filters = {
+        party: "solo",
+        budget: "value",
+        mood: "soothe",
+        temp: "hot",
+        pace: "quick"
+      };
+
+      let soundOn = true;
+      let audioCtx = null;
+      let toastTimer = null;
+      let currentTop2 = [];
+
+      const scrStep1 = document.getElementById("scrStep1");
+      const scrStep2 = document.getElementById("scrStep2");
+      const scrStep3 = document.getElementById("scrStep3");
+
+      const pillStep1 = document.getElementById("pillStep1");
+      const pillStep2 = document.getElementById("pillStep2");
+      const pillStep3 = document.getElementById("pillStep3");
+
+      function getAudioCtx() {
+        if (!soundOn) return null;
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return null;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playTone(freq, type = "sine", duration = 0.14) {
+        const ac = getAudioCtx();
+        if (!ac) return;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ac.currentTime);
+        gain.gain.setValueAtTime(0.08, ac.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start();
+        osc.stop(ac.currentTime + duration + 0.02);
+      }
+
+      const toastEl = document.getElementById("toast");
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      document.getElementById("btnSound").addEventListener("click", () => {
+        soundOn = !soundOn;
+        document.getElementById("btnSound").textContent = soundOn ? "🔊 효과음 ON" : "🔇 효과음 OFF";
+        showToast(soundOn ? "효과음이 켜졌습니다." : "효과음이 꺼졌습니다.");
+      });
+
+      function goToStep(stepNum) {
+        [scrStep1, scrStep2, scrStep3].forEach((s) => s.classList.remove("active"));
+        [pillStep1, pillStep2, pillStep3].forEach((p) => {
+          p.classList.remove("active", "done");
+        });
+
+        if (stepNum === 1) {
+          scrStep1.classList.add("active");
+          pillStep1.classList.add("active");
+        } else if (stepNum === 2) {
+          scrStep2.classList.add("active");
+          pillStep1.classList.add("done");
+          pillStep2.classList.add("active");
+        } else {
+          scrStep3.classList.add("active");
+          pillStep1.classList.add("done");
+          pillStep2.classList.add("done");
+          pillStep3.classList.add("active");
+        }
+      }
+
+      function updateBanUI() {
+        const count = bannedSet.size;
+        document.getElementById("banStatusTxt").textContent =
+          `최소 3개 ~ 최대 5개 선택 (현재 ${count}개 제거됨)`;
+
+        const dots = document.querySelectorAll("#banDots .ban-dot");
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle("filled", idx < count);
+        });
+
+        const nextBtn = document.getElementById("btnToStep2");
+        if (count >= 3 && count <= 5) {
+          nextBtn.disabled = false;
+          nextBtn.textContent = `💥 ${count}개 소거 완료! 상황 스위치 설정하기 →`;
+        } else {
+          nextBtn.disabled = true;
+          nextBtn.textContent = `💥 ${3 - count}개 더 깨뜨려 주세요 (최소 3개)`;
+        }
+      }
+
+      function renderBanCards() {
+        const grid = document.getElementById("banGrid");
+        grid.innerHTML = "";
+        BAN_CATEGORIES.forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "food-ban-card";
+          btn.dataset.id = item.id;
+          btn.innerHTML = `
+            <span class="f-emoji">${item.emoji}</span>
+            <span class="f-name">${item.name}</span>
+            <span class="f-tag">${item.hint}</span>
+          `;
+          btn.addEventListener("click", () => {
+            if (bannedSet.has(item.id)) {
+              bannedSet.delete(item.id);
+              btn.classList.remove("shattered", "just-shattered");
+              playTone(440, "sine", 0.1);
+            } else {
+              if (bannedSet.size >= 5) {
+                showToast("기피 음식은 최대 5개까지만 깨뜨릴 수 있어요!");
+                playTone(210, "sawtooth", 0.15);
+                return;
+              }
+              bannedSet.add(item.id);
+              btn.classList.add("shattered");
+              btn.classList.remove("just-shattered");
+              void btn.offsetWidth;
+              btn.classList.add("just-shattered");
+              playTone(260 + bannedSet.size * 55, "triangle", 0.14);
+            }
+            updateBanUI();
+          });
+          grid.appendChild(btn);
+        });
+        updateBanUI();
+      }
+
+      // 5가지 상황 스위치 이벤트
+      document.querySelectorAll(".toggle-pair").forEach((pair) => {
+        const filterKey = pair.dataset.filter;
+        pair.querySelectorAll(".tog-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.dataset.val;
+            filters[filterKey] = val;
+            pair.querySelectorAll(".tog-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            playTone(640, "sine", 0.1);
+          });
+        });
+      });
+
+      document.getElementById("btnToStep2").addEventListener("click", () => {
+        if (bannedSet.size < 3) return;
+        playTone(698.46, "triangle", 0.15);
+        goToStep(2);
+      });
+
+      document.getElementById("btnBackStep1").addEventListener("click", () => {
+        goToStep(1);
+      });
+
+      function buildMapUrls(query) {
+        const enc = encodeURIComponent(query);
+        return {
+          naver: `https://map.naver.com/p/search/${enc}`,
+          kakao: `https://map.kakao.com/link/search/${enc}`
+        };
+      }
+
+      function computePrescription() {
+        const scored = MENU_DB.map((menu) => {
+          const hitBans = menu.tags.filter((t) => bannedSet.has(t));
+          let score = 50;
+          if (menu.fit.party === filters.party) score += 11;
+          if (menu.fit.budget === filters.budget) score += 11;
+          if (menu.fit.mood === filters.mood) score += 12;
+          if (menu.fit.temp === filters.temp) score += 9;
+          if (menu.fit.pace === filters.pace) score += 7;
+
+          // 기피 태그가 겹치면 큰 폭으로 감점
+          score -= hitBans.length * 42;
+          return {
+            menu,
+            hitBanCount: hitBans.length,
+            score
+          };
+        });
+
+        scored.sort((a, b) => b.score - a.score);
+        const top1 = scored[0];
+        const top2 = scored[1];
+        currentTop2 = [top1, top2];
+
+        const now = new Date();
+        const code = `ME-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}-${Math.floor(100 + Math.random() * 900)}`;
+        document.getElementById("rxCodeTxt").textContent = code;
+
+        // 요약 뱃지 렌더링
+        const labelMap = {
+          party: { solo: "🧍 혼밥", group: "👥 여럿이" },
+          budget: { value: "🪙 1만 원 이하 가성비", flex: "💎 플렉스" },
+          mood: { soothe: "🍵 해장·속풀이", stress: "🔥 스트레스 폭식" },
+          temp: { hot: "♨️ 뜨끈·든든", fresh: "🥗 산뜻·시원" },
+          pace: { quick: "⚡ 스피드 식사", leisure: "🍷 여유로운 한 끼" }
+        };
+
+        const summaryEl = document.getElementById("rxFilterSummary");
+        const banNames = Array.from(bannedSet).map((id) => {
+          const found = BAN_CATEGORIES.find((c) => c.id === id);
+          return found ? `💥 ${found.name} 제외` : "";
+        });
+
+        const condPills = Object.keys(filters).map((k) => `<span class="rx-pill">${labelMap[k][filters[k]]}</span>`);
+        const banPills = banNames.map((txt) => `<span class="rx-pill banned">${txt}</span>`);
+        summaryEl.innerHTML = [...condPills, ...banPills].join("");
+
+        // 1위 & 2위 채우기
+        const pct1 = Math.max(84, Math.min(99, top1.score));
+        const pct2 = Math.max(78, Math.min(pct1 - 3, top2.score));
+
+        document.getElementById("rank1ScoreTxt").textContent = `조건 적합도 ${pct1}%`;
+        document.getElementById("rank1Emoji").textContent = top1.menu.emoji;
+        document.getElementById("rank1Name").textContent = top1.menu.name;
+        document.getElementById("rank1Desc").textContent = top1.menu.desc;
+        const map1 = buildMapUrls(top1.menu.query);
+        document.getElementById("rank1Naver").href = map1.naver;
+        document.getElementById("rank1Kakao").href = map1.kakao;
+
+        document.getElementById("rank2ScoreTxt").textContent = `조건 적합도 ${pct2}%`;
+        document.getElementById("rank2Emoji").textContent = top2.menu.emoji;
+        document.getElementById("rank2Name").textContent = top2.menu.name;
+        document.getElementById("rank2Desc").textContent = top2.menu.desc;
+        const map2 = buildMapUrls(top2.menu.query);
+        document.getElementById("rank2Naver").href = map2.naver;
+        document.getElementById("rank2Kakao").href = map2.kakao;
+
+        // 복용 가이드 코멘트
+        const noteTxt = filters.mood === "soothe"
+          ? "💊 복용 안내: 식사 전 따뜻한 물 한 잔을 먼저 마시고, 자극적인 양념보다는 건더기와 단백질 위주로 천천히 드시면 위장 회복에 도움이 됩니다."
+          : "💊 복용 안내: 스트레스 해소를 위한 보상 식사 후에는 가벼운 10분 산책이나 따뜻한 차 한 잔을 곁들이면 식곤증과 더부룩함을 예방할 수 있습니다.";
+        document.getElementById("rxDoctorNote").textContent = noteTxt;
+
+        // 밀키트 제휴 배너 연결
+        const kitQueryEnc = encodeURIComponent(top1.menu.kitQuery);
+        document.getElementById("mkTitle").textContent = `'${top1.menu.name}' 홈 밀키트·간편식 처방`;
+        document.getElementById("mkDesc").textContent = `외식이 번거로울 땐 '${top1.menu.kitQuery}' 상품으로 집에서 빠르고 든든하게 한 끼를 해결해 보세요.`;
+        document.getElementById("mkLink").href = `https://www.coupang.com/np/search?q=${kitQueryEnc}`;
+        document.getElementById("mkCtaTxt").textContent = `${top1.menu.kitQuery} 최저가 검색`;
+      }
+
+      document.getElementById("btnPrescribe").addEventListener("click", () => {
+        computePrescription();
+        playTone(783.99, "triangle", 0.22);
+        goToStep(3);
+      });
+
+      document.getElementById("btnRestart").addEventListener("click", () => {
+        bannedSet.clear();
+        renderBanCards();
+        goToStep(1);
+        showToast("기피 카드가 초기화되었습니다!");
+      });
+
+      // PNG 처방전 저장
+      document.getElementById("btnSavePng").addEventListener("click", () => {
+        if (!currentTop2.length) return;
+        const [t1, t2] = currentTop2;
+        const out = document.createElement("canvas");
+        out.width = 800;
+        out.height = 980;
+        const g = out.getContext("2d");
+
+        const grad = g.createLinearGradient(0, 0, 800, 980);
+        grad.addColorStop(0, "#115E59");
+        grad.addColorStop(1, "#0F172A");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 800, 980);
+
+        g.fillStyle = "#FFFDF9";
+        g.beginPath();
+        g.roundRect(42, 42, 716, 896, 30);
+        g.fill();
+
+        g.strokeStyle = "#0D9488";
+        g.lineWidth = 3;
+        g.setLineDash([10, 8]);
+        g.beginPath();
+        g.roundRect(58, 58, 684, 864, 22);
+        g.stroke();
+        g.setLineDash([]);
+
+        g.textAlign = "center";
+        g.fillStyle = "#0D9488";
+        g.font = "800 17px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("MENU ELIMINATOR · DAILYCUBE", 400, 112);
+
+        g.fillStyle = "#0F172A";
+        g.font = "900 36px 'Noto Sans KR', sans-serif";
+        g.fillText("🩺 오늘의 위장 처방전", 400, 162);
+
+        const cards = [
+          { badge: "🥇 최적 처방 1위", title: `${t1.menu.emoji} ${t1.menu.name}`, body: t1.menu.desc, bg: "#F0FDFA" },
+          { badge: "🥈 차선책 처방 2위", title: `${t2.menu.emoji} ${t2.menu.name}`, body: t2.menu.desc, bg: "#F8FAFC" }
+        ];
+
+        let cy = 205;
+        cards.forEach((c) => {
+          g.fillStyle = c.bg;
+          g.beginPath();
+          g.roundRect(86, cy, 628, 250, 20);
+          g.fill();
+
+          g.textAlign = "left";
+          g.fillStyle = "#0F766E";
+          g.font = "900 17px 'Noto Sans KR', sans-serif";
+          g.fillText(c.badge, 114, cy + 40);
+
+          g.fillStyle = "#0F172A";
+          g.font = "900 28px 'Noto Sans KR', sans-serif";
+          g.fillText(c.title, 114, cy + 84);
+
+          g.fillStyle = "#334155";
+          g.font = "600 17px 'Noto Sans KR', sans-serif";
+          const chars = Array.from(c.body);
+          let line = "";
+          let ty = cy + 124;
+          for (let i = 0; i < chars.length; i += 1) {
+            const test = line + chars[i];
+            if (g.measureText(test).width > 572 && line !== "") {
+              g.fillText(line, 114, ty);
+              line = chars[i];
+              ty += 26;
+            } else {
+              line = test;
+            }
+          }
+          if (line) g.fillText(line, 114, ty);
+          cy += 272;
+        });
+
+        g.fillStyle = "#FFFBEB";
+        g.beginPath();
+        g.roundRect(86, 756, 628, 102, 16);
+        g.fill();
+
+        g.textAlign = "left";
+        g.fillStyle = "#78350F";
+        g.font = "700 16px 'Noto Sans KR', sans-serif";
+        g.fillText("💊 복용 가이드: 기피 음식은 과감히 빼고 내 컨디션에 맞는 한 끼를 선택하세요.", 110, 814);
+
+        g.textAlign = "center";
+        g.fillStyle = "#0D9488";
+        g.font = "700 15px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("DailyCube · 오늘의 위장 처방전", 400, 898);
+
+        const a = document.createElement("a");
+        a.download = "menu-eliminator-prescription.png";
+        a.href = out.toDataURL("image/png");
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast("오늘의 위장 처방전(PNG)이 저장되었습니다!");
+      });
+
+      async function copyText(text, msg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast(msg);
+            return;
+          }
+        } catch (e) {
+          // 폴백
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(msg);
+      }
+
+      document.getElementById("btnCopyShort").addEventListener("click", () => {
+        if (!currentTop2.length) return;
+        const [t1, t2] = currentTop2;
+        const txt = `🩺 [오늘의 위장 처방전] 1위: ${t1.menu.emoji} ${t1.menu.name} / 2위: ${t2.menu.emoji} ${t2.menu.name} 👉 ${window.location.href}`;
+        copyText(txt, "한 줄 처방 결과가 복사되었습니다!");
+      });
+
+      document.getElementById("btnCopyFull").addEventListener("click", () => {
+        if (!currentTop2.length) return;
+        const [t1, t2] = currentTop2;
+        const note = document.getElementById("rxDoctorNote").textContent;
+        const full = [
+          "🩺 [DailyCube 오늘의 위장 처방전]",
+          `• 🥇 최적 처방 1위: ${t1.menu.emoji} ${t1.menu.name} — ${t1.menu.desc}`,
+          `• 🥈 차선책 처방 2위: ${t2.menu.emoji} ${t2.menu.name} — ${t2.menu.desc}`,
+          `• ${note}`,
+          `👉 기피 음식 깨뜨리고 내 위장 처방전 받기: ${window.location.href}`
+        ].join("\n");
+        copyText(full, "처방전 전체 내용이 복사되었습니다!");
+      });
+
+      renderBanCards();
+    })();
+  </script>
+</body>
+</html>
