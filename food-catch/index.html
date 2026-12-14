@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>15초 한식 뷔페! 떨어지는 밥상 골라 담기 · Food Catch Arcade | DailyCube</title>
+  <meta name="description" content="난이도 선택과 하트 생명 시스템이 더해진 15초 한식 뷔페 캐치 게임! 반찬을 받아 점수와 콤보를 쌓고 오늘의 추천 점심·저녁 메뉴를 처방받아 보세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="15초 한식 뷔페! 떨어지는 밥상 골라 담기 · Food Catch Arcade | DailyCube" />
+  <meta property="og:description" content="이지·노멀·하드 난이도와 하트 생명 시스템으로 즐기는 15초 한식 뷔페! 내 반찬 조합으로 오늘의 추천 점심·저녁 메뉴까지 처방받아 보세요." />
+  <meta property="og:url" content="https://dailycube.kr/food-catch/" />
+  <meta property="og:image" content="https://dailycube.kr/food-catch/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #3A0E0A;
+      --bg-mid: #1D110E;
+      --bg-bot: #0C0908;
+      --surface: #FFFDF9;
+      --surface-soft: #FFF5EB;
+      --surface-warm: #FEF3C7;
+      --text: #27120A;
+      --sub: #7C2D12;
+      --muted: #785A4A;
+      --border: #F5D0A9;
+      --accent: #EA580C;
+      --accent-dark: #C2410C;
+      --gold: #F59E0B;
+      --danger: #DC2626;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #7C2D12 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 56px;
+      line-height: 1.6;
+    }
+
+    .arcade-shell {
+      width: 100%;
+      max-width: 540px;
+      background: rgba(255, 253, 249, 0.98);
+      border: 2px solid var(--border);
+      border-radius: 30px;
+      box-shadow: 0 28px 65px -16px rgba(20, 6, 3, 0.72);
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      padding: 24px 18px 28px;
+      animation: fadeSlide 0.3s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .sound-btn {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-family: var(--font-ko);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--sub);
+      cursor: pointer;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      color: var(--text);
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    /* 최고 기록 바 */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .stat-box strong {
+      font-family: var(--font-en);
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    /* 난이도 선택 카드 */
+    .diff-section {
+      margin-bottom: 13px;
+    }
+
+    .diff-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--sub);
+      margin-bottom: 7px;
+      text-align: center;
+    }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .diff-btn {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 10px 6px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      font-family: var(--font-ko);
+    }
+
+    .diff-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .diff-btn.active {
+      background: linear-gradient(145deg, #FFF7ED 0%, #FFEDD5 100%);
+      border-color: var(--accent);
+      box-shadow: 0 6px 14px rgba(234, 88, 12, 0.18);
+    }
+
+    .diff-title {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .diff-hearts {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 2px;
+    }
+
+    .diff-meta {
+      display: block;
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .rule-card {
+      background: linear-gradient(145deg, #FFF7ED 0%, #FEF3C7 100%);
+      border: 1.5px solid #FCD34D;
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.79rem;
+      color: #451A03;
+    }
+
+    .rule-card strong {
+      display: block;
+      font-size: 0.81rem;
+      font-weight: 900;
+      color: #9A3412;
+      margin-bottom: 4px;
+    }
+
+    .rule-pills {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 7px;
+    }
+
+    .r-pill {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #FDE68A;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #78350F;
+    }
+
+    .btn-start {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #EA580C 0%, #DC2626 100%);
+      color: #FFFFFF;
+      font-family: var(--font-ko);
+      font-size: 1.02rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 24px -8px rgba(220, 38, 38, 0.55);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-start:hover {
+      transform: translateY(-2px);
+    }
+
+    /* 플레이 화면 HUD & 캔버스 */
+    .hud-bar {
+      display: grid;
+      grid-template-columns: 1.15fr 0.9fr 1fr 0.85fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .hud-chip {
+      background: #27120A;
+      color: #FFFBEB;
+      border-radius: 13px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+
+    .hud-chip span {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #FDBA74;
+    }
+
+    .hud-chip strong {
+      font-family: var(--font-en);
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #FDE047;
+    }
+
+    .hud-chip.hearts-chip strong {
+      font-size: 0.86rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hud-chip.time-urgent strong {
+      color: #FCA5A5;
+    }
+
+    .game-stage {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      aspect-ratio: 440 / 480;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2.5px solid #F59E0B;
+      background: #1B0F0A;
+      box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.45);
+      touch-action: none;
+    }
+
+    #gameCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .caught-ticker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 6px 10px;
+      margin-top: 10px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--sub);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .touch-pads {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pad-btn {
+      padding: 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: var(--font-ko);
+      font-size: 0.88rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .pad-btn:active {
+      background: var(--surface-warm);
+      transform: scale(0.98);
+    }
+
+    /* 결과 & 식단 처방 화면 */
+    .res-banner {
+      background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+      border: 1.5px solid #FDBA74;
+      border-radius: 22px;
+      padding: 16px 15px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .res-tag {
+      display: inline-block;
+      background: #EA580C;
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .res-score {
+      font-family: var(--font-en);
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .res-sub {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--sub);
+      margin-top: 3px;
+    }
+
+    .caught-list-box {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+    }
+
+    .caught-list-box strong {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--sub);
+      margin-bottom: 6px;
+    }
+
+    .caught-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .c-chip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    /* 점심·저녁 추천 메뉴 처방 카드 */
+    .meal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 460px) {
+      .meal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .meal-card {
+      background: #FFFDF9;
+      border: 1.5px solid #FCD34D;
+      border-radius: 18px;
+      padding: 13px 13px;
+    }
+
+    .meal-time {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .meal-menu {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .meal-reason {
+      font-size: 0.77rem;
+      color: #4B5563;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .diet-tip-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .diet-tip-box strong {
+      color: var(--accent-dark);
+    }
+
+    /* 추천 식재료 & 주방 아이템 큐레이션 */
+    .curation-box {
+      background: #FAF5FF;
+      border: 1.5px solid #E9D5FF;
+      border-radius: 18px;
+      padding: 14px 15px;
+      margin-bottom: 10px;
+    }
+
+    .curation-tag {
+      display: inline-block;
+      background: #F3E8FF;
+      color: #6B21A8;
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .curation-title {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #1E1B4B;
+      margin-bottom: 5px;
+      word-break: keep-all;
+    }
+
+    .curation-desc {
+      font-size: 0.77rem;
+      color: #4B5563;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .aff-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, #EA580C 0%, #C2410C 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .aff-disc {
+      font-size: 0.69rem;
+      color: #9CA3AF;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-sub {
+      padding: 12px 10px;
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-save-png {
+      grid-column: 1 / -1;
+      background: var(--text);
+      color: #FFFFFF;
+      border-color: var(--text);
+      padding: 13px;
+    }
+
+    .btn-replay {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #EA580C 0%, #DC2626 100%);
+      color: #FFFFFF;
+      border: none;
+      padding: 15px;
+      font-size: 0.95rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--text);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="arcade-shell">
+    <!-- 1. 인트로 화면 -->
+    <section class="screen active" id="scrIntro">
+      <div class="top-bar">
+        <span class="eyebrow">FOOD CATCH ARCADE · 15S K-BUFFET</span>
+        <button type="button" class="sound-btn" id="btnSound">🔊 사운드 ON</button>
+      </div>
+
+      <h1>15초 한식 뷔페! 떨어지는 밥상 골라 담기</h1>
+      <p class="lead">난이도를 고르고 15초 동안 한식 반찬을 바구니에 담으세요.<br />하트가 모두 소진되기 전에 완주하면 <strong>점심·저녁 메뉴</strong>를 처방해 드려요!</p>
+
+      <div class="stats-strip">
+        <div class="stat-box">
+          <span>🏆 최고 점수</span>
+          <strong id="bestScoreTxt">0점</strong>
+        </div>
+        <div class="stat-box">
+          <span>🔥 최대 콤보</span>
+          <strong id="bestComboTxt">0x</strong>
+        </div>
+        <div class="stat-box">
+          <span>🍚 플레이 횟수</span>
+          <strong id="playCountTxt">0회</strong>
+        </div>
+      </div>
+
+      <!-- 난이도 선택 -->
+      <div class="diff-section">
+        <span class="diff-label">🎯 뷔페 난이도 &amp; 하트 생명 선택</span>
+        <div class="diff-grid" id="diffGrid">
+          <button type="button" class="diff-btn" data-diff="easy">
+            <span class="diff-title">🌱 이지</span>
+            <span class="diff-hearts">❤️❤️❤️❤️</span>
+            <span class="diff-meta">하트 4개 · 1.0배 점수</span>
+          </button>
+          <button type="button" class="diff-btn active" data-diff="normal">
+            <span class="diff-title">🔥 노멀</span>
+            <span class="diff-hearts">❤️❤️❤️</span>
+            <span class="diff-meta">하트 3개 · 1.2배 점수</span>
+          </button>
+          <button type="button" class="diff-btn" data-diff="hard">
+            <span class="diff-title">⚡ 하드</span>
+            <span class="diff-hearts">❤️❤️</span>
+            <span class="diff-meta">하트 2개 · 1.5배 점수</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <strong>🎮 하트 생명 &amp; 보너스 규칙</strong>
+        <p>방해꾼(💣·🖤·🍟)을 받으면 <strong>하트 1개 감소</strong> 및 콤보가 초기화됩니다. 반짝이는 <strong>🍯 꿀단지</strong>를 받으면 하트 1개가 회복돼요!</p>
+        <div class="rule-pills">
+          <span class="r-pill">🥚 한식 반찬 (+100~130점)</span>
+          <span class="r-pill">🍯 황금 꿀단지 (하트 +1 회복)</span>
+          <span class="r-pill">💣 방해꾼 피격 (하트 -1)</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-start" id="btnStartGame">🍱 15초 한식 뷔페 시작하기!</button>
+    </section>
+
+    <!-- 2. 15초 게임 플레이 화면 -->
+    <section class="screen" id="scrPlay">
+      <div class="hud-bar">
+        <div class="hud-chip hearts-chip">
+          <span>❤️ 생명</span>
+          <strong id="heartsTxt">❤️❤️❤️</strong>
+        </div>
+        <div class="hud-chip" id="timeHud">
+          <span>⏱ 남은 시간</span>
+          <strong id="timeTxt">15.0s</strong>
+        </div>
+        <div class="hud-chip">
+          <span>🍱 점수</span>
+          <strong id="scoreTxt">0</strong>
+        </div>
+        <div class="hud-chip">
+          <span>🔥 콤보</span>
+          <strong id="comboTxt">0x</strong>
+        </div>
+      </div>
+
+      <div class="game-stage" id="gameStage">
+        <canvas id="gameCanvas" width="440" height="480"></canvas>
+      </div>
+
+      <div class="caught-ticker" id="caughtTicker">받은 반찬이 여기에 쌓입니다!</div>
+
+      <div class="touch-pads">
+        <button type="button" class="pad-btn" id="btnLeft">◀ 왼쪽 이동</button>
+        <button type="button" class="pad-btn" id="btnRight">오른쪽 이동 ▶</button>
+      </div>
+    </section>
+
+    <!-- 3. 결과 & 점심·저녁 추천 메뉴 처방 화면 -->
+    <section class="screen" id="scrResult">
+      <div class="res-banner">
+        <span class="res-tag" id="resStyleTag">NORMAL · BALANCED K-TABLE</span>
+        <div class="res-score" id="finalScoreTxt">0점</div>
+        <p class="res-sub" id="finalSummaryTxt">총 0개 반찬 획득 · 최대 0콤보</p>
+      </div>
+
+      <div class="caught-list-box">
+        <strong>🧺 내가 골라 담은 한식 반찬 조합</strong>
+        <div class="caught-chips" id="caughtChips"></div>
+      </div>
+
+      <div class="meal-grid">
+        <div class="meal-card">
+          <span class="meal-time">☀️ 오늘의 추천 점심</span>
+          <div class="meal-menu" id="lunchMenuTxt">소불고기 정식 &amp; 잡곡밥</div>
+          <p class="meal-reason" id="lunchReasonTxt"></p>
+        </div>
+        <div class="meal-card">
+          <span class="meal-time">🌙 오늘의 추천 저녁</span>
+          <div class="meal-menu" id="dinnerMenuTxt">계란말이 &amp; 나물 정식</div>
+          <p class="meal-reason" id="dinnerReasonTxt"></p>
+        </div>
+      </div>
+
+      <div class="diet-tip-box" id="dietTipBox">
+        <strong>💡 식단 균형 처방:</strong> <span id="dietTipTxt"></span>
+      </div>
+
+      <section class="curation-box">
+        <span class="curation-tag">FOOD CATCH CURATION</span>
+        <div class="curation-title" id="curTitle">한식 밥상 &amp; 도시락·반찬 큐레이션</div>
+        <p class="curation-desc" id="curDesc">바쁜 점심·저녁에도 간편하게 한식 식단을 챙길 수 있는 추천 아이템입니다.</p>
+        <a class="aff-btn" id="affLink" href="https://link.coupang.com/a/jsRRBQaCTQ" target="_blank" rel="noopener noreferrer sponsored">
+          <span id="affCtaText">추천 한식·도시락 아이템 보기</span>
+          <span>보러가기 →</span>
+        </a>
+      </section>
+      <p class="aff-disc">※ 이 포스팅은 쿠팡 파트너스 등 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+      <div class="btn-group">
+        <button type="button" class="btn-sub btn-save-png" id="btnSavePng">🖼️ 내 밥상 &amp; 점심·저녁 처방 카드(PNG) 저장</button>
+        <button type="button" class="btn-sub" id="btnCopyShort">💬 한 줄 결과 복사</button>
+        <button type="button" class="btn-sub" id="btnCopyFull">📋 메뉴 처방 전체 복사</button>
+        <button type="button" class="btn-sub btn-replay" id="btnReplay">🍱 다시 15초 한식 뷔페 도전!</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initFoodCatchArcade() {
+      const DURATION_SEC = 15.0;
+      const STORAGE_KEY = "dailycube_food_catch_stats_v2";
+      const DEFAULT_AFF_URL = "https://link.coupang.com/a/jsRRBQaCTQ";
+
+      const DIFFICULTIES = {
+        easy: {
+          key: "easy",
+          label: "이지",
+          hearts: 4,
+          speedMin: 170,
+          speedRange: 65,
+          spawnMs: 610,
+          obstacleRate: 0.22,
+          scoreMult: 1.0,
+          basketW: 94
+        },
+        normal: {
+          key: "normal",
+          label: "노멀",
+          hearts: 3,
+          speedMin: 205,
+          speedRange: 80,
+          spawnMs: 520,
+          obstacleRate: 0.28,
+          scoreMult: 1.2,
+          basketW: 86
+        },
+        hard: {
+          key: "hard",
+          label: "하드",
+          hearts: 2,
+          speedMin: 250,
+          speedRange: 95,
+          spawnMs: 430,
+          obstacleRate: 0.34,
+          scoreMult: 1.5,
+          basketW: 78
+        }
+      };
+
+      const SIDE_DISHES = [
+        {
+          id: "egg_roll", name: "계란말이", emoji: "🥚", points: 100, group: "protein",
+          url: "https://link.coupang.com/a/jsRZBTXB7I"
+        },
+        {
+          id: "jeyuk", name: "제육볶음", emoji: "🍖", points: 120, group: "protein",
+          url: "https://link.coupang.com/a/jsR7yKtSQ8"
+        },
+        {
+          id: "bulgogi", name: "소불고기", emoji: "🥩", points: 130, group: "protein",
+          url: "https://link.coupang.com/a/jsSaggECdM"
+        },
+        {
+          id: "mackerel", name: "고등어구이", emoji: "🐟", points: 120, group: "protein",
+          url: "https://link.coupang.com/a/jsSexnqUdE"
+        },
+        {
+          id: "doenjang", name: "된장찌개", emoji: "🍲", points: 110, group: "soup",
+          url: "https://link.coupang.com/a/jsShXb62Ee"
+        },
+        {
+          id: "kimchi_stew", name: "김치찌개", emoji: "🥘", points: 110, group: "soup",
+          url: "https://link.coupang.com/a/jsSklGoNps"
+        },
+        {
+          id: "namul", name: "사계절 나물", emoji: "🥬", points: 100, group: "veggie",
+          url: "https://link.coupang.com/a/jsSoyVevn2"
+        },
+        {
+          id: "japchae", name: "모둠 잡채", emoji: "🍜", points: 110, group: "veggie",
+          url: "https://link.coupang.com/a/jsSqJ3wlI4"
+        }
+      ];
+
+      const OBSTACLES = [
+        { id: "char_food", name: "새까만 탄 음식", emoji: "🖤", penalty: -80 },
+        { id: "bomb_cal", name: "폭탄 칼로리", emoji: "💣", penalty: -100 },
+        { id: "greasy_junk", name: "과한 기름덩어리", emoji: "🍟", penalty: -70 }
+      ];
+
+      const scrIntro = document.getElementById("scrIntro");
+      const scrPlay = document.getElementById("scrPlay");
+      const scrResult = document.getElementById("scrResult");
+
+      const canvas = document.getElementById("gameCanvas");
+      const ctx = canvas.getContext("2d");
+
+      let selectedDiffKey = "normal";
+      let soundOn = true;
+      let audioCtx = null;
+      let toastTimer = null;
+
+      let stats = {
+        bestScore: 0,
+        bestCombo: 0,
+        playCount: 0
+      };
+
+      let gameState = {
+        running: false,
+        diff: DIFFICULTIES.normal,
+        startTime: 0,
+        timeLeft: DURATION_SEC,
+        hearts: 3,
+        maxHearts: 3,
+        score: 0,
+        combo: 0,
+        maxCombo: 0,
+        endReason: "timeup",
+        basketX: canvas.width / 2,
+        basketW: 86,
+        basketH: 34,
+        moveLeft: false,
+        moveRight: false,
+        falling: [],
+        effects: [],
+        caughtList: [],
+        lastSpawn: 0
+      };
+
+      let rafId = null;
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            stats = {
+              bestScore: Number(parsed.bestScore) || 0,
+              bestCombo: Number(parsed.bestCombo) || 0,
+              playCount: Number(parsed.playCount) || 0
+            };
+          }
+        } catch (e) {
+          // 무시
+        }
+        renderStatsStrip();
+      }
+
+      function saveStats() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+        } catch (e) {
+          // 무시
+        }
+        renderStatsStrip();
+      }
+
+      function renderStatsStrip() {
+        document.getElementById("bestScoreTxt").textContent = `${stats.bestScore}점`;
+        document.getElementById("bestComboTxt").textContent = `${stats.bestCombo}x`;
+        document.getElementById("playCountTxt").textContent = `${stats.playCount}회`;
+      }
+
+      function getAudioCtx() {
+        if (!soundOn) return null;
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return null;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playTone(freq, type = "sine", duration = 0.16) {
+        const ac = getAudioCtx();
+        if (!ac) return;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ac.currentTime);
+        gain.gain.setValueAtTime(0.09, ac.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start();
+        osc.stop(ac.currentTime + duration + 0.02);
+      }
+
+      const toastEl = document.getElementById("toast");
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      document.getElementById("btnSound").addEventListener("click", () => {
+        soundOn = !soundOn;
+        document.getElementById("btnSound").textContent = soundOn ? "🔊 사운드 ON" : "🔇 사운드 OFF";
+        showToast(soundOn ? "사운드가 켜졌습니다." : "사운드가 꺼졌습니다.");
+      });
+
+      // 난이도 버튼 선택
+      document.querySelectorAll(".diff-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.diff;
+          if (!DIFFICULTIES[key]) return;
+          selectedDiffKey = key;
+          document.querySelectorAll(".diff-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          playTone(620, "sine", 0.12);
+        });
+      });
+
+      function switchScreen(target) {
+        [scrIntro, scrPlay, scrResult].forEach((s) => s.classList.remove("active"));
+        target.classList.add("active");
+      }
+
+      function renderHeartsString(cur, max) {
+        let out = "";
+        for (let i = 0; i < max; i += 1) {
+          out += i < cur ? "❤️" : "🖤";
+        }
+        return out;
+      }
+
+      function spawnEntity(isFever) {
+        const diff = gameState.diff;
+        const margin = 44;
+        const x = margin + Math.random() * (canvas.width - margin * 2);
+        const feverBoost = isFever ? 42 : 0;
+        const speed = diff.speedMin + feverBoost + Math.random() * diff.speedRange;
+
+        const roll = Math.random();
+        // 하트가 깎인 상태일 때 10% 확률로 황금 꿀단지(생명 회복) 등장
+        if (gameState.hearts < gameState.maxHearts && roll < 0.10) {
+          gameState.falling.push({
+            kind: "heal",
+            data: { name: "황금 꿀단지", emoji: "🍯" },
+            x,
+            y: -24,
+            r: 22,
+            vy: speed * 0.95
+          });
+          return;
+        }
+
+        const obsThreshold = isFever ? diff.obstacleRate * 0.85 : diff.obstacleRate;
+        if (roll < 0.10 + obsThreshold) {
+          const obs = OBSTACLES[Math.floor(Math.random() * OBSTACLES.length)];
+          gameState.falling.push({
+            kind: "obstacle",
+            data: obs,
+            x,
+            y: -24,
+            r: 22,
+            vy: speed
+          });
+        } else {
+          const dish = SIDE_DISHES[Math.floor(Math.random() * SIDE_DISHES.length)];
+          gameState.falling.push({
+            kind: "dish",
+            data: dish,
+            x,
+            y: -24,
+            r: 22,
+            vy: speed
+          });
+        }
+      }
+
+      function addFloatingEffect(x, y, text, color) {
+        gameState.effects.push({
+          x,
+          y,
+          text,
+          color,
+          life: 0.75
+        });
+      }
+
+      function updateHud() {
+        const timeEl = document.getElementById("timeHud");
+        document.getElementById("heartsTxt").textContent = renderHeartsString(gameState.hearts, gameState.maxHearts);
+        document.getElementById("timeTxt").textContent = `${Math.max(0, gameState.timeLeft).toFixed(1)}s`;
+        document.getElementById("scoreTxt").textContent = String(gameState.score);
+        document.getElementById("comboTxt").textContent = `${gameState.combo}x`;
+        timeEl.classList.toggle("time-urgent", gameState.timeLeft <= 4.0);
+      }
+
+      function updateTicker() {
+        const ticker = document.getElementById("caughtTicker");
+        if (!gameState.caughtList.length) {
+          ticker.textContent = "받은 반찬이 여기에 쌓입니다!";
+          return;
+        }
+        ticker.innerHTML = gameState.caughtList
+          .slice(-8)
+          .map((d) => `<span>${d.emoji} ${d.name}</span>`)
+          .join(" · ");
+      }
+
+      function drawArcadeScene(isFever) {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        if (isFever) {
+          grad.addColorStop(0, "#7C2D12");
+          grad.addColorStop(1, "#290D07");
+        } else {
+          grad.addColorStop(0, "#2D160E");
+          grad.addColorStop(1, "#140905");
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = "rgba(255, 237, 213, 0.06)";
+        ctx.lineWidth = 1;
+        for (let gx = 40; gx < w; gx += 44) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, h);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = isFever ? "#FEF08A" : "#FDBA74";
+        ctx.font = "900 12px 'Noto Sans KR', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(
+          isFever
+            ? `🔥 피버 타임! (${gameState.diff.label} · 점수 1.5배 보너스!)`
+            : `🎯 ${gameState.diff.label} 모드 (${gameState.diff.scoreMult}배 점수 적용 중)`,
+          w / 2,
+          24
+        );
+
+        gameState.falling.forEach((ent) => {
+          ctx.save();
+          ctx.translate(ent.x, ent.y);
+          if (ent.kind === "heal") {
+            ctx.fillStyle = "rgba(253, 224, 71, 0.24)";
+            ctx.beginPath();
+            ctx.arc(0, 0, 22, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.font = "30px 'Noto Sans KR', sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(ent.data.emoji, 0, 0);
+          ctx.restore();
+        });
+
+        const bx = gameState.basketX;
+        const by = h - 46;
+        const bw = gameState.basketW;
+        const bh = gameState.basketH;
+
+        ctx.save();
+        ctx.translate(bx, by);
+
+        ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
+        ctx.beginPath();
+        ctx.ellipse(0, bh / 2 + 5, bw * 0.46, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = isFever ? "#F59E0B" : "#D97706";
+        ctx.strokeStyle = "#FEF3C7";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(-bw / 2, -bh / 2, bw, bh, 12);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#FFFBEB";
+        ctx.font = "900 12px 'Noto Sans KR', sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("🧺 한식 바구니", 0, 1);
+        ctx.restore();
+
+        gameState.effects.forEach((ef) => {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, ef.life / 0.75);
+          ctx.fillStyle = ef.color;
+          ctx.font = "900 15px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(ef.text, ef.x, ef.y);
+          ctx.restore();
+        });
+      }
+
+      function finishGame(reason = "timeup") {
+        gameState.running = false;
+        gameState.endReason = reason;
+        if (rafId) cancelAnimationFrame(rafId);
+
+        stats.playCount += 1;
+        if (gameState.score > stats.bestScore) stats.bestScore = gameState.score;
+        if (gameState.maxCombo > stats.bestCombo) stats.bestCombo = gameState.maxCombo;
+        saveStats();
+
+        if (reason === "hearts") {
+          playTone(220, "sawtooth", 0.3);
+        } else {
+          playTone(783.99, "triangle", 0.25);
+        }
+        buildMealPrescription();
+        switchScreen(scrResult);
+      }
+
+      function buildMealPrescription() {
+        const caught = gameState.caughtList;
+        const countById = {};
+        const countByGroup = { protein: 0, soup: 0, veggie: 0 };
+
+        caught.forEach((d) => {
+          countById[d.id] = (countById[d.id] || 0) + 1;
+          if (countByGroup[d.group] !== undefined) countByGroup[d.group] += 1;
+        });
+
+        const endStatus = gameState.endReason === "hearts"
+          ? "💔 하트 소진 종료"
+          : `❤️ 남은 하트 ${gameState.hearts}/${gameState.maxHearts} 완주`;
+
+        document.getElementById("finalScoreTxt").textContent = `${gameState.score}점`;
+        document.getElementById("finalSummaryTxt").textContent =
+          `${endStatus} · 반찬 ${caught.length}개 · 최대 ${gameState.maxCombo}콤보`;
+
+        const chipsEl = document.getElementById("caughtChips");
+        if (!caught.length) {
+          chipsEl.innerHTML = `<span class="c-chip">아직 반찬을 못 받았어요 · 다음 판에 도전!</span>`;
+        } else {
+          chipsEl.innerHTML = Object.entries(countById)
+            .map(([id, cnt]) => {
+              const dish = SIDE_DISHES.find((s) => s.id === id);
+              return `<span class="c-chip">${dish.emoji} ${dish.name} ×${cnt}</span>`;
+            })
+            .join("");
+        }
+
+        let lunchMenu = "소불고기 정식 & 잡곡밥";
+        let lunchReason = "단백질과 탄수화물을 균형 있게 채워 오후 집중력을 지탱해 주는 든든한 점심 메뉴입니다.";
+        let dinnerMenu = "계란말이 · 나물 & 된장찌개";
+        let dinnerReason = "과하지 않으면서도 따뜻한 국물과 담백한 반찬으로 하루를 편안하게 마무리하는 저녁 밥상입니다.";
+        let tipTxt = "점심에는 단백질과 채소를 먼저 챙기고, 저녁에는 포만감이 좋은 국물·나물 위주로 가볍게 이어가 보세요.";
+        let styleTag = `${gameState.diff.label.toUpperCase()} · BALANCED K-MEAL`;
+
+        if (countByGroup.protein >= countByGroup.soup && countByGroup.protein >= countByGroup.veggie && caught.length > 0) {
+          styleTag = `${gameState.diff.label.toUpperCase()} · PROTEIN POWER`;
+          lunchMenu = "제육·고등어구이 콤보 정식";
+          lunchReason = "단백질 반찬을 많이 골라 담은 만큼 점심에는 고단백 반찬으로 근육과 활력을 채워 보세요.";
+          dinnerMenu = "두부·계란말이 & 초록 나물 한 상";
+          dinnerReason = "저녁에는 기름기를 줄이고 나물과 계란으로 속을 편안하게 다독이는 조합을 추천합니다.";
+          tipTxt = "단백질 비중이 높은 날에는 채소·식이섬유와 물을 함께 곁들이면 소화가 한결 매끄럽습니다.";
+        } else if (countByGroup.soup > countByGroup.protein && countByGroup.soup >= countByGroup.veggie) {
+          styleTag = `${gameState.diff.label.toUpperCase()} · WARM SOUP`;
+          lunchMenu = "된장·김치찌개 & 계란말이 밥상";
+          lunchReason = "따뜻한 국물 반찬을 선호한 흐름에 맞춰 점심엔 속을 데워 주는 한식 찌개 밥상을 추천합니다.";
+          dinnerMenu = "고등어구이 & 담백한 나물 무침";
+          dinnerReason = "저녁에는 국물 염분을 살짝 낮추고 구이·나물 위주로 구성해 다음 날 아침 붓기를 줄여 보세요.";
+          tipTxt = "국물 메뉴를 즐길 때는 건더기 위주로 먼저 드시고 국물은 절반 정도만 남기는 습관이 좋습니다.";
+        } else if (countByGroup.veggie > 0) {
+          styleTag = `${gameState.diff.label.toUpperCase()} · FRESH VEGGIE`;
+          lunchMenu = "모둠 나물·잡채 비빔밥";
+          lunchReason = "채소·나물 감각이 살아난 조합으로, 색감과 식감이 풍성한 비빔 한 그릇이 잘 어울립니다.";
+          dinnerMenu = "소불고기·계란찜 & 미역국";
+          dinnerReason = "저녁에는 부족하기 쉬운 단백질과 따뜻한 국물을 더해 영양 밸런스를 맞춰 보세요.";
+          tipTxt = "나물과 채소 위주의 식단에 계란·고기·생선 한 가지를 더하면 포만감이 오래갑니다.";
+        }
+
+        document.getElementById("resStyleTag").textContent = styleTag;
+        document.getElementById("lunchMenuTxt").textContent = lunchMenu;
+        document.getElementById("lunchReasonTxt").textContent = lunchReason;
+        document.getElementById("dinnerMenuTxt").textContent = dinnerMenu;
+        document.getElementById("dinnerReasonTxt").textContent = dinnerReason;
+        document.getElementById("dietTipTxt").textContent = tipTxt;
+
+        const topDishEntry = Object.entries(countById).sort((a, b) => b[1] - a[1])[0];
+        const topDish = topDishEntry ? SIDE_DISHES.find((s) => s.id === topDishEntry[0]) : null;
+        document.getElementById("affLink").href = (topDish && topDish.url) || DEFAULT_AFF_URL;
+        document.getElementById("affCtaText").textContent = topDish
+          ? `'${topDish.name}' 관련 한식 식단 아이템 보기`
+          : "추천 한식·도시락 아이템 보기";
+      }
+
+      function gameLoop(now) {
+        if (!gameState.running) return;
+        const elapsed = (now - gameState.startTime) / 1000;
+        gameState.timeLeft = Math.max(0, DURATION_SEC - elapsed);
+        const isFever = gameState.timeLeft <= 4.0;
+
+        const moveSpeed = 370;
+        const dt = 1 / 60;
+        if (gameState.moveLeft) gameState.basketX -= moveSpeed * dt;
+        if (gameState.moveRight) gameState.basketX += moveSpeed * dt;
+        const halfW = gameState.basketW / 2 + 6;
+        gameState.basketX = Math.max(halfW, Math.min(canvas.width - halfW, gameState.basketX));
+
+        const spawnInterval = isFever ? Math.max(320, gameState.diff.spawnMs - 110) : gameState.diff.spawnMs;
+        if (now - gameState.lastSpawn >= spawnInterval) {
+          spawnEntity(isFever);
+          gameState.lastSpawn = now;
+        }
+
+        const basketTop = canvas.height - 46 - gameState.basketH / 2;
+        const basketBottom = canvas.height - 46 + gameState.basketH / 2;
+
+        for (let i = gameState.falling.length - 1; i >= 0; i -= 1) {
+          const ent = gameState.falling[i];
+          ent.y += ent.vy * dt;
+
+          const hitX = Math.abs(ent.x - gameState.basketX) < gameState.basketW * 0.52;
+          const hitY = ent.y + ent.r >= basketTop && ent.y - ent.r <= basketBottom;
+
+          if (hitX && hitY) {
+            if (ent.kind === "dish") {
+              gameState.combo += 1;
+              if (gameState.combo > gameState.maxCombo) gameState.maxCombo = gameState.combo;
+              const comboBonus = Math.min(80, (gameState.combo - 1) * 15);
+              const feverMult = isFever ? 1.5 : 1.0;
+              const gained = Math.round((ent.data.points + comboBonus) * gameState.diff.scoreMult * feverMult);
+              gameState.score += gained;
+              gameState.caughtList.push(ent.data);
+              updateTicker();
+              addFloatingEffect(ent.x, basketTop - 10, `+${gained}`, "#FDE047");
+              playTone(520 + Math.min(360, gameState.combo * 30), "sine", 0.14);
+            } else if (ent.kind === "heal") {
+              gameState.hearts = Math.min(gameState.maxHearts, gameState.hearts + 1);
+              gameState.score += 50;
+              addFloatingEffect(ent.x, basketTop - 10, "❤️ 하트 회복!", "#86EFAC");
+              playTone(880, "triangle", 0.2);
+            } else {
+              gameState.combo = 0;
+              gameState.hearts = Math.max(0, gameState.hearts - 1);
+              gameState.score = Math.max(0, gameState.score + ent.data.penalty);
+              addFloatingEffect(ent.x, basketTop - 10, `💔 하트 -1 (${ent.data.penalty})`, "#FCA5A5");
+              playTone(185, "sawtooth", 0.22);
+              if (gameState.hearts <= 0) {
+                updateHud();
+                drawArcadeScene(isFever);
+                finishGame("hearts");
+                return;
+              }
+            }
+            gameState.falling.splice(i, 1);
+            continue;
+          }
+
+          if (ent.y - ent.r > canvas.height + 20) {
+            gameState.falling.splice(i, 1);
+          }
+        }
+
+        for (let i = gameState.effects.length - 1; i >= 0; i -= 1) {
+          gameState.effects[i].y -= 36 * dt;
+          gameState.effects[i].life -= dt;
+          if (gameState.effects[i].life <= 0) {
+            gameState.effects.splice(i, 1);
+          }
+        }
+
+        updateHud();
+        drawArcadeScene(isFever);
+
+        if (gameState.timeLeft <= 0) {
+          finishGame("timeup");
+          return;
+        }
+        rafId = requestAnimationFrame(gameLoop);
+      }
+
+      function startGame() {
+        if (rafId) cancelAnimationFrame(rafId);
+        const diff = DIFFICULTIES[selectedDiffKey] || DIFFICULTIES.normal;
+        gameState = {
+          running: true,
+          diff,
+          startTime: performance.now(),
+          timeLeft: DURATION_SEC,
+          hearts: diff.hearts,
+          maxHearts: diff.hearts,
+          score: 0,
+          combo: 0,
+          maxCombo: 0,
+          endReason: "timeup",
+          basketX: canvas.width / 2,
+          basketW: diff.basketW,
+          basketH: 34,
+          moveLeft: false,
+          moveRight: false,
+          falling: [],
+          effects: [],
+          caughtList: [],
+          lastSpawn: performance.now() - 400
+        };
+        updateHud();
+        updateTicker();
+        switchScreen(scrPlay);
+        playTone(659.25, "triangle", 0.18);
+        rafId = requestAnimationFrame(gameLoop);
+      }
+
+      document.getElementById("btnStartGame").addEventListener("click", startGame);
+      document.getElementById("btnReplay").addEventListener("click", startGame);
+
+      window.addEventListener("keydown", (e) => {
+        if (!gameState.running) return;
+        if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+          gameState.moveLeft = true;
+        } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+          gameState.moveRight = true;
+        }
+      });
+
+      window.addEventListener("keyup", (e) => {
+        if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+          gameState.moveLeft = false;
+        } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+          gameState.moveRight = false;
+        }
+      });
+
+      function moveBasketToClientX(clientX) {
+        const rect = canvas.getBoundingClientRect();
+        const relX = ((clientX - rect.left) / rect.width) * canvas.width;
+        const halfW = gameState.basketW / 2 + 6;
+        gameState.basketX = Math.max(halfW, Math.min(canvas.width - halfW, relX));
+      }
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!gameState.running) return;
+        moveBasketToClientX(e.clientX);
+      });
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (!gameState.running) return;
+        moveBasketToClientX(e.clientX);
+      });
+
+      const btnLeft = document.getElementById("btnLeft");
+      const btnRight = document.getElementById("btnRight");
+      btnLeft.addEventListener("pointerdown", () => { gameState.moveLeft = true; });
+      btnLeft.addEventListener("pointerup", () => { gameState.moveLeft = false; });
+      btnLeft.addEventListener("pointerleave", () => { gameState.moveLeft = false; });
+      btnRight.addEventListener("pointerdown", () => { gameState.moveRight = true; });
+      btnRight.addEventListener("pointerup", () => { gameState.moveRight = false; });
+      btnRight.addEventListener("pointerleave", () => { gameState.moveRight = false; });
+
+      document.getElementById("btnSavePng").addEventListener("click", () => {
+        const out = document.createElement("canvas");
+        out.width = 800;
+        out.height = 1000;
+        const g = out.getContext("2d");
+
+        const grad = g.createLinearGradient(0, 0, 800, 1000);
+        grad.addColorStop(0, "#7C2D12");
+        grad.addColorStop(1, "#140905");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 800, 1000);
+
+        g.fillStyle = "#FFFDF9";
+        g.beginPath();
+        g.roundRect(40, 40, 720, 920, 32);
+        g.fill();
+
+        g.textAlign = "center";
+        g.fillStyle = "#EA580C";
+        g.font = "800 18px 'Noto Sans KR', sans-serif";
+        g.fillText(`FOOD CATCH ARCADE · ${gameState.diff.label.toUpperCase()} MODE`, 400, 96);
+
+        g.fillStyle = "#27120A";
+        g.font = "900 42px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText(`${gameState.score}점`, 400, 152);
+
+        g.fillStyle = "#7C2D12";
+        g.font = "700 18px 'Noto Sans KR', sans-serif";
+        g.fillText(`남은 하트 ${gameState.hearts}/${gameState.maxHearts} · 반찬 ${gameState.caughtList.length}개 · 최대 콤보 ${gameState.maxCombo}x`, 400, 190);
+
+        const lunch = document.getElementById("lunchMenuTxt").textContent;
+        const lunchDesc = document.getElementById("lunchReasonTxt").textContent;
+        const dinner = document.getElementById("dinnerMenuTxt").textContent;
+        const dinnerDesc = document.getElementById("dinnerReasonTxt").textContent;
+        const tip = document.getElementById("dietTipTxt").textContent;
+
+        const cards = [
+          { tag: "☀️ 오늘의 추천 점심", title: lunch, body: lunchDesc },
+          { tag: "🌙 오늘의 추천 저녁", title: dinner, body: dinnerDesc },
+          { tag: "💡 식단 균형 처방", title: "맞춤 케어 가이드", body: tip }
+        ];
+
+        let cy = 224;
+        cards.forEach((c) => {
+          g.fillStyle = "#FFF7ED";
+          g.beginPath();
+          g.roundRect(76, cy, 648, 198, 20);
+          g.fill();
+
+          g.textAlign = "left";
+          g.fillStyle = "#C2410C";
+          g.font = "800 16px 'Noto Sans KR', sans-serif";
+          g.fillText(c.tag, 102, cy + 34);
+
+          g.fillStyle = "#27120A";
+          g.font = "900 22px 'Noto Sans KR', sans-serif";
+          g.fillText(c.title, 102, cy + 66);
+
+          g.fillStyle = "#374151";
+          g.font = "600 16px 'Noto Sans KR', sans-serif";
+          const chars = Array.from(c.body);
+          let line = "";
+          let ty = cy + 98;
+          for (let i = 0; i < chars.length; i += 1) {
+            const test = line + chars[i];
+            if (g.measureText(test).width > 596 && line !== "") {
+              g.fillText(line, 102, ty);
+              line = chars[i];
+              ty += 24;
+            } else {
+              line = test;
+            }
+          }
+          if (line) g.fillText(line, 102, ty);
+          cy += 216;
+        });
+
+        g.textAlign = "center";
+        g.fillStyle = "#EA580C";
+        g.font = "700 15px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("DailyCube · Food Catch Arcade", 400, 916);
+
+        const a = document.createElement("a");
+        a.download = "food-catch-meal-card.png";
+        a.href = out.toDataURL("image/png");
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast("밥상 & 점심·저녁 처방 카드(PNG)가 저장되었습니다!");
+      });
+
+      async function copyText(text, msg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast(msg);
+            return;
+          }
+        } catch (e) {
+          // 폴백
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(msg);
+      }
+
+      document.getElementById("btnCopyShort").addEventListener("click", () => {
+        const lunch = document.getElementById("lunchMenuTxt").textContent;
+        const dinner = document.getElementById("dinnerMenuTxt").textContent;
+        const txt = `🍱 [15초 한식 뷔페(${gameState.diff.label}) ${gameState.score}점] 점심: ${lunch} / 저녁: ${dinner} 👉 ${window.location.href}`;
+        copyText(txt, "한 줄 결과가 복사되었습니다!");
+      });
+
+      document.getElementById("btnCopyFull").addEventListener("click", () => {
+        const lunch = document.getElementById("lunchMenuTxt").textContent;
+        const lunchDesc = document.getElementById("lunchReasonTxt").textContent;
+        const dinner = document.getElementById("dinnerMenuTxt").textContent;
+        const dinnerDesc = document.getElementById("dinnerReasonTxt").textContent;
+        const tip = document.getElementById("dietTipTxt").textContent;
+        const full = [
+          `🍱 [DailyCube 15초 한식 뷔페 · ${gameState.diff.label}] ${gameState.score}점 (남은 하트 ${gameState.hearts}/${gameState.maxHearts} · 반찬 ${gameState.caughtList.length}개 · 최대 ${gameState.maxCombo}콤보)`,
+          `• 추천 점심: ${lunch} — ${lunchDesc}`,
+          `• 추천 저녁: ${dinner} — ${dinnerDesc}`,
+          `• 식단 처방: ${tip}`,
+          `👉 나도 15초 반찬 캐치하고 메뉴 처방받기: ${window.location.href}`
+        ].join("
+");
+        copyText(full, "메뉴 처방 전체가 복사되었습니다!");
+      });
+
+      loadStats();
+    })();
+  </script>
+</body>
+</html>
