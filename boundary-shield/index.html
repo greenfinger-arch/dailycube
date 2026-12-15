@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>나의 거절 난이도 &amp; 직장·인간관계 방어력 테스트 (Boundary Shield Lab) | DailyCube</title>
+  <meta name="description" content="퇴근 5분 전 부탁, 안 친한 지인 초대, 단톡방 압박 등 10단계 현실 딜레마로 거절 방어력을 진단하고, 원클릭으로 복사하는 상황별 거절 멘트 치트키를 받아보세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="나의 거절 난이도 &amp; 직장·인간관계 방어력 테스트 (Boundary Shield Lab) | DailyCube" />
+  <meta property="og:description" content="10단계 직장·인간관계 딜레마 시뮬레이션으로 방어막 등급과 세련된 거절 문장 치트키를 확인해 보세요." />
+  <meta property="og:url" content="https://dailycube.kr/boundary-shield/" />
+  <meta property="og:image" content="https://dailycube.kr/boundary-shield/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #0F172A;
+      --bg-mid: #1E1B4B;
+      --bg-bot: #040711;
+      --surface: #111827;
+      --card: #1E293B;
+      --text: #F8FAFC;
+      --sub: #C7D2FE;
+      --muted: #94A3B8;
+      --border: #334155;
+      --indigo: #6366F1;
+      --cyan: #22D3EE;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --rose: #F43F5E;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #312E81 0%, var(--bg-top) 48%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 64px;
+      line-height: 1.6;
+    }
+
+    .shield-shell {
+      width: 100%;
+      max-width: 580px;
+      background: rgba(17, 24, 39, 0.96);
+      border: 1.5px solid #334155;
+      border-radius: 30px;
+      box-shadow: 0 30px 70px -16px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(99, 102, 241, 0.25);
+      overflow: hidden;
+    }
+
+    .sh-header {
+      background: linear-gradient(135deg, #312E81 0%, #1E1B4B 55%, #0F172A 100%);
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(199, 210, 254, 0.2);
+    }
+
+    .sh-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .app-badge {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      background: rgba(99, 102, 241, 0.32);
+      border: 1px solid rgba(165, 180, 252, 0.42);
+      color: #E0E7FF;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .mini-btn {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #F8FAFC;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sh-sub {
+      font-size: 0.76rem;
+      color: #C7D2FE;
+      font-weight: 600;
+    }
+
+    .screen {
+      display: none;
+      padding: 20px 18px 26px;
+      animation: fadeUp 0.25s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .prog-wrap {
+      background: #0F172A;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .prog-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #A5B4FC;
+      margin-bottom: 7px;
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 8px;
+      background: #1E293B;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, #6366F1 0%, #22D3EE 100%);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .q-card {
+      background: linear-gradient(160deg, #1E293B 0%, #0F172A 100%);
+      border: 1.5px solid #334155;
+      border-radius: 22px;
+      padding: 16px 15px;
+      margin-bottom: 14px;
+    }
+
+    .q-cat {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #67E8F9;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .q-title {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1.42;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .q-context {
+      font-size: 0.8rem;
+      color: #CBD5E1;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .choice-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1.5px solid #334155;
+      border-radius: 16px;
+      padding: 12px 13px;
+      color: #F8FAFC;
+      font-family: var(--font-ko);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: #818CF8;
+      transform: translateY(-1px);
+    }
+
+    .choice-btn.selected {
+      background: linear-gradient(145deg, #3730A3 0%, #4F46E5 100%);
+      border-color: #C7D2FE;
+      box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.55);
+    }
+
+    .ch-main {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+      word-break: keep-all;
+    }
+
+    .ch-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      color: #A5B4FC;
+      font-weight: 700;
+    }
+
+    .choice-btn.selected .ch-tag {
+      color: #E0E7FF;
+    }
+
+    .q-nav {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      padding: 14px 12px;
+      border-radius: 16px;
+      border: 1px solid #334155;
+      background: #1E293B;
+      color: #E2E8F0;
+      font-family: var(--font-ko);
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-ghost:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 14px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #4F46E5 0%, #06B6D4 100%);
+      color: #FFFFFF;
+      font-family: var(--font-ko);
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 26px -8px rgba(79, 70, 229, 0.55);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .grade-card {
+      background: linear-gradient(165deg, #312E81 0%, #111827 52%, #0F172A 100%);
+      border: 2px solid #818CF8;
+      border-radius: 24px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 16px 34px -12px rgba(79, 70, 229, 0.42);
+    }
+
+    .gr-badge {
+      display: inline-block;
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      font-weight: 900;
+      background: #6366F1;
+      color: #FFFFFF;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .gr-title {
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1.32;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .gr-score {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #67E8F9;
+      margin-bottom: 10px;
+    }
+
+    .gr-desc {
+      font-size: 0.81rem;
+      color: #E2E8F0;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .gr-tip {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.77rem;
+      color: #A7F3D0;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    .cheat-section {
+      background: #0F172A;
+      border: 1.5px solid #334155;
+      border-radius: 22px;
+      padding: 15px 14px;
+      margin-bottom: 14px;
+    }
+
+    .cheat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .cheat-head h2 {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .cheat-pill {
+      font-family: var(--font-en);
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #67E8F9;
+      background: rgba(34, 211, 238, 0.15);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #334155;
+      background: #1E293B;
+      color: #CBD5E1;
+      font-family: var(--font-ko);
+      font-size: 0.73rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #22D3EE;
+      border-color: #A5F3FC;
+      color: #082F49;
+    }
+
+    .cheat-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .cheat-item {
+      background: #1E293B;
+      border: 1px solid #334155;
+      border-radius: 15px;
+      padding: 11px 12px;
+    }
+
+    .ci-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .ci-scene {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #A5B4FC;
+    }
+
+    .btn-copy-line {
+      background: rgba(99, 102, 241, 0.25);
+      border: 1px solid rgba(165, 180, 252, 0.45);
+      color: #E0E7FF;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-family: var(--font-ko);
+      font-size: 0.69rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .ci-text {
+      font-size: 0.8rem;
+      color: #F8FAFC;
+      word-break: keep-all;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-sub {
+      padding: 12px 10px;
+      background: var(--card);
+      color: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.81rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover {
+      border-color: #818CF8;
+    }
+
+    .btn-png {
+      grid-column: 1 / -1;
+      background: #4338CA;
+      border-color: #A5B4FC;
+      color: #FFFFFF;
+      padding: 13px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #F8FAFC;
+      color: #0F172A;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="shield-shell">
+    <header class="sh-header">
+      <div class="sh-top">
+        <span class="app-badge">BOUNDARY SHIELD LAB · 10-STAGE SIM</span>
+        <button type="button" class="mini-btn" id="btnSound">🔊 효과음 ON</button>
+      </div>
+      <p class="sh-sub">나의 거절 난이도 &amp; 직장·인간관계 방어력 테스트 · 실전 거절 멘트 치트키 제공</p>
+    </header>
+
+    <section class="screen active" id="scrQuiz">
+      <h1>나의 거절 방어력 테스트</h1>
+      <p class="lead">현실 밀착 10가지 딜레마를 풀고 내 방어막 등급과 상황별 거절 멘트 치트키를 확인하세요.</p>
+
+      <div class="prog-wrap">
+        <div class="prog-top">
+          <span id="progStageTxt">문항 1 / 10</span>
+          <span id="progPctTxt">10% 진행</span>
+        </div>
+        <div class="prog-track">
+          <div class="prog-fill" id="progFill"></div>
+        </div>
+      </div>
+
+      <article class="q-card">
+        <span class="q-cat" id="qCat">직장 · 업무 경계</span>
+        <h2 class="q-title" id="qTitle"></h2>
+        <p class="q-context" id="qContext"></p>
+        <div class="choice-list" id="choiceList"></div>
+      </article>
+
+      <div class="q-nav">
+        <button type="button" class="btn-ghost" id="btnPrevQ" disabled>← 이전 문항</button>
+        <button type="button" class="btn-primary" id="btnNextQ">다음 문항 →</button>
+      </div>
+    </section>
+
+    <section class="screen" id="scrResult">
+      <div class="grade-card">
+        <span class="gr-badge" id="grBadge">SHIELD GRADE</span>
+        <h2 class="gr-title" id="grTitle"></h2>
+        <div class="gr-score" id="grScore"></div>
+        <p class="gr-desc" id="grDesc"></p>
+        <div class="gr-tip" id="grTip"></div>
+      </div>
+
+      <section class="cheat-section">
+        <div class="cheat-head">
+          <h2>🛡️ 상황별 거절 멘트 치트키</h2>
+          <span class="cheat-pill">ONE-CLICK COPY</span>
+        </div>
+        <div class="tab-row" id="cheatTabs">
+          <button type="button" class="tab-btn active" data-cat="work">직장·업무</button>
+          <button type="button" class="tab-btn" data-cat="social">모임·초대</button>
+          <button type="button" class="tab-btn" data-cat="messenger">메신저·단톡</button>
+          <button type="button" class="tab-btn" data-cat="money">돈·대여·부탁</button>
+        </div>
+        <div class="cheat-list" id="cheatList"></div>
+      </section>
+
+      <div class="action-grid">
+        <button type="button" class="btn-sub btn-png" id="btnSavePng">🖼️ 방어력 등급 카드(PNG) 저장</button>
+        <button type="button" class="btn-sub" id="btnRetake">🔄 10문항 다시 테스트</button>
+        <button type="button" class="btn-sub" id="btnCopySummary">📋 결과 &amp; 대표 치트키 복사</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initBoundaryShield() {
+      const QUESTIONS = [
+        {
+          id: 1,
+          cat: "직장 · 퇴근 직전",
+          title: "퇴근 5분 전, 팀장님이 '오늘 안에 가볍게 볼 수 있을까?'라며 자료를 넘깁니다.",
+          context: "이미 약속이 있거나 체력이 바닥난 상태입니다. 어떻게 반응하시겠습니까?",
+          choices: [
+            { text: "\"네, 알겠습니다!\" 하고 야근 확정", tag: "예스맨 반사신경 (0점)", score: 0 },
+            { text: "일단 받고 내일 아침 일찍 처리하겠다고 여지를 남긴다", tag: "완충 방어 (2점)", score: 2 },
+            { text: "오늘 마감인 다른 업무를 공유하며 내일 오전 완료로 조율한다", tag: "단호+대안 제시 (3점)", score: 3 }
+          ]
+        },
+        {
+          id: 2,
+          cat: "인간관계 · 초대",
+          title: "연락이 뜸했던 지인이 갑자기 결혼식 축의금·참석 여부나 모임 참석을 묻습니다.",
+          context: "솔직히 일정도 빠듯하고 마음도 내키지 않습니다.",
+          choices: [
+            { text: "부담스러워도 '갈게요'라고 답하고 후회한다", tag: "눈치형 수용 (0점)", score: 0 },
+            { text: "\"그날 일정 확인해 보고 다시 연락드릴게요\"로 미룬다", tag: "시간 벌기 (2점)", score: 2 },
+            { text: "축하 인사와 함께 그날 선약이 있어 참석이 어렵다고 정중히 전한다", tag: "온화한 거절 (3점)", score: 3 }
+          ]
+        },
+        {
+          id: 3,
+          cat: "메신저 · 단톡방",
+          title: "주말 저녁 단톡방에 공동구매·모임 투표가 올라오고 다들 답을 재촉합니다.",
+          context: "지금 당장 답할 기분이 아니거나 참여할 생각이 없습니다.",
+          choices: [
+            { text: "읽씹 눈치가 보여 일단 참여한다고 누른다", tag: "분위기 편승 (0점)", score: 0 },
+            { text: "당장은 조용히 있다가 다음 날 여유 있을 때 짧게 답한다", tag: "페이싱 조절 (2점)", score: 2 },
+            { text: "이번에는 일정·여건상 함께하기 어렵다고 명확히 밝힌다", tag: "명확한 선 긋기 (3점)", score: 3 }
+          ]
+        },
+        {
+          id: 4,
+          cat: "직장 · 월권/타업무",
+          title: "동료가 '너 이거 금방 하잖아'라며 본인 몫의 귀찮은 정리를 슬쩍 떠넘깁니다.",
+          context: "내 업무도 쌓여 있는 상황입니다.",
+          choices: [
+            { text: "한숨 쉬며 대신 처리해 준다", tag: "과부하 수용 (0점)", score: 0 },
+            { text: "지금 진행 중인 건 끝난 뒤 가능하다고 선을 긋는다", tag: "우선순위 방어 (2점)", score: 2 },
+            { text: "현재 내 담당 업무 마감을 설명하며 직접 진행을 권한다", tag: "역할 경계 수호 (3점)", score: 3 }
+          ]
+        },
+        {
+          id: 5,
+          cat: "휴식 · 주말/퇴근 후",
+          title: "친구가 '심심한데 지금 잠깐 나올래?'라며 저녁 늦게 연락합니다.",
+          context: "집에서 쉬며 내일 컨디션을 챙기고 싶은 날입니다.",
+          choices: [
+            { text: "피곤하지만 친구 서운할까 봐 나간다", tag: "자기희생형 (0점)", score: 0 },
+            { text: "오늘은 집에서 쉬는 날이라 다음 주에 미리 잡자고 제안한다", tag: "대안 제안형 (3점)", score: 3 },
+            { text: "죄송하다고 길게 사과하며 변명을 늘어놓는다", tag: "과잉 사과형 (1점)", score: 1 }
+          ]
+        },
+        {
+          id: 6,
+          cat: "금전 · 빌려달라/보증/공동결제",
+          title: "지인이 '잠깐만 먼저 결제해 줘, 바로 보낼게' 또는 소액 대여를 부탁합니다.",
+          context: "돈이 얽히면 관계가 껄끄러워질 수 있습니다.",
+          choices: [
+            { text: "불안하지만 거절을 못 해 빌려준다", tag: "관계 우선형 (0점)", score: 0 },
+            { text: "개인 금전 거래는 하지 않는 원칙이 있다고 부드럽게 거절한다", tag: "원칙 방어형 (3점)", score: 3 },
+            { text: "지금 통장 잔고가 빠듯하다며 양해를 구한다", tag: "현실 사유 제시 (2점)", score: 2 }
+          ]
+        },
+        {
+          id: 7,
+          cat: "직장 · 회식/사적 자리",
+          title: "업무 시간 외 저녁 회식·술자리에 은근한 참석 압박이 들어옵니다.",
+          context: "가족 일정이나 개인 휴식이 필요한 날입니다.",
+          choices: [
+            { text: "인사사고 날까 봐 억지로 참석한다", tag: "체면 유지형 (0점)", score: 0 },
+            { text: "미리 예정된 일정이 있어 이번 자리는 빠지겠다고 말씀드린다", tag: "담백한 불참 (3점)", score: 3 },
+            { text: "첫 잔만 하고 일찍 빠지겠다고 타협한다", tag: "절충형 방어 (2점)", score: 2 }
+          ]
+        },
+        {
+          id: 8,
+          cat: "가족·친척 · 참견/부탁",
+          title: "가족이나 친척이 내 일정·진로·심부름에 세세하게 개입하거나 부탁합니다.",
+          context: "악의는 없지만 내 리듬이 깨집니다.",
+          choices: [
+            { text: "말대꾸하기 싫어 참고 따른다", tag: "인내 방어형 (1점)", score: 1 },
+            { text: "고마움을 표현하되 내가 직접 결정하고 진행하겠다고 말한다", tag: "주도권 방어 (3점)", score: 3 },
+            { text: "그냥 묵묵히 듣고 흘려보낸다", tag: "무대응 회피 (1점)", score: 1 }
+          ]
+        },
+        {
+          id: 9,
+          cat: "서비스·영업 · 권유",
+          title: "매장이나 통화에서 불필요한 추가 상품·옵션 가입을 강하게 권유받습니다.",
+          context: "필요하지 않은 항목입니다.",
+          choices: [
+            { text: "거절하기 미안해서 일단 가입한다", tag: "거절 난이도 최상 (0점)", score: 0 },
+            { text: "\"지금은 필요 없습니다. 괜찮습니다\"를 차분히 반복한다", tag: "브로큰 레코드 (3점)", score: 3 },
+            { text: "고민해 보겠다며 자리를 피한다", tag: "온건 회피 (2점)", score: 2 }
+          ]
+        },
+        {
+          id: 10,
+          cat: "자기돌봄 · 거절 후 감정",
+          title: "상대 부탁을 거절한 뒤 죄책감이나 불안감이 올라올 때 나의 태도는?",
+          context: "거절 그 자체보다 거절 뒤 마음을 지키는 힘도 중요합니다.",
+          choices: [
+            { text: "혹시 화났을까 봐 계속 눈치를 보며 사과 메시지를 보낸다", tag: "죄책감 과부하 (0점)", score: 0 },
+            { text: "무례하지 않았다면 내 컨디션과 시간을 지킨 선택으로 인정한다", tag: "건강한 경계 (3점)", score: 3 },
+            { text: "며칠 동안 그 일만 머릿속에서 곱씹는다", tag: "여운 반추형 (1점)", score: 1 }
+          ]
+        }
+      ];
+
+      const CHEAT_TEMPLATES = {
+        work: [
+          {
+            scene: "퇴근 직전 급한 업무 요청",
+            text: "\"지금 바로 착수하면 오늘 다른 마감 건에 차질이 생겨서, 내일 오전 10시까지 우선순위로 확인해 드릴까요?\""
+          },
+          {
+            scene: "타인 업무 떠넘기기 방어",
+            text: "\"현재 제 담당 건 일정이 빡빡해서 지금은 함께 보기 어렵네요. 어떤 부분이 급한지 알려주시면 방향만 짧게 말씀드릴게요.\""
+          },
+          {
+            scene: "주말·퇴근 후 연락 경계",
+            text: "\"확인 늦었습니다! 퇴근 후에는 자리 비움이 많아 내일 출근해서 꼼꼼히 반영해 보겠습니다.\""
+          }
+        ],
+        social: [
+          {
+            scene: "안 친한 지인 초대·모임 거절",
+            text: "\"초대해 주셔서 정말 감사해요! 아쉽지만 그날은 오래전에 잡힌 일정이 있어서 함께하기 어려울 것 같아요.\""
+          },
+          {
+            scene: "갑작스러운 당일 만남 요청",
+            text: "\"연락 반가워요! 오늘은 집에서 쉬며 컨디션 조절하는 날이라, 다음 주에 미리 시간 맞춰서 편하게 봐요.\""
+          },
+          {
+            scene: "저녁 회식·술자리 불참",
+            text: "\"함께하지 못해 아쉽지만 오늘 일정상 일찍 들어가 봐야 해서 먼저 양해 구합니다. 즐거운 시간 보내세요!\""
+          }
+        ],
+        messenger: [
+          {
+            scene: "단톡방 투표·공동구매 거절",
+            text: "\"좋은 제안 감사합니다! 저는 이번엔 일정·여건상 패스할게요. 다들 즐겁게 진행하세요!\""
+          },
+          {
+            scene: "즉답 압박 완화 멘트",
+            text: "\"지금 이동 중이라 꼼꼼히 확인이 어렵네요. 저녁에 여유 될 때 다시 답 남길게요!\""
+          },
+          {
+            scene: "장문 부탁 정중 거절",
+            text: "\"자세히 말씀해 주셔서 고마워요. 다만 제가 도움을 드리기엔 여력이 부족해서 무리 없이 진행하실 수 있길 응원할게요.\""
+          }
+        ],
+        money: [
+          {
+            scene: "금전 대여·선결제 정중 거절",
+            text: "\"마음은 쓰이지만 제가 금전 거래나 대신 결제는 원칙적으로 하지 않고 있어서 이번엔 어렵습니다.\""
+          },
+          {
+            scene: "과도한 영업·추가 권유 거절",
+            text: "\"안내해 주셔서 고맙습니다. 지금은 딱 필요한 구성만 쓸 계획이라 추가 항목은 괜찮습니다.\""
+          },
+          {
+            scene: "경조사·부탁 규모 조절",
+            text: "\"축하하는 마음은 진심입니다! 사정이 여의치 않아 마음만 전하게 되어 죄송하고 너그러이 이해해 주세요.\""
+          }
+        ]
+      };
+
+      let qIdx = 0;
+      const answers = new Array(QUESTIONS.length).fill(null);
+      let activeCheatCat = "work";
+      let soundOn = true;
+      let audioCtx = null;
+      let toastTimer = null;
+      let lastResult = null;
+
+      const scrQuiz = document.getElementById("scrQuiz");
+      const scrResult = document.getElementById("scrResult");
+
+      function setText(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+
+      function getAudioCtx() {
+        if (!soundOn) return null;
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return null;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playTone(freq, type = "sine", duration = 0.12) {
+        try {
+          const ac = getAudioCtx();
+          if (!ac) return;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ac.currentTime);
+          gain.gain.setValueAtTime(0.08, ac.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start();
+          osc.stop(ac.currentTime + duration + 0.02);
+        } catch (e) {}
+      }
+
+      const toastEl = document.getElementById("toast");
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      const btnSound = document.getElementById("btnSound");
+      if (btnSound) {
+        btnSound.addEventListener("click", () => {
+          soundOn = !soundOn;
+          btnSound.textContent = soundOn ? "🔊 효과음 ON" : "🔇 효과음 OFF";
+          showToast(soundOn ? "효과음이 켜졌습니다." : "효과음이 꺼졌습니다.");
+        });
+      }
+
+      function renderQuestion() {
+        const q = QUESTIONS[qIdx];
+        const pct = Math.round(((qIdx + 1) / QUESTIONS.length) * 100);
+        setText("progStageTxt", `문항 ${qIdx + 1} / ${QUESTIONS.length}`);
+        setText("progPctTxt", `${pct}% 진행`);
+        const fill = document.getElementById("progFill");
+        if (fill) fill.style.width = `${pct}%`;
+
+        setText("qCat", q.cat);
+        setText("qTitle", q.title);
+        setText("qContext", q.context);
+
+        const listEl = document.getElementById("choiceList");
+        if (listEl) {
+          listEl.innerHTML = "";
+          q.choices.forEach((ch, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "choice-btn" + (answers[qIdx] === idx ? " selected" : "");
+            btn.innerHTML = `<span class="ch-main">${ch.text}</span><span class="ch-tag">${ch.tag}</span>`;
+            btn.addEventListener("click", () => {
+              answers[qIdx] = idx;
+              renderQuestion();
+              playTone(587.33, "sine", 0.09);
+            });
+            listEl.appendChild(btn);
+          });
+        }
+
+        const btnPrev = document.getElementById("btnPrevQ");
+        if (btnPrev) btnPrev.disabled = qIdx === 0;
+
+        const btnNext = document.getElementById("btnNextQ");
+        if (btnNext) {
+          btnNext.textContent = qIdx === QUESTIONS.length - 1 ? "🛡️ 방어력 등급 & 치트키 보기" : "다음 문항 →";
+        }
+      }
+
+      function calcGrade(totalScore) {
+        if (totalScore >= 24) {
+          return {
+            badge: "TITANIUM BOUNDARY · S등급",
+            title: "티타늄 거절 방어막 마스터",
+            desc: "불필요한 부탁과 감정 소모를 깔끔하게 걸러내면서도 관계의 온도를 지키는 균형 감각이 뛰어납니다.",
+            tip: "방어막 유지 팁: 지금처럼 '거절 + 대안/감정 존중' 패턴을 유지하며 내 에너지를 아끼세요."
+          };
+        }
+        if (totalScore >= 15) {
+          return {
+            badge: "KEVLAR SHIELD · A등급",
+            title: "케블라 완충 방어막 사용자",
+            desc: "핵심적인 선은 지키려 노력하지만, 익숙한 관계나 예상치 못한 압박 앞에서는 순간 흔들릴 때가 있습니다.",
+            tip: "방어막 강화 팁: 즉답 대신 '확인 후 답변' 완충 문장을 한 박자만 넣어 보세요."
+          };
+        }
+        if (totalScore >= 7) {
+          return {
+            badge: "GLASS SHIELD · B등급",
+            title: "유리 방어막 · 눈치 코치 필요",
+            desc: "상대 기분을 배려하는 마음이 크지만, 그만큼 내 휴식과 업무 시간이 뒤로 밀리기 쉬운 상태입니다.",
+            tip: "방어막 훈련 팁: 거절은 냉정함이 아니라 내 삶의 한도를 지키는 신호라는 점을 기억해 보세요."
+          };
+        }
+        return {
+          badge: "PAPER YES-MAN · C등급",
+          title: "종이 방어막 · 반사적 '네!' 주의보",
+          desc: "거절할 때 미안함이 앞서 무리한 부탁까지 떠안기 쉬운 예스맨 성향입니다. 번아웃 예방이 최우선입니다.",
+          tip: "방어막 긴급 처방: 아래 상황별 거절 멘트 치트키를 그대로 복사해 한 문장씩 연습해 보세요."
+        };
+      }
+
+      function renderCheats(cat) {
+        activeCheatCat = cat;
+        document.querySelectorAll("#cheatTabs .tab-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.cat === cat);
+        });
+
+        const listEl = document.getElementById("cheatList");
+        const items = CHEAT_TEMPLATES[cat] || CHEAT_TEMPLATES.work;
+        if (!listEl) return;
+
+        listEl.innerHTML = "";
+        items.forEach((it) => {
+          const card = document.createElement("div");
+          card.className = "cheat-item";
+          card.innerHTML = `
+            <div class="ci-top">
+              <span class="ci-scene">${it.scene}</span>
+              <button type="button" class="btn-copy-line">복사</button>
+            </div>
+            <p class="ci-text">${it.text}</p>
+          `;
+          const copyBtn = card.querySelector(".btn-copy-line");
+          if (copyBtn) {
+            copyBtn.addEventListener("click", () => {
+              copyText(it.text, `'${it.scene}' 거절 멘트가 복사되었습니다!`);
+              playTone(659.25, "sine", 0.1);
+            });
+          }
+          listEl.appendChild(card);
+        });
+      }
+
+      async function copyText(text, msg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast(msg);
+            return;
+          }
+        } catch (e) {}
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(msg);
+      }
+
+      function finishTest() {
+        let totalScore = 0;
+        QUESTIONS.forEach((q, idx) => {
+          const picked = answers[idx] !== null ? answers[idx] : 0;
+          totalScore += q.choices[picked].score;
+        });
+
+        const grade = calcGrade(totalScore);
+        lastResult = { totalScore, grade };
+
+        setText("grBadge", grade.badge);
+        setText("grTitle", grade.title);
+        setText("grScore", `거절 방어력 점수: ${totalScore}점 / 30점 만점`);
+        setText("grDesc", grade.desc);
+        setText("grTip", grade.tip);
+
+        renderCheats(activeCheatCat);
+
+        if (scrQuiz) {
+          scrQuiz.classList.remove("active");
+          scrQuiz.style.display = "none";
+        }
+        if (scrResult) {
+          scrResult.classList.add("active");
+          scrResult.style.display = "block";
+        }
+        playTone(523.25, "triangle", 0.16);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      const btnPrevQ = document.getElementById("btnPrevQ");
+      if (btnPrevQ) {
+        btnPrevQ.addEventListener("click", () => {
+          if (qIdx > 0) {
+            qIdx -= 1;
+            renderQuestion();
+          }
+        });
+      }
+
+      const btnNextQ = document.getElementById("btnNextQ");
+      if (btnNextQ) {
+        btnNextQ.addEventListener("click", () => {
+          if (answers[qIdx] === null) {
+            answers[qIdx] = 0;
+          }
+          if (qIdx < QUESTIONS.length - 1) {
+            qIdx += 1;
+            renderQuestion();
+          } else {
+            finishTest();
+          }
+        });
+      }
+
+      document.querySelectorAll("#cheatTabs .tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          renderCheats(btn.dataset.cat);
+          playTone(587.33, "sine", 0.08);
+        });
+      });
+
+      const btnRetake = document.getElementById("btnRetake");
+      if (btnRetake) {
+        btnRetake.addEventListener("click", () => {
+          qIdx = 0;
+          for (let i = 0; i < answers.length; i += 1) answers[i] = null;
+          if (scrResult) {
+            scrResult.classList.remove("active");
+            scrResult.style.display = "none";
+          }
+          if (scrQuiz) {
+            scrQuiz.classList.add("active");
+            scrQuiz.style.display = "block";
+          }
+          renderQuestion();
+        });
+      }
+
+      const btnCopySummary = document.getElementById("btnCopySummary");
+      if (btnCopySummary) {
+        btnCopySummary.addEventListener("click", () => {
+          if (!lastResult) return;
+          const sample = CHEAT_TEMPLATES.work[0].text;
+          const txt = [
+            `🛡️ [DailyCube 나의 거절 방어력 테스트]`,
+            `• 등급: ${lastResult.grade.title} (${lastResult.totalScore}/30점)`,
+            `• 대표 거절 치트키: ${sample}`,
+            `👉 테스트 하러 가기: ${window.location.href}`
+          ].join("\n");
+          copyText(txt, "방어력 결과 & 대표 거절 치트키가 복사되었습니다!");
+        });
+      }
+
+      const btnSavePng = document.getElementById("btnSavePng");
+      if (btnSavePng) {
+        btnSavePng.addEventListener("click", () => {
+          if (!lastResult) return;
+          const out = document.createElement("canvas");
+          out.width = 800;
+          out.height = 760;
+          const g = out.getContext("2d");
+
+          const grad = g.createLinearGradient(0, 0, 800, 760);
+          grad.addColorStop(0, "#312E81");
+          grad.addColorStop(1, "#090D16");
+          g.fillStyle = grad;
+          g.fillRect(0, 0, 800, 760);
+
+          g.fillStyle = "#111827";
+          g.beginPath();
+          g.roundRect(44, 44, 712, 672, 28);
+          g.fill();
+
+          g.strokeStyle = "#818CF8";
+          g.lineWidth = 3;
+          g.beginPath();
+          g.roundRect(60, 60, 680, 640, 22);
+          g.stroke();
+
+          g.textAlign = "center";
+          g.fillStyle = "#A5B4FC";
+          g.font = "800 17px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+          g.fillText("BOUNDARY SHIELD LAB · DEFENSE REPORT", 400, 114);
+
+          g.fillStyle = "#FFFFFF";
+          g.font = "900 32px 'Noto Sans KR', sans-serif";
+          g.fillText(lastResult.grade.title, 400, 174);
+
+          g.fillStyle = "#67E8F9";
+          g.font = "800 20px 'Noto Sans KR', sans-serif";
+          g.fillText(`거절 방어력 점수: ${lastResult.totalScore}점 / 30점`, 400, 216);
+
+          const descChars = Array.from(lastResult.grade.desc);
+          const descLines = [];
+          let line = "";
+          for (let i = 0; i < descChars.length; i += 1) {
+            const test = line + descChars[i];
+            if (g.measureText(test).width > 580 && line !== "") {
+              descLines.push(line);
+              line = descChars[i];
+            } else {
+              line = test;
+            }
+          }
+          if (line) descLines.push(line);
+
+          g.fillStyle = "#E2E8F0";
+          g.font = "600 17px 'Noto Sans KR', sans-serif";
+          descLines.slice(0, 3).forEach((ln, idx) => {
+            g.fillText(ln, 400, 276 + idx * 28);
+          });
+
+          g.fillStyle = "rgba(16, 185, 129, 0.16)";
+          g.beginPath();
+          g.roundRect(88, 392, 624, 150, 18);
+          g.fill();
+
+          g.fillStyle = "#A7F3D0";
+          g.font = "800 16px 'Noto Sans KR', sans-serif";
+          g.fillText("💬 실전 거절 치트키 샘플", 400, 430);
+
+          const cheatChars = Array.from(CHEAT_TEMPLATES.work[0].text);
+          const cheatLines = [];
+          let cLine = "";
+          for (let i = 0; i < cheatChars.length; i += 1) {
+            const test = cLine + cheatChars[i];
+            if (g.measureText(test).width > 560 && cLine !== "") {
+              cheatLines.push(cLine);
+              cLine = cheatChars[i];
+            } else {
+              cLine = test;
+            }
+          }
+          if (cLine) cheatLines.push(cLine);
+
+          g.fillStyle = "#FFFFFF";
+          g.font = "700 16px 'Noto Sans KR', sans-serif";
+          cheatLines.slice(0, 2).forEach((ln, idx) => {
+            g.fillText(ln, 400, 472 + idx * 28);
+          });
+
+          g.fillStyle = "#A5B4FC";
+          g.font = "700 15px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+          g.fillText("DailyCube · Boundary Shield Lab", 400, 656);
+
+          const a = document.createElement("a");
+          a.download = "boundary-shield-report.png";
+          a.href = out.toDataURL("image/png");
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast("방어력 등급 카드(PNG)가 저장되었습니다!");
+        });
+      }
+
+      renderQuestion();
+    })();
+  </script>
+</body>
+</html>

@@ -519,6 +519,19 @@
     "path": "./money-leak/",
     "featured": false
   },
+    {
+    "id": "boundary-shield",
+    "title": "나의 거절 난이도 & 직장·인간관계 방어력 테스트",
+    "description": "퇴근 5분 전 급한 부탁부터 애매한 모임 초대까지! 현실 밀착 5단계 시뮬레이션으로 나의 거절 방어력 등급을 측정하고, 상처 주지 않는 세련된 거절 멘트 치트키를 받아가세요.",
+    "category": "mind",
+    "categoryLabel": "🧠 심리·성향 진단",
+    "duration": "1분",
+    "tag": "거절방어력테스트",
+    "emoji": "🛡️",
+    "accentBg": "#dbeafe",
+    "path": "./boundary-shield/",
+    "featured": false
+  },
   {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
