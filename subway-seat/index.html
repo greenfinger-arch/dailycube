@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>30초 출근길 지옥철 빈자리 사수 작전 (Subway Seat Hunter) | DailyCube</title>
+  <meta name="description" content="30초 동안 흔들리는 지하철 객차에서 내릴 준비를 하는 승객의 표정과 가방 정리 모션을 포착해 빈자리를 사수하는 눈치·순발력 아케이드 게임! 페이크 모션을 피하고 환승역 빈자리 챔피언에 도전하세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="30초 출근길 지옥철 빈자리 사수 작전 (Subway Seat Hunter) | DailyCube" />
+  <meta property="og:description" content="백팩 어깨끈 당기기, 시계 확인, 하차 직전 신호를 포착하라! 30초 지옥철 눈치 사수 챌린지." />
+  <meta property="og:url" content="https://dailycube.kr/subway-seat/" />
+  <meta property="og:image" content="https://dailycube.kr/subway-seat/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #08182E;
+      --bg-bot: #040914;
+      --card: #102342;
+      --text: #F8FAFC;
+      --sub: #93C5FD;
+      --muted: #94A3B8;
+      --border: #233E6B;
+      --accent: #3B82F6;
+      --mint: #10B981;
+      --warn: #F59E0B;
+      --danger: #EF4444;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #173B74 0%, var(--bg-top) 48%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 64px;
+      line-height: 1.6;
+    }
+
+    .subway-shell {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(9, 20, 38, 0.96);
+      border: 1.5px solid #24406E;
+      border-radius: 30px;
+      box-shadow: 0 30px 70px -16px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(59, 130, 246, 0.24);
+      overflow: hidden;
+    }
+
+    .subway-header {
+      background: linear-gradient(135deg, #1D4ED8 0%, #0F766E 55%, #091426 100%);
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(147, 197, 253, 0.25);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .app-badge {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      background: rgba(59, 130, 246, 0.34);
+      border: 1px solid rgba(147, 197, 253, 0.5);
+      color: #DBEAFE;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .mini-btn {
+      background: rgba(8, 24, 46, 0.65);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      color: #F8FAFC;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .subway-sub {
+      font-size: 0.76rem;
+      color: #DBEAFE;
+      font-weight: 600;
+    }
+
+    .screen {
+      display: none;
+      padding: 20px 18px 26px;
+      animation: fadeUp 0.25s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .daily-box {
+      background: rgba(16, 35, 66, 0.88);
+      border: 1px solid #2B4C82;
+      border-radius: 18px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+    }
+
+    .daily-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .daily-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #FCD34D;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(252, 211, 77, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .best-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #6EE7B7;
+    }
+
+    .daily-text {
+      font-size: 0.79rem;
+      color: #F8FAFC;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    .opt-group {
+      margin-bottom: 12px;
+    }
+
+    .opt-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--sub);
+      margin-bottom: 7px;
+      display: block;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .sel-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 9px;
+      color: #F8FAFC;
+      font-family: var(--font-ko);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sel-btn.selected {
+      background: linear-gradient(145deg, #1D4ED8 0%, #0D9488 100%);
+      border-color: #93C5FD;
+      box-shadow: 0 8px 18px -6px rgba(59, 130, 246, 0.55);
+    }
+
+    .sel-title {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 900;
+      margin-bottom: 2px;
+      word-break: keep-all;
+    }
+
+    .sel-desc {
+      display: block;
+      font-size: 0.67rem;
+      color: #DBEAFE;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .cue-legend {
+      background: #061021;
+      border: 1px dashed #335C99;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 0.73rem;
+      color: #E2E8F0;
+    }
+
+    .cue-legend strong {
+      color: #6EE7B7;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 14px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #3B82F6 0%, #10B981 100%);
+      color: #FFFFFF;
+      font-family: var(--font-ko);
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 26px -8px rgba(59, 130, 246, 0.65);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    /* 플레이 화면 */
+    .hud-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .hud-cell {
+      background: #102342;
+      border: 1px solid #233E6B;
+      border-radius: 12px;
+      padding: 7px 5px;
+      text-align: center;
+    }
+
+    .hud-lbl {
+      display: block;
+      font-size: 0.62rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .hud-val {
+      display: block;
+      font-family: var(--font-en);
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .stamina-row {
+      background: #061021;
+      border: 1px solid #233E6B;
+      border-radius: 12px;
+      padding: 7px 11px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stamina-lbl {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #6EE7B7;
+      white-space: nowrap;
+    }
+
+    .stamina-track {
+      flex: 1;
+      height: 9px;
+      background: #102342;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #233E6B;
+    }
+
+    .stamina-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #10B981, #3B82F6);
+      transition: width 0.12s ease;
+    }
+
+    .station-banner {
+      background: linear-gradient(90deg, rgba(29, 78, 216, 0.35), rgba(16, 185, 129, 0.25));
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      border-radius: 12px;
+      padding: 6px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #DBEAFE;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #050E1D;
+      border: 2px solid #2B4C82;
+      border-radius: 22px;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    canvas#subwayCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .lane-pad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-top: 9px;
+    }
+
+    .btn-lane {
+      padding: 13px 6px;
+      border: 1.5px solid #2B4C82;
+      border-radius: 15px;
+      background: #102342;
+      color: #F8FAFC;
+      font-family: var(--font-ko);
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .btn-lane:hover,
+    .btn-lane:active {
+      background: linear-gradient(145deg, #2563EB 0%, #059669 100%);
+      border-color: #93C5FD;
+      transform: translateY(-1px);
+    }
+
+    .touch-hint {
+      text-align: center;
+      font-size: 0.71rem;
+      color: var(--sub);
+      margin-top: 7px;
+      font-weight: 700;
+    }
+
+    /* 결과 칭호 카드 */
+    .title-card {
+      background: linear-gradient(165deg, #1E3A8A 0%, #102342 54%, #061021 100%);
+      border: 2px solid #60A5FA;
+      border-radius: 24px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 16px 34px -12px rgba(59, 130, 246, 0.45);
+    }
+
+    .tc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tc-badge {
+      display: inline-block;
+      font-family: var(--font-en);
+      font-size: 0.69rem;
+      font-weight: 900;
+      background: #3B82F6;
+      color: #FFFFFF;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .tc-rate {
+      font-size: 0.75rem;
+      font-weight: 900;
+      color: #FCD34D;
+    }
+
+    .tc-title {
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1.32;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .tc-score {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #93C5FD;
+      margin-bottom: 10px;
+    }
+
+    .stat-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .stat-box {
+      background: rgba(6, 16, 33, 0.75);
+      border: 1px solid rgba(147, 197, 253, 0.22);
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+    }
+
+    .sb-k {
+      display: block;
+      font-size: 0.62rem;
+      color: var(--muted);
+    }
+
+    .sb-v {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .tc-comment {
+      font-size: 0.8rem;
+      color: #E2E8F0;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .tc-tip-box {
+      background: rgba(6, 16, 33, 0.72);
+      border: 1px dashed #60A5FA;
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 0.75rem;
+      color: #BFDBFE;
+      word-break: keep-all;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-sub {
+      padding: 12px 10px;
+      background: var(--card);
+      color: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.81rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover {
+      border-color: #60A5FA;
+    }
+
+    .btn-png {
+      grid-column: 1 / -1;
+      background: #1D4ED8;
+      border-color: #93C5FD;
+      color: #FFFFFF;
+      padding: 13px;
+    }
+
+    /* 제휴 마케팅 슬롯 (애드센스 심사 대기 중 임시 숨김 처리) */
+    .aff-card,
+    .aff-disc {
+      display: none !important;
+    }
+
+    .aff-card {
+      background: #061021;
+      border: 1px solid #233E6B;
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .aff-disc {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* 메인 하단 SEO 정보성 가이드 아티클 */
+    .seo-guide-box {
+      width: 100%;
+      max-width: 560px;
+      margin-top: 22px;
+      background: rgba(9, 20, 38, 0.92);
+      border: 1px solid #24406E;
+      border-radius: 24px;
+      padding: 22px 20px;
+      color: #E2E8F0;
+    }
+
+    .seo-guide-box h2 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #93C5FD;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box p,
+    .seo-guide-box li {
+      font-size: 0.82rem;
+      color: #CBD5E1;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box ul {
+      padding-left: 18px;
+      margin-bottom: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #F8FAFC;
+      color: #08182E;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="subway-shell">
+    <header class="subway-header">
+      <div class="header-top">
+        <span class="app-badge">SUBWAY SEAT HUNTER · 30S</span>
+        <button type="button" class="mini-btn" id="btnSound">🔊 효과음 ON</button>
+      </div>
+      <p class="subway-sub">30초 출근길 지옥철 빈자리 사수 작전 · 하차 시그널 판독 &amp; 눈치 콤보</p>
+    </header>
+
+    <section class="screen active" id="scrLobby">
+      <h1>30초 출근길 지옥철 빈자리 사수 작전</h1>
+      <p class="lead">흔들리는 객차에서 내릴 준비를 하는 승객의 표정과 짐 정리 모션을 읽고 빈자리를 선점하세요! 가짜 페이크 모션에 낚이면 스태미나가 깎입니다.</p>
+
+      <div class="daily-box">
+        <div class="daily-top">
+          <span class="daily-tag" id="dailyMissionTag">오늘의 출근 미션</span>
+          <span class="best-pill" id="bestRecordTxt">최고 착석: 0석 (0점)</span>
+        </div>
+        <p class="daily-text" id="dailyMissionDesc"></p>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">🚇 노선 &amp; 혼잡도 선택</span>
+        <div class="grid-3" id="lineGrid">
+          <button type="button" class="sel-btn selected" data-line="line2">
+            <span class="sel-title">🟢 순환 2호선</span>
+            <span class="sel-desc">강남·시청 러시 기본 페이스</span>
+          </button>
+          <button type="button" class="sel-btn" data-line="line9">
+            <span class="sel-title">🟡 급행 9호선</span>
+            <span class="sel-desc">빠른 하차 전환 (점수 1.2배)</span>
+          </button>
+          <button type="button" class="sel-btn" data-line="line1">
+            <span class="sel-title">🔵 레전드 1호선</span>
+            <span class="sel-desc">페이크 다발 지옥철 (1.35배)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">👟 출근길 눈치 전략 선택</span>
+        <div class="grid-2" id="styleGrid">
+          <button type="button" class="sel-btn selected" data-style="radar">
+            <span class="sel-title">👀 하차 레이더 집중</span>
+            <span class="sel-desc">진짜 하차 승객 신호 강조 &amp; 스태미나 +15</span>
+          </button>
+          <button type="button" class="sel-btn" data-style="dash">
+            <span class="sel-title">⚡ 환승역 스프린트</span>
+            <span class="sel-desc">연속 착석 콤보 보너스 &amp; 점수 +20%</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="cue-legend">
+        <strong>🔍 하차 시그널 체크:</strong> 백팩·서류가방 끈 당기기, 시계 확인, 몸 돌리기 신호가 뜬 승객 좌석을 터치/키(1~4)로 선점하세요! 이어폰만 고쳐 쓰거나 꾸벅 조는 <strong>페이크(가짜 모션)</strong>는 주의!
+      </div>
+
+      <button type="button" class="btn-primary" id="btnStartSubway">🚇 30초 지옥철 탑승 &amp; 빈자리 사수 시작</button>
+    </section>
+
+    <section class="screen" id="scrPlay">
+      <div class="hud-bar">
+        <div class="hud-cell">
+          <span class="hud-lbl">남은 시간</span>
+          <span class="hud-val" id="hudTime">30.0s</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-lbl">빈자리 사수</span>
+          <span class="hud-val" id="hudSeats">0석</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-lbl">눈치 콤보</span>
+          <span class="hud-val" id="hudCombo">0x</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-lbl">사수 점수</span>
+          <span class="hud-val" id="hudScore">0점</span>
+        </div>
+      </div>
+
+      <div class="stamina-row">
+        <span class="stamina-lbl" id="staminaLabel">💪 출근 스태미나 100%</span>
+        <div class="stamina-track">
+          <div class="stamina-fill" id="staminaFill"></div>
+        </div>
+      </div>
+
+      <div class="station-banner">
+        <span id="stationName">📍 다음 역: 사당역 · 하차 준비 감지 중</span>
+        <span id="shakeStatus">🚃 객차 흔들림: 보통</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="subwayCanvas" width="560" height="420"></canvas>
+      </div>
+
+      <div class="lane-pad">
+        <button type="button" class="btn-lane" data-seat="0">1번 좌석 (1)</button>
+        <button type="button" class="btn-lane" data-seat="1">2번 좌석 (2)</button>
+        <button type="button" class="btn-lane" data-seat="2">3번 좌석 (3)</button>
+        <button type="button" class="btn-lane" data-seat="3">4번 좌석 (4)</button>
+      </div>
+      <p class="touch-hint">객차 좌석을 직접 터치하거나 하단 1~4번 버튼 / 키보드 [1, 2, 3, 4]로 빈자리를 선점하세요!</p>
+    </section>
+
+    <section class="screen" id="scrResult">
+      <div class="title-card">
+        <div class="tc-top">
+          <span class="tc-badge" id="tcBadge">SEAT HUNTER TITLE</span>
+          <span class="tc-rate" id="tcRate">착석 성공률: 0%</span>
+        </div>
+        <h2 class="tc-title" id="tcTitle"></h2>
+        <div class="tc-score" id="tcScore"></div>
+
+        <div class="stat-grid-4">
+          <div class="stat-box">
+            <span class="sb-k">빈자리 확보</span>
+            <span class="sb-v" id="stSeats">0석</span>
+          </div>
+          <div class="stat-box">
+            <span class="sb-k">최대 콤보</span>
+            <span class="sb-v" id="stCombo">0x</span>
+          </div>
+          <div class="stat-box">
+            <span class="sb-k">페이크 회피</span>
+            <span class="sb-v" id="stAvoid">0회</span>
+          </div>
+          <div class="stat-box">
+            <span class="sb-k">출근 미션</span>
+            <span class="sb-v" id="stMission">도전 중</span>
+          </div>
+        </div>
+
+        <p class="tc-comment" id="tcComment"></p>
+        <div class="tc-tip-box" id="tcTipBox"></div>
+      </div>
+
+      <div class="action-grid">
+        <button type="button" class="btn-sub btn-png" id="btnSavePng">🖼️ 지옥철 빈자리 사수 칭호 카드(PNG) 저장</button>
+        <button type="button" class="btn-sub" id="btnRetry">🔄 30초 재도전하기</button>
+        <button type="button" class="btn-sub" id="btnCopyRes">📋 칭호 &amp; 기록 복사하기</button>
+      </div>
+
+      <div class="aff-card" data-aff-slot="subway-seat-recommend">
+        <strong>출퇴근길 피로 회복·편의 아이템</strong>
+        <p>경량 백팩, 목베개, 출근길 에너자이저 추천 슬롯입니다.</p>
+      </div>
+      <p class="aff-disc">※ 이 영역은 제휴마케팅 링크가 포함될 수 있으며, 일정액의 수수료를 제공받을 수 있습니다.</p>
+    </section>
+  </main>
+
+  <article class="seo-guide-box" aria-label="30초 출근길 지옥철 빈자리 사수 작전 이용 가이드">
+    <h2>30초 출근길 지옥철 빈자리 사수 작전(Subway Seat Hunter) 가이드</h2>
+    <p>
+      <strong>Subway Seat Hunter(출근길 지옥철 빈자리 사수 작전)</strong>는 흔들리는 지하철 객차 안에서
+      좌석에 앉아 있는 승객들의 하차 직전 신호와 짐 정리 동작을 관찰해 30초 동안 가장 많은 빈자리를
+      차지하는 출퇴근 공감 순발력 게임입니다.
+    </p>
+
+    <h3>이용 방법 및 하차 시그널 판별</h3>
+    <ul>
+      <li><strong>노선 &amp; 눈치 전략 선택:</strong> 순환 2호선, 급행 9호선, 레전드 1호선 난이도와 <em>하차 레이더 집중</em> 또는 <em>환승역 스프린트</em> 전략 중 하나를 고릅니다.</li>
+      <li><strong>진짜 하차 모션 포착:</strong> 백팩·서류가방 끈을 당기거나, 시계를 확인하거나, 출입문 쪽으로 몸을 트는 등 <strong>내릴 준비</strong>가 무르익은 좌석을 화면 터치나 1~4번 키로 빠르게 선점하세요.</li>
+      <li><strong>페이크(가짜 모션) 주의:</strong> 이어폰을 고쳐 쓰거나 자세만 바꾸는 페이크 승객 앞에서 서두르면 헛걸음을 하며 <strong>출근 스태미나</strong>가 줄어듭니다.</li>
+    </ul>
+
+    <h3>고득점 활용 팁 &amp; 출근길 칭호</h3>
+    <p>
+      연속으로 빈자리를 확보하면 <strong>눈치 콤보</strong>가 쌓여 점수가 배수로 오르고, 각 역 정차 구간마다
+      하차 승객이 늘어나는 타이밍을 노리면 고득점에 유리합니다. 30초 종료 후에는 플레이 성과에 따라
+      <em>환승역의 예언자 · 1호선 엉덩이 챔피언</em> 같은 유쾌한 칭호 카드가 발급됩니다.
+    </p>
+
+    <h3>자주 묻는 질문 (FAQ)</h3>
+    <ul>
+      <li><strong>Q. 스태미나가 0이 되면 어떻게 되나요?</strong> 스태미나가 소진되면 지친 출근길로 판정되어 즉시 정산 화면으로 넘어가며, 이전까지 확보한 빈자리와 점수로 칭호가 결정됩니다.</li>
+      <li><strong>Q. 모바일과 PC 모두 즐길 수 있나요?</strong> 네, 모바일에서는 좌석 카드 터치 및 하단 1~4번 버튼을 지원하고, PC에서는 숫자키 1~4로 즉시 좌석을 선택할 수 있습니다.</li>
+      <li><strong>Q. 칭호 카드는 이미지로 남길 수 있나요?</strong> 결과 화면에서 '지옥철 빈자리 사수 칭호 카드(PNG) 저장'을 누르면 칭호와 기록이 담긴 PNG 이미지를 저장할 수 있습니다.</li>
+    </ul>
+  </article>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initSubwaySeatHunter() {
+      const STORAGE_KEY = "dailycube_subway_seat_v1";
+
+      const LINES = {
+        line2: {
+          name: "순환 2호선",
+          cueSpeed: 1.0,
+          fakeChance: 0.34,
+          scoreMult: 1.0
+        },
+        line9: {
+          name: "급행 9호선",
+          cueSpeed: 1.22,
+          fakeChance: 0.40,
+          scoreMult: 1.2
+        },
+        line1: {
+          name: "레전드 1호선",
+          cueSpeed: 1.35,
+          fakeChance: 0.48,
+          scoreMult: 1.35
+        }
+      };
+
+      const STYLES = {
+        radar: {
+          name: "하차 레이더 집중",
+          maxStamina: 115,
+          scoreMult: 1.0
+        },
+        dash: {
+          name: "환승역 스프린트",
+          maxStamina: 100,
+          scoreMult: 1.2
+        }
+      };
+
+      const STATIONS = [
+        "사당역", "강남역", "선릉역", "잠실역", "시청역", "여의도역", "신도림역", "구로디지털단지역"
+      ];
+
+      const REAL_CUES = [
+        { icon: "🎒", label: "백팩 끈 당김!", hint: "가방 매는 중" },
+        { icon: "⌚", label: "손목시계 확인!", hint: "내릴 역 체크" },
+        { icon: "🧳", label: "서류가방 챙김!", hint: "짐 추스름" },
+        { icon: "🚪", label: "출입문 쪽 몸 회전!", hint: "하차 준비 완료" }
+      ];
+
+      const FAKE_CUES = [
+        { icon: "🎧", label: "이어폰 고쳐 씀", hint: "페이크 모션" },
+        { icon: "😴", label: "꾸벅 졸다가 깜짝", hint: "안 내림 주의" },
+        { icon: "📱", label: "스크롤만 휙휙", hint: "아직 멀었음" }
+      ];
+
+      const PASSENGER_AVATARS = ["🧑‍💼", "👩‍💻", "🧑🏻‍🎓", "🧔", "👩", "🧑‍🦱"];
+
+      const MISSIONS = [
+        { id: "sm1", text: "30초 동안 빈자리 9석 이상 사수하기", check: (st) => st.seatsWon >= 9 },
+        { id: "sm2", text: "페이크 헛걸음 0회 & 최대 콤보 7 이상 달성", check: (st) => st.fakeHits === 0 && st.maxCombo >= 7 },
+        { id: "sm3", text: "총 사수 점수 12,000점 이상 달성하기", check: (st) => st.score >= 12000 }
+      ];
+
+      function getTodayMission() {
+        const d = new Date();
+        const idx = (d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate()) % MISSIONS.length;
+        return MISSIONS[idx];
+      }
+
+      const todayMission = getTodayMission();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return { bestSeats: 0, bestScore: 0, clearedMissionDate: "" };
+      }
+
+      function saveState(st) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+        } catch (e) {}
+      }
+
+      const saved = loadState();
+      const todayStr = new Date().toISOString().slice(0, 10);
+
+      let selectedLine = "line2";
+      let selectedStyle = "radar";
+      let soundOn = true;
+      let audioCtx = null;
+      let toastTimer = null;
+
+      let rafId = null;
+      let lastTs = 0;
+      let timeLeft = 30.0;
+      let seatsWon = 0;
+      let combo = 0;
+      let maxCombo = 0;
+      let score = 0;
+      let stamina = 100;
+      let maxStamina = 100;
+      let fakeHits = 0;
+      let fakeAvoided = 0;
+      let totalAttempts = 0;
+      let swayPhase = 0;
+      let stationIdx = 0;
+      let stationTimer = 0;
+      let seats = [];
+      let floatingTexts = [];
+      let lastOutcome = null;
+
+      const canvas = document.getElementById("subwayCanvas");
+      const ctx = canvas.getContext("2d");
+
+      const scrLobby = document.getElementById("scrLobby");
+      const scrPlay = document.getElementById("scrPlay");
+      const scrResult = document.getElementById("scrResult");
+
+      function setText(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function playCueSound(type = "win") {
+        if (!soundOn) return;
+        try {
+          const AudioCtor = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtor) return;
+          if (!audioCtx) audioCtx = new AudioCtor();
+          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          if (type === "win") {
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(880, now + 0.11);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.13);
+          } else {
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(210, now);
+            osc.frequency.linearRampToValueAtTime(125, now + 0.22);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.25);
+          }
+        } catch (e) {}
+      }
+
+      function refreshLobbyUI() {
+        const done = saved.clearedMissionDate === todayStr;
+        setText("dailyMissionTag", done ? "오늘의 출근 미션 완료 ✅" : "오늘의 출근 미션");
+        setText("dailyMissionDesc", todayMission.text);
+        setText("bestRecordTxt", `최고 착석: ${saved.bestSeats}석 (${saved.bestScore.toLocaleString("ko-KR")}점)`);
+      }
+
+      function createSeatSlot(idx) {
+        const avatar = PASSENGER_AVATARS[Math.floor(Math.random() * PASSENGER_AVATARS.length)];
+        return {
+          idx,
+          avatar,
+          state: "seated", // seated | signaling | vacated_open | taken_by_me
+          isFake: false,
+          cue: null,
+          progress: 0, // 0..1 하차 준비 진행도
+          openTimer: 0,
+          cooldown: 0.4 + Math.random() * 1.1
+        };
+      }
+
+      function triggerSeatSignal(seat) {
+        const line = LINES[selectedLine];
+        const isFake = Math.random() < line.fakeChance;
+        seat.state = "signaling";
+        seat.isFake = isFake;
+        seat.progress = 0;
+        seat.cue = isFake
+          ? FAKE_CUES[Math.floor(Math.random() * FAKE_CUES.length)]
+          : REAL_CUES[Math.floor(Math.random() * REAL_CUES.length)];
+      }
+
+      function addFloat(x, y, text, color = "#6EE7B7") {
+        floatingTexts.push({ x, y, text, color, life: 0.72 });
+      }
+
+      function updateHud() {
+        setText("hudTime", `${Math.max(0, timeLeft).toFixed(1)}s`);
+        setText("hudSeats", `${seatsWon}석`);
+        setText("hudCombo", `${combo}x`);
+        setText("hudScore", `${score.toLocaleString("ko-KR")}점`);
+
+        const pct = Math.max(0, Math.min(100, (stamina / maxStamina) * 100));
+        setText("staminaLabel", `💪 출근 스태미나 ${Math.round(pct)}%`);
+        const fill = document.getElementById("staminaFill");
+        if (fill) fill.style.width = `${pct}%`;
+
+        const stName = STATIONS[stationIdx % STATIONS.length];
+        setText("stationName", `📍 다음 역: ${stName} · 빈자리 포착 중`);
+        const swayAbs = Math.abs(Math.sin(swayPhase));
+        setText("shakeStatus", swayAbs > 0.78 ? "🚃 객차 흔들림: 심함!" : "🚃 객차 흔들림: 보통");
+      }
+
+      function handleSelectSeat(seatIdx) {
+        if (!scrPlay.classList.contains("active")) return;
+        const seat = seats[seatIdx];
+        if (!seat) return;
+
+        totalAttempts += 1;
+        const line = LINES[selectedLine];
+        const style = STYLES[selectedStyle];
+        const cx = 70 + seatIdx * 140;
+        const cy = 225;
+
+        // 이미 빈자리로 열린 좌석 선점!
+        if (seat.state === "vacated_open") {
+          seat.state = "taken_by_me";
+          seat.openTimer = 0.85;
+          seatsWon += 1;
+          combo += 1;
+          if (combo > maxCombo) maxCombo = combo;
+          const earned = Math.round((950 + combo * 140) * line.scoreMult * style.scoreMult);
+          score += earned;
+          stamina = Math.min(maxStamina, stamina + 6);
+          playCueSound("win");
+          addFloat(cx, cy - 55, `🪑 빈자리 사수! +${earned}점`, "#6EE7B7");
+          updateHud();
+          return;
+        }
+
+        // 하차 신호를 보내고 있는 승객 앞에 선점 시도
+        if (seat.state === "signaling") {
+          if (seat.isFake) {
+            // 가짜 페이크 모션에 속아 헛걸음!
+            fakeHits += 1;
+            combo = 0;
+            stamina = Math.max(0, stamina - 22);
+            seat.state = "seated";
+            seat.cue = null;
+            seat.cooldown = 1.2;
+            playCueSound("fail");
+            addFloat(cx, cy - 55, "🤡 페이크 헛걸음! -22 스태미나", "#F87171");
+            showToast(`페이크 모션(${seat.cue ? seat.cue.label : "가짜 신호"})에 속았습니다!`);
+          } else {
+            // 진짜 하차 직전 타이밍 선점 (하차 직전일수록 고득점!)
+            seat.state = "taken_by_me";
+            seat.openTimer = 0.9;
+            seatsWon += 1;
+            combo += 1;
+            if (combo > maxCombo) maxCombo = combo;
+            const timingBonus = seat.progress >= 0.65 ? 1400 : 1000;
+            const earned = Math.round((timingBonus + combo * 160) * line.scoreMult * style.scoreMult);
+            score += earned;
+            stamina = Math.min(maxStamina, stamina + 8);
+            playCueSound("win");
+            addFloat(
+              cx,
+              cy - 55,
+              seat.progress >= 0.65 ? `⚡ 칼타이밍 사수! +${earned}` : `🪑 자리 선점! +${earned}`,
+              "#FCD34D"
+            );
+          }
+          updateHud();
+          if (stamina <= 0) finishSubwayRun();
+          return;
+        }
+
+        // 아직 내릴 기미가 없는 승객 앞 헛걸음
+        combo = 0;
+        stamina = Math.max(0, stamina - 12);
+        playCueSound("fail");
+        addFloat(cx, cy - 55, "철벽 착석 중! -12 스태미나", "#FCA5A5");
+        updateHud();
+        if (stamina <= 0) finishSubwayRun();
+      }
+
+      function drawSubwayScene() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const swayX = Math.sin(swayPhase) * 6;
+        const swayY = Math.cos(swayPhase * 2) * 2;
+
+        ctx.save();
+        ctx.translate(swayX, swayY);
+
+        // 지하철 객차 배경 & 상단 손잡이 바
+        ctx.fillStyle = "#08172E";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#1E3A8A";
+        ctx.fillRect(0, 26, canvas.width, 12);
+
+        // 좌석 4칸 렌더링
+        for (let i = 0; i < 4; i += 1) {
+          const seat = seats[i];
+          const x = 18 + i * 134;
+          const y = 112;
+          const w = 122;
+          const h = 210;
+
+          let cardBg = "#102342";
+          let borderCol = "#2B4C82";
+          if (seat.state === "vacated_open") {
+            cardBg = "#064E3B";
+            borderCol = "#34D399";
+          } else if (seat.state === "taken_by_me") {
+            cardBg = "#1E3A8A";
+            borderCol = "#93C5FD";
+          } else if (seat.state === "signaling") {
+            cardBg = seat.isFake ? "#3B1830" : "#13325C";
+            borderCol = seat.isFake ? "#F472B6" : "#FCD34D";
+          }
+
+          ctx.fillStyle = cardBg;
+          ctx.beginPath();
+          ctx.roundRect(x, y, w, h, 18);
+          ctx.fill();
+
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = borderCol;
+          ctx.stroke();
+
+          // 좌석 번호
+          ctx.fillStyle = "#93C5FD";
+          ctx.font = "800 12px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(`SEAT #${i + 1}`, x + w / 2, y + 20);
+
+          if (seat.state === "vacated_open") {
+            ctx.font = "38px 'Noto Sans KR', sans-serif";
+            ctx.fillText("💺", x + w / 2, y + 86);
+            ctx.fillStyle = "#6EE7B7";
+            ctx.font = "900 14px 'Noto Sans KR', sans-serif";
+            ctx.fillText("빈자리 OPEN!", x + w / 2, y + 134);
+            ctx.fillStyle = "#D1FAE5";
+            ctx.font = "700 12px 'Noto Sans KR', sans-serif";
+            ctx.fillText("지금 터치!", x + w / 2, y + 158);
+          } else if (seat.state === "taken_by_me") {
+            ctx.font = "38px 'Noto Sans KR', sans-serif";
+            ctx.fillText("😎", x + w / 2, y + 86);
+            ctx.fillStyle = "#DBEAFE";
+            ctx.font = "900 14px 'Noto Sans KR', sans-serif";
+            ctx.fillText("착석 성공!", x + w / 2, y + 134);
+          } else {
+            // 승객 아바타
+            ctx.font = "38px 'Noto Sans KR', sans-serif";
+            ctx.fillText(seat.avatar, x + w / 2, y + 76);
+
+            if (seat.state === "signaling" && seat.cue) {
+              ctx.font = "22px 'Noto Sans KR', sans-serif";
+              ctx.fillText(seat.cue.icon, x + w / 2, y + 114);
+
+              ctx.fillStyle = seat.isFake ? "#F9A8D4" : "#FCD34D";
+              ctx.font = "800 11px 'Noto Sans KR', sans-serif";
+              ctx.fillText(seat.cue.label, x + w / 2, y + 140);
+
+              // 하차 준비 게이지 바
+              ctx.fillStyle = "#061021";
+              ctx.fillRect(x + 14, y + 156, w - 28, 8);
+              ctx.fillStyle = seat.isFake ? "#EC4899" : "#10B981";
+              ctx.fillRect(x + 14, y + 156, (w - 28) * Math.min(1, seat.progress), 8);
+            } else {
+              ctx.fillStyle = "#94A3B8";
+              ctx.font = "700 12px 'Noto Sans KR', sans-serif";
+              ctx.fillText("앉아 있는 중", x + w / 2, y + 134);
+            }
+          }
+        }
+
+        // 플로팅 텍스트
+        floatingTexts.forEach((ft) => {
+          ctx.fillStyle = ft.color;
+          ctx.font = "900 14px 'Noto Sans KR', sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(ft.text, ft.x, ft.y);
+        });
+
+        ctx.restore();
+      }
+
+      function tick(ts) {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+
+        timeLeft -= dt;
+        if (timeLeft <= 0) {
+          timeLeft = 0;
+          updateHud();
+          finishSubwayRun();
+          return;
+        }
+
+        const line = LINES[selectedLine];
+        swayPhase += dt * (4.2 * line.cueSpeed);
+
+        stationTimer += dt;
+        if (stationTimer >= 4.2) {
+          stationTimer = 0;
+          stationIdx += 1;
+        }
+
+        seats.forEach((seat) => {
+          if (seat.state === "seated") {
+            seat.cooldown -= dt;
+            if (seat.cooldown <= 0) {
+              triggerSeatSignal(seat);
+            }
+          } else if (seat.state === "signaling") {
+            seat.progress += dt * (0.78 * line.cueSpeed);
+            if (seat.progress >= 1) {
+              if (seat.isFake) {
+                fakeAvoided += 1;
+                seat.state = "seated";
+                seat.cue = null;
+                seat.cooldown = 0.75 + Math.random() * 0.8;
+              } else {
+                // 진짜 승객 하차 완료 -> 빈자리 오픈!
+                seat.state = "vacated_open";
+                seat.openTimer = 1.15;
+              }
+            }
+          } else if (seat.state === "vacated_open") {
+            seat.openTimer -= dt;
+            if (seat.openTimer <= 0) {
+              // 다른 통근객이 잽싸게 앉아버림
+              seat.state = "seated";
+              seat.cue = null;
+              seat.avatar = PASSENGER_AVATARS[Math.floor(Math.random() * PASSENGER_AVATARS.length)];
+              seat.cooldown = 0.7 + Math.random() * 0.9;
+            }
+          } else if (seat.state === "taken_by_me") {
+            seat.openTimer -= dt;
+            if (seat.openTimer <= 0) {
+              seat.state = "seated";
+              seat.cue = null;
+              seat.avatar = PASSENGER_AVATARS[Math.floor(Math.random() * PASSENGER_AVATARS.length)];
+              seat.cooldown = 0.65 + Math.random() * 0.8;
+            }
+          }
+        });
+
+        floatingTexts = floatingTexts
+          .map((ft) => ({
+            ...ft,
+            y: ft.y - 36 * dt,
+            life: ft.life - dt
+          }))
+          .filter((ft) => ft.life > 0);
+
+        updateHud();
+        drawSubwayScene();
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function getSeatTitle(seatsCount, pts, fakes) {
+        if (seatsCount >= 11 && pts >= 14000 && fakes <= 1) {
+          return {
+            badge: "ORACLE OF TRANSFER · S등급",
+            title: "환승역의 예언자 · 1호선 엉덩이 챔피언",
+            comment: "지옥철 흔들림 속에서도 하차 3초 전 승객의 발끝과 가방 각도를 읽어내는 전설의 빈자리 마스터입니다!",
+            tip: "💡 출근길 비법: 하차 게이지가 65% 이상 차오른 칼타이밍에 선점하면 타이밍 보너스가 얹힙니다."
+          };
+        }
+        if (seatsCount >= 8 && pts >= 9000) {
+          return {
+            badge: "RUSH HOUR PRO · A등급",
+            title: "사당·강남 출근길 빈자리 스나이퍼",
+            comment: "흔들리는 객차에서도 웬만한 페이크는 걸러내고 알짜 좌석을 쏙쏙 챙기는 노련한 출퇴근러입니다!",
+            tip: "💡 출근길 비법: 이어폰(🎧)이나 졸음(😴) 페이크 모션은 끝까지 지켜보며 스태미나를 아끼세요."
+          };
+        }
+        if (seatsCount >= 5) {
+          return {
+            badge: "COMMUTE SURVIVOR · B등급",
+            title: "출입문 손잡이 지키는 성실 통근러",
+            comment: "무난하게 좌석을 확보했지만, 급행 노선이나 콤보 구간에서 한 박자만 더 빠르게 움직이면 상위 칭호가 보입니다.",
+            tip: "💡 출근길 비법: '환승역 스프린트' 전략과 2호선 조합으로 콤보를 이어가 보세요."
+          };
+        }
+        return {
+          badge: "STANDING HERO · C등급",
+          title: "평생 서서 가는 튼튼한 하체 철인",
+          comment: "빈자리 눈치 싸움 대신 오늘도 튼튼한 다리로 출근길 코어 운동을 마쳤습니다! 다음 탑승에서 설욕해 보세요.",
+          tip: "💡 출근길 비법: '하차 레이더 집중' 전략으로 스태미나를 115까지 늘린 뒤 신호를 기다려 보세요."
+        };
+      }
+
+      function finishSubwayRun() {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+
+        const titleObj = getSeatTitle(seatsWon, score, fakeHits);
+        const successRate = totalAttempts > 0 ? Math.round((seatsWon / totalAttempts) * 100) : 0;
+        const missionPassed = todayMission.check({
+          seatsWon,
+          fakeHits,
+          maxCombo,
+          score
+        });
+
+        if (seatsWon > saved.bestSeats) saved.bestSeats = seatsWon;
+        if (score > saved.bestScore) saved.bestScore = score;
+        if (missionPassed) saved.clearedMissionDate = todayStr;
+        saveState(saved);
+        refreshLobbyUI();
+
+        lastOutcome = {
+          seatsWon,
+          maxCombo,
+          score,
+          fakeHits,
+          fakeAvoided,
+          successRate,
+          titleObj,
+          missionPassed
+        };
+
+        setText("tcBadge", titleObj.badge);
+        setText("tcRate", `착석 성공률: ${successRate}%`);
+        setText("tcTitle", titleObj.title);
+        setText("tcScore", `빈자리 ${seatsWon}석 사수 · 총 ${score.toLocaleString("ko-KR")}점`);
+        setText("stSeats", `${seatsWon}석`);
+        setText("stCombo", `${maxCombo}x`);
+        setText("stAvoid", `${fakeAvoided}회`);
+        setText("stMission", missionPassed ? "달성 ✅" : "미달성");
+        setText("tcComment", titleObj.comment);
+        setText("tcTipBox", titleObj.tip);
+
+        scrPlay.classList.remove("active");
+        scrResult.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function startSubwayRun() {
+        cancelAnimationFrame(rafId);
+        const style = STYLES[selectedStyle];
+        maxStamina = style.maxStamina;
+        stamina = maxStamina;
+        timeLeft = 30.0;
+        seatsWon = 0;
+        combo = 0;
+        maxCombo = 0;
+        score = 0;
+        fakeHits = 0;
+        fakeAvoided = 0;
+        totalAttempts = 0;
+        swayPhase = 0;
+        stationIdx = 0;
+        stationTimer = 0;
+        floatingTexts = [];
+        lastTs = 0;
+
+        seats = [0, 1, 2, 3].map((idx) => {
+          const s = createSeatSlot(idx);
+          if (idx === 0) triggerSeatSignal(s);
+          return s;
+        });
+
+        updateHud();
+        drawSubwayScene();
+        scrLobby.classList.remove("active");
+        scrResult.classList.remove("active");
+        scrPlay.classList.add("active");
+
+        playCueSound("win");
+        rafId = requestAnimationFrame(tick);
+      }
+
+      document.querySelectorAll("#lineGrid .sel-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedLine = btn.dataset.line || "line2";
+          document.querySelectorAll("#lineGrid .sel-btn").forEach((b) => {
+            b.classList.toggle("selected", b === btn);
+          });
+          playCueSound("win");
+        });
+      });
+
+      document.querySelectorAll("#styleGrid .sel-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedStyle = btn.dataset.style || "radar";
+          document.querySelectorAll("#styleGrid .sel-btn").forEach((b) => {
+            b.classList.toggle("selected", b === btn);
+          });
+          playCueSound("win");
+        });
+      });
+
+      const btnSound = document.getElementById("btnSound");
+      btnSound.addEventListener("click", () => {
+        soundOn = !soundOn;
+        btnSound.textContent = soundOn ? "🔊 효과음 ON" : "🔇 효과음 OFF";
+        showToast(soundOn ? "효과음이 켜졌습니다." : "효과음이 꺼졌습니다.");
+      });
+
+      document.getElementById("btnStartSubway").addEventListener("click", startSubwayRun);
+      document.getElementById("btnRetry").addEventListener("click", startSubwayRun);
+
+      document.querySelectorAll(".btn-lane").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          handleSelectSeat(Number(btn.dataset.seat || 0));
+        });
+      });
+
+      canvas.addEventListener("pointerdown", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const relX = ((e.clientX - rect.left) / rect.width) * canvas.width;
+        const idx = Math.max(0, Math.min(3, Math.floor(relX / (canvas.width / 4))));
+        handleSelectSeat(idx);
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (!scrPlay.classList.contains("active")) return;
+        if (["1", "2", "3", "4"].includes(e.key)) {
+          e.preventDefault();
+          handleSelectSeat(Number(e.key) - 1);
+        }
+      });
+
+      document.getElementById("btnCopyRes").addEventListener("click", () => {
+        if (!lastOutcome) return;
+        const txt = [
+          `🚇 [DailyCube 30초 출근길 지옥철 빈자리 사수 작전]`,
+          `• 칭호: ${lastOutcome.titleObj.title}`,
+          `• 기록: 빈자리 ${lastOutcome.seatsWon}석 | ${lastOutcome.score.toLocaleString("ko-KR")}점 | 최대 콤보 ${lastOutcome.maxCombo}x`,
+          `👉 내 출근길 눈치 측정: ${window.location.href}`
+        ].join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(() => {});
+        }
+        showToast("지옥철 빈자리 사수 기록이 복사되었습니다!");
+      });
+
+      document.getElementById("btnSavePng").addEventListener("click", () => {
+        if (!lastOutcome) return;
+        const out = document.createElement("canvas");
+        out.width = 800;
+        out.height = 760;
+        const g = out.getContext("2d");
+
+        const grad = g.createLinearGradient(0, 0, 800, 760);
+        grad.addColorStop(0, "#1E3A8A");
+        grad.addColorStop(1, "#061021");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 800, 760);
+
+        g.fillStyle = "#091426";
+        g.beginPath();
+        g.roundRect(44, 44, 712, 672, 28);
+        g.fill();
+
+        g.strokeStyle = "#60A5FA";
+        g.lineWidth = 3;
+        g.beginPath();
+        g.roundRect(60, 60, 680, 640, 22);
+        g.stroke();
+
+        g.textAlign = "center";
+        g.fillStyle = "#93C5FD";
+        g.font = "800 17px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("SUBWAY SEAT HUNTER · COMMUTE TITLE", 400, 114);
+
+        g.fillStyle = "#FCD34D";
+        g.font = "900 20px 'Noto Sans KR', sans-serif";
+        g.fillText(lastOutcome.titleObj.badge, 400, 152);
+
+        g.fillStyle = "#FFFFFF";
+        g.font = "900 30px 'Noto Sans KR', sans-serif";
+        g.fillText(lastOutcome.titleObj.title, 400, 204);
+
+        g.fillStyle = "#6EE7B7";
+        g.font = "800 22px 'Noto Sans KR', sans-serif";
+        g.fillText(
+          `빈자리 ${lastOutcome.seatsWon}석 · ${lastOutcome.score.toLocaleString("ko-KR")}점 · 최대 ${lastOutcome.maxCombo}x`,
+          400,
+          252
+        );
+
+        const chars = Array.from(lastOutcome.titleObj.comment);
+        const lines = [];
+        let line = "";
+        for (let i = 0; i < chars.length; i += 1) {
+          const test = line + chars[i];
+          if (g.measureText(test).width > 580 && line !== "") {
+            lines.push(line);
+            line = chars[i];
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+
+        g.fillStyle = "#E2E8F0";
+        g.font = "600 18px 'Noto Sans KR', sans-serif";
+        lines.slice(0, 3).forEach((ln, idx) => {
+          g.fillText(ln, 400, 326 + idx * 30);
+        });
+
+        g.fillStyle = "#93C5FD";
+        g.font = "700 16px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("DailyCube · 30초 출근길 지옥철 빈자리 사수 작전", 400, 656);
+
+        const a = document.createElement("a");
+        a.download = "subway-seat-hunter-title.png";
+        a.href = out.toDataURL("image/png");
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast("지옥철 빈자리 사수 칭호 카드(PNG)가 저장되었습니다!");
+      });
+
+      refreshLobbyUI();
+    })();
+  </script>
+</body>
+</html>

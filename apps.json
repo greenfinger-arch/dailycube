@@ -559,6 +559,19 @@
     "featured": false
   },
     {
+    "id": "subway-seat",
+    "title": "30초 출근길 지옥철 빈자리 사수 작전",
+    "description": "흔들리는 지옥철 안에서 승객들의 표정과 짐 정리 동작을 관찰하세요! 내릴 준비를 하는 승객 앞 빈자리를 재빨리 사수하고 페이크 모션은 피하는 30초 순발력 눈치 게임입니다.",
+    "category": "arcade",
+    "categoryLabel": "🕹️ 아케이드 · 미니게임",
+    "duration": "30초",
+    "tag": "지옥철눈치게임",
+    "emoji": "🚇",
+    "accentBg": "#dbeafe",
+    "path": "./subway-seat/",
+    "featured": false
+  },
+    {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",
