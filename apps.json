@@ -38,6 +38,19 @@
     "path": "./reflex-lab/",
     "featured": true
   },
+    {
+    "id": "money-leak",
+    "title": "내 월급·용돈 구멍 찾기! 2026 생활비 새는 구멍 X-Ray",
+    "description": "큰돈 쓴 적 없는데 통장이 비어 있는 이유! 배달비, 안 보는 구독료, 습관성 커피, 충동 쇼핑 빈도만 입력하면 1년간 새어나가는 숨은 금액 영수증을 X-Ray로 스캔해 드립니다.",
+    "category": "tool",
+    "categoryLabel": "🛠️ 두뇌·실용 툴",
+    "duration": "30초",
+    "tag": "생활비누수측정",
+    "emoji": "🧾",
+    "accentBg": "#fee2e2",
+    "path": "./money-leak/",
+    "featured": false
+  },
   {
     "id": "crush-radar",
     "title": "나의 이성 호감도 & 썸 시그널 정밀 측정기",
@@ -507,19 +520,6 @@
     "featured": false
   },
     {
-    "id": "money-leak",
-    "title": "내 월급·용돈 구멍 찾기! 2026 생활비 새는 구멍 X-Ray",
-    "description": "큰돈 쓴 적 없는데 통장이 비어 있는 이유! 배달비, 안 보는 구독료, 습관성 커피, 충동 쇼핑 빈도만 입력하면 1년간 새어나가는 숨은 금액 영수증을 X-Ray로 스캔해 드립니다.",
-    "category": "tool",
-    "categoryLabel": "🛠️ 두뇌·실용 툴",
-    "duration": "30초",
-    "tag": "생활비누수측정",
-    "emoji": "🧾",
-    "accentBg": "#fee2e2",
-    "path": "./money-leak/",
-    "featured": false
-  },
-    {
     "id": "boundary-shield",
     "title": "나의 거절 난이도 & 직장·인간관계 방어력 테스트",
     "description": "퇴근 5분 전 급한 부탁부터 애매한 모임 초대까지! 현실 밀착 5단계 시뮬레이션으로 나의 거절 방어력 등급을 측정하고, 상처 주지 않는 세련된 거절 멘트 치트키를 받아가세요.",
@@ -532,7 +532,7 @@
     "path": "./boundary-shield/",
     "featured": false
   },
-  {
+    {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",
