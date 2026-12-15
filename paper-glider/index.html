@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>15초 종이비행기 바람 타기 &amp; 구름 링 통과 (Paper Glider) | DailyCube</title>
+  <meta name="description" content="화면을 길게 누르면 상승하고 떼면 하강하는 원터치 조작! 15초 동안 황금 구름 링을 연속 통과하고 먹구름·종이학을 피해 창공의 종이접기 파일럿 기록증에 도전하세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="15초 종이비행기 바람 타기 &amp; 구름 링 통과 (Paper Glider) | DailyCube" />
+  <meta property="og:description" content="원터치 상승·하강 비행 아케이드! 15초 동안 황금 구름 링 콤보를 이어가며 비행 거리를 경신하세요." />
+  <meta property="og:url" content="https://dailycube.kr/paper-glider/" />
+  <meta property="og:image" content="https://dailycube.kr/paper-glider/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #08203E;
+      --bg-bot: #040B1A;
+      --card: #0F2D54;
+      --text: #F8FAFC;
+      --sub: #BAE6FD;
+      --muted: #93B4D4;
+      --border: #1E497A;
+      --accent: #38BDF8;
+      --gold: #FBBF24;
+      --danger: #EF4444;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #154E8A 0%, var(--bg-top) 48%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 64px;
+      line-height: 1.6;
+    }
+
+    .sky-shell {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(7, 23, 46, 0.96);
+      border: 1.5px solid #1E4B80;
+      border-radius: 30px;
+      box-shadow: 0 30px 70px -16px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(56, 189, 248, 0.25);
+      overflow: hidden;
+    }
+
+    .sky-header {
+      background: linear-gradient(135deg, #0284C7 0%, #2563EB 52%, #07172E 100%);
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(186, 230, 253, 0.25);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .app-badge {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      background: rgba(56, 189, 248, 0.28);
+      border: 1px solid rgba(186, 230, 253, 0.52);
+      color: #E0F2FE;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .mini-btn {
+      background: rgba(7, 23, 46, 0.65);
+      border: 1px solid rgba(186, 230, 253, 0.35);
+      color: #F8FAFC;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sky-sub {
+      font-size: 0.76rem;
+      color: #E0F2FE;
+      font-weight: 600;
+    }
+
+    .screen {
+      display: none;
+      padding: 20px 18px 26px;
+      animation: fadeUp 0.25s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .daily-box {
+      background: rgba(15, 45, 84, 0.88);
+      border: 1px solid #265994;
+      border-radius: 18px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+    }
+
+    .daily-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .daily-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #FCD34D;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(252, 211, 77, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .best-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #7DD3FC;
+    }
+
+    .daily-text {
+      font-size: 0.79rem;
+      color: #F8FAFC;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    .opt-group {
+      margin-bottom: 12px;
+    }
+
+    .opt-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--sub);
+      margin-bottom: 7px;
+      display: block;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .sel-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 9px;
+      color: #F8FAFC;
+      font-family: var(--font-ko);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sel-btn.selected {
+      background: linear-gradient(145deg, #0284C7 0%, #2563EB 100%);
+      border-color: #BAE6FD;
+      box-shadow: 0 8px 18px -6px rgba(56, 189, 248, 0.55);
+    }
+
+    .sel-title {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 900;
+      margin-bottom: 2px;
+      word-break: keep-all;
+    }
+
+    .sel-desc {
+      display: block;
+      font-size: 0.67rem;
+      color: #E0F2FE;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .rule-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #051226;
+      border: 1px dashed #2A639E;
+      border-radius: 14px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #E0F2FE;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 14px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #38BDF8 0%, #FBBF24 100%);
+      color: #041326;
+      font-family: var(--font-ko);
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 26px -8px rgba(56, 189, 248, 0.65);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    /* 플레이 화면 */
+    .hud-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .hud-cell {
+      background: #0F2D54;
+      border: 1px solid #1E497A;
+      border-radius: 12px;
+      padding: 7px 5px;
+      text-align: center;
+    }
+
+    .hud-lbl {
+      display: block;
+      font-size: 0.62rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .hud-val {
+      display: block;
+      font-family: var(--font-en);
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .boost-strip {
+      background: #051226;
+      border: 1px solid #1E497A;
+      border-radius: 12px;
+      padding: 7px 11px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .boost-lbl {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #FCD34D;
+      white-space: nowrap;
+    }
+
+    .boost-track {
+      flex: 1;
+      height: 8px;
+      background: #0F2D54;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #1E497A;
+    }
+
+    .boost-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38BDF8, #FBBF24, #F97316);
+      transition: width 0.1s linear;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #041022;
+      border: 2px solid #265994;
+      border-radius: 22px;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+    }
+
+    canvas#gliderCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .btn-hold-fly {
+      width: 100%;
+      margin-top: 9px;
+      padding: 15px 12px;
+      border: 1.5px solid #7DD3FC;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0284C7 0%, #1D4ED8 100%);
+      color: #FFFFFF;
+      font-family: var(--font-ko);
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      user-select: none;
+      touch-action: none;
+      box-shadow: 0 8px 20px -6px rgba(56, 189, 248, 0.6);
+    }
+
+    .btn-hold-fly.pressing {
+      background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%);
+      border-color: #FDE68A;
+      transform: scale(0.99);
+    }
+
+    .touch-hint {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--sub);
+      margin-top: 7px;
+      font-weight: 700;
+    }
+
+    /* 결과 기록증 카드 */
+    .cert-card {
+      background: linear-gradient(165deg, #0369A1 0%, #0F2D54 52%, #051226 100%);
+      border: 2px solid #7DD3FC;
+      border-radius: 24px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 16px 34px -12px rgba(56, 189, 248, 0.48);
+    }
+
+    .cert-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .cert-badge {
+      display: inline-block;
+      font-family: var(--font-en);
+      font-size: 0.69rem;
+      font-weight: 900;
+      background: #FBBF24;
+      color: #041326;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .cert-alt {
+      font-size: 0.75rem;
+      font-weight: 900;
+      color: #FDE68A;
+    }
+
+    .cert-title {
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1.32;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .cert-score {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #BAE6FD;
+      margin-bottom: 10px;
+    }
+
+    .stat-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .stat-box {
+      background: rgba(5, 18, 38, 0.76);
+      border: 1px solid rgba(186, 230, 253, 0.22);
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+    }
+
+    .sb-k {
+      display: block;
+      font-size: 0.62rem;
+      color: var(--muted);
+    }
+
+    .sb-v {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .cert-comment {
+      font-size: 0.8rem;
+      color: #E0F2FE;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .cert-tip-box {
+      background: rgba(5, 18, 38, 0.72);
+      border: 1px dashed #38BDF8;
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 0.75rem;
+      color: #BAE6FD;
+      word-break: keep-all;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-sub {
+      padding: 12px 10px;
+      background: var(--card);
+      color: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.81rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover {
+      border-color: #38BDF8;
+    }
+
+    .btn-png {
+      grid-column: 1 / -1;
+      background: #0284C7;
+      border-color: #BAE6FD;
+      color: #FFFFFF;
+      padding: 13px;
+    }
+
+    /* 제휴 마케팅 슬롯 (애드센스 심사 대기 중 임시 숨김 처리) */
+    .aff-card,
+    .aff-disc {
+      display: none !important;
+    }
+
+    .aff-card {
+      background: #051226;
+      border: 1px solid #1E497A;
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .aff-disc {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* 메인 하단 SEO 정보성 가이드 아티클 */
+    .seo-guide-box {
+      width: 100%;
+      max-width: 560px;
+      margin-top: 22px;
+      background: rgba(7, 23, 46, 0.92);
+      border: 1px solid #1E4B80;
+      border-radius: 24px;
+      padding: 22px 20px;
+      color: #E0F2FE;
+    }
+
+    .seo-guide-box h2 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #7DD3FC;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box p,
+    .seo-guide-box li {
+      font-size: 0.82rem;
+      color: #CBE0F5;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box ul {
+      padding-left: 18px;
+      margin-bottom: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #F8FAFC;
+      color: #041326;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="sky-shell">
+    <header class="sky-header">
+      <div class="header-top">
+        <span class="app-badge">PAPER GLIDER · 15S FLIGHT</span>
+        <button type="button" class="mini-btn" id="btnSound">🔊 바람 효과음 ON</button>
+      </div>
+      <p class="sky-sub">15초 종이비행기 바람 타기 &amp; 구름 링 통과 · 원터치 상승·하강 비행</p>
+    </header>
+
+    <section class="screen active" id="scrLobby">
+      <h1>15초 종이비행기 바람 타기 &amp; 구름 링 통과</h1>
+      <p class="lead">화면을 길게 누르면 상승하고 떼면 하강하는 원터치 조종으로 황금 구름 링을 연속 통과하고, 먹구름과 종이학을 피해 최고 비행 기록증에 도전하세요!</p>
+
+      <div class="daily-box">
+        <div class="daily-top">
+          <span class="daily-tag" id="dailyMissionTag">오늘의 비행 미션</span>
+          <span class="best-pill" id="bestRecordTxt">최고 비행: 0m (0점)</span>
+        </div>
+        <p class="daily-text" id="dailyMissionDesc"></p>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">✈️ 종이비행기 기체 접기 선택</span>
+        <div class="grid-3" id="planeGrid">
+          <button type="button" class="sel-btn selected" data-plane="classic">
+            <span class="sel-title">📄 클래식 배꼽기</span>
+            <span class="sel-desc">안정적인 양력 &amp; 부드러운 활공</span>
+          </button>
+          <button type="button" class="sel-btn" data-plane="dart">
+            <span class="sel-title">🚀 초음속 다트형</span>
+            <span class="sel-desc">빠른 비행 속도 &amp; 거리 점수 +20%</span>
+          </button>
+          <button type="button" class="sel-btn" data-plane="glider">
+            <span class="sel-title">🕊️ 광폭 글라이더</span>
+            <span class="sel-desc">구름 링 통과 판정 범위 +22% 확장</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">🌤️ 비행 하늘 시간대 선택</span>
+        <div class="grid-2" id="skyGrid">
+          <button type="button" class="sel-btn selected" data-sky="day">
+            <span class="sel-title">☀️ 맑은 오후 순풍</span>
+            <span class="sel-desc">시야 쾌적 · 구름 링 콤보 입문 추천</span>
+          </button>
+          <button type="button" class="sel-btn" data-sky="sunset">
+            <span class="sel-title">🌇 노을 제트기류</span>
+            <span class="sel-desc">강한 상승기류 &amp; 먹구름 돌파 (1.25배)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="rule-strip">
+        <span>👆 길게 누르기: 상승 / 떼기: 하강</span>
+        <span>⭕ 황금 링 통과! · ⛈️ 먹구름 회피!</span>
+      </div>
+
+      <button type="button" class="btn-primary" id="btnStartFlight">🛫 15초 종이비행기 날리기 시작</button>
+    </section>
+
+    <section class="screen" id="scrPlay">
+      <div class="hud-bar">
+        <div class="hud-cell">
+          <span class="hud-lbl">남은 시간</span>
+          <span class="hud-val" id="hudTime">15.0s</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-lbl">비행 거리</span>
+          <span class="hud-val" id="hudDist">0m</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-lbl">링 콤보</span>
+          <span class="hud-val" id="hudCombo">0x</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-lbl">비행 점수</span>
+          <span class="hud-val" id="hudScore">0점</span>
+        </div>
+      </div>
+
+      <div class="boost-strip">
+        <span class="boost-lbl" id="boostLabel">🌪️ 순풍 부스트 0%</span>
+        <div class="boost-track">
+          <div class="boost-fill" id="boostFill"></div>
+        </div>
+      </div>
+
+      <div class="canvas-wrap" id="flightArea">
+        <canvas id="gliderCanvas" width="560" height="420"></canvas>
+      </div>
+
+      <button type="button" class="btn-hold-fly" id="btnHoldFly">🛫 길게 눌러서 상승 · 떼면 하강 (터치 / Space)</button>
+      <p class="touch-hint">게임 화면이나 하단 버튼을 꾹 누르면 위로 날아오르고, 손을 떼면 부드럽게 하강합니다!</p>
+    </section>
+
+    <section class="screen" id="scrResult">
+      <div class="cert-card">
+        <div class="cert-top">
+          <span class="cert-badge" id="certBadge">PAPER PILOT LICENSE</span>
+          <span class="cert-alt" id="certAlt">최고 고도: 320m</span>
+        </div>
+        <h2 class="cert-title" id="certTitle"></h2>
+        <div class="cert-score" id="certScore"></div>
+
+        <div class="stat-grid-4">
+          <div class="stat-box">
+            <span class="sb-k">비행 거리</span>
+            <span class="sb-v" id="stDist">0m</span>
+          </div>
+          <div class="stat-box">
+            <span class="sb-k">구름 링 통과</span>
+            <span class="sb-v" id="stRings">0개</span>
+          </div>
+          <div class="stat-box">
+            <span class="sb-k">최대 콤보</span>
+            <span class="sb-v" id="stCombo">0x</span>
+          </div>
+          <div class="stat-box">
+            <span class="sb-k">비행 미션</span>
+            <span class="sb-v" id="stMission">도전 중</span>
+          </div>
+        </div>
+
+        <p class="cert-comment" id="certComment"></p>
+        <div class="cert-tip-box" id="certTipBox"></div>
+      </div>
+
+      <div class="action-grid">
+        <button type="button" class="btn-sub btn-png" id="btnSavePng">🖼️ 종이접기 파일럿 기록증(PNG) 저장</button>
+        <button type="button" class="btn-sub" id="btnRetry">🔄 15초 다시 날리기</button>
+        <button type="button" class="btn-sub" id="btnCopyRes">📋 비행 기록증 복사하기</button>
+      </div>
+
+      <div class="aff-card" data-aff-slot="paper-glider-recommend">
+        <strong>종이접기 북·실내 취미 키트 추천</strong>
+        <p>프리미엄 색종이 세트, 종이비행기 가이드북, 데스크 소품 추천 영역입니다.</p>
+      </div>
+      <p class="aff-disc">※ 이 영역은 제휴마케팅 링크가 포함될 수 있으며, 일정액의 수수료를 제공받을 수 있습니다.</p>
+    </section>
+  </main>
+
+  <article class="seo-guide-box" aria-label="15초 종이비행기 바람 타기 및 구름 링 통과 가이드">
+    <h2>15초 종이비행기 바람 타기 &amp; 구름 링 통과(Paper Glider) 가이드</h2>
+    <p>
+      <strong>Paper Glider(15초 종이비행기 바람 타기)</strong>는 화면을 길게 누르면 상승하고 손을 떼면
+      중력에 따라 부드럽게 하강하는 직관적인 원터치 비행 아케이드 게임입니다. 15초 동안 하늘에 떠오르는
+      황금 구름 링을 연속으로 통과하며 먹구름과 종이학 방해물을 피해 최고 기록에 도전해 보세요.
+    </p>
+
+    <h3>이용 방법 및 기체별 특징</h3>
+    <ul>
+      <li><strong>기체 &amp; 하늘 선택:</strong> 균형 잡힌 <em>클래식 배꼽기</em>, 비행 거리가 빠른 <em>초음속 다트형</em>, 링 통과 판정이 넓은 <em>광폭 글라이더</em> 중 하나를 선택합니다.</li>
+      <li><strong>원터치 상승·하강 조종:</strong> 스마트폰 화면이나 PC 마우스 버튼(또는 스페이스바)을 꾹 누르고 있으면 기수가 위로 들리며 상승하고, 떼면 자연스럽게 활공 하강합니다.</li>
+      <li><strong>황금 구름 링 &amp; 장애물:</strong> 황금 구름 링 중앙을 통과할 때마다 <strong>링 콤보</strong>와 함께 순풍 부스트 게이지가 차오르며, 100% 달성 시 초고속 바람 타기 가속이 발동합니다. 반면 ⛈️ 먹구름이나 🦢 종이학에 스치면 속도가 줄고 콤보가 초기화됩니다.</li>
+    </ul>
+
+    <h3>고득점 비행 팁 &amp; 파일럿 기록증</h3>
+    <p>
+      버튼을 한 번에 오래 누르기보다 짧게 끊어 누르며(탭 &amp; 홀드 리듬) 고도를 미세하게 조절하면
+      연속으로 배치된 황금 링 코스를 놓치지 않고 통과할 수 있습니다. 비행 종료 후에는 총 거리와 링 통과 기록을 바탕으로
+      <em>창공의 종이접기 파일럿</em> 등급 기록증이 발급됩니다.
+    </p>
+
+    <h3>자주 묻는 질문 (FAQ)</h3>
+    <ul>
+      <li><strong>Q. 먹구름에 부딪히면 게임이 바로 끝나나요?</strong> 아니요, 15초 제한 시간 동안 비행은 계속되지만 링 콤보가 초기화되고 일시적으로 속도가 감소하므로 장애물을 피하는 것이 고득점의 핵심입니다.</li>
+      <li><strong>Q. 어떤 기체가 초보자에게 유리한가요?</strong> 황금 구름 링 판정 반경이 22% 더 넓은 '광폭 글라이더'를 선택하면 콤보를 쌓기 훨씬 수월합니다.</li>
+      <li><strong>Q. 비행 기록증은 어떻게 공유하나요?</strong> 결과 화면의 '종이접기 파일럿 기록증(PNG) 저장' 버튼으로 이미지 카드를 내려받거나 '비행 기록증 복사하기'로 텍스트 기록을 공유할 수 있습니다.</li>
+    </ul>
+  </article>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initPaperGlider() {
+      const STORAGE_KEY = "dailycube_paper_glider_v1";
+
+      const PLANES = {
+        classic: {
+          name: "클래식 배꼽기",
+          baseSpeed: 290,
+          liftAccel: 940,
+          gravity: 690,
+          ringRadiusBonus: 0,
+          distMult: 1.0,
+          colorMain: "#F8FAFC",
+          colorWing: "#BAE6FD"
+        },
+        dart: {
+          name: "초음속 다트형",
+          baseSpeed: 345,
+          liftAccel: 1020,
+          gravity: 760,
+          ringRadiusBonus: -2,
+          distMult: 1.2,
+          colorMain: "#FEF3C7",
+          colorWing: "#F59E0B"
+        },
+        glider: {
+          name: "광폭 글라이더",
+          baseSpeed: 275,
+          liftAccel: 910,
+          gravity: 630,
+          ringRadiusBonus: 12,
+          distMult: 1.0,
+          colorMain: "#E0F2FE",
+          colorWing: "#38BDF8"
+        }
+      };
+
+      const SKIES = {
+        day: {
+          name: "맑은 오후 순풍",
+          topCol: "#0EA5E9",
+          midCol: "#0369A1",
+          botCol: "#082F49",
+          hazardRate: 0.34,
+          scoreMult: 1.0
+        },
+        sunset: {
+          name: "노을 제트기류",
+          topCol: "#EA580C",
+          midCol: "#9A3412",
+          botCol: "#1E1B4B",
+          hazardRate: 0.44,
+          scoreMult: 1.25
+        }
+      };
+
+      const MISSIONS = [
+        { id: "pm1", text: "15초 동안 황금 구름 링 8개 이상 통과하기", check: (st) => st.ringsPassed >= 8 },
+        { id: "pm2", text: "장애물 충돌 0회 & 비행 거리 420m 이상 달성", check: (st) => st.hits === 0 && st.distance >= 420 },
+        { id: "pm3", text: "최대 링 콤보 6x 이상 달성하기", check: (st) => st.maxCombo >= 6 }
+      ];
+
+      function getTodayMission() {
+        const d = new Date();
+        const idx = (d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate()) % MISSIONS.length;
+        return MISSIONS[idx];
+      }
+
+      const todayMission = getTodayMission();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return { bestDist: 0, bestScore: 0, clearedMissionDate: "" };
+      }
+
+      function saveState(st) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+        } catch (e) {}
+      }
+
+      const saved = loadState();
+      const todayStr = new Date().toISOString().slice(0, 10);
+
+      let selectedPlane = "classic";
+      let selectedSky = "day";
+      let soundOn = true;
+      let audioCtx = null;
+      let toastTimer = null;
+
+      let rafId = null;
+      let lastTs = 0;
+      let timeLeft = 15.0;
+      let isPressing = false;
+      let planeY = 210;
+      let planeVy = 0;
+      let distance = 0;
+      let ringsPassed = 0;
+      let combo = 0;
+      let maxCombo = 0;
+      let hits = 0;
+      let score = 0;
+      let boostGauge = 0; // 0..100
+      let boostActive = false;
+      let boostTimer = 0;
+      let slowTimer = 0;
+      let spawnTimer = 0;
+      let windParticles = [];
+      let trailPoints = [];
+      let skyObjects = []; // rings & hazards
+      let floatingTexts = [];
+      let lastOutcome = null;
+
+      const canvas = document.getElementById("gliderCanvas");
+      const ctx = canvas.getContext("2d");
+      const PLANE_X = 126;
+
+      const scrLobby = document.getElementById("scrLobby");
+      const scrPlay = document.getElementById("scrPlay");
+      const scrResult = document.getElementById("scrResult");
+      const btnHoldFly = document.getElementById("btnHoldFly");
+
+      function setText(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function playSkySound(kind = "ring", comboBoost = 0) {
+        if (!soundOn) return;
+        try {
+          const AudioCtor = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtor) return;
+          if (!audioCtx) audioCtx = new AudioCtor();
+          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          if (kind === "ring") {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(680 + comboBoost, now);
+            osc.frequency.exponentialRampToValueAtTime(1180 + comboBoost, now + 0.13);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.15);
+          } else if (kind === "boost") {
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(440, now);
+            osc.frequency.exponentialRampToValueAtTime(1320, now + 0.25);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.28);
+          } else {
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(195, now);
+            osc.frequency.linearRampToValueAtTime(110, now + 0.2);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.23);
+          }
+        } catch (e) {}
+      }
+
+      function refreshLobbyUI() {
+        const done = saved.clearedMissionDate === todayStr;
+        setText("dailyMissionTag", done ? "오늘의 비행 미션 완료 ✅" : "오늘의 비행 미션");
+        setText("dailyMissionDesc", todayMission.text);
+        setText("bestRecordTxt", `최고 비행: ${saved.bestDist}m (${saved.bestScore.toLocaleString("ko-KR")}점)`);
+      }
+
+      function updateHud() {
+        setText("hudTime", `${Math.max(0, timeLeft).toFixed(1)}s`);
+        setText("hudDist", `${Math.round(distance)}m`);
+        setText("hudCombo", `${combo}x`);
+        setText("hudScore", `${Math.round(score).toLocaleString("ko-KR")}점`);
+
+        const pct = boostActive ? Math.round((boostTimer / 2.8) * 100) : Math.round(boostGauge);
+        setText("boostLabel", boostActive ? "🚀 순풍 제트 가속 중!" : `🌪️ 순풍 부스트 ${pct}%`);
+        const fill = document.getElementById("boostFill");
+        if (fill) fill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+      }
+
+      function addFloat(x, y, text, color = "#FDE68A") {
+        floatingTexts.push({ x, y, text, color, life: 0.68 });
+      }
+
+      function spawnSkyWave() {
+        const sky = SKIES[selectedSky];
+        const ringY = 74 + Math.random() * (canvas.height - 148);
+        skyObjects.push({
+          type: "ring",
+          x: canvas.width + 44,
+          y: ringY,
+          r: 34,
+          passed: false,
+          bobPhase: Math.random() * Math.PI * 2
+        });
+
+        if (Math.random() < sky.hazardRate) {
+          let hazY = ringY + (ringY > canvas.height / 2 ? -115 : 115);
+          hazY = Math.max(46, Math.min(canvas.height - 46, hazY));
+          const isCrane = Math.random() < 0.45;
+          skyObjects.push({
+            type: isCrane ? "crane" : "cloud",
+            x: canvas.width + 135,
+            y: hazY,
+            r: 24,
+            hit: false,
+            bobPhase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function drawPaperPlane(x, y, vy) {
+        const plane = PLANES[selectedPlane];
+        const angle = Math.max(-0.55, Math.min(0.62, vy / 520));
+
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+
+        // 부스트 광채
+        if (boostActive) {
+          ctx.fillStyle = "rgba(251, 191, 36, 0.35)";
+          ctx.beginPath();
+          ctx.arc(-8, 0, 28, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 종이비행기 상단 날개
+        ctx.fillStyle = plane.colorMain;
+        ctx.beginPath();
+        ctx.moveTo(24, 0);
+        ctx.lineTo(-20, -15);
+        ctx.lineTo(-12, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        // 종이비행기 하단 접힘면
+        ctx.fillStyle = plane.colorWing;
+        ctx.beginPath();
+        ctx.moveTo(24, 0);
+        ctx.lineTo(-12, 0);
+        ctx.lineTo(-18, 12);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = "#0F172A";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawSkyScene() {
+        const sky = SKIES[selectedSky];
+        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        grad.addColorStop(0, sky.topCol);
+        grad.addColorStop(0.55, sky.midCol);
+        grad.addColorStop(1, sky.botCol);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // 배경 바람결 선
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
+        ctx.lineWidth = 2;
+        windParticles.forEach((wp) => {
+          ctx.beginPath();
+          ctx.moveTo(wp.x, wp.y);
+          ctx.lineTo(wp.x + wp.len, wp.y);
+          ctx.stroke();
+        });
+
+        // 종이비행기 궤적 꼬리
+        if (trailPoints.length > 1) {
+          ctx.strokeStyle = boostActive ? "rgba(253, 224, 71, 0.72)" : "rgba(224, 242, 254, 0.5)";
+          ctx.lineWidth = boostActive ? 4 : 2.5;
+          ctx.beginPath();
+          trailPoints.forEach((pt, idx) => {
+            if (idx === 0) ctx.moveTo(pt.x, pt.y);
+            else ctx.lineTo(pt.x, pt.y);
+          });
+          ctx.stroke();
+        }
+
+        // 황금 구름 링 & 먹구름·종이학 장애물
+        skyObjects.forEach((obj) => {
+          if (obj.type === "ring") {
+            ctx.save();
+            ctx.translate(obj.x, obj.y);
+            ctx.strokeStyle = obj.passed ? "#34D399" : "#FBBF24";
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 14, obj.r, 0, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.75)";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 9, obj.r - 5, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          } else if (obj.type === "cloud") {
+            ctx.font = "38px 'Noto Sans KR', sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("⛈️", obj.x, obj.y);
+          } else {
+            ctx.font = "34px 'Noto Sans KR', sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("🦢", obj.x, obj.y);
+          }
+        });
+
+        // 종이비행기 본체
+        drawPaperPlane(PLANE_X, planeY, planeVy);
+
+        // 플로팅 텍스트
+        floatingTexts.forEach((ft) => {
+          ctx.fillStyle = ft.color;
+          ctx.font = "900 15px 'Noto Sans KR', sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(ft.text, ft.x, ft.y);
+        });
+      }
+
+      function tick(ts) {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+
+        timeLeft -= dt;
+        if (timeLeft <= 0) {
+          timeLeft = 0;
+          updateHud();
+          finishFlight();
+          return;
+        }
+
+        const plane = PLANES[selectedPlane];
+        const sky = SKIES[selectedSky];
+
+        if (boostActive) {
+          boostTimer -= dt;
+          if (boostTimer <= 0) {
+            boostActive = false;
+            boostGauge = 0;
+          }
+        }
+        if (slowTimer > 0) slowTimer = Math.max(0, slowTimer - dt);
+
+        const speedMult = (boostActive ? 1.42 : 1.0) * (slowTimer > 0 ? 0.72 : 1.0);
+        const curSpeed = plane.baseSpeed * speedMult;
+
+        // 원터치 상승 / 하강 물리
+        if (isPressing) {
+          planeVy -= plane.liftAccel * dt;
+        } else {
+          planeVy += plane.gravity * dt;
+        }
+        planeVy = Math.max(-340, Math.min(360, planeVy));
+        planeY += planeVy * dt;
+
+        if (planeY < 26) {
+          planeY = 26;
+          planeVy = 40;
+        } else if (planeY > canvas.height - 26) {
+          planeY = canvas.height - 26;
+          planeVy = -60;
+        }
+
+        const distDelta = (curSpeed * dt * 0.14) * plane.distMult;
+        distance += distDelta;
+        score += distDelta * 12 * sky.scoreMult;
+
+        // 궤적 & 바람 업데이트
+        trailPoints.forEach((pt) => { pt.x -= curSpeed * dt; });
+        trailPoints.push({ x: PLANE_X - 14, y: planeY });
+        if (trailPoints.length > 26) trailPoints.shift();
+
+        windParticles.forEach((wp) => {
+          wp.x -= curSpeed * 1.35 * dt;
+          if (wp.x + wp.len < 0) {
+            wp.x = canvas.width + 20;
+            wp.y = Math.random() * canvas.height;
+          }
+        });
+
+        spawnTimer -= dt;
+        if (spawnTimer <= 0) {
+          spawnSkyWave();
+          spawnTimer = boostActive ? 0.78 : 0.96;
+        }
+
+        const nextObjs = [];
+        for (let i = 0; i < skyObjects.length; i += 1) {
+          const obj = skyObjects[i];
+          obj.x -= curSpeed * dt;
+          obj.bobPhase += dt * 3.2;
+          if (obj.type === "crane") {
+            obj.y += Math.sin(obj.bobPhase) * 55 * dt;
+          }
+
+          if (obj.type === "ring" && !obj.passed) {
+            const dx = Math.abs(obj.x - PLANE_X);
+            const dy = Math.abs(obj.y - planeY);
+            const hitR = obj.r + plane.ringRadiusBonus;
+            if (dx < 22 && dy <= hitR) {
+              obj.passed = true;
+              ringsPassed += 1;
+              combo += 1;
+              if (combo > maxCombo) maxCombo = combo;
+              const ringPts = Math.round((450 + combo * 120) * sky.scoreMult * (boostActive ? 1.5 : 1.0));
+              score += ringPts;
+
+              if (!boostActive) {
+                boostGauge += 26;
+                if (boostGauge >= 100) {
+                  boostGauge = 100;
+                  boostActive = true;
+                  boostTimer = 2.8;
+                  playSkySound("boost");
+                  showToast("🚀 순풍 제트 기류 발동! 2.8초간 초고속 활공!");
+                } else {
+                  playSkySound("ring", Math.min(450, combo * 40));
+                }
+              } else {
+                playSkySound("ring", Math.min(450, combo * 40));
+              }
+
+              addFloat(PLANE_X + 20, planeY - 28, `⭕ 링 통과 ${combo}x! +${ringPts}`, "#FDE047");
+            }
+          } else if ((obj.type === "cloud" || obj.type === "crane") && !obj.hit) {
+            const dist = Math.hypot(obj.x - PLANE_X, obj.y - planeY);
+            if (dist < obj.r + 13) {
+              obj.hit = true;
+              hits += 1;
+              combo = 0;
+              boostActive = false;
+              boostGauge = Math.max(0, boostGauge - 30);
+              slowTimer = 1.1;
+              playSkySound("hit");
+              addFloat(
+                PLANE_X + 16,
+                planeY - 26,
+                obj.type === "cloud" ? "⛈️ 먹구름 난기류! 콤보 초기화" : "🦢 종이학 충돌! 감속",
+                "#FCA5A5"
+              );
+            }
+          }
+
+          if (obj.x > -60) nextObjs.push(obj);
+        }
+        skyObjects = nextObjs;
+
+        floatingTexts = floatingTexts
+          .map((ft) => ({
+            ...ft,
+            y: ft.y - 38 * dt,
+            life: ft.life - dt
+          }))
+          .filter((ft) => ft.life > 0);
+
+        updateHud();
+        drawSkyScene();
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function getPilotGrade(dist, rings, maxCmb) {
+        if (dist >= 560 && rings >= 11 && maxCmb >= 7) {
+          return {
+            badge: "SKY ACE PILOT · S등급",
+            alt: "최고 도달 고도: 성층권 12,400m",
+            title: "창공의 종이접기 파일럿 · 제트기류 마스터",
+            comment: "완벽한 상승·하강 타이밍으로 황금 구름 링을 꿰뚫으며 성층권까지 날아오른 전설의 종이비행기 조종사입니다!",
+            tip: "💡 비행 비법: 링 통과 직후 손을 살짝 떼어 고도를 수평으로 유지하면 다음 링과 높이를 맞추기 쉽습니다."
+          };
+        }
+        if (dist >= 430 && rings >= 7) {
+          return {
+            badge: "CLOUD RIDER · A등급",
+            alt: "최고 도달 고도: 적란운 상공 6,800m",
+            title: "구름 위를 가르는 베테랑 종이비행기 조종사",
+            comment: "먹구름 난기류를 침착하게 피해 내며 안정적인 링 콤보를 이어간 실력파 파일럿입니다!",
+            tip: "💡 비행 비법: '노을 제트기류' 하늘을 선택하면 1.25배 보너스 점수로 더 높은 기록증에 도전할 수 있습니다."
+          };
+        }
+        if (dist >= 320 && rings >= 4) {
+          return {
+            badge: "BREEZE GLIDER · B등급",
+            alt: "최고 도달 고도: 뭉게구름 2,500m",
+            title: "산들바람 타고 순항하는 감각파 파일럿",
+            comment: "원터치 상승·하강 감각이 훌륭합니다! 황금 링을 4연속 이상 통과해 순풍 부스트를 켜면 거리가 폭발적으로 늘어납니다.",
+            tip: "💡 비행 비법: 링 판정 범위가 22% 넓은 '광폭 글라이더'로 콤보 감각을 익혀 보세요."
+          };
+        }
+        return {
+          badge: "PAPER ROOKIE · C등급",
+          alt: "최고 도달 고도: 교실 창문 높이 420m",
+          title: "운동장 첫 이륙에 성공한 수습 종이접기 조종사",
+          comment: "바람을 타는 첫 비행을 무사히 마쳤습니다! 짧게 끊어 누르는 리듬으로 황금 구름 링을 노려보세요.",
+          tip: "💡 비행 비법: 화면을 계속 누르고 있으면 천장에 닿으니 0.3초 단위로 톡톡 눌러 고도를 조절해 보세요."
+        };
+      }
+
+      function finishFlight() {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+        setPressState(false);
+
+        const finalDist = Math.round(distance);
+        const finalScore = Math.round(score);
+        const grade = getPilotGrade(finalDist, ringsPassed, maxCombo);
+        const missionPassed = todayMission.check({
+          ringsPassed,
+          hits,
+          distance: finalDist,
+          maxCombo
+        });
+
+        if (finalDist > saved.bestDist) saved.bestDist = finalDist;
+        if (finalScore > saved.bestScore) saved.bestScore = finalScore;
+        if (missionPassed) saved.clearedMissionDate = todayStr;
+        saveState(saved);
+        refreshLobbyUI();
+
+        lastOutcome = {
+          finalDist,
+          finalScore,
+          ringsPassed,
+          maxCombo,
+          hits,
+          grade,
+          missionPassed
+        };
+
+        setText("certBadge", grade.badge);
+        setText("certAlt", grade.alt);
+        setText("certTitle", grade.title);
+        setText("certScore", `비행 거리 ${finalDist}m · 구름 링 ${ringsPassed}개 · ${finalScore.toLocaleString("ko-KR")}점`);
+        setText("stDist", `${finalDist}m`);
+        setText("stRings", `${ringsPassed}개`);
+        setText("stCombo", `${maxCombo}x`);
+        setText("stMission", missionPassed ? "달성 ✅" : "미달성");
+        setText("certComment", grade.comment);
+        setText("certTipBox", grade.tip);
+
+        scrPlay.classList.remove("active");
+        scrResult.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function startFlight() {
+        cancelAnimationFrame(rafId);
+        timeLeft = 15.0;
+        setPressState(false);
+        planeY = canvas.height / 2;
+        planeVy = -40;
+        distance = 0;
+        ringsPassed = 0;
+        combo = 0;
+        maxCombo = 0;
+        hits = 0;
+        score = 0;
+        boostGauge = 0;
+        boostActive = false;
+        boostTimer = 0;
+        slowTimer = 0;
+        spawnTimer = 0.25;
+        skyObjects = [];
+        trailPoints = [];
+        floatingTexts = [];
+        lastTs = 0;
+
+        windParticles = Array.from({ length: 14 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          len: 28 + Math.random() * 44
+        }));
+
+        updateHud();
+        drawSkyScene();
+        scrLobby.classList.remove("active");
+        scrResult.classList.remove("active");
+        scrPlay.classList.add("active");
+
+        playSkySound("ring", 150);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function setPressState(pressed) {
+        isPressing = pressed;
+        if (btnHoldFly) btnHoldFly.classList.toggle("pressing", pressed);
+      }
+
+      document.querySelectorAll("#planeGrid .sel-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedPlane = btn.dataset.plane || "classic";
+          document.querySelectorAll("#planeGrid .sel-btn").forEach((b) => {
+            b.classList.toggle("selected", b === btn);
+          });
+          playSkySound("ring", 100);
+        });
+      });
+
+      document.querySelectorAll("#skyGrid .sel-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedSky = btn.dataset.sky || "day";
+          document.querySelectorAll("#skyGrid .sel-btn").forEach((b) => {
+            b.classList.toggle("selected", b === btn);
+          });
+          playSkySound("ring", 180);
+        });
+      });
+
+      const btnSound = document.getElementById("btnSound");
+      btnSound.addEventListener("click", () => {
+        soundOn = !soundOn;
+        btnSound.textContent = soundOn ? "🔊 바람 효과음 ON" : "🔇 바람 효과음 OFF";
+        showToast(soundOn ? "비행 효과음이 켜졌습니다." : "효과음이 꺼졌습니다.");
+      });
+
+      document.getElementById("btnStartFlight").addEventListener("click", startFlight);
+      document.getElementById("btnRetry").addEventListener("click", startFlight);
+
+      const flightArea = document.getElementById("flightArea");
+      [flightArea, btnHoldFly].forEach((el) => {
+        el.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          setPressState(true);
+        });
+      });
+
+      window.addEventListener("pointerup", () => setPressState(false));
+      window.addEventListener("pointercancel", () => setPressState(false));
+
+      window.addEventListener("keydown", (e) => {
+        if (!scrPlay.classList.contains("active")) return;
+        if (e.code === "Space" || e.code === "ArrowUp") {
+          e.preventDefault();
+          setPressState(true);
+        }
+      });
+
+      window.addEventListener("keyup", (e) => {
+        if (e.code === "Space" || e.code === "ArrowUp") {
+          setPressState(false);
+        }
+      });
+
+      document.getElementById("btnCopyRes").addEventListener("click", () => {
+        if (!lastOutcome) return;
+        const txt = [
+          `✈️ [DailyCube 15초 종이비행기 바람 타기]`,
+          `• 기록증: ${lastOutcome.grade.title}`,
+          `• 비행 거리: ${lastOutcome.finalDist}m | 구름 링 ${lastOutcome.ringsPassed}개 | 최대 콤보 ${lastOutcome.maxCombo}x`,
+          `👉 내 비행 거리 측정하기: ${window.location.href}`
+        ].join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(() => {});
+        }
+        showToast("종이접기 파일럿 기록증이 복사되었습니다!");
+      });
+
+      document.getElementById("btnSavePng").addEventListener("click", () => {
+        if (!lastOutcome) return;
+        const out = document.createElement("canvas");
+        out.width = 800;
+        out.height = 760;
+        const g = out.getContext("2d");
+
+        const grad = g.createLinearGradient(0, 0, 800, 760);
+        grad.addColorStop(0, "#0369A1");
+        grad.addColorStop(1, "#040B1A");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 800, 760);
+
+        g.fillStyle = "#07172E";
+        g.beginPath();
+        g.roundRect(44, 44, 712, 672, 28);
+        g.fill();
+
+        g.strokeStyle = "#7DD3FC";
+        g.lineWidth = 3;
+        g.beginPath();
+        g.roundRect(60, 60, 680, 640, 22);
+        g.stroke();
+
+        g.textAlign = "center";
+        g.fillStyle = "#BAE6FD";
+        g.font = "800 17px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("PAPER GLIDER · PILOT LICENSE", 400, 114);
+
+        g.fillStyle = "#FDE68A";
+        g.font = "900 20px 'Noto Sans KR', sans-serif";
+        g.fillText(lastOutcome.grade.alt, 400, 152);
+
+        g.fillStyle = "#FFFFFF";
+        g.font = "900 29px 'Noto Sans KR', sans-serif";
+        g.fillText(lastOutcome.grade.title, 400, 204);
+
+        g.fillStyle = "#7DD3FC";
+        g.font = "800 22px 'Noto Sans KR', sans-serif";
+        g.fillText(
+          `비행 거리 ${lastOutcome.finalDist}m · 구름 링 ${lastOutcome.ringsPassed}개 · 최대 ${lastOutcome.maxCombo}x`,
+          400,
+          252
+        );
+
+        const chars = Array.from(lastOutcome.grade.comment);
+        const lines = [];
+        let line = "";
+        for (let i = 0; i < chars.length; i += 1) {
+          const test = line + chars[i];
+          if (g.measureText(test).width > 580 && line !== "") {
+            lines.push(line);
+            line = chars[i];
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+
+        g.fillStyle = "#E0F2FE";
+        g.font = "600 18px 'Noto Sans KR', sans-serif";
+        lines.slice(0, 3).forEach((ln, idx) => {
+          g.fillText(ln, 400, 326 + idx * 30);
+        });
+
+        g.fillStyle = "#7DD3FC";
+        g.font = "700 16px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("DailyCube · 15초 종이비행기 바람 타기 & 구름 링 통과", 400, 656);
+
+        const a = document.createElement("a");
+        a.download = "paper-glider-pilot-license.png";
+        a.href = out.toDataURL("image/png");
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast("종이접기 파일럿 기록증(PNG)이 저장되었습니다!");
+      });
+
+      refreshLobbyUI();
+    })();
+  </script>
+</body>
+</html>

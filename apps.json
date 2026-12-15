@@ -572,6 +572,19 @@
     "featured": false
   },
     {
+    "id": "paper-glider",
+    "title": "15초 종이비행기 바람 타기 & 구름 링 통과",
+    "description": "화면을 길게 누르면 상승하고 떼면 하강하는 원터치 비행 아케이드! 하늘에 떠 있는 황금 구름 링을 연속 통과하고 먹구름과 종이학을 피해 창공의 파일럿 기록증을 받아보세요.",
+    "category": "arcade",
+    "categoryLabel": "🕹️ 아케이드 · 미니게임",
+    "duration": "15초",
+    "tag": "종이비행기게임",
+    "emoji": "✈️",
+    "accentBg": "#e0f2fe",
+    "path": "./paper-glider/",
+    "featured": false
+  },
+    {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",
