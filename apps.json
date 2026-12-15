@@ -533,6 +533,19 @@
     "featured": false
   },
     {
+    "id": "skewer-rush",
+    "title": "20초 탕후루 & 떡꼬치 꼬치 꿰기 마스터",
+    "description": "제한 시간 20초 내에 주문서 레시피 순서대로 딸기, 샤인머스캣, 귤, 가래떡을 대나무 꼬치에 쏙쏙 꿰어 완성하세요! 마늘과 탄 떡을 피해 전설의 꼬치 장인에 도전해 보세요.",
+    "category": "arcade",
+    "categoryLabel": "🕹️ 아케이드 · 미니게임",
+    "duration": "20초",
+    "tag": "탕후루게임",
+    "emoji": "🍡",
+    "accentBg": "#ffe4e6",
+    "path": "./skewer-rush/",
+    "featured": false
+  },
+    {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",

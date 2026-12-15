@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>20초 탕후루 &amp; 떡꼬치 꼬치 꿰기 마스터 (Skewer Rush) | DailyCube</title>
+  <meta name="description" content="20초 동안 떨어지는 딸기, 샤인머스캣, 귤, 가래떡을 레시피 순서대로 꿰고 시럽·소스로 마무리하는 꼬치 꿰기 액션 게임!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="20초 탕후루 &amp; 떡꼬치 꼬치 꿰기 마스터 (Skewer Rush) | DailyCube" />
+  <meta property="og:description" content="20초 제한 시간 안에 레시피 순서대로 재료를 꿰고 코팅·소스까지 마무리하는 모바일 액션 게임입니다." />
+  <meta property="og:url" content="https://dailycube.kr/skewer-rush/" />
+  <meta property="og:image" content="https://dailycube.kr/skewer-rush/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #180814;
+      --bg-bot: #09040A;
+      --card: #2A1226;
+      --text: #FFF8FC;
+      --sub: #FBCFE8;
+      --muted: #C4A2B7;
+      --border: #4A1E3F;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #581538 0%, var(--bg-top) 48%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 64px;
+      line-height: 1.6;
+    }
+
+    .rush-shell {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(26, 11, 24, 0.96);
+      border: 1.5px solid #4A1E3F;
+      border-radius: 30px;
+      box-shadow: 0 30px 70px -16px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(244, 63, 94, 0.25);
+      overflow: hidden;
+    }
+
+    .sr-header {
+      background: linear-gradient(135deg, #881337 0%, #4C0519 55%, #1A0B18 100%);
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(251, 207, 232, 0.2);
+    }
+
+    .sr-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .app-badge {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      background: rgba(244, 63, 94, 0.32);
+      border: 1px solid rgba(253, 164, 175, 0.45);
+      color: #FFE4E6;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .mini-btn {
+      background: rgba(24, 8, 20, 0.55);
+      border: 1px solid rgba(251, 207, 232, 0.3);
+      color: #FFF8FC;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sr-sub {
+      font-size: 0.76rem;
+      color: var(--sub);
+      font-weight: 600;
+    }
+
+    .screen {
+      display: none;
+      padding: 20px 18px 26px;
+      animation: fadeUp 0.25s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .daily-box {
+      background: rgba(42, 18, 38, 0.85);
+      border: 1px solid #5C254E;
+      border-radius: 18px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+    }
+
+    .daily-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .daily-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #FCD34D;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(252, 211, 77, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .best-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #67E8F9;
+    }
+
+    .daily-text {
+      font-size: 0.79rem;
+      color: #F8FAFC;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mode-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 11px;
+      color: #FFF8FC;
+      font-family: var(--font-ko);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.selected {
+      background: linear-gradient(145deg, #9F1239 0%, #BE123C 100%);
+      border-color: #FDA4AF;
+      box-shadow: 0 8px 20px -6px rgba(244, 63, 94, 0.5);
+    }
+
+    .mode-title {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 900;
+      margin-bottom: 2px;
+    }
+
+    .mode-desc {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--sub);
+    }
+
+    .topping-box {
+      margin-bottom: 14px;
+      padding: 11px 12px;
+      border-radius: 16px;
+      background: rgba(42, 18, 38, 0.85);
+      border: 1px solid #5C254E;
+    }
+
+    .topping-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #FBCFE8;
+      margin-bottom: 8px;
+    }
+
+    .topping-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .topping-btn {
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1.5px solid #4A1E3F;
+      background: #1A0B18;
+      color: #FFF8FC;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-ko);
+    }
+
+    .topping-btn.selected {
+      border-color: #FCD34D;
+      background: rgba(245, 158, 11, 0.22);
+    }
+
+    .tp-name {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+
+    .tp-badge {
+      display: block;
+      font-size: 0.68rem;
+      color: #FCD34D;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 14px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #F43F5E 0%, #F59E0B 100%);
+      color: #FFFFFF;
+      font-family: var(--font-ko);
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 26px -8px rgba(244, 63, 94, 0.6);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .hud-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .hud-cell {
+      background: #2A1226;
+      border: 1px solid #4A1E3F;
+      border-radius: 12px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+
+    .hud-lbl {
+      display: block;
+      font-size: 0.64rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .hud-val {
+      display: block;
+      font-family: var(--font-en);
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .recipe-strip {
+      background: #120610;
+      border: 1.5px solid #5C254E;
+      border-radius: 16px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .recipe-title {
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: #FCD34D;
+      white-space: nowrap;
+    }
+
+    .recipe-slots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .r-slot {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #2A1226;
+      border: 1px solid #4A1E3F;
+      color: #E2E8F0;
+    }
+
+    .r-slot.next {
+      border-color: #34D399;
+      background: rgba(16, 185, 129, 0.22);
+      color: #A7F3D0;
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.35);
+    }
+
+    .r-slot.done {
+      background: rgba(244, 63, 94, 0.28);
+      border-color: #FB7185;
+      color: #FFE4E6;
+      text-decoration: line-through;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #0D040B;
+      border: 2px solid #5C254E;
+      border-radius: 22px;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    canvas#gameCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .touch-hint {
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--sub);
+      margin-top: 8px;
+      font-weight: 700;
+    }
+
+    .grade-card {
+      background: linear-gradient(165deg, #881337 0%, #2A1226 55%, #120610 100%);
+      border: 2px solid #FB7185;
+      border-radius: 24px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 16px 34px -12px rgba(244, 63, 94, 0.45);
+    }
+
+    .gr-badge {
+      display: inline-block;
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      font-weight: 900;
+      background: #F43F5E;
+      color: #FFFFFF;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .gr-title {
+      font-size: 1.26rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1.3;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .gr-score {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #FCD34D;
+      margin-bottom: 10px;
+    }
+
+    .stat-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .stat-mini {
+      background: rgba(18, 6, 16, 0.7);
+      border: 1px solid rgba(251, 207, 232, 0.22);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .sm-k {
+      display: block;
+      font-size: 0.65rem;
+      color: var(--muted);
+    }
+
+    .sm-v {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .gr-comment {
+      font-size: 0.8rem;
+      color: #FFE4E6;
+      word-break: keep-all;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-sub {
+      padding: 12px 10px;
+      background: var(--card);
+      color: #FFF8FC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.81rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover {
+      border-color: #FB7185;
+    }
+
+    .btn-png {
+      grid-column: 1 / -1;
+      background: #BE123C;
+      border-color: #FDA4AF;
+      color: #FFFFFF;
+      padding: 13px;
+    }
+
+    /* 제휴 마케팅 슬롯 (애드센스 심사 대기 중 임시 숨김 처리) */
+    .aff-card,
+    .aff-disc {
+      display: none !important;
+    }
+
+    .aff-card {
+      background: #120610;
+      border: 1px solid #4A1E3F;
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .aff-disc {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* 메인 하단 SEO 가이드 아티클 */
+    .seo-guide-box {
+      width: 100%;
+      max-width: 560px;
+      margin-top: 22px;
+      background: rgba(26, 11, 24, 0.9);
+      border: 1px solid #4A1E3F;
+      border-radius: 24px;
+      padding: 22px 20px;
+      color: #F3E8FF;
+    }
+
+    .seo-guide-box h2 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #FBCFE8;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box p,
+    .seo-guide-box li {
+      font-size: 0.82rem;
+      color: #E2D1DC;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box ul {
+      padding-left: 18px;
+      margin-bottom: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #FFF8FC;
+      color: #180814;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="rush-shell">
+    <header class="sr-header">
+      <div class="sr-top">
+        <span class="app-badge">SKEWER RUSH · 20S ACTION</span>
+        <button type="button" class="mini-btn" id="btnSound">🔊 효과음 ON</button>
+      </div>
+      <p class="sr-sub">20초 탕후루 &amp; 떡꼬치 꼬치 꿰기 마스터 · 레시피 순서 캐치 &amp; 시럽·소스 코팅</p>
+    </header>
+
+    <section class="screen active" id="scrLobby">
+      <h1>20초 꼬치 꿰기 마스터</h1>
+      <p class="lead">제한 시간 20초! 재료를 레시피 순서대로 꿰고, 시럽 코팅·소스 게이지까지 채워 꼬치를 완성하세요.</p>
+
+      <div class="daily-box">
+        <div class="daily-top">
+          <span class="daily-tag" id="dailyMissionTag">오늘의 미션</span>
+          <span class="best-pill" id="bestScoreTxt">최고 기록: 0개</span>
+        </div>
+        <p class="daily-text" id="dailyMissionDesc"></p>
+      </div>
+
+      <div class="mode-grid" id="modeGrid">
+        <button type="button" class="mode-btn selected" data-mode="tanghulu">
+          <span class="mode-title">🍓 탕후루 러시 코스</span>
+          <span class="mode-desc">딸기·샤인머스캣·귤 + 설탕 시럽</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="tteok">
+          <span class="mode-title">🍡 분식 떡꼬치 코스</span>
+          <span class="mode-desc">가래떡·소시지·어묵 + 양념·치즈</span>
+        </button>
+      </div>
+
+      <div class="topping-box">
+        <div class="topping-title" id="toppingBoxTitle">🍯 탕후루 코팅 시럽 선택</div>
+        <div class="topping-grid" id="toppingGrid"></div>
+      </div>
+
+      <button type="button" class="btn-primary" id="btnStartGame">🍢 20초 꼬치 꿰기 시작</button>
+    </section>
+
+    <section class="screen" id="scrPlay">
+      <div class="hud-bar">
+        <div class="hud-cell">
+          <span class="hud-lbl">남은 시간</span>
+          <span class="hud-val" id="hudTime">20.0s</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-lbl">완성 꼬치</span>
+          <span class="hud-val" id="hudSkewers">0개</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-lbl">현재 콤보</span>
+          <span class="hud-val" id="hudCombo">0x</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-lbl">점수</span>
+          <span class="hud-val" id="hudScore">0</span>
+        </div>
+      </div>
+
+      <div class="recipe-strip">
+        <span class="recipe-title" id="recipeLabel">현재 레시피</span>
+        <div class="recipe-slots" id="recipeSlots"></div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="450" height="600"></canvas>
+      </div>
+      <p class="touch-hint">👆 좌우 드래그(← →)로 재료를 꿰고, 3개 완성 시 연타·드래그로 시럽/소스를 코팅하세요!</p>
+    </section>
+
+    <section class="screen" id="scrResult">
+      <div class="grade-card">
+        <span class="gr-badge" id="grBadge">SKEWER RANK</span>
+        <h2 class="gr-title" id="grTitle"></h2>
+        <div class="gr-score" id="grScore"></div>
+        <div class="stat-mini-grid">
+          <div class="stat-mini">
+            <span class="sm-k">완성 꼬치</span>
+            <span class="sm-v" id="stSkewers">0개</span>
+          </div>
+          <div class="stat-mini">
+            <span class="sm-k">최대 콤보</span>
+            <span class="sm-v" id="stCombo">0</span>
+          </div>
+          <div class="stat-mini">
+            <span class="sm-k">오늘 미션</span>
+            <span class="sm-v" id="stMission">도전 중</span>
+          </div>
+        </div>
+        <p class="gr-comment" id="grComment"></p>
+      </div>
+
+      <div class="action-grid">
+        <button type="button" class="btn-sub btn-png" id="btnSavePng">🖼️ 꼬치 장인 등급 카드(PNG) 저장</button>
+        <button type="button" class="btn-sub" id="btnRetry">🔄 20초 다시 도전</button>
+        <button type="button" class="btn-sub" id="btnCopyRes">📋 기록 복사하기</button>
+      </div>
+
+      <div class="aff-card" data-aff-slot="skewer-rush-recommend">
+        <strong>추천 간식·주방 아이템</strong>
+        <p>달콤한 과일 디저트와 홈파티 꼬치 플레이팅 추천 상품 영역입니다.</p>
+      </div>
+      <p class="aff-disc">※ 이 영역은 제휴마케팅 링크가 포함될 수 있으며, 일정액의 수수료를 제공받을 수 있습니다.</p>
+    </section>
+  </main>
+
+  <article class="seo-guide-box" aria-label="20초 꼬치 꿰기 마스터 이용 가이드">
+    <h2>20초 탕후루 &amp; 떡꼬치 꼬치 꿰기 마스터 완벽 공략 가이드</h2>
+    <p>
+      <strong>Skewer Rush(꼬치 꿰기 마스터)</strong>는 20초 동안 하늘에서 떨어지는 재료를
+      정해진 레시피 순서대로 대나무 꼬치에 꿰고, 마지막 <strong>설탕 시럽 코팅</strong> 또는
+      <strong>떡꼬치 소스 마무리 게이지</strong>까지 채워 완성하는 순발력 액션 게임입니다.
+    </p>
+
+    <h3>이용 방법 및 핵심 규칙</h3>
+    <ul>
+      <li><strong>코팅·소스 선택:</strong> 탕후루 코스에서는 <em>달콤 설탕 시럽</em>(점수 +15%)과 <em>바삭 크런치 시럽</em>(콤보 +1), 떡꼬치 코스에서는 <em>매콤달콤 양념 소스</em>와 <em>고소 체다 치즈 소스</em> 중 하나를 선택할 수 있습니다.</li>
+      <li><strong>레시피 순서 &amp; 마무리 게이지:</strong> 재료 3개를 순서대로 꿴 뒤 화면을 터치하거나 좌우로 흔들어 코팅/소스 게이지를 100% 채우면 꼬치가 완성됩니다.</li>
+      <li><strong>함정 재료 주의:</strong> 떨어지는 <strong>마늘</strong>이나 <strong>탄 떡</strong>에 닿으면 꼬치가 부러지며 콤보가 초기화되고 감점됩니다.</li>
+    </ul>
+
+    <h3>고득점 활용 팁 &amp; 재도전 재미</h3>
+    <p>
+      매일 갱신되는 <strong>오늘의 미션</strong>과 코스별 시럽·소스 조합을 바꿔가며 최고 기록에 도전해 보세요.
+      코팅 마무리 단계에서 떨어지는 코스 재료를 함께 받아내면 게이지가 한 번에 대폭 상승해 20초 안에 더 많은 꼬치를 완성할 수 있습니다.
+    </p>
+
+    <h3>자주 묻는 질문 (FAQ)</h3>
+    <ul>
+      <li><strong>Q. 조작은 어떻게 하나요?</strong> 모바일에서는 화면을 좌우로 터치·드래그하고, PC에서는 방향키(←, →)와 스페이스바로 조종 및 코팅할 수 있습니다.</li>
+      <li><strong>Q. 코팅/소스 선택에 따라 무엇이 달라지나요?</strong> 시럽과 소스 종류에 따라 완성 시 추가 점수 배율 또는 콤보 보너스가 다르게 적용되며 시각 이펙트 색상도 달라집니다.</li>
+      <li><strong>Q. 등급 카드는 어떻게 저장하나요?</strong> 게임 종료 후 결과 화면에서 '꼬치 장인 등급 카드(PNG) 저장' 버튼을 누르면 이미지 파일로 저장됩니다.</li>
+    </ul>
+  </article>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initSkewerRush() {
+      const STORAGE_KEY = "dailycube_skewer_rush_v2";
+
+      const COURSES = {
+        tanghulu: {
+          label: "탕후루 레시피",
+          boxTitle: "🍯 탕후루 코팅 시럽 선택",
+          ingredients: [
+            { id: "strawberry", icon: "🍓", name: "딸기", color: "#F43F5E" },
+            { id: "shine", icon: "🍇", name: "샤인머스캣", color: "#84CC16" },
+            { id: "tangerine", icon: "🍊", name: "귤", color: "#FB923C" }
+          ],
+          toppings: [
+            { id: "sugar_glaze", name: "달콤 설탕 시럽", badge: "완성 점수 +15%", color: "#FDE68A", scoreMult: 1.15, comboBonus: 0 },
+            { id: "crystal_crunch", name: "바삭 크런치 시럽", badge: "완성 시 콤보 +1", color: "#F9A8D4", scoreMult: 1.0, comboBonus: 1 }
+          ]
+        },
+        tteok: {
+          label: "떡꼬치 레시피",
+          boxTitle: "🌶️ 떡꼬치 마무리 소스 선택",
+          ingredients: [
+            { id: "ricecake", icon: "🍡", name: "가래떡", color: "#F8FAFC" },
+            { id: "sausage", icon: "🌭", name: "소시지", color: "#EF4444" },
+            { id: "fishcake", icon: "🍢", name: "어묵", color: "#FBBF24" }
+          ],
+          toppings: [
+            { id: "spicy_sauce", name: "매콤달콤 양념 소스", badge: "완성 점수 +15%", color: "#EF4444", scoreMult: 1.15, comboBonus: 0 },
+            { id: "cheese_sauce", name: "고소 체다 치즈 소스", badge: "완성 시 콤보 +1", color: "#FBBF24", scoreMult: 1.0, comboBonus: 1 }
+          ]
+        }
+      };
+
+      const TRAPS = [
+        { id: "garlic", icon: "🧄", name: "마늘", color: "#E2E8F0" },
+        { id: "burnt", icon: "⬛", name: "탄 떡", color: "#334155" }
+      ];
+
+      const MISSIONS = [
+        { id: "m1", text: "한 판에서 꼬치 5개 이상 완성하기", check: (st) => st.skewers >= 5 },
+        { id: "m2", text: "최대 콤보 8 이상 달성하기", check: (st) => st.maxCombo >= 8 },
+        { id: "m3", text: "20초 완주 후 1,200점 이상 기록하기", check: (st) => st.score >= 1200 }
+      ];
+
+      function getTodayMission() {
+        const d = new Date();
+        const idx = (d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate()) % MISSIONS.length;
+        return MISSIONS[idx];
+      }
+
+      const todayMission = getTodayMission();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return { bestSkewers: 0, bestScore: 0, clearedMissionDate: "" };
+      }
+
+      function saveState(st) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+        } catch (e) {}
+      }
+
+      const saved = loadState();
+      const todayStr = new Date().toISOString().slice(0, 10);
+
+      let selectedCourse = "tanghulu";
+      let selectedToppingIdx = 0;
+      let soundOn = true;
+      let audioCtx = null;
+      let toastTimer = null;
+
+      let rafId = null;
+      let lastTs = 0;
+      let timeLeft = 20.0;
+      let score = 0;
+      let skewersDone = 0;
+      let combo = 0;
+      let maxCombo = 0;
+      let recipeStep = 0;
+      let coatingMode = false;
+      let coatingGauge = 0;
+      let skewerX = 225;
+      const skewerY = 515;
+      let items = [];
+      let particles = [];
+      let floatingTexts = [];
+      let spawnTimer = 0;
+      let isDragging = false;
+      let keys = { left: false, right: false };
+      let lastOutcome = null;
+
+      const scrLobby = document.getElementById("scrLobby");
+      const scrPlay = document.getElementById("scrPlay");
+      const scrResult = document.getElementById("scrResult");
+      const canvas = document.getElementById("gameCanvas");
+      const ctx = canvas.getContext("2d");
+
+      function setText(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function playTone(freq, type = "sine", dur = 0.1) {
+        if (!soundOn) return;
+        try {
+          const AudioCtor = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtor) return;
+          if (!audioCtx) audioCtx = new AudioCtor();
+          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur + 0.02);
+        } catch (e) {}
+      }
+
+      function renderToppingSelector() {
+        const course = COURSES[selectedCourse];
+        setText("toppingBoxTitle", course.boxTitle);
+        const grid = document.getElementById("toppingGrid");
+        if (!grid) return;
+        grid.innerHTML = "";
+        course.toppings.forEach((tp, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "topping-btn" + (idx === selectedToppingIdx ? " selected" : "");
+          btn.innerHTML = `<span class="tp-name">${tp.name}</span><span class="tp-badge">${tp.badge}</span>`;
+          btn.addEventListener("click", () => {
+            selectedToppingIdx = idx;
+            renderToppingSelector();
+            playTone(620, "sine", 0.07);
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function refreshLobbyUI() {
+        const missionDoneToday = saved.clearedMissionDate === todayStr;
+        setText("dailyMissionTag", missionDoneToday ? "오늘의 미션 완료 ✅" : "오늘의 미션");
+        setText("dailyMissionDesc", todayMission.text);
+        setText("bestScoreTxt", `최고 기록: ${saved.bestSkewers}개 (${saved.bestScore}점)`);
+        renderToppingSelector();
+      }
+
+      function renderRecipeBar() {
+        const course = COURSES[selectedCourse];
+        const tp = course.toppings[selectedToppingIdx] || course.toppings[0];
+        setText("recipeLabel", coatingMode ? `✨ ${tp.name}` : course.label);
+
+        const container = document.getElementById("recipeSlots");
+        if (!container) return;
+        container.innerHTML = "";
+
+        course.ingredients.forEach((ing, idx) => {
+          const span = document.createElement("span");
+          let cls = "r-slot";
+          if (coatingMode || idx < recipeStep) cls += " done";
+          else if (idx === recipeStep) cls += " next";
+          span.className = cls;
+          span.textContent = `${ing.icon} ${ing.name}`;
+          container.appendChild(span);
+        });
+
+        const finishSpan = document.createElement("span");
+        finishSpan.className = coatingMode ? "r-slot next" : "r-slot";
+        finishSpan.textContent = coatingMode ? `🔥 코팅 ${Math.floor(coatingGauge)}%` : `✨ ${tp.name}`;
+        container.appendChild(finishSpan);
+      }
+
+      function updateHud() {
+        setText("hudTime", `${Math.max(0, timeLeft).toFixed(1)}s`);
+        setText("hudSkewers", `${skewersDone}개`);
+        setText("hudCombo", `${combo}x`);
+        setText("hudScore", `${score}`);
+      }
+
+      function spawnItem() {
+        const course = COURSES[selectedCourse];
+        const roll = Math.random();
+        let spec;
+
+        if (roll < 0.23) {
+          const t = TRAPS[Math.floor(Math.random() * TRAPS.length)];
+          spec = { ...t, isTrap: true };
+        } else if (!coatingMode && roll < 0.68) {
+          spec = { ...course.ingredients[recipeStep], isTrap: false };
+        } else {
+          const anyIng = course.ingredients[Math.floor(Math.random() * course.ingredients.length)];
+          spec = { ...anyIng, isTrap: false };
+        }
+
+        const speedBase = 175 + skewersDone * 14 + (20 - timeLeft) * 4.5;
+        items.push({
+          ...spec,
+          x: 46 + Math.random() * (canvas.width - 92),
+          y: -28,
+          r: 22,
+          vy: speedBase + Math.random() * 45
+        });
+      }
+
+      function addBurst(x, y, color) {
+        for (let i = 0; i < 12; i += 1) {
+          const ang = (Math.PI * 2 * i) / 12;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(ang) * (65 + Math.random() * 95),
+            vy: Math.sin(ang) * (65 + Math.random() * 95),
+            life: 0.38,
+            color
+          });
+        }
+      }
+
+      function addFloatingText(x, y, text, color = "#FCD34D") {
+        floatingTexts.push({ x, y, text, color, life: 0.65 });
+      }
+
+      function boostCoatingGauge(amount) {
+        if (!coatingMode) return;
+        const course = COURSES[selectedCourse];
+        const tp = course.toppings[selectedToppingIdx] || course.toppings[0];
+        coatingGauge = Math.min(100, coatingGauge + amount);
+        addBurst(skewerX, skewerY - 12, tp.color);
+        playTone(620 + coatingGauge * 3, "triangle", 0.06);
+        renderRecipeBar();
+
+        if (coatingGauge >= 100) {
+          coatingMode = false;
+          coatingGauge = 0;
+          recipeStep = 0;
+          skewersDone += 1;
+          combo += tp.comboBonus;
+          if (combo > maxCombo) maxCombo = combo;
+
+          const bonus = Math.round(300 * tp.scoreMult);
+          score += bonus;
+          playTone(880, "sine", 0.16);
+          addBurst(skewerX, skewerY - 24, "#FDE68A");
+          addFloatingText(skewerX, skewerY - 72, `${tp.name} 완성! +${bonus}`, tp.color);
+          showToast(`🎉 ${tp.name} 꼬치 완성! (총 ${skewersDone}개)`);
+          renderRecipeBar();
+        }
+      }
+
+      function drawScene() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        ctx.strokeStyle = "rgba(251, 207, 232, 0.06)";
+        ctx.lineWidth = 1;
+        for (let gx = 75; gx < canvas.width; gx += 75) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, canvas.height);
+          ctx.stroke();
+        }
+
+        items.forEach((it) => {
+          ctx.beginPath();
+          ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
+          ctx.fillStyle = it.isTrap ? "rgba(239, 68, 68, 0.22)" : "rgba(255, 255, 255, 0.1)";
+          ctx.fill();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = it.isTrap ? "#F87171" : "rgba(251, 207, 232, 0.35)";
+          ctx.stroke();
+
+          ctx.font = "24px 'Noto Sans KR', sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(it.icon, it.x, it.y + 1);
+        });
+
+        ctx.strokeStyle = "#FDE68A";
+        ctx.lineWidth = 6;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(skewerX, skewerY + 46);
+        ctx.lineTo(skewerX, skewerY - 46);
+        ctx.stroke();
+
+        ctx.fillStyle = "#F59E0B";
+        ctx.beginPath();
+        ctx.moveTo(skewerX - 5, skewerY - 44);
+        ctx.lineTo(skewerX + 5, skewerY - 44);
+        ctx.lineTo(skewerX, skewerY - 58);
+        ctx.closePath();
+        ctx.fill();
+
+        const course = COURSES[selectedCourse];
+        const tp = course.toppings[selectedToppingIdx] || course.toppings[0];
+        const countOnStick = coatingMode ? course.ingredients.length : recipeStep;
+
+        for (let s = 0; s < countOnStick; s += 1) {
+          const ing = course.ingredients[s];
+          const iy = skewerY + 24 - s * 24;
+          ctx.font = "22px 'Noto Sans KR', sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(ing.icon, skewerX, iy);
+
+          if (coatingMode) {
+            ctx.beginPath();
+            ctx.arc(skewerX, iy, 15, 0, Math.PI * 2);
+            ctx.strokeStyle = tp.color;
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+          }
+        }
+
+        if (coatingMode) {
+          const barW = 144;
+          const barH = 14;
+          const bx = Math.max(16, Math.min(canvas.width - barW - 16, skewerX - barW / 2));
+          const by = skewerY - 92;
+
+          ctx.fillStyle = "rgba(18, 6, 16, 0.92)";
+          ctx.beginPath();
+          ctx.roundRect(bx, by, barW, barH, 7);
+          ctx.fill();
+
+          ctx.fillStyle = tp.color;
+          ctx.beginPath();
+          ctx.roundRect(bx + 2, by + 2, ((barW - 4) * coatingGauge) / 100, barH - 4, 5);
+          ctx.fill();
+
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = "800 12px 'Noto Sans KR', sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(`${tp.name} 코팅 중! 연타/좌우 드래그`, bx + barW / 2, by - 10);
+        }
+
+        particles.forEach((p) => {
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        floatingTexts.forEach((ft) => {
+          ctx.fillStyle = ft.color;
+          ctx.font = "900 15px 'Noto Sans KR', sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(ft.text, ft.x, ft.y);
+        });
+      }
+
+      function tick(ts) {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+
+        timeLeft -= dt;
+        if (timeLeft <= 0) {
+          timeLeft = 0;
+          updateHud();
+          finishGame();
+          return;
+        }
+
+        const moveSpeed = 380;
+        if (keys.left) {
+          skewerX -= moveSpeed * dt;
+          if (coatingMode) boostCoatingGauge(140 * dt);
+        }
+        if (keys.right) {
+          skewerX += moveSpeed * dt;
+          if (coatingMode) boostCoatingGauge(140 * dt);
+        }
+        skewerX = Math.max(36, Math.min(canvas.width - 36, skewerX));
+
+        spawnTimer -= dt;
+        if (spawnTimer <= 0) {
+          spawnItem();
+          spawnTimer = Math.max(0.34, 0.72 - skewersDone * 0.025);
+        }
+
+        const course = COURSES[selectedCourse];
+        const targetIng = course.ingredients[recipeStep];
+
+        const nextItems = [];
+        for (let i = 0; i < items.length; i += 1) {
+          const it = items[i];
+          it.y += it.vy * dt;
+
+          const hitX = Math.abs(it.x - skewerX) < 34;
+          const hitY = Math.abs(it.y - (skewerY - 38)) < 26;
+
+          if (hitX && hitY) {
+            if (it.isTrap) {
+              score = Math.max(0, score - 120);
+              combo = 0;
+              recipeStep = 0;
+              coatingMode = false;
+              coatingGauge = 0;
+              renderRecipeBar();
+              addBurst(it.x, it.y, "#EF4444");
+              addFloatingText(it.x, it.y - 16, "-120 꼬치 파손!", "#F87171");
+              playTone(165, "sawtooth", 0.18);
+              showToast(`💥 ${it.name}에 꼬치가 부러졌어요! (-120점)`);
+            } else if (coatingMode) {
+              boostCoatingGauge(55);
+            } else if (it.id === targetIng.id) {
+              recipeStep += 1;
+              combo += 1;
+              if (combo > maxCombo) maxCombo = combo;
+              const gain = 100 + combo * 15;
+              score += gain;
+              addBurst(it.x, it.y, "#34D399");
+              addFloatingText(it.x, it.y - 14, `+${gain}`, "#6EE7B7");
+              playTone(520 + combo * 35, "sine", 0.09);
+
+              if (recipeStep >= course.ingredients.length) {
+                coatingMode = true;
+                coatingGauge = 35;
+                playTone(740, "triangle", 0.12);
+                showToast("✨ 3개 완성! 화면을 터치하거나 좌우로 흔들어 코팅·소스를 마무리하세요!");
+              }
+              renderRecipeBar();
+            } else {
+              score = Math.max(0, score - 50);
+              combo = 0;
+              addBurst(it.x, it.y, "#FBBF24");
+              playTone(240, "square", 0.11);
+              showToast(`순서 주의! 지금은 ${targetIng.icon} ${targetIng.name} 차례예요.`);
+            }
+            continue;
+          }
+
+          if (it.y < canvas.height + 36) {
+            nextItems.push(it);
+          }
+        }
+        items = nextItems;
+
+        particles = particles
+          .map((p) => ({
+            ...p,
+            x: p.x + p.vx * dt,
+            y: p.y + p.vy * dt,
+            life: p.life - dt
+          }))
+          .filter((p) => p.life > 0);
+
+        floatingTexts = floatingTexts
+          .map((ft) => ({
+            ...ft,
+            y: ft.y - 38 * dt,
+            life: ft.life - dt
+          }))
+          .filter((ft) => ft.life > 0);
+
+        updateHud();
+        drawScene();
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function getGradeInfo(count) {
+        const course = COURSES[selectedCourse];
+        const tp = course.toppings[selectedToppingIdx] || course.toppings[0];
+        if (count >= 8) {
+          return {
+            badge: `LEGEND MASTER · S등급 (${tp.name})`,
+            title: "전설의 길거리 꼬치 장인",
+            comment: `20초 동안 ${tp.name} 마무리까지 완벽하게 해내며 길거리 간식계를 평정한 레전드 장인입니다!`
+          };
+        }
+        if (count >= 5) {
+          return {
+            badge: `PRO CHEF · A등급 (${tp.name})`,
+            title: "소문난 야시장 탕후루·떡꼬치 달인",
+            comment: `함정 재료를 피해가며 ${tp.name} 코팅까지 척척 완성하는 실력자입니다!`
+          };
+        }
+        if (count >= 3) {
+          return {
+            badge: `SNACK BOSS · B등급 (${tp.name})`,
+            title: "든든한 동네 분식집 사장님",
+            comment: "기본 레시피와 마무리 소스 감각이 살아 있습니다. 코팅 게이지를 빠르게 채우면 점수가 쑥 올라갑니다."
+          };
+        }
+        return {
+          badge: `ROOKIE APPRENTICE · C등급 (${tp.name})`,
+          title: "병아리 꼬치 견습생",
+          comment: "첫 라운드 완료! 마늘과 탄 떡을 피하고 3개 완성 후 코팅 게이지를 채워 승급해 보세요."
+        };
+      }
+
+      function finishGame() {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+
+        const grade = getGradeInfo(skewersDone);
+        const missionPassed = todayMission.check({
+          skewers: skewersDone,
+          maxCombo,
+          score
+        });
+
+        if (skewersDone > saved.bestSkewers) saved.bestSkewers = skewersDone;
+        if (score > saved.bestScore) saved.bestScore = score;
+        if (missionPassed) saved.clearedMissionDate = todayStr;
+        saveState(saved);
+        refreshLobbyUI();
+
+        lastOutcome = { skewers: skewersDone, score, maxCombo, grade, missionPassed };
+
+        setText("grBadge", grade.badge);
+        setText("grTitle", grade.title);
+        setText("grScore", `최종 점수: ${score}점 · 완성 꼬치 ${skewersDone}개`);
+        setText("stSkewers", `${skewersDone}개`);
+        setText("stCombo", `${maxCombo}콤보`);
+        setText("stMission", missionPassed ? "달성 ✅" : "미달성");
+        setText("grComment", grade.comment);
+
+        if (scrPlay) {
+          scrPlay.classList.remove("active");
+          scrPlay.style.display = "none";
+        }
+        if (scrResult) {
+          scrResult.classList.add("active");
+          scrResult.style.display = "block";
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function startGame() {
+        cancelAnimationFrame(rafId);
+        timeLeft = 20.0;
+        score = 0;
+        skewersDone = 0;
+        combo = 0;
+        maxCombo = 0;
+        recipeStep = 0;
+        coatingMode = false;
+        coatingGauge = 0;
+        skewerX = canvas.width / 2;
+        items = [];
+        particles = [];
+        floatingTexts = [];
+        spawnTimer = 0.25;
+        lastTs = 0;
+
+        renderRecipeBar();
+        updateHud();
+
+        if (scrLobby) {
+          scrLobby.classList.remove("active");
+          scrLobby.style.display = "none";
+        }
+        if (scrResult) {
+          scrResult.classList.remove("active");
+          scrResult.style.display = "none";
+        }
+        if (scrPlay) {
+          scrPlay.classList.add("active");
+          scrPlay.style.display = "block";
+        }
+
+        playTone(659.25, "sine", 0.12);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function updateSkewerFromClientX(clientX) {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width) return;
+        const ratio = (clientX - rect.left) / rect.width;
+        const nextX = Math.max(36, Math.min(canvas.width - 36, ratio * canvas.width));
+        const moved = Math.abs(nextX - skewerX);
+        skewerX = nextX;
+        if (coatingMode && moved > 2) {
+          boostCoatingGauge(moved * 0.45);
+        }
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        isDragging = true;
+        updateSkewerFromClientX(e.clientX);
+        if (coatingMode) boostCoatingGauge(34);
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!isDragging) return;
+        updateSkewerFromClientX(e.clientX);
+      });
+
+      window.addEventListener("pointerup", () => {
+        isDragging = false;
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") keys.left = true;
+        if (e.key === "ArrowRight") keys.right = true;
+        if (e.code === "Space" && coatingMode) {
+          e.preventDefault();
+          boostCoatingGauge(34);
+        }
+      });
+
+      window.addEventListener("keyup", (e) => {
+        if (e.key === "ArrowLeft") keys.left = false;
+        if (e.key === "ArrowRight") keys.right = false;
+      });
+
+      document.querySelectorAll("#modeGrid .mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedCourse = btn.dataset.mode || "tanghulu";
+          selectedToppingIdx = 0;
+          document.querySelectorAll("#modeGrid .mode-btn").forEach((b) => {
+            b.classList.toggle("selected", b === btn);
+          });
+          renderToppingSelector();
+          playTone(587.33, "sine", 0.08);
+        });
+      });
+
+      const btnSound = document.getElementById("btnSound");
+      if (btnSound) {
+        btnSound.addEventListener("click", () => {
+          soundOn = !soundOn;
+          btnSound.textContent = soundOn ? "🔊 효과음 ON" : "🔇 효과음 OFF";
+          showToast(soundOn ? "효과음이 켜졌습니다." : "효과음이 꺼졌습니다.");
+        });
+      }
+
+      const btnStart = document.getElementById("btnStartGame");
+      if (btnStart) btnStart.addEventListener("click", startGame);
+
+      const btnRetry = document.getElementById("btnRetry");
+      if (btnRetry) btnRetry.addEventListener("click", startGame);
+
+      const btnCopyRes = document.getElementById("btnCopyRes");
+      if (btnCopyRes) {
+        btnCopyRes.addEventListener("click", () => {
+          if (!lastOutcome) return;
+          const txt = [
+            `🍢 [DailyCube 20초 꼬치 꿰기 마스터]`,
+            `• 등급: ${lastOutcome.grade.title}`,
+            `• 완성 꼬치: ${lastOutcome.skewers}개 | 점수: ${lastOutcome.score}점 | 최대 콤보: ${lastOutcome.maxCombo}`,
+            `👉 도전하기: ${window.location.href}`
+          ].join("\n");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).catch(() => {});
+          }
+          showToast("꼬치 꿰기 기록이 복사되었습니다!");
+        });
+      }
+
+      const btnSavePng = document.getElementById("btnSavePng");
+      if (btnSavePng) {
+        btnSavePng.addEventListener("click", () => {
+          if (!lastOutcome) return;
+          const out = document.createElement("canvas");
+          out.width = 800;
+          out.height = 720;
+          const g = out.getContext("2d");
+
+          const grad = g.createLinearGradient(0, 0, 800, 720);
+          grad.addColorStop(0, "#881337");
+          grad.addColorStop(1, "#120610");
+          g.fillStyle = grad;
+          g.fillRect(0, 0, 800, 720);
+
+          g.fillStyle = "#1A0B18";
+          g.beginPath();
+          g.roundRect(44, 44, 712, 632, 28);
+          g.fill();
+
+          g.strokeStyle = "#FB7185";
+          g.lineWidth = 3;
+          g.beginPath();
+          g.roundRect(60, 60, 680, 600, 22);
+          g.stroke();
+
+          g.textAlign = "center";
+          g.fillStyle = "#FBCFE8";
+          g.font = "800 17px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+          g.fillText("SKEWER RUSH · MASTER GRADE CARD", 400, 116);
+
+          g.fillStyle = "#FFFFFF";
+          g.font = "900 34px 'Noto Sans KR', sans-serif";
+          g.fillText(lastOutcome.grade.title, 400, 182);
+
+          g.fillStyle = "#FCD34D";
+          g.font = "800 22px 'Noto Sans KR', sans-serif";
+          g.fillText(`완성 꼬치 ${lastOutcome.skewers}개 · ${lastOutcome.score}점 · 최대 ${lastOutcome.maxCombo}콤보`, 400, 232);
+
+          const chars = Array.from(lastOutcome.grade.comment);
+          const lines = [];
+          let line = "";
+          for (let i = 0; i < chars.length; i += 1) {
+            const test = line + chars[i];
+            if (g.measureText(test).width > 580 && line !== "") {
+              lines.push(line);
+              line = chars[i];
+            } else {
+              line = test;
+            }
+          }
+          if (line) lines.push(line);
+
+          g.fillStyle = "#FFE4E6";
+          g.font = "600 18px 'Noto Sans KR', sans-serif";
+          lines.slice(0, 3).forEach((ln, idx) => {
+            g.fillText(ln, 400, 310 + idx * 30);
+          });
+
+          g.fillStyle = "#FBCFE8";
+          g.font = "700 16px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+          g.fillText("DailyCube · 20초 꼬치 꿰기 마스터", 400, 616);
+
+          const a = document.createElement("a");
+          a.download = "skewer-rush-grade-card.png";
+          a.href = out.toDataURL("image/png");
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast("꼬치 장인 등급 카드(PNG)가 저장되었습니다!");
+        });
+      }
+
+      refreshLobbyUI();
+      renderRecipeBar();
+    })();
+  </script>
+</body>
+</html>
