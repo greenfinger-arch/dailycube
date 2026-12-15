@@ -506,6 +506,19 @@
     "path": "./treat-myself/",
     "featured": false
   },
+    {
+    "id": "money-leak",
+    "title": "내 월급·용돈 구멍 찾기! 2026 생활비 새는 구멍 X-Ray",
+    "description": "큰돈 쓴 적 없는데 통장이 비어 있는 이유! 배달비, 안 보는 구독료, 습관성 커피, 충동 쇼핑 빈도만 입력하면 1년간 새어나가는 숨은 금액 영수증을 X-Ray로 스캔해 드립니다.",
+    "category": "tool",
+    "categoryLabel": "🛠️ 두뇌·실용 툴",
+    "duration": "30초",
+    "tag": "생활비누수측정",
+    "emoji": "🧾",
+    "accentBg": "#fee2e2",
+    "path": "./money-leak/",
+    "featured": false
+  },
   {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",

@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>내 월급·용돈 구멍 찾기! 2026 생활비 새는 구멍 X-Ray (Money Leak X-Ray) | DailyCube</title>
+  <meta name="description" content="배달비·야식, 안 보는 구독, 테이크아웃 커피, 새벽 장바구니 주간 빈도를 조절해 2026 연간 누수 금액 영수증과 대체 가치, 맞춤형 절약 솔루션·절약템을 진단해 보세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="내 월급·용돈 구멍 찾기! 2026 생활비 새는 구멍 X-Ray (Money Leak X-Ray) | DailyCube" />
+  <meta property="og:description" content="4가지 자잘한 지출 빈도와 소비 성향으로 1년 새는 돈 영수증과 대체 가치·절약 솔루션을 확인해 보세요." />
+  <meta property="og:url" content="https://dailycube.kr/money-leak/" />
+  <meta property="og:image" content="https://dailycube.kr/money-leak/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #2A0A14;
+      --bg-mid: #0B1020;
+      --bg-bot: #040711;
+      --surface: #111827;
+      --card: #1E293B;
+      --text: #F8FAFC;
+      --sub: #FECDD3;
+      --muted: #94A3B8;
+      --border: #334155;
+      --crimson: #EF4444;
+      --rose: #F43F5E;
+      --amber: #F59E0B;
+      --cyan: #22D3EE;
+      --emerald: #10B981;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #450A0A 0%, var(--bg-mid) 54%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 64px;
+      line-height: 1.6;
+    }
+
+    .xray-shell {
+      width: 100%;
+      max-width: 580px;
+      background: rgba(17, 24, 39, 0.96);
+      border: 1.5px solid #334155;
+      border-radius: 30px;
+      box-shadow: 0 30px 70px -16px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(239, 68, 68, 0.24);
+      overflow: hidden;
+    }
+
+    .xr-header {
+      background: linear-gradient(135deg, #450A0A 0%, #2A0A14 55%, #1E1B4B 100%);
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(254, 205, 211, 0.2);
+    }
+
+    .xr-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .app-badge {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      background: rgba(239, 68, 68, 0.28);
+      border: 1px solid rgba(252, 165, 165, 0.4);
+      color: #FEE2E2;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .mini-btn {
+      background: rgba(15, 23, 42, 0.52);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #F8FAFC;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .xr-sub {
+      font-size: 0.76rem;
+      color: #FECDD3;
+      font-weight: 600;
+    }
+
+    .screen {
+      display: none;
+      padding: 20px 18px 26px;
+      animation: fadeUp 0.25s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      margin-bottom: 5px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 15px;
+      word-break: keep-all;
+    }
+
+    .sec-block {
+      margin-bottom: 16px;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: #E2E8F0;
+      margin-bottom: 8px;
+    }
+
+    .sec-pill {
+      font-family: var(--font-en);
+      font-size: 0.68rem;
+      background: rgba(239, 68, 68, 0.22);
+      color: #FECDD3;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .freq-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .freq-card {
+      background: linear-gradient(155deg, #1E293B 0%, #0F172A 100%);
+      border: 1.5px solid #334155;
+      border-radius: 18px;
+      padding: 12px 14px;
+    }
+
+    .freq-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .freq-name {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #F8FAFC;
+    }
+
+    .freq-val {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #FCA5A5;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(252, 165, 165, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    input[type="range"].freq-slider {
+      width: 100%;
+      accent-color: #EF4444;
+      height: 7px;
+      cursor: pointer;
+      margin-bottom: 4px;
+    }
+
+    .freq-sub {
+      font-size: 0.7rem;
+      color: #94A3B8;
+    }
+
+    .habit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .hb-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: var(--font-ko);
+    }
+
+    .hb-card:hover {
+      border-color: #F87171;
+      transform: translateY(-1px);
+    }
+
+    .hb-card .h-title {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #F8FAFC;
+      word-break: keep-all;
+    }
+
+    .hb-card .h-sub {
+      display: block;
+      font-size: 0.64rem;
+      color: #94A3B8;
+      margin-top: 2px;
+      word-break: keep-all;
+    }
+
+    .hb-card.active {
+      background: linear-gradient(145deg, #991B1B 0%, #EF4444 100%);
+      border-color: #FECACA;
+      box-shadow: 0 8px 18px -6px rgba(239, 68, 68, 0.55);
+    }
+
+    .hb-card.active .h-sub {
+      color: #FEE2E2;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #DC2626 0%, #EC4899 100%);
+      color: #FFFFFF;
+      font-family: var(--font-ko);
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 26px -8px rgba(220, 38, 38, 0.55);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .warn-receipt {
+      background: linear-gradient(170deg, #2A0A14 0%, #111827 42%, #0F172A 100%);
+      border: 2px solid #EF4444;
+      border-radius: 24px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 16px 34px -12px rgba(239, 68, 68, 0.42);
+    }
+
+    .rc-header {
+      text-align: center;
+      border-bottom: 1.5px dashed rgba(252, 165, 165, 0.45);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+
+    .rc-tag {
+      display: inline-block;
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      font-weight: 900;
+      background: #EF4444;
+      color: #FFFFFF;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .rc-title {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #FEE2E2;
+      margin-bottom: 4px;
+    }
+
+    .rc-annual {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #FCA5A5;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .rc-monthly {
+      font-size: 0.78rem;
+      color: #FECDD3;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .rc-rows {
+      font-size: 0.79rem;
+      color: #E2E8F0;
+      margin-bottom: 12px;
+    }
+
+    .rc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.22);
+    }
+
+    .rc-row:last-child {
+      border-bottom: none;
+    }
+
+    .rc-row strong {
+      color: #FCA5A5;
+    }
+
+    .alt-value-box {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .av-label {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #FDE68A;
+      margin-bottom: 3px;
+    }
+
+    .av-main {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 3px;
+      word-break: keep-all;
+    }
+
+    .av-sub {
+      font-size: 0.75rem;
+      color: #FDE68A;
+      word-break: keep-all;
+    }
+
+    .sol-box {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .sol-title {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: #A7F3D0;
+      margin-bottom: 5px;
+      word-break: keep-all;
+    }
+
+    .sol-desc {
+      font-size: 0.79rem;
+      color: #E2E8F0;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .sol-step {
+      font-size: 0.75rem;
+      color: #6EE7B7;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    .save-gear-box {
+      background: linear-gradient(145deg, #064E3B 0%, #1E293B 100%);
+      border: 1px solid rgba(110, 231, 183, 0.42);
+      border-radius: 18px;
+      padding: 14px 15px;
+      margin-bottom: 8px;
+    }
+
+    .sg-tag {
+      display: inline-block;
+      background: #10B981;
+      color: #052E16;
+      font-size: 0.67rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .sg-title {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #ECFDF5;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .sg-desc {
+      font-size: 0.77rem;
+      color: #A7F3D0;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .sg-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #059669 0%, #0EA5E9 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+
+    .aff-disc {
+      font-size: 0.68rem;
+      color: #64748B;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-sub {
+      padding: 12px 10px;
+      background: var(--card);
+      color: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.81rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover {
+      border-color: #F87171;
+    }
+
+    .btn-png {
+      grid-column: 1 / -1;
+      background: #B91C1C;
+      border-color: #F87171;
+      color: #FFFFFF;
+      padding: 13px;
+    }
+
+    .btn-alt {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: #FBBF24;
+      color: #FEF3C7;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #F8FAFC;
+      color: #0F172A;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="xray-shell">
+    <header class="xr-header">
+      <div class="xr-top">
+        <span class="app-badge">MONEY LEAK X-RAY · 2026 AUDIT</span>
+        <button type="button" class="mini-btn" id="btnSound">🔊 효과음 ON</button>
+      </div>
+      <p class="xr-sub">내 월급·용돈 구멍 찾기! 자잘한 지출의 1년 누수 금액을 영수증으로 확인하세요</p>
+    </header>
+
+    <section class="screen active" id="scrSetup">
+      <h1>2026 생활비 새는 구멍 X-Ray</h1>
+      <p class="lead">큰돈을 안 썼는데도 잔고가 줄어드는 이유를 주간 지출 빈도로 30초 만에 진단합니다.</p>
+
+      <div class="sec-block">
+        <div class="sec-head">
+          <span>① 주간 지출 빈도 스위치 (4가지 항목)</span>
+          <span class="sec-pill">WEEKLY FREQ</span>
+        </div>
+        <div class="freq-list">
+          <div class="freq-card">
+            <div class="freq-top">
+              <span class="freq-name">🛵 배달비·편의점 야식</span>
+              <span class="freq-val" id="valDelivery">주 2회 (연 93.6만 원)</span>
+            </div>
+            <input type="range" class="freq-slider" id="sldDelivery" min="0" max="7" step="1" value="2" />
+            <p class="freq-sub">1회 평균 배달팁+야식 추가 지출 약 9,000원 기준</p>
+          </div>
+
+          <div class="freq-card">
+            <div class="freq-top">
+              <span class="freq-name">📺 안 보는 OTT·멤버십 구독</span>
+              <span class="freq-val" id="valSub">주 1회 환산 (연 31.2만 원)</span>
+            </div>
+            <input type="range" class="freq-slider" id="sldSub" min="0" max="7" step="1" value="1" />
+            <p class="freq-sub">방치된 구독·자동결제 빈도 지수 (1단계당 주 6,000원 환산)</p>
+          </div>
+
+          <div class="freq-card">
+            <div class="freq-top">
+              <span class="freq-name">☕ 습관성 테이크아웃 커피</span>
+              <span class="freq-val" id="valCoffee">주 3회 (연 78.0만 원)</span>
+            </div>
+            <input type="range" class="freq-slider" id="sldCoffee" min="0" max="7" step="1" value="3" />
+            <p class="freq-sub">1잔 평균 5,000원 기준 출근·이동 중 습관 지출</p>
+          </div>
+
+          <div class="freq-card">
+            <div class="freq-top">
+              <span class="freq-name">🛒 새벽 충동 장바구니</span>
+              <span class="freq-val" id="valCart">주 1회 (연 130.0만 원)</span>
+            </div>
+            <input type="range" class="freq-slider" id="sldCart" min="0" max="7" step="1" value="1" />
+            <p class="freq-sub">1회 평균 25,000원 기준 무료배송 맞추다 담는 지출</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-block">
+        <div class="sec-head">
+          <span>② 나의 결제 스타일 디테일 옵션</span>
+          <span class="sec-pill">PAYMENT STYLE</span>
+        </div>
+        <div class="habit-grid" id="habitGrid">
+          <button type="button" class="hb-card active" data-val="card_auto">
+            <span class="h-title">💳 카드·간편결제 위주</span>
+            <span class="h-sub">나간 돈 체감이 약함</span>
+          </button>
+          <button type="button" class="hb-card" data-val="free_ship">
+            <span class="h-title">🚚 무료배송 집착형</span>
+            <span class="h-sub">배송비 아끼려 추가 구매</span>
+          </button>
+          <button type="button" class="hb-card" data-val="late_night">
+            <span class="h-title">🌙 밤·새벽 감성 결제형</span>
+            <span class="h-sub">피곤할 때 주문 버튼 클릭</span>
+          </button>
+          <button type="button" class="hb-card" data-val="routine_fix">
+            <span class="h-title">🔄 고정 루틴 반복형</span>
+            <span class="h-sub">매일 비슷한 메뉴·구독</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" id="btnScanLeak">🚨 연간 누수 금액 영수증 발급하기</button>
+    </section>
+
+    <section class="screen" id="scrResult">
+      <div class="warn-receipt">
+        <div class="rc-header">
+          <span class="rc-tag">2026 MONEY LEAK WARNING RECEIPT</span>
+          <div class="rc-title">1년 동안 새어나가는 예상 생활비 구멍</div>
+          <div class="rc-annual" id="rcAnnualTxt">0원</div>
+          <div class="rc-monthly" id="rcMonthlyTxt">월 평균 약 0원 · 52주 기준 환산</div>
+        </div>
+
+        <div class="rc-rows" id="rcRows"></div>
+
+        <div class="alt-value-box">
+          <div class="av-label">✈️ 이 돈이면 살 수 있는 대체 가치</div>
+          <div class="av-main" id="avMainTxt"></div>
+          <div class="av-sub" id="avSubTxt"></div>
+        </div>
+
+        <div class="sol-box">
+          <div class="sol-title" id="solTitleTxt"></div>
+          <p class="sol-desc" id="solDescTxt"></p>
+          <div class="sol-step" id="solStepTxt"></div>
+        </div>
+      </div>
+
+      <section class="save-gear-box">
+        <span class="sg-tag">SMART SAVE GEAR · 절약 루틴템</span>
+        <div class="sg-title" id="sgTitle">새는 돈을 막아줄 실용 절약 아이템</div>
+        <p class="sg-desc" id="sgDesc">작은 습관만 바꿔도 연간 누수 금액의 절반 이상을 방어할 수 있습니다.</p>
+        <a class="sg-cta" id="sgLink" href="https://link.coupang.com/a/jutVjvsluC" target="_blank" rel="noopener noreferrer sponsored">
+          <span id="sgCtaTxt">보온 텀블러 구경하기</span>
+          <span>바로 보기 →</span>
+        </a>
+      </section>
+      <p class="aff-disc">※ 이 포스팅은 쿠팡 파트너스 등 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+      <div class="action-grid">
+        <button type="button" class="btn-sub btn-png" id="btnSavePng">🖼️ 경고 영수증 &amp; 절약 처방전(PNG) 저장</button>
+        <button type="button" class="btn-sub btn-alt" id="btnAnotherSol">🎲 다른 절약 솔루션 보기</button>
+        <button type="button" class="btn-sub" id="btnBackSetup">🎛️ 주간 빈도 다시 조절하기</button>
+        <button type="button" class="btn-sub" id="btnCopyShort">💬 한 줄 누수 경고 복사</button>
+        <button type="button" class="btn-sub" id="btnCopyFull">📋 경고 영수증 전체 복사</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initMoneyLeakXray() {
+      const HABIT_LABELS = {
+        card_auto: "카드·간편결제 위주",
+        free_ship: "무료배송 집착형",
+        late_night: "밤·새벽 감성 결제형",
+        routine_fix: "고정 루틴 반복형"
+      };
+
+      const SOLUTION_POOL = [
+        {
+          id: "delivery_cut",
+          habits: ["late_night", "card_auto"],
+          title: "솔루션 A · '배달 1회 줄이기 + 냉동/즉석 비상식' 룰",
+          desc: "배달 주문 횟수를 주 1회만 줄여도 1년 단위로 큰돈이 남습니다. 늦은 밤 배고플 때 쓸 간단한 한 끼 대안을 미리 두는 것이 핵심입니다.",
+          step: "오늘 실행 팁: 배달 앱을 켜기 전 10분 타이머를 맞추고 냉장고·냉동실 먼저 확인하기",
+          gearTitle: "집에서 간편하게 따뜻하게 즐기는 1인용 조리·보온 용기",
+          gearQuery: "1인용 보온 도시락"
+        },
+        {
+          id: "sub_audit",
+          habits: ["card_auto", "routine_fix"],
+          title: "솔루션 B · 15분 '구독 다이어트' & 해지 예약 습관",
+          desc: "한 달에 몇천 원~만 원대 구독이라도 여러 개가 쌓이면 1년에 수십만 원이 됩니다. 당장 해지하고 필요할 때만 1개월 결제하는 방식이 유리합니다.",
+          step: "오늘 실행 팁: 카드 결제 내역에서 정기결제 3건을 골라 이번 달에 실제 본 횟수 적어보기",
+          gearTitle: "지출 흐름을 한눈에 정리하는 가계부·플래너 노트",
+          gearQuery: "가계부 노트 플래너"
+        },
+        {
+          id: "coffee_tumbler",
+          habits: ["routine_fix", "card_auto"],
+          title: "솔루션 C · 출근길 텀블러·홈카페 믹스/드립 전환",
+          desc: "습관적으로 사 마시는 테이크아웃 커피를 주 2회만 줄여도 연간 수십만 원을 아낄 수 있습니다. 맛보다 '익숙한 손동작'을 대체하는 것이 중요합니다.",
+          step: "오늘 실행 팁: 가방 입구에 텀블러를 미리 넣어두고 아침 커피 예산의 절반을 별도 계좌로 이체하기",
+          gearTitle: "하루 종일 온도를 지켜주는 스테인리스 보온 텀블러",
+          gearQuery: "보온 텀블러"
+        },
+        {
+          id: "cart_freeze",
+          habits: ["free_ship", "late_night"],
+          title: "솔루션 D · '48시간 장바구니 숙성' & 배송비 수용 규칙",
+          desc: "무료배송을 맞추려 2만~3만 원을 더 쓰면 배송비 3,000원 아끼려 25,000원이 나가는 역전이 발생합니다. 장바구니에 담고 이틀 뒤에도 원할 때만 결제해 보세요.",
+          step: "오늘 실행 팁: 밤 10시 이후 쇼핑 앱 결제 금지, 이틀 뒤 장바구니 항목 중 절반 이상 삭제하기",
+          gearTitle: "충동구매 대신 오래 쓰는 데스크 정리함·수납 소품",
+          gearQuery: "데스크 수납 정리함"
+        },
+        {
+          id: "weekly_cap",
+          habits: ["free_ship", "routine_fix"],
+          title: "솔루션 E · 주간 '구멍 방어 한도' 선결제·체크카드 분리",
+          desc: "소액 결제가 흩어지면 전체 규모를 체감하기 어렵습니다. 한 주 동안 쓸 간식·잡비 한도를 정해 두면 통장 잔고 방어력이 크게 올라갑니다.",
+          step: "오늘 실행 팁: 이번 주 자잘한 지출 목표치를 20% 낮추고 남은 차액을 비상금 통장에 바로 옮기기",
+          gearTitle: "카페·사무실·외출용 휴대용 드립백·티 인퓨저",
+          gearQuery: "티 인퓨저 드립백"
+        },
+        {
+          id: "zero_click",
+          habits: ["late_night", "free_ship"],
+          title: "솔루션 F · 원클릭 결제 해제 & 24시간 보류 메모",
+          desc: "피곤하거나 기분이 들뜬 상태에서는 판단력이 흐려집니다. 결제 비밀번호 입력 단계를 한 번만 늘려도 충동 주문이 크게 줄어듭니다.",
+          step: "오늘 실행 팁: 사고 싶은 물건이 생기면 '이유·가격·대체품'을 한 줄 적고 다음 날 아침 다시 보기",
+          gearTitle: "집중과 휴식 루틴을 도와주는 미니 탁상시계·타이머",
+          gearQuery: "탁상 타이머 스터디"
+        }
+      ];
+
+      let freqDelivery = 2;
+      let freqSub = 1;
+      let freqCoffee = 3;
+      let freqCart = 1;
+      let habitVal = "card_auto";
+      let soundOn = true;
+      let audioCtx = null;
+      let toastTimer = null;
+      let currentReport = null;
+
+      const scrSetup = document.getElementById("scrSetup");
+      const scrResult = document.getElementById("scrResult");
+
+      function setText(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+
+      function setHref(id, url) {
+        const el = document.getElementById(id);
+        if (el) el.href = url;
+      }
+
+      function getAudioCtx() {
+        if (!soundOn) return null;
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return null;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playTone(freq, type = "sine", duration = 0.14) {
+        try {
+          const ac = getAudioCtx();
+          if (!ac) return;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ac.currentTime);
+          gain.gain.setValueAtTime(0.08, ac.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start();
+          osc.stop(ac.currentTime + duration + 0.02);
+        } catch (e) {}
+      }
+
+      const toastEl = document.getElementById("toast");
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      const btnSound = document.getElementById("btnSound");
+      if (btnSound) {
+        btnSound.addEventListener("click", () => {
+          soundOn = !soundOn;
+          btnSound.textContent = soundOn ? "🔊 효과음 ON" : "🔇 효과음 OFF";
+          showToast(soundOn ? "효과음이 켜졌습니다." : "효과음이 꺼졌습니다.");
+        });
+      }
+
+      function calcBreakdown() {
+        const dAnnual = freqDelivery * 9000 * 52;
+        const sAnnual = freqSub * 6000 * 52;
+        const cAnnual = freqCoffee * 5000 * 52;
+        const pAnnual = freqCart * 25000 * 52;
+        const totalAnnual = dAnnual + sAnnual + cAnnual + pAnnual;
+        const avgMonthly = Math.round(totalAnnual / 12);
+        return { dAnnual, sAnnual, cAnnual, pAnnual, totalAnnual, avgMonthly };
+      }
+
+      function formatManWon(won) {
+        if (won <= 0) return "0원";
+        const man = (won / 10000).toFixed(1).replace(/\.0$/, "");
+        return `${man}만 원`;
+      }
+
+      function syncFreqLabels() {
+        const b = calcBreakdown();
+        setText("valDelivery", `주 ${freqDelivery}회 (연 ${formatManWon(b.dAnnual)})`);
+        setText("valSub", `주 ${freqSub}회 환산 (연 ${formatManWon(b.sAnnual)})`);
+        setText("valCoffee", `주 ${freqCoffee}회 (연 ${formatManWon(b.cAnnual)})`);
+        setText("valCart", `주 ${freqCart}회 (연 ${formatManWon(b.pAnnual)})`);
+      }
+
+      function bindSlider(id, setter) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("input", (e) => {
+          setter(Number(e.target.value));
+          syncFreqLabels();
+        });
+        el.addEventListener("change", () => {
+          playTone(523.25, "sine", 0.08);
+        });
+      }
+
+      bindSlider("sldDelivery", (v) => { freqDelivery = v; });
+      bindSlider("sldSub", (v) => { freqSub = v; });
+      bindSlider("sldCoffee", (v) => { freqCoffee = v; });
+      bindSlider("sldCart", (v) => { freqCart = v; });
+
+      document.querySelectorAll("#habitGrid .hb-card").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          habitVal = btn.dataset.val;
+          document.querySelectorAll("#habitGrid .hb-card").forEach((b) => b.classList.toggle("active", b === btn));
+          playTone(659.25, "sine", 0.1);
+        });
+      });
+
+      function getAltValue(annualWon) {
+        if (annualWon >= 2500000) {
+          const tickets = Math.max(1, Math.floor(annualWon / 700000));
+          return {
+            main: `해외여행 왕복 항공권 약 ${tickets}장 이상 수준`,
+            sub: "연간 누수 금액을 아끼면 여행·자기계발 목돈으로 전환할 수 있습니다."
+          };
+        }
+        if (annualWon >= 1200000) {
+          return {
+            main: "국내·단거리 여행 경비 또는 프리미엄 가전·기기 1대 수준",
+            sub: "작은 지출 습관만 조정해도 1년 뒤 체감되는 자산 차이가 큽니다."
+          };
+        }
+        if (annualWon >= 500000) {
+          return {
+            main: "고급 헤드폰·스피커 또는 1년치 도서·운동 패스 수준",
+            sub: "순간적인 소비 대신 오래 남는 경험이나 도구로 바꿀 수 있는 금액입니다."
+          };
+        }
+        return {
+          main: "소중한 비상금 · 나만의 힐링 버퍼 통장 시드머니",
+          sub: "지금 새는 구멍을 일찍 막아두면 연말에 훨씬 가벼운 마음으로 쓸 수 있습니다."
+        };
+      }
+
+      function pickSolution(excludeId = "") {
+        const scored = SOLUTION_POOL.map((s) => {
+          let score = 20;
+          if (s.habits.includes(habitVal)) score += 35;
+          if (s.id === excludeId) score -= 50;
+          score += Math.random() * 18;
+          return { item: s, score };
+        });
+        scored.sort((a, b) => b.score - a.score);
+        return scored[0].item;
+      }
+
+      async function copyText(text, msg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast(msg);
+            return;
+          }
+        } catch (e) {}
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(msg);
+      }
+
+      function renderReport(sol) {
+        const b = calcBreakdown();
+        const alt = getAltValue(b.totalAnnual);
+
+        currentReport = {
+          breakdown: b,
+          alt,
+          solution: sol,
+          habitLabel: HABIT_LABELS[habitVal] || "카드·간편결제 위주"
+        };
+
+        setText("rcAnnualTxt", `${b.totalAnnual.toLocaleString("ko-KR")}원`);
+        setText("rcMonthlyTxt", `월 평균 약 ${b.avgMonthly.toLocaleString("ko-KR")}원 · 유형: ${currentReport.habitLabel}`);
+
+        const rowsEl = document.getElementById("rcRows");
+        if (rowsEl) {
+          rowsEl.innerHTML = [
+            `<div class="rc-row"><span>🛵 배달비·편의점 야식 (주 ${freqDelivery}회)</span><strong>연 ${b.dAnnual.toLocaleString("ko-KR")}원</strong></div>`,
+            `<div class="rc-row"><span>📺 안 보는 OTT·구독 (주 ${freqSub}회 환산)</span><strong>연 ${b.sAnnual.toLocaleString("ko-KR")}원</strong></div>`,
+            `<div class="rc-row"><span>☕ 테이크아웃 커피 (주 ${freqCoffee}회)</span><strong>연 ${b.cAnnual.toLocaleString("ko-KR")}원</strong></div>`,
+            `<div class="rc-row"><span>🛒 새벽 충동 장바구니 (주 ${freqCart}회)</span><strong>연 ${b.pAnnual.toLocaleString("ko-KR")}원</strong></div>`
+          ].join("");
+        }
+
+        setText("avMainTxt", alt.main);
+        setText("avSubTxt", alt.sub);
+
+        setText("solTitleTxt", sol.title);
+        setText("solDescTxt", sol.desc);
+        setText("solStepTxt", sol.step);
+
+        setText("sgTitle", sol.gearTitle);
+        setText("sgDesc", `'${sol.title}' 실천과 함께 쓰기 좋은 실용 아이템을 확인해 보세요.`);
+        setHref("sgLink", sol.affiliateUrl || `https://www.coupang.com/np/search?q=${encodeURIComponent(sol.gearQuery)}&lptag=AF0932946&subid=dailycube`);
+        setText("sgCtaTxt", `${sol.gearQuery} 구경하기`);
+      }
+
+      function openResultScreen() {
+        if (scrSetup) {
+          scrSetup.classList.remove("active");
+          scrSetup.style.display = "none";
+        }
+        if (scrResult) {
+          scrResult.classList.add("active");
+          scrResult.style.display = "block";
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      const btnScanLeak = document.getElementById("btnScanLeak");
+      if (btnScanLeak) {
+        btnScanLeak.addEventListener("click", () => {
+          const sol = pickSolution();
+          renderReport(sol);
+          playTone(349.23, "sawtooth", 0.18);
+          openResultScreen();
+        });
+      }
+
+      const btnAnotherSol = document.getElementById("btnAnotherSol");
+      if (btnAnotherSol) {
+        btnAnotherSol.addEventListener("click", () => {
+          const prevId = currentReport ? currentReport.solution.id : "";
+          const nextSol = pickSolution(prevId);
+          renderReport(nextSol);
+          playTone(587.33, "sine", 0.15);
+          showToast("다른 절약 솔루션을 불러왔습니다!");
+        });
+      }
+
+      const btnBackSetup = document.getElementById("btnBackSetup");
+      if (btnBackSetup) {
+        btnBackSetup.addEventListener("click", () => {
+          if (scrResult) {
+            scrResult.classList.remove("active");
+            scrResult.style.display = "none";
+          }
+          if (scrSetup) {
+            scrSetup.classList.add("active");
+            scrSetup.style.display = "block";
+          }
+        });
+      }
+
+      const btnCopyShort = document.getElementById("btnCopyShort");
+      if (btnCopyShort) {
+        btnCopyShort.addEventListener("click", () => {
+          if (!currentReport) return;
+          const won = currentReport.breakdown.totalAnnual.toLocaleString("ko-KR");
+          const txt = `🚨 [2026 생활비 구멍 X-Ray] 1년 예상 누수 ${won}원! (${currentReport.alt.main}) 👉 ${window.location.href}`;
+          copyText(txt, "한 줄 누수 경고가 복사되었습니다!");
+        });
+      }
+
+      const btnCopyFull = document.getElementById("btnCopyFull");
+      if (btnCopyFull) {
+        btnCopyFull.addEventListener("click", () => {
+          if (!currentReport) return;
+          const b = currentReport.breakdown;
+          const full = [
+            `🚨 [DailyCube 2026 Money Leak X-Ray 경고 영수증]`,
+            `• 연간 예상 누수: ${b.totalAnnual.toLocaleString("ko-KR")}원 (월 평균 ${b.avgMonthly.toLocaleString("ko-KR")}원)`,
+            `• 대체 가치: ${currentReport.alt.main}`,
+            `• 추천 솔루션: ${currentReport.solution.title}`,
+            `👉 내 생활비 구멍 진단하기: ${window.location.href}`
+          ].join("\n");
+          copyText(full, "경고 영수증 전체 내용이 복사되었습니다!");
+        });
+      }
+
+      const btnSavePng = document.getElementById("btnSavePng");
+      if (btnSavePng) {
+        btnSavePng.addEventListener("click", () => {
+          if (!currentReport) return;
+          const b = currentReport.breakdown;
+
+          const out = document.createElement("canvas");
+          out.width = 800;
+          out.height = 960;
+          const g = out.getContext("2d");
+
+          const grad = g.createLinearGradient(0, 0, 800, 960);
+          grad.addColorStop(0, "#450A0A");
+          grad.addColorStop(1, "#090D16");
+          g.fillStyle = grad;
+          g.fillRect(0, 0, 800, 960);
+
+          g.fillStyle = "#111827";
+          g.beginPath();
+          g.roundRect(42, 42, 716, 876, 30);
+          g.fill();
+
+          g.strokeStyle = "#EF4444";
+          g.lineWidth = 3;
+          g.beginPath();
+          g.roundRect(58, 58, 684, 844, 22);
+          g.stroke();
+
+          g.textAlign = "center";
+          g.fillStyle = "#FCA5A5";
+          g.font = "800 17px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+          g.fillText("2026 MONEY LEAK X-RAY · WARNING RECEIPT", 400, 110);
+
+          g.fillStyle = "#FFFFFF";
+          g.font = "900 22px 'Noto Sans KR', sans-serif";
+          g.fillText("1년 동안 새어나가는 예상 생활비 구멍", 400, 152);
+
+          g.fillStyle = "#F87171";
+          g.font = "900 46px 'Noto Sans KR', sans-serif";
+          g.fillText(`${b.totalAnnual.toLocaleString("ko-KR")}원`, 400, 212);
+
+          g.fillStyle = "#FECDD3";
+          g.font = "700 17px 'Noto Sans KR', sans-serif";
+          g.fillText(`월 평균 약 ${b.avgMonthly.toLocaleString("ko-KR")}원 · ${currentReport.habitLabel}`, 400, 248);
+
+          const lineItems = [
+            `🛵 배달·야식 (주 ${freqDelivery}회): 연 ${b.dAnnual.toLocaleString("ko-KR")}원`,
+            `📺 구독·멤버십 (주 ${freqSub}회 환산): 연 ${b.sAnnual.toLocaleString("ko-KR")}원`,
+            `☕ 테이크아웃 커피 (주 ${freqCoffee}회): 연 ${b.cAnnual.toLocaleString("ko-KR")}원`,
+            `🛒 새벽 장바구니 (주 ${freqCart}회): 연 ${b.pAnnual.toLocaleString("ko-KR")}원`
+          ];
+
+          g.textAlign = "left";
+          lineItems.forEach((ln, idx) => {
+            const y = 290 + idx * 52;
+            g.fillStyle = "#1E293B";
+            g.beginPath();
+            g.roundRect(84, y, 632, 42, 10);
+            g.fill();
+
+            g.fillStyle = "#E2E8F0";
+            g.font = "700 16px 'Noto Sans KR', sans-serif";
+            g.fillText(ln, 106, y + 27);
+          });
+
+          g.fillStyle = "rgba(245, 158, 11, 0.16)";
+          g.beginPath();
+          g.roundRect(84, 514, 632, 92, 16);
+          g.fill();
+
+          g.fillStyle = "#FDE68A";
+          g.font = "800 17px 'Noto Sans KR', sans-serif";
+          g.fillText(`✈️ 대체 가치: ${currentReport.alt.main}`, 106, 550);
+          g.fillStyle = "#FEF3C7";
+          g.font = "600 14px 'Noto Sans KR', sans-serif";
+          g.fillText(currentReport.alt.sub, 106, 580);
+
+          g.fillStyle = "rgba(16, 185, 129, 0.15)";
+          g.beginPath();
+          g.roundRect(84, 624, 632, 154, 16);
+          g.fill();
+
+          g.fillStyle = "#A7F3D0";
+          g.font = "800 17px 'Noto Sans KR', sans-serif";
+          g.fillText(currentReport.solution.title, 106, 660);
+
+          const sChars = Array.from(currentReport.solution.step);
+          const sLines = [];
+          let sLine = "";
+          for (let i = 0; i < sChars.length; i += 1) {
+            const test = sLine + sChars[i];
+            if (g.measureText(test).width > 580 && sLine !== "") {
+              sLines.push(sLine);
+              sLine = sChars[i];
+            } else {
+              sLine = test;
+            }
+          }
+          if (sLine) sLines.push(sLine);
+
+          g.fillStyle = "#6EE7B7";
+          g.font = "700 15px 'Noto Sans KR', sans-serif";
+          sLines.slice(0, 2).forEach((ln, lIdx) => {
+            g.fillText(ln, 106, 696 + lIdx * 24);
+          });
+
+          g.textAlign = "center";
+          g.fillStyle = "#FECDD3";
+          g.font = "700 15px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+          g.fillText("DailyCube · Money Leak X-Ray", 400, 876);
+
+          const a = document.createElement("a");
+          a.download = "money-leak-receipt.png";
+          a.href = out.toDataURL("image/png");
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast("경고 영수증 & 절약 처방전(PNG)이 저장되었습니다!");
+        });
+      }
+
+      syncFreqLabels();
+    })();
+  </script>
+</body>
+</html>
