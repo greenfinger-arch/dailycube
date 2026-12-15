@@ -546,6 +546,19 @@
     "featured": false
   },
     {
+    "id": "barcode-rush",
+    "title": "15초 편의점 바코드 스캐너! 알바생 스피드 챌린지",
+    "description": "컨베이어 벨트 위로 쏟아지는 삼각김밥, 컵라면, 바나나우유를 레이저 선에 맞춰 스캔하세요! 유통기한 지난 폐기 상품은 패스하고 시급 5만 원급 에이스 점장에 도전해 보세요.",
+    "category": "arcade",
+    "categoryLabel": "🕹️ 아케이드 · 미니게임",
+    "duration": "15초",
+    "tag": "바코드스캐너게임",
+    "emoji": "🏪",
+    "accentBg": "#d1fae5",
+    "path": "./barcode-rush/",
+    "featured": false
+  },
+    {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",

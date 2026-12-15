@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>15초 편의점 바코드 스캐너! 알바생 스피드 챌린지 (Barcode Rush) | DailyCube</title>
+  <meta name="description" content="15초 동안 컨베이어 벨트 위로 쏟아지는 삼각김밥, 컵라면, 바나나우유 바코드를 레이저 선에 맞춰 스캔하고 유통기한 지난 폐기 상품을 걸러내는 편의점 타임어택 게임!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="15초 편의점 바코드 스캐너! 알바생 스피드 챌린지 (Barcode Rush) | DailyCube" />
+  <meta property="og:description" content="경쾌한 삑! 바코드 스캔과 피버 가속! 내 편의점 포스기 실력 등급표를 지금 확인해 보세요." />
+  <meta property="og:url" content="https://dailycube.kr/barcode-rush/" />
+  <meta property="og:image" content="https://dailycube.kr/barcode-rush/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #041A18;
+      --bg-bot: #020A0E;
+      --card: #0B2528;
+      --text: #F0FDFA;
+      --sub: #99F6E4;
+      --muted: #8BB5B2;
+      --border: #164E54;
+      --accent: #10B981;
+      --warn: #F59E0B;
+      --danger: #EF4444;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #0D4B46 0%, var(--bg-top) 46%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 64px;
+      line-height: 1.6;
+    }
+
+    .pos-shell {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(6, 24, 28, 0.96);
+      border: 1.5px solid #164E54;
+      border-radius: 30px;
+      box-shadow: 0 30px 70px -16px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(16, 185, 129, 0.24);
+      overflow: hidden;
+    }
+
+    .pos-header {
+      background: linear-gradient(135deg, #065F46 0%, #0F766E 50%, #06181C 100%);
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(153, 246, 228, 0.22);
+    }
+
+    .pos-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .app-badge {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      background: rgba(16, 185, 129, 0.28);
+      border: 1px solid rgba(110, 231, 183, 0.48);
+      color: #D1FAE5;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .mini-btn {
+      background: rgba(4, 26, 24, 0.65);
+      border: 1px solid rgba(153, 246, 228, 0.35);
+      color: #F0FDFA;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .pos-sub {
+      font-size: 0.76rem;
+      color: var(--sub);
+      font-weight: 600;
+    }
+
+    .screen {
+      display: none;
+      padding: 20px 18px 26px;
+      animation: fadeUp 0.25s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.36rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .daily-box {
+      background: rgba(11, 37, 40, 0.88);
+      border: 1px solid #1E5D63;
+      border-radius: 18px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+    }
+
+    .daily-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .daily-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #FCD34D;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(252, 211, 77, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .best-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #5EEAD4;
+    }
+
+    .daily-text {
+      font-size: 0.79rem;
+      color: #F8FAFC;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    .opt-group {
+      margin-bottom: 12px;
+    }
+
+    .opt-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--sub);
+      margin-bottom: 7px;
+      display: block;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .sel-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 9px;
+      color: #F0FDFA;
+      font-family: var(--font-ko);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sel-btn.selected {
+      background: linear-gradient(145deg, #047857 0%, #0D9488 100%);
+      border-color: #6EE7B7;
+      box-shadow: 0 8px 18px -6px rgba(16, 185, 129, 0.52);
+    }
+
+    .sel-title {
+      display: block;
+      font-size: 0.81rem;
+      font-weight: 900;
+      margin-bottom: 2px;
+      word-break: keep-all;
+    }
+
+    .sel-desc {
+      display: block;
+      font-size: 0.68rem;
+      color: #CCFBF1;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .rule-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #041316;
+      border: 1px dashed #256D73;
+      border-radius: 14px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #D1FAE5;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 14px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #10B981 0%, #F59E0B 100%);
+      color: #041A18;
+      font-family: var(--font-ko);
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 26px -8px rgba(16, 185, 129, 0.62);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    /* 플레이 화면 */
+    .hud-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+
+    .hud-cell {
+      background: #0B2528;
+      border: 1px solid #164E54;
+      border-radius: 12px;
+      padding: 7px 5px;
+      text-align: center;
+    }
+
+    .hud-lbl {
+      display: block;
+      font-size: 0.63rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .hud-val {
+      display: block;
+      font-family: var(--font-en);
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .fever-strip {
+      background: #041316;
+      border: 1px solid #1E5D63;
+      border-radius: 12px;
+      padding: 7px 11px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .fever-lbl {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #FCD34D;
+      white-space: nowrap;
+    }
+
+    .fever-track {
+      flex: 1;
+      height: 8px;
+      background: #0B2528;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #164E54;
+    }
+
+    .fever-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10B981, #F59E0B, #EF4444);
+      transition: width 0.1s linear;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #031013;
+      border: 2px solid #1E5D63;
+      border-radius: 22px;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    canvas#posCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .scan-action-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 8px;
+      margin-top: 9px;
+    }
+
+    .btn-scan-main {
+      padding: 15px 12px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #FFFFFF;
+      font-family: var(--font-ko);
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.65);
+    }
+
+    .btn-scan-main:active {
+      transform: scale(0.98);
+    }
+
+    .btn-discard-pass {
+      padding: 15px 10px;
+      border: 1.5px solid #F59E0B;
+      border-radius: 16px;
+      background: rgba(245, 158, 11, 0.15);
+      color: #FDE68A;
+      font-family: var(--font-ko);
+      font-size: 0.85rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-discard-pass:active {
+      transform: scale(0.98);
+    }
+
+    .touch-hint {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--sub);
+      margin-top: 7px;
+      font-weight: 700;
+    }
+
+    /* 결과 영수증 & 등급 카드 */
+    .receipt-card {
+      background: linear-gradient(165deg, #065F46 0%, #0B2528 52%, #041316 100%);
+      border: 2px solid #34D399;
+      border-radius: 24px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 16px 34px -12px rgba(16, 185, 129, 0.45);
+    }
+
+    .rc-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .rc-badge {
+      display: inline-block;
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      font-weight: 900;
+      background: #10B981;
+      color: #041A18;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .rc-wage {
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: #FCD34D;
+    }
+
+    .rc-title {
+      font-size: 1.26rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1.3;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .rc-score {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #6EE7B7;
+      margin-bottom: 10px;
+    }
+
+    .stat-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .stat-box {
+      background: rgba(4, 19, 22, 0.75);
+      border: 1px solid rgba(153, 246, 228, 0.22);
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+    }
+
+    .sb-k {
+      display: block;
+      font-size: 0.62rem;
+      color: var(--muted);
+    }
+
+    .sb-v {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .rc-comment {
+      font-size: 0.8rem;
+      color: #E6FFFA;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .rc-tip-box {
+      background: rgba(4, 19, 22, 0.72);
+      border: 1px dashed #2DD4BF;
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 0.75rem;
+      color: #99F6E4;
+      word-break: keep-all;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-sub {
+      padding: 12px 10px;
+      background: var(--card);
+      color: #F0FDFA;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.81rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover {
+      border-color: #34D399;
+    }
+
+    .btn-png {
+      grid-column: 1 / -1;
+      background: #047857;
+      border-color: #6EE7B7;
+      color: #FFFFFF;
+      padding: 13px;
+    }
+
+    /* 제휴 마케팅 슬롯 (애드센스 심사 대기 중 임시 숨김 처리) */
+    .aff-card,
+    .aff-disc {
+      display: none !important;
+    }
+
+    .aff-card {
+      background: #041316;
+      border: 1px solid #164E54;
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .aff-disc {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* 메인 하단 SEO 정보성 가이드 아티클 */
+    .seo-guide-box {
+      width: 100%;
+      max-width: 560px;
+      margin-top: 22px;
+      background: rgba(6, 24, 28, 0.92);
+      border: 1px solid #164E54;
+      border-radius: 24px;
+      padding: 22px 20px;
+      color: #E6FFFA;
+    }
+
+    .seo-guide-box h2 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #5EEAD4;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box p,
+    .seo-guide-box li {
+      font-size: 0.82rem;
+      color: #CBE7E4;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box ul {
+      padding-left: 18px;
+      margin-bottom: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #F0FDFA;
+      color: #041A18;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="pos-shell">
+    <header class="pos-header">
+      <div class="pos-top">
+        <span class="app-badge">BARCODE RUSH · 15S POS</span>
+        <button type="button" class="mini-btn" id="btnSound">🔊 삑! 효과음 ON</button>
+      </div>
+      <p class="pos-sub">15초 편의점 바코드 스캐너 · 알바생 스피드 챌린지 &amp; 폐기 상품 판별</p>
+    </header>
+
+    <section class="screen active" id="scrLobby">
+      <h1>15초 편의점 바코드 스캐너</h1>
+      <p class="lead">컨베이어 벨트 위로 쏟아지는 상품을 레이저 선에 맞춰 스캔하고, 유통기한 지난 폐기 우유는 패스해 최고 시급 등급에 도전하세요!</p>
+
+      <div class="daily-box">
+        <div class="daily-top">
+          <span class="daily-tag" id="dailyMissionTag">오늘의 근무 미션</span>
+          <span class="best-pill" id="bestRecordTxt">최고 매출: 0원</span>
+        </div>
+        <p class="daily-text" id="dailyMissionDesc"></p>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">🏪 근무 시간대 (손님 러시 난이도)</span>
+        <div class="grid-3" id="shiftGrid">
+          <button type="button" class="sel-btn selected" data-shift="morning">
+            <span class="sel-title">🌅 오전 등교길</span>
+            <span class="sel-desc">삼각김밥·우유 중심 기본 속도</span>
+          </button>
+          <button type="button" class="sel-btn" data-shift="lunch">
+            <span class="sel-title">☀️ 점심 피크타임</span>
+            <span class="sel-desc">도시락·컵라면 러시 (점수 1.15배)</span>
+          </button>
+          <button type="button" class="sel-btn" data-shift="night">
+            <span class="sel-title">🌙 심야 야식러시</span>
+            <span class="sel-desc">초고속 벨트 + 폐기 상품 증가 (1.3배)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">🔫 바코드 스캐너 장비 선택</span>
+        <div class="grid-2" id="scannerGrid">
+          <button type="button" class="sel-btn selected" data-scanner="hand">
+            <span class="sel-title">🔫 표준 핸드 스캐너</span>
+            <span class="sel-desc">레이저 인식 판정 범위 +15% 확장</span>
+          </button>
+          <button type="button" class="sel-btn" data-scanner="auto">
+            <span class="sel-title">⚡ 고속 멀티 스캐너</span>
+            <span class="sel-desc">퍼펙트 스캔 시 피버 게이지 +25% 추가</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="rule-strip">
+        <span>✅ 정상 상품: 레이저 선에서 스캔!</span>
+        <span>🚫 폐기 우유(🥛⚠️): 스캔 금지!</span>
+      </div>
+
+      <button type="button" class="btn-primary" id="btnStartPos">🧾 15초 포스기 오픈 (스캔 시작)</button>
+    </section>
+
+    <section class="screen" id="scrPlay">
+      <div class="hud-bar">
+        <div class="hud-cell">
+          <span class="hud-lbl">남은 시간</span>
+          <span class="hud-val" id="hudTime">15.0s</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-lbl">계산 완료</span>
+          <span class="hud-val" id="hudCount">0개</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-lbl">스캔 콤보</span>
+          <span class="hud-val" id="hudCombo">0x</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-lbl">누적 매출</span>
+          <span class="hud-val" id="hudScore">0원</span>
+        </div>
+      </div>
+
+      <div class="fever-strip">
+        <span class="fever-lbl" id="feverLabel">🔥 FEVER 0%</span>
+        <div class="fever-track">
+          <div class="fever-fill" id="feverFill"></div>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="posCanvas" width="450" height="600"></canvas>
+      </div>
+
+      <div class="scan-action-row">
+        <button type="button" class="btn-scan-main" id="btnScanTrigger">🔫 바코드 스캔 (터치 / Space)</button>
+        <button type="button" class="btn-discard-pass" id="btnDiscardTrigger">🗑️ 폐기 패스 (→)</button>
+      </div>
+      <p class="touch-hint">붉은 레이저 선에 바코드가 닿을 때 [바코드 스캔]! 폐기 상품은 건드리지 않거나 [폐기 패스]!</p>
+    </section>
+
+    <section class="screen" id="scrResult">
+      <div class="receipt-card">
+        <div class="rc-top-row">
+          <span class="rc-badge" id="rcBadge">POS RANK</span>
+          <span class="rc-wage" id="rcWage">인정 시급: 10,030원</span>
+        </div>
+        <h2 class="rc-title" id="rcTitle"></h2>
+        <div class="rc-score" id="rcScore"></div>
+
+        <div class="stat-grid-4">
+          <div class="stat-box">
+            <span class="sb-k">계산 상품</span>
+            <span class="sb-v" id="stCount">0개</span>
+          </div>
+          <div class="stat-box">
+            <span class="sb-k">최대 콤보</span>
+            <span class="sb-v" id="stCombo">0x</span>
+          </div>
+          <div class="stat-box">
+            <span class="sb-k">폐기 방어</span>
+            <span class="sb-v" id="stBlocked">0건</span>
+          </div>
+          <div class="stat-box">
+            <span class="sb-k">근무 미션</span>
+            <span class="sb-v" id="stMission">도전 중</span>
+          </div>
+        </div>
+
+        <p class="rc-comment" id="rcComment"></p>
+        <div class="rc-tip-box" id="rcTipBox"></div>
+      </div>
+
+      <div class="action-grid">
+        <button type="button" class="btn-sub btn-png" id="btnSavePng">🖼️ 편의점 알바 등급 영수증(PNG) 저장</button>
+        <button type="button" class="btn-sub" id="btnRetry">🔄 15초 재근무 도전</button>
+        <button type="button" class="btn-sub" id="btnCopyRes">📋 매출 기록 복사하기</button>
+      </div>
+
+      <div class="aff-card" data-aff-slot="barcode-rush-recommend">
+        <strong>편의점 야식·홈카페 추천 아이템</strong>
+        <p>인기 컵라면 세트와 무선 바코드 스캐너·간식 추천 영역입니다.</p>
+      </div>
+      <p class="aff-disc">※ 이 영역은 제휴마케팅 링크가 포함될 수 있으며, 일정액의 수수료를 제공받을 수 있습니다.</p>
+    </section>
+  </main>
+
+  <article class="seo-guide-box" aria-label="15초 편의점 바코드 스캐너 이용 가이드">
+    <h2>15초 편의점 바코드 스캐너(Barcode Rush) 완벽 공략 가이드</h2>
+    <p>
+      <strong>Barcode Rush(알바생 스피드 챌린지)</strong>는 제한 시간 15초 동안 컨베이어 벨트 위를 빠르게 지나가는
+      삼각김밥, 컵라면, 바나나우유, 도시락 등의 바코드를 붉은 스캐너 레이저 선에 맞춰 정확하게 스캔하는
+      리듬·순발력 타임어택 웹게임입니다.
+    </p>
+
+    <h3>이용 방법 및 핵심 규칙</h3>
+    <ul>
+      <li><strong>근무 시간대 &amp; 스캐너 선택:</strong> 오전 등교길, 점심 피크타임, 심야 야식러시 중 원하는 난이도와 <em>표준 핸드 스캐너</em>(판정 범위 확장) 또는 <em>고속 멀티 스캐너</em>(피버 가속)를 조합해 시작합니다.</li>
+      <li><strong>레이저 정밀 스캔:</strong> 상품이 화면 하단의 붉은 바코드 레이저 라인을 통과할 때 <strong>[바코드 스캔]</strong> 버튼이나 캔버스 터치(PC는 스페이스바)를 누르면 경쾌한 "삑!" 소리와 함께 매출이 누적됩니다.</li>
+      <li><strong>폐기 상품(유통기한 경과 우유) 주의:</strong> 빨간 경고 표시가 붙은 <strong>유통기한 지난 우유</strong>를 실수로 스캔하면 콤보가 초기화되고 폐기 손실액이 차감됩니다. 지나가도록 두거나 <strong>[폐기 패스]</strong> 버튼으로 즉시 걸러내면 보너스 점수를 얻습니다.</li>
+    </ul>
+
+    <h3>고득점 활용 팁 &amp; 시급 등급 시스템</h3>
+    <p>
+      레이저 정중앙에서 <strong>PERFECT SCAN</strong>을 연속으로 성공하면 콤보 배율과 함께 벨트 속도가 빨라지는
+      <strong>피버 타임(FEVER)</strong>이 발동해 짧은 15초 안에 폭발적인 매출을 올릴 수 있습니다.
+      근무 종료 후에는 기록에 따라 <em>시급 5만 원급 에이스 점장</em>부터 <em>포스기 앞에서 멘붕 온 첫날 알바생</em>까지
+      총 5단계 등급 영수증이 발급됩니다.
+    </p>
+
+    <h3>자주 묻는 질문 (FAQ)</h3>
+    <ul>
+      <li><strong>Q. PC와 모바일 모두 조작이 가능한가요?</strong> 네, 스마트폰에서는 화면 터치 및 하단 스캔 버튼으로, PC에서는 스페이스바(스캔)와 오른쪽 방향키(폐기 패스)로 플레이할 수 있습니다.</li>
+      <li><strong>Q. 폐기 상품을 그냥 지나치게 두어도 되나요?</strong> 네, 스캔하지 않고 벨트 아래로 통과시키면 콤보가 유지되며, 직접 [폐기 패스] 버튼으로 분류하면 추가 방어 점수를 획득합니다.</li>
+      <li><strong>Q. 결과 영수증 카드는 어떻게 저장하나요?</strong> 게임 종료 후 결과 화면에서 '편의점 알바 등급 영수증(PNG) 저장' 버튼을 클릭하면 이미지로 바로 저장됩니다.</li>
+    </ul>
+  </article>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initBarcodeRush() {
+      const STORAGE_KEY = "dailycube_barcode_rush_v1";
+
+      const SHIFTS = {
+        morning: {
+          name: "오전 등교길",
+          baseSpeed: 235,
+          spawnInterval: 0.56,
+          discardRate: 0.20,
+          scoreMult: 1.0
+        },
+        lunch: {
+          name: "점심 피크타임",
+          baseSpeed: 280,
+          spawnInterval: 0.48,
+          discardRate: 0.24,
+          scoreMult: 1.15
+        },
+        night: {
+          name: "심야 야식러시",
+          baseSpeed: 330,
+          spawnInterval: 0.41,
+          discardRate: 0.29,
+          scoreMult: 1.3
+        }
+      };
+
+      const SCANNERS = {
+        hand: {
+          name: "표준 핸드 스캐너",
+          hitWindow: 46,
+          perfectWindow: 18,
+          feverGain: 14
+        },
+        auto: {
+          name: "고속 멀티 스캐너",
+          hitWindow: 38,
+          perfectWindow: 16,
+          feverGain: 21
+        }
+      };
+
+      const NORMAL_PRODUCTS = [
+        { id: "samgak", icon: "🍙", name: "참치마요 삼각김밥", price: 1300, barcode: "8801012" },
+        { id: "banana", icon: "🍌", name: "단지 바나나우유", price: 1700, barcode: "8802045" },
+        { id: "ramen", icon: "🍜", name: "매콤 컵라면", price: 1400, barcode: "8803089" },
+        { id: "lunchbox", icon: "🍱", name: "제육 듬뿍 도시락", price: 4900, barcode: "8804110" },
+        { id: "coffee", icon: "🥤", name: "얼음컵 아메리카노", price: 2100, barcode: "8805192" },
+        { id: "sandwich", icon: "🥪", name: "에그마요 샌드위치", price: 2800, barcode: "8806234" },
+        { id: "snack", icon: "🥨", name: "단짠 감자스낵", price: 1800, barcode: "8807301" }
+      ];
+
+      const DISCARD_PRODUCTS = [
+        { id: "expired_milk", icon: "🥛", name: "유통기한 지난 우유", tag: "폐기대상", barcode: "EXP-000" },
+        { id: "expired_kimbap", icon: "🍙", name: "폐기 임박 삼각김밥", tag: "폐기대상", barcode: "EXP-999" }
+      ];
+
+      const MISSIONS = [
+        { id: "bm1", text: "15초 동안 정상 상품 14개 이상 스캔하기", check: (st) => st.scannedCount >= 14 },
+        { id: "bm2", text: "폐기 상품 실수 0회 & 최대 콤보 10 이상 달성", check: (st) => st.discardMistakes === 0 && st.maxCombo >= 10 },
+        { id: "bm3", text: "누적 매출 45,000원 이상 달성하기", check: (st) => st.revenue >= 45000 }
+      ];
+
+      function getTodayMission() {
+        const d = new Date();
+        const idx = (d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate()) % MISSIONS.length;
+        return MISSIONS[idx];
+      }
+
+      const todayMission = getTodayMission();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return { bestRevenue: 0, bestCount: 0, clearedMissionDate: "" };
+      }
+
+      function saveState(st) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+        } catch (e) {}
+      }
+
+      const saved = loadState();
+      const todayStr = new Date().toISOString().slice(0, 10);
+
+      let selectedShift = "morning";
+      let selectedScanner = "hand";
+      let soundOn = true;
+      let audioCtx = null;
+      let toastTimer = null;
+
+      let rafId = null;
+      let lastTs = 0;
+      let timeLeft = 15.0;
+      let revenue = 0;
+      let scannedCount = 0;
+      let combo = 0;
+      let maxCombo = 0;
+      let discardBlocked = 0;
+      let discardMistakes = 0;
+      let feverGauge = 0; // 0..100
+      let feverActive = false;
+      let feverTimer = 0;
+      let beltOffset = 0;
+      let laserFlash = 0;
+      let spawnTimer = 0;
+      let beltItems = [];
+      let particles = [];
+      let floatingTexts = [];
+      let lastOutcome = null;
+
+      const canvas = document.getElementById("posCanvas");
+      const ctx = canvas.getContext("2d");
+      const LASER_Y = 470;
+
+      const scrLobby = document.getElementById("scrLobby");
+      const scrPlay = document.getElementById("scrPlay");
+      const scrResult = document.getElementById("scrResult");
+
+      function setText(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+
+      function formatWon(n) {
+        return `${Math.round(n).toLocaleString("ko-KR")}원`;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      // 경쾌한 바코드 "삑!" 비프음 + 경고음 합성
+      function playBeep(kind = "scan", pitchBoost = 0) {
+        if (!soundOn) return;
+        try {
+          const AudioCtor = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtor) return;
+          if (!audioCtx) audioCtx = new AudioCtor();
+          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          if (kind === "scan" || kind === "perfect") {
+            osc.type = "square";
+            const baseFreq = kind === "perfect" ? 2150 : 1850;
+            osc.frequency.setValueAtTime(baseFreq + pitchBoost, now);
+            gain.gain.setValueAtTime(0.06, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.07);
+          } else if (kind === "pass") {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(660, now);
+            osc.frequency.exponentialRampToValueAtTime(990, now + 0.09);
+            gain.gain.setValueAtTime(0.07, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.11);
+          } else {
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(190, now);
+            osc.frequency.linearRampToValueAtTime(130, now + 0.22);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.25);
+          }
+        } catch (e) {}
+      }
+
+      function refreshLobbyUI() {
+        const done = saved.clearedMissionDate === todayStr;
+        setText("dailyMissionTag", done ? "오늘의 근무 미션 완료 ✅" : "오늘의 근무 미션");
+        setText("dailyMissionDesc", todayMission.text);
+        setText("bestRecordTxt", `최고 매출: ${formatWon(saved.bestRevenue)} (${saved.bestCount}개)`);
+      }
+
+      function updateHud() {
+        setText("hudTime", `${Math.max(0, timeLeft).toFixed(1)}s`);
+        setText("hudCount", `${scannedCount}개`);
+        setText("hudCombo", `${combo}x`);
+        setText("hudScore", formatWon(revenue));
+
+        const pct = feverActive ? Math.round((feverTimer / 3.2) * 100) : Math.round(feverGauge);
+        setText("feverLabel", feverActive ? "⚡ FEVER 2X 가속 중!" : `🔥 FEVER ${pct}%`);
+        const fill = document.getElementById("feverFill");
+        if (fill) fill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+      }
+
+      function addBurst(x, y, color) {
+        for (let i = 0; i < 12; i += 1) {
+          const ang = (Math.PI * 2 * i) / 12;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(ang) * (70 + Math.random() * 105),
+            vy: Math.sin(ang) * (70 + Math.random() * 105),
+            life: 0.36,
+            color
+          });
+        }
+      }
+
+      function addFloatingText(x, y, text, color = "#6EE7B7") {
+        floatingTexts.push({ x, y, text, color, life: 0.65 });
+      }
+
+      function spawnBeltItem() {
+        const shift = SHIFTS[selectedShift];
+        const isDiscard = Math.random() < shift.discardRate;
+        const spec = isDiscard
+          ? DISCARD_PRODUCTS[Math.floor(Math.random() * DISCARD_PRODUCTS.length)]
+          : NORMAL_PRODUCTS[Math.floor(Math.random() * NORMAL_PRODUCTS.length)];
+
+        const comboAccel = Math.min(165, combo * 11);
+        const feverBoost = feverActive ? 1.25 : 1.0;
+
+        beltItems.push({
+          ...spec,
+          isDiscard,
+          x: canvas.width / 2,
+          y: -46,
+          vy: (shift.baseSpeed + comboAccel) * feverBoost,
+          resolved: false,
+          discardedAnim: 0
+        });
+      }
+
+      // 레이저 라인 근처 가장 가까운 미처리 상품 찾기
+      function getTargetItem() {
+        const scanner = SCANNERS[selectedScanner];
+        let best = null;
+        let bestDist = Infinity;
+        for (let i = 0; i < beltItems.length; i += 1) {
+          const it = beltItems[i];
+          if (it.resolved) continue;
+          const dist = Math.abs(it.y - LASER_Y);
+          if (dist <= scanner.hitWindow + 24 && dist < bestDist) {
+            best = it;
+            bestDist = dist;
+          }
+        }
+        return best;
+      }
+
+      function handleScanAction() {
+        laserFlash = 0.16;
+        const scanner = SCANNERS[selectedScanner];
+        const shift = SHIFTS[selectedShift];
+        const target = getTargetItem();
+
+        if (!target) {
+          playBeep("error");
+          addFloatingText(canvas.width / 2, LASER_Y - 26, "허공 스캔!", "#94A3B8");
+          return;
+        }
+
+        const dist = Math.abs(target.y - LASER_Y);
+        if (dist > scanner.hitWindow) {
+          playBeep("error");
+          addFloatingText(target.x, target.y - 24, "타이밍 빗나감!", "#FBBF24");
+          return;
+        }
+
+        target.resolved = true;
+
+        // 폐기 상품을 실수로 스캔한 경우
+        if (target.isDiscard) {
+          discardMistakes += 1;
+          combo = 0;
+          feverActive = false;
+          feverGauge = Math.max(0, feverGauge - 35);
+          revenue = Math.max(0, revenue - 3000);
+          playBeep("error");
+          addBurst(target.x, target.y, "#EF4444");
+          addFloatingText(target.x, target.y - 24, "🚨 폐기 스캔! -3,000원", "#F87171");
+          showToast(`⚠️ ${target.name}는 폐기 상품입니다! 스캔하지 마세요!`);
+          updateHud();
+          return;
+        }
+
+        // 정상 상품 바코드 스캔 성공!
+        const isPerfect = dist <= scanner.perfectWindow;
+        scannedCount += 1;
+        combo += 1;
+        if (combo > maxCombo) maxCombo = combo;
+
+        const feverMult = feverActive ? 2.0 : 1.0;
+        const perfectBonus = isPerfect ? 1.25 : 1.0;
+        const comboBonus = 1 + Math.min(1.5, combo * 0.08);
+        const earned = Math.round(target.price * shift.scoreMult * feverMult * perfectBonus * comboBonus);
+        revenue += earned;
+
+        if (!feverActive) {
+          feverGauge += isPerfect ? scanner.feverGain : Math.round(scanner.feverGain * 0.65);
+          if (feverGauge >= 100) {
+            feverGauge = 100;
+            feverActive = true;
+            feverTimer = 3.2;
+            showToast("⚡ FEVER TIME! 3.2초간 매출 2배 & 벨트 초고속 가속!");
+          }
+        }
+
+        playBeep(isPerfect ? "perfect" : "scan", Math.min(500, combo * 24));
+        addBurst(target.x, target.y, isPerfect ? "#FCD34D" : "#34D399");
+        addFloatingText(
+          target.x,
+          target.y - 24,
+          `${isPerfect ? "삑! PERFECT" : "삑!"} +${formatWon(earned)}`,
+          isPerfect ? "#FCD34D" : "#6EE7B7"
+        );
+        updateHud();
+      }
+
+      // 폐기 상품을 오른쪽으로 밀어 패스 처리
+      function handleDiscardPassAction() {
+        const target = getTargetItem();
+        if (!target) return;
+
+        if (target.isDiscard) {
+          target.resolved = true;
+          target.discardedAnim = 1;
+          discardBlocked += 1;
+          combo += 1;
+          if (combo > maxCombo) maxCombo = combo;
+          const bonus = 1500 + combo * 100;
+          revenue += bonus;
+          playBeep("pass");
+          addBurst(target.x + 60, target.y, "#38BDF8");
+          addFloatingText(target.x, target.y - 24, `🗑️ 폐기 차단! +${formatWon(bonus)}`, "#7DD3FC");
+          updateHud();
+        } else {
+          // 정상 상품을 버리면 콤보 초기화
+          target.resolved = true;
+          target.discardedAnim = 1;
+          combo = 0;
+          playBeep("error");
+          addFloatingText(target.x, target.y - 24, "정상 상품 폐기 실수!", "#F87171");
+          updateHud();
+        }
+      }
+
+      function drawBarcodePattern(x, y, w, h) {
+        const bars = [2, 1, 3, 1, 2, 2, 1, 3, 1, 2, 1, 2];
+        let cx = x - w / 2;
+        ctx.fillStyle = "#0F172A";
+        for (let i = 0; i < bars.length; i += 1) {
+          const bw = bars[i] * 2;
+          if (i % 2 === 0) {
+            ctx.fillRect(cx, y - h / 2, bw, h);
+          }
+          cx += bw + 1.5;
+        }
+      }
+
+      function drawScene() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // 컨베이어 벨트 프레임
+        const beltX = 68;
+        const beltW = canvas.width - 136;
+        ctx.fillStyle = feverActive ? "#102A2E" : "#071B1E";
+        ctx.fillRect(beltX, 0, beltW, canvas.height);
+
+        ctx.strokeStyle = feverActive ? "#F59E0B" : "#1E5D63";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(beltX, -4, beltW, canvas.height + 8);
+
+        // 움직이는 컨베이어 벨트 가로 눈금선
+        ctx.strokeStyle = "rgba(153, 246, 228, 0.1)";
+        ctx.lineWidth = 2;
+        for (let y = (beltOffset % 44) - 44; y < canvas.height; y += 44) {
+          ctx.beginPath();
+          ctx.moveTo(beltX + 8, y);
+          ctx.lineTo(beltX + beltW - 8, y);
+          ctx.stroke();
+        }
+
+        // 스캐너 레이저 인식 구역 배경
+        const scanner = SCANNERS[selectedScanner];
+        ctx.fillStyle = laserFlash > 0
+          ? "rgba(16, 185, 129, 0.28)"
+          : "rgba(239, 68, 68, 0.09)";
+        ctx.fillRect(beltX, LASER_Y - scanner.hitWindow, beltW, scanner.hitWindow * 2);
+
+        // 붉은 바코드 스캐너 레이저 선
+        ctx.strokeStyle = laserFlash > 0 ? "#34D399" : "#EF4444";
+        ctx.lineWidth = laserFlash > 0 ? 5 : 3;
+        ctx.beginPath();
+        ctx.moveTo(28, LASER_Y);
+        ctx.lineTo(canvas.width - 28, LASER_Y);
+        ctx.stroke();
+
+        ctx.fillStyle = "#FCA5A5";
+        ctx.font = "800 11px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("LASER SCAN LINE", 34, LASER_Y - 8);
+
+        // 벨트 위 상품 카드 렌더링
+        beltItems.forEach((it) => {
+          if (it.resolved && !it.discardedAnim) return;
+          const drawX = it.discardedAnim ? it.x + it.discardedAnim * 160 : it.x;
+          const cardW = 248;
+          const cardH = 66;
+
+          ctx.fillStyle = it.isDiscard ? "#450A0A" : "#F8FAFC";
+          ctx.beginPath();
+          ctx.roundRect(drawX - cardW / 2, it.y - cardH / 2, cardW, cardH, 14);
+          ctx.fill();
+
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = it.isDiscard ? "#EF4444" : "#10B981";
+          ctx.stroke();
+
+          // 상품 아이콘
+          ctx.font = "30px 'Noto Sans KR', sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(it.icon, drawX - 92, it.y);
+
+          // 상품명 & 가격/경고
+          ctx.textAlign = "left";
+          ctx.fillStyle = it.isDiscard ? "#FECACA" : "#0F172A";
+          ctx.font = "900 14px 'Noto Sans KR', sans-serif";
+          ctx.fillText(it.name, drawX - 66, it.y - 11);
+
+          ctx.fillStyle = it.isDiscard ? "#F87171" : "#059669";
+          ctx.font = "800 12px 'Noto Sans KR', sans-serif";
+          ctx.fillText(
+            it.isDiscard ? "⚠️ 유통기한 경과 (스캔 금지)" : `${formatWon(it.price)}`,
+            drawX - 66,
+            it.y + 11
+          );
+
+          // 우측 미니 바코드 라벨 박스
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(drawX + 62, it.y - 18, 48, 36);
+          drawBarcodePattern(drawX + 86, it.y, 38, 24);
+        });
+
+        // 파티클 & 플로팅 텍스트
+        particles.forEach((p) => {
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        floatingTexts.forEach((ft) => {
+          ctx.fillStyle = ft.color;
+          ctx.font = "900 15px 'Noto Sans KR', sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(ft.text, ft.x, ft.y);
+        });
+      }
+
+      function tick(ts) {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+
+        timeLeft -= dt;
+        if (timeLeft <= 0) {
+          timeLeft = 0;
+          updateHud();
+          finishPosShift();
+          return;
+        }
+
+        if (laserFlash > 0) laserFlash = Math.max(0, laserFlash - dt);
+
+        if (feverActive) {
+          feverTimer -= dt;
+          if (feverTimer <= 0) {
+            feverActive = false;
+            feverGauge = 0;
+          }
+        }
+
+        const shift = SHIFTS[selectedShift];
+        const curSpeed = (shift.baseSpeed + Math.min(165, combo * 11)) * (feverActive ? 1.25 : 1.0);
+        beltOffset += curSpeed * dt;
+
+        spawnTimer -= dt;
+        if (spawnTimer <= 0) {
+          spawnBeltItem();
+          const intervalScale = feverActive ? 0.78 : Math.max(0.75, 1 - combo * 0.012);
+          spawnTimer = shift.spawnInterval * intervalScale;
+        }
+
+        const nextItems = [];
+        for (let i = 0; i < beltItems.length; i += 1) {
+          const it = beltItems[i];
+          it.y += curSpeed * dt;
+          if (it.discardedAnim > 0) it.discardedAnim += dt * 4;
+
+          // 레이저 통과 후 벨트 하단 도달 판정
+          if (it.y > canvas.height + 36) {
+            if (!it.resolved) {
+              if (it.isDiscard) {
+                // 폐기 상품을 스캔하지 않고 안전하게 패스!
+                discardBlocked += 1;
+                addFloatingText(canvas.width / 2, canvas.height - 34, "폐기 패스 유지 ✓", "#5EEAD4");
+              } else {
+                // 정상 상품을 놓치면 콤보 초기화
+                combo = 0;
+                addFloatingText(canvas.width / 2, canvas.height - 34, "계산 누락! 콤보 초기화", "#FCA5A5");
+              }
+            }
+            continue;
+          }
+          nextItems.push(it);
+        }
+        beltItems = nextItems;
+
+        particles = particles
+          .map((p) => ({
+            ...p,
+            x: p.x + p.vx * dt,
+            y: p.y + p.vy * dt,
+            life: p.life - dt
+          }))
+          .filter((p) => p.life > 0);
+
+        floatingTexts = floatingTexts
+          .map((ft) => ({
+            ...ft,
+            y: ft.y - 40 * dt,
+            life: ft.life - dt
+          }))
+          .filter((ft) => ft.life > 0);
+
+        updateHud();
+        drawScene();
+        rafId = requestAnimationFrame(tick);
+      }
+
+      // 5단계 편의점 알바 등급 산출
+      function getPosGrade(rev, count, mistakes) {
+        if (rev >= 58000 && count >= 17 && mistakes === 0) {
+          return {
+            badge: "ACE MANAGER · S등급",
+            wage: "인정 시급: 50,000원",
+            title: "시급 5만 원급 에이스 점장",
+            comment: "눈보다 빠른 레이저 스캔과 칼같은 폐기 선별로 본사에서도 스카우트 제의가 들어올 전설의 에이스 점장입니다!",
+            tip: "💡 점장 한마디: 피버 타임 2배 구간에서 도시락·샌드위치 같은 고단가 상품을 정밀 스캔한 것이 신의 한 수였습니다."
+          };
+        }
+        if (rev >= 40000 && count >= 13) {
+          return {
+            badge: "VETERAN CREW · A등급",
+            wage: "인정 시급: 28,000원",
+            title: "피크타임 혼자 다 막는 3년 차 베테랑 알바",
+            comment: "점심·야식 러시에도 흔들림 없이 바코드를 찍어내며 대기 줄을 순식간에 비우는 핵심 인재입니다!",
+            tip: "💡 근무 팁: 폐기 상품을 [폐기 패스] 버튼으로 직접 밀어내면 추가 보너스와 함께 콤보가 1단계 더 올라갑니다."
+          };
+        }
+        if (rev >= 24000 && count >= 8) {
+          return {
+            badge: "SOLID STAFF · B등급",
+            wage: "인정 시급: 15,500원",
+            title: "손 빠르고 꼼꼼한 우리 동네 모범 알바생",
+            comment: "기본 포스기 조작이 안정적이고 폐기 상품 구분 감각도 훌륭합니다. 조금만 더 콤보를 이으면 점장 승급이 눈앞입니다!",
+            tip: "💡 근무 팁: 레이저 정중앙(PERFECT)에 맞춰 스캔하면 피버 게이지가 훨씬 빠르게 차오릅니다."
+          };
+        }
+        if (rev >= 10000) {
+          return {
+            badge: "ROOKIE TRAINEE · C등급",
+            wage: "인정 시급: 11,200원",
+            title: "바코드 위치 찾는 중인 1주 차 수습 알바생",
+            comment: "삼각김밥과 바나나우유 바코드를 열심히 찍었지만 아직 피크타임 벨트 속도가 조금 벅찹니다.",
+            tip: "💡 근무 팁: 오전 등교길 코스와 '표준 핸드 스캐너'를 선택해 판정 범위를 넓히면 훨씬 수월합니다."
+          };
+        }
+        return {
+          badge: "PANIC DAY 1 · D등급",
+          wage: "인정 시급: 수습 교육 중",
+          title: "포스기 앞에서 멘붕 온 첫날 알바생",
+          comment: "유통기한 지난 폐기 우유까지 같이 찍어버려 포스기에서 경고음이 울렸습니다! 심호흡하고 다시 교대 근무에 도전해 보세요.",
+          tip: "💡 근무 팁: 빨간 경고 표시가 뜬 폐기 우유는 절대 스캔하지 말고 그대로 지나가게 두세요!"
+        };
+      }
+
+      function finishPosShift() {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+
+        const grade = getPosGrade(revenue, scannedCount, discardMistakes);
+        const missionPassed = todayMission.check({
+          scannedCount,
+          discardMistakes,
+          maxCombo,
+          revenue
+        });
+
+        if (revenue > saved.bestRevenue) saved.bestRevenue = revenue;
+        if (scannedCount > saved.bestCount) saved.bestCount = scannedCount;
+        if (missionPassed) saved.clearedMissionDate = todayStr;
+        saveState(saved);
+        refreshLobbyUI();
+
+        lastOutcome = {
+          revenue,
+          scannedCount,
+          maxCombo,
+          discardBlocked,
+          discardMistakes,
+          grade,
+          missionPassed
+        };
+
+        setText("rcBadge", grade.badge);
+        setText("rcWage", grade.wage);
+        setText("rcTitle", grade.title);
+        setText("rcScore", `총 정산 매출: ${formatWon(revenue)} · 계산 완료 ${scannedCount}개`);
+        setText("stCount", `${scannedCount}개`);
+        setText("stCombo", `${maxCombo}x`);
+        setText("stBlocked", `${discardBlocked}건`);
+        setText("stMission", missionPassed ? "달성 ✅" : "미달성");
+        setText("rcComment", grade.comment);
+        setText("rcTipBox", grade.tip);
+
+        scrPlay.classList.remove("active");
+        scrResult.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function startPosShift() {
+        cancelAnimationFrame(rafId);
+        timeLeft = 15.0;
+        revenue = 0;
+        scannedCount = 0;
+        combo = 0;
+        maxCombo = 0;
+        discardBlocked = 0;
+        discardMistakes = 0;
+        feverGauge = 0;
+        feverActive = false;
+        feverTimer = 0;
+        beltOffset = 0;
+        laserFlash = 0;
+        spawnTimer = 0.2;
+        beltItems = [];
+        particles = [];
+        floatingTexts = [];
+        lastTs = 0;
+
+        updateHud();
+        scrLobby.classList.remove("active");
+        scrResult.classList.remove("active");
+        scrPlay.classList.add("active");
+
+        playBeep("scan", 200);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      // 선택지 이벤트
+      document.querySelectorAll("#shiftGrid .sel-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedShift = btn.dataset.shift || "morning";
+          document.querySelectorAll("#shiftGrid .sel-btn").forEach((b) => {
+            b.classList.toggle("selected", b === btn);
+          });
+          playBeep("scan", 120);
+        });
+      });
+
+      document.querySelectorAll("#scannerGrid .sel-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedScanner = btn.dataset.scanner || "hand";
+          document.querySelectorAll("#scannerGrid .sel-btn").forEach((b) => {
+            b.classList.toggle("selected", b === btn);
+          });
+          playBeep("scan", 180);
+        });
+      });
+
+      const btnSound = document.getElementById("btnSound");
+      btnSound.addEventListener("click", () => {
+        soundOn = !soundOn;
+        btnSound.textContent = soundOn ? "🔊 삑! 효과음 ON" : "🔇 삑! 효과음 OFF";
+        showToast(soundOn ? "바코드 스캔 효과음이 켜졌습니다." : "효과음이 꺼졌습니다.");
+      });
+
+      document.getElementById("btnStartPos").addEventListener("click", startPosShift);
+      document.getElementById("btnRetry").addEventListener("click", startPosShift);
+
+      document.getElementById("btnScanTrigger").addEventListener("click", handleScanAction);
+      document.getElementById("btnDiscardTrigger").addEventListener("click", handleDiscardPassAction);
+
+      canvas.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        handleScanAction();
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (!scrPlay.classList.contains("active")) return;
+        if (e.code === "Space" || e.key === "Enter") {
+          e.preventDefault();
+          handleScanAction();
+        } else if (e.key === "ArrowRight" || e.key === "Delete") {
+          e.preventDefault();
+          handleDiscardPassAction();
+        }
+      });
+
+      document.getElementById("btnCopyRes").addEventListener("click", () => {
+        if (!lastOutcome) return;
+        const txt = [
+          `🧾 [DailyCube 15초 편의점 바코드 스캐너]`,
+          `• 등급: ${lastOutcome.grade.title} (${lastOutcome.grade.wage})`,
+          `• 정산 매출: ${formatWon(lastOutcome.revenue)} | 계산: ${lastOutcome.scannedCount}개 | 최대 콤보: ${lastOutcome.maxCombo}x`,
+          `👉 내 시급 측정하기: ${window.location.href}`
+        ].join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(() => {});
+        }
+        showToast("편의점 정산 영수증 기록이 복사되었습니다!");
+      });
+
+      document.getElementById("btnSavePng").addEventListener("click", () => {
+        if (!lastOutcome) return;
+        const out = document.createElement("canvas");
+        out.width = 800;
+        out.height = 760;
+        const g = out.getContext("2d");
+
+        const grad = g.createLinearGradient(0, 0, 800, 760);
+        grad.addColorStop(0, "#065F46");
+        grad.addColorStop(1, "#041316");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 800, 760);
+
+        g.fillStyle = "#06181C";
+        g.beginPath();
+        g.roundRect(44, 44, 712, 672, 28);
+        g.fill();
+
+        g.strokeStyle = "#34D399";
+        g.lineWidth = 3;
+        g.beginPath();
+        g.roundRect(60, 60, 680, 640, 22);
+        g.stroke();
+
+        g.textAlign = "center";
+        g.fillStyle = "#99F6E4";
+        g.font = "800 17px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("BARCODE RUSH · POS RECEIPT CARD", 400, 114);
+
+        g.fillStyle = "#FCD34D";
+        g.font = "900 20px 'Noto Sans KR', sans-serif";
+        g.fillText(lastOutcome.grade.wage, 400, 152);
+
+        g.fillStyle = "#FFFFFF";
+        g.font = "900 32px 'Noto Sans KR', sans-serif";
+        g.fillText(lastOutcome.grade.title, 400, 204);
+
+        g.fillStyle = "#6EE7B7";
+        g.font = "800 22px 'Noto Sans KR', sans-serif";
+        g.fillText(
+          `정산 매출 ${formatWon(lastOutcome.revenue)} · 계산 ${lastOutcome.scannedCount}개 · 최대 ${lastOutcome.maxCombo}x`,
+          400,
+          252
+        );
+
+        const chars = Array.from(lastOutcome.grade.comment);
+        const lines = [];
+        let line = "";
+        for (let i = 0; i < chars.length; i += 1) {
+          const test = line + chars[i];
+          if (g.measureText(test).width > 580 && line !== "") {
+            lines.push(line);
+            line = chars[i];
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+
+        g.fillStyle = "#E6FFFA";
+        g.font = "600 18px 'Noto Sans KR', sans-serif";
+        lines.slice(0, 3).forEach((ln, idx) => {
+          g.fillText(ln, 400, 326 + idx * 30);
+        });
+
+        g.fillStyle = "#5EEAD4";
+        g.font = "700 16px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("DailyCube · 15초 편의점 바코드 스캐너", 400, 656);
+
+        const a = document.createElement("a");
+        a.download = "barcode-rush-pos-receipt.png";
+        a.href = out.toDataURL("image/png");
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast("편의점 알바 등급 영수증(PNG)이 저장되었습니다!");
+      });
+
+      refreshLobbyUI();
+    })();
+  </script>
+</body>
+</html>
