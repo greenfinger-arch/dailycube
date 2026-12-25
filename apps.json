@@ -624,6 +624,19 @@
     "featured": false
   },
     {
+    "id": "nail-studio",
+    "title": "내 손등 톤에 찰떡인 인생 네일 아트 스튜디오",
+    "description": "10손가락 개별·일괄 시뮬레이터로 셰이프·피니시·컬러를 직접 조합해 보세요! 손등 피부 톤별 맞춤 조화도 분석과 10손가락 네일 레시피 카드(PNG) 저장까지 지원합니다.",
+    "category": "curation",
+    "categoryLabel": "✨ 취향·라이프 큐레이션",
+    "duration": "30초",
+    "tag": "네일아트시뮬레이터",
+    "emoji": "💅",
+    "accentBg": "#fce7f3",
+    "path": "./nail-studio/",
+    "featured": false
+  },
+    {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",

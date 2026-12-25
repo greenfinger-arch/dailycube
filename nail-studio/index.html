@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>네일 셰이프·텍스처 시뮬레이터 &amp; 10손가락 디자인 스튜디오 (Nail Studio Atelier) | DailyCube</title>
+  <meta name="description" content="10손가락 개별 셰이프·컬러·피니시 커스텀부터 손등 톤 매칭, 데일리 케어 루틴, 레시피 카드 PNG 저장까지 한 번에 즐기는 네일 전용 인터랙티브 스튜디오." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="네일 셰이프·텍스처 시뮬레이터 &amp; 10손가락 디자인 스튜디오 (Nail Studio Atelier) | DailyCube" />
+  <meta property="og:description" content="손가락마다 다른 셰이프와 텍스처를 입혀보는 네일 시뮬레이터! 액센트 룰, 케어 루틴, PNG 레시피 카드까지." />
+  <meta property="og:url" content="https://dailycube.kr/nail-studio/" />
+  <meta property="og:image" content="https://dailycube.kr/nail-studio/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #22141B;
+      --bg-bot: #0C070A;
+      --card: #2C1923;
+      --card-sub: #1B0F15;
+      --text: #FDF6F9;
+      --sub: #F6BED2;
+      --muted: #C7A8B6;
+      --border: #4D2E3E;
+      --accent: #FF8FB1;
+      --gold: #F7D399;
+      --mint: #86EFAC;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #4A2437 0%, var(--bg-top) 48%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 64px;
+      line-height: 1.6;
+    }
+
+    .studio-shell {
+      width: 100%;
+      max-width: 600px;
+      background: rgba(19, 10, 15, 0.96);
+      border: 1.5px solid #593548;
+      border-radius: 30px;
+      box-shadow: 0 30px 70px -16px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(255, 143, 177, 0.2);
+      overflow: hidden;
+    }
+
+    .studio-header {
+      background: linear-gradient(135deg, #4B2337 0%, #27131D 56%, #130A0F 100%);
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(246, 190, 210, 0.25);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .app-badge {
+      font-family: var(--font-en);
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      background: rgba(255, 143, 177, 0.2);
+      border: 1px solid rgba(255, 143, 177, 0.45);
+      color: #FFE4EC;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .dex-pill {
+      font-size: 0.71rem;
+      font-weight: 900;
+      color: var(--gold);
+      background: rgba(247, 211, 153, 0.14);
+      border: 1px solid rgba(247, 211, 153, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .studio-sub {
+      font-size: 0.77rem;
+      color: #F7DCE6;
+      font-weight: 500;
+    }
+
+    .content {
+      padding: 20px 18px 26px;
+    }
+
+    h1 {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.34;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    /* 10손가락 실시간 네일 보드 */
+    .hand-board {
+      background: linear-gradient(165deg, #27151E 0%, #140B10 100%);
+      border: 1px solid #4F2F40;
+      border-radius: 22px;
+      padding: 14px 12px;
+      margin-bottom: 14px;
+    }
+
+    .hand-board-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hand-title {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--sub);
+    }
+
+    .target-toggle {
+      display: inline-flex;
+      background: #11090D;
+      border: 1px solid #462938;
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .target-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-ko);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .target-btn.active {
+      background: var(--accent);
+      color: #1A0B12;
+    }
+
+    .fingers-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .finger-slot {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1.5px solid #442736;
+      border-radius: 16px;
+      padding: 9px 4px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .finger-slot.active {
+      border-color: var(--gold);
+      background: rgba(247, 211, 153, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .nail-preview {
+      width: 34px;
+      height: 46px;
+      margin-bottom: 6px;
+      position: relative;
+      transition: all 0.2s ease;
+      box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.35), 0 6px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .nail-preview.shape-round { border-radius: 17px 17px 11px 11px; }
+    .nail-preview.shape-almond { border-radius: 22px 22px 10px 10px; width: 30px; }
+    .nail-preview.shape-square { border-radius: 5px 5px 10px 10px; }
+    .nail-preview.shape-coffin { border-radius: 8px 8px 14px 14px; clip-path: polygon(12% 0%, 88% 0%, 100% 100%, 0% 100%); }
+    .nail-preview.shape-stiletto { border-radius: 18px 18px 6px 6px; clip-path: polygon(50% 0%, 100% 78%, 84% 100%, 16% 100%, 0% 78%); }
+
+    .nail-preview.finish-matte::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(0.5px);
+      pointer-events: none;
+    }
+
+    .nail-preview.finish-gloss::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 6px;
+      width: 9px;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.55);
+      transform: rotate(-10deg);
+      pointer-events: none;
+    }
+
+    .nail-preview.finish-chrome::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, transparent 20%, rgba(255, 255, 255, 0.65) 50%, transparent 80%);
+      pointer-events: none;
+    }
+
+    .nail-preview.finish-cat::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 65% 38%, rgba(255, 255, 255, 0.72), transparent 55%);
+      pointer-events: none;
+    }
+
+    .nail-preview.finish-french::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 11px;
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .finger-lbl {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #F5E6EC;
+    }
+
+    .finger-art {
+      font-size: 0.58rem;
+      color: var(--gold);
+      margin-top: 1px;
+      min-height: 14px;
+    }
+
+    .hand-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.73rem;
+      color: #E5CBD6;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(246, 190, 210, 0.2);
+      flex-wrap: wrap;
+    }
+
+    /* 퀵 프리셋 & 톤 선택 */
+    .preset-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      flex: 0 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #FCECF3;
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .section-box {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--sub);
+    }
+
+    .color-row {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+    }
+
+    .swatch-btn {
+      height: 32px;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+
+    .swatch-btn.active {
+      border-color: #FFFFFF;
+      transform: scale(1.08);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .pill-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .pill-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 7px 4px;
+      color: var(--text);
+      font-family: var(--font-ko);
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: linear-gradient(145deg, #6A2C4A 0%, #3E182B 100%);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .skin-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .skin-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 6px;
+      color: var(--text);
+      font-family: var(--font-ko);
+      font-size: 0.73rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .skin-btn.active {
+      border-color: var(--gold);
+      background: rgba(247, 211, 153, 0.16);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 12px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #FF8FB1 0%, #F472B6 52%, #F7D399 100%);
+      color: #1B0B13;
+      font-family: var(--font-ko);
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 24px -8px rgba(255, 143, 177, 0.45);
+    }
+
+    .btn-ghost {
+      padding: 0 12px;
+      border-radius: 15px;
+      border: 1.5px solid #5E394C;
+      background: var(--card);
+      color: var(--gold);
+      font-family: var(--font-ko);
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* 처방·케어 리포트 박스 */
+    .report-box {
+      background: linear-gradient(160deg, #2B1722 0%, #160C12 100%);
+      border: 1.5px solid var(--accent);
+      border-radius: 22px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .report-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .report-badge {
+      font-family: var(--font-en);
+      font-size: 0.67rem;
+      font-weight: 900;
+      background: var(--accent);
+      color: #1A0B12;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .report-score {
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--mint);
+    }
+
+    .report-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .care-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .care-item {
+      background: rgba(15, 8, 12, 0.85);
+      border: 1px solid #4A2C3B;
+      border-radius: 14px;
+      padding: 10px 11px;
+    }
+
+    .care-k {
+      display: block;
+      font-size: 0.65rem;
+      color: var(--gold);
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .care-v {
+      display: block;
+      font-size: 0.76rem;
+      color: #FDF6F9;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-sub {
+      padding: 11px 10px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.79rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-png {
+      grid-column: 1 / -1;
+      background: #4B2337;
+      border-color: var(--accent);
+      color: #FFE4EC;
+      padding: 13px;
+    }
+
+    /* 제휴 마케팅 슬롯 (애드센스 심사 대기 중 임시 숨김 처리) */
+    .aff-card,
+    .aff-disc {
+      display: none !important;
+    }
+
+    .aff-card {
+      background: #1B0F15;
+      border: 1px solid #4D2E3E;
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .aff-disc {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* 메인 하단 SEO 정보성 가이드 아티클 */
+    .seo-guide-box {
+      width: 100%;
+      max-width: 600px;
+      margin-top: 22px;
+      background: rgba(19, 10, 15, 0.94);
+      border: 1px solid #593548;
+      border-radius: 24px;
+      padding: 22px 20px;
+      color: #F7DCE6;
+    }
+
+    .seo-guide-box h2 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--sub);
+      margin-top: 14px;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box p,
+    .seo-guide-box li {
+      font-size: 0.82rem;
+      color: #DFC2CE;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box ul {
+      padding-left: 18px;
+      margin-bottom: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #FDF6F9;
+      color: #1A0B12;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="studio-shell">
+    <header class="studio-header">
+      <div class="header-top">
+        <span class="app-badge">NAIL STUDIO ATELIER</span>
+        <span class="dex-pill" id="dexPill">저장된 아트 0개</span>
+      </div>
+      <p class="studio-sub">10손가락 네일 시뮬레이터 · 셰이프·피니시·액센트 룰 &amp; 큐티클 케어 처방</p>
+    </header>
+
+    <div class="content">
+      <h1>10손가락 네일 셰이프·텍스처 시뮬레이터</h1>
+      <p class="lead">한 손가락만 골라 <strong>포인티·아몬드·스퀘어·코핀·스틸레토</strong> 셰이프와 <strong>글로스·매트·크롬·마그네틱(캣아이)·프렌치</strong> 피니시를 따로 입혀 보고, <strong>10손가락 일괄 적용</strong>으로 완성해 보세요.</p>
+
+      <div class="preset-strip" aria-label="네일 원클릭 프리셋">
+        <button type="button" class="preset-btn" data-preset="syrup">🍓 시럽 로즈 데일리</button>
+        <button type="button" class="preset-btn" data-preset="chrome">🪩 실버 크롬 엣지</button>
+        <button type="button" class="preset-btn" data-preset="velvet">🍷 버건디 벨벳</button>
+        <button type="button" class="preset-btn" data-preset="french">🤍 클린 프렌치</button>
+        <button type="button" class="preset-btn" data-preset="cat">✨ 문라이트 캣아이</button>
+      </div>
+
+      <section class="hand-board" aria-label="손가락별 네일 미리보기">
+        <div class="hand-board-top">
+          <span class="hand-title">💅 손가락을 터치해 개별 커스텀</span>
+          <div class="target-toggle">
+            <button type="button" class="target-btn active" id="modeSingle">선택 손가락만</button>
+            <button type="button" class="target-btn" id="modeAll">10손가락 일괄</button>
+          </div>
+        </div>
+        <div class="fingers-row" id="fingersRow"></div>
+        <div class="hand-status">
+          <span id="activeFingerInfo">선택: 약지(4번) · 아몬드 · 글로스</span>
+          <span id="harmonyTag" style="color: var(--mint); font-weight: 800;">밸런스 양호</span>
+        </div>
+      </section>
+
+      <div class="section-box">
+        <div class="section-head">
+          <span>1. 컬러 스와치</span>
+          <span id="colorNameLbl" style="color: var(--gold);">시럽 로즈</span>
+        </div>
+        <div class="color-row" id="colorRow"></div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-head">
+          <span>2. 네일 셰이프 (5종)</span>
+          <span id="shapeNameLbl" style="color: var(--gold);">아몬드</span>
+        </div>
+        <div class="pill-grid-5" id="shapeGrid">
+          <button type="button" class="pill-btn" data-shape="round">라운드</button>
+          <button type="button" class="pill-btn active" data-shape="almond">아몬드</button>
+          <button type="button" class="pill-btn" data-shape="square">스퀘어</button>
+          <button type="button" class="pill-btn" data-shape="coffin">코핀</button>
+          <button type="button" class="pill-btn" data-shape="stiletto">스틸레토</button>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-head">
+          <span>3. 피니시·텍스처 (5종)</span>
+          <span id="finishNameLbl" style="color: var(--gold);">글로스</span>
+        </div>
+        <div class="pill-grid-5" id="finishGrid">
+          <button type="button" class="pill-btn active" data-finish="gloss">글로스</button>
+          <button type="button" class="pill-btn" data-finish="matte">매트</button>
+          <button type="button" class="pill-btn" data-finish="chrome">크롬</button>
+          <button type="button" class="pill-btn" data-finish="cat">캣아이</button>
+          <button type="button" class="pill-btn" data-finish="french">프렌치</button>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-head">
+          <span>4. 손등 피부 톤 기준</span>
+          <span style="font-size:0.7rem; color:var(--muted);">처방 리포트에 반영</span>
+        </div>
+        <div class="skin-row" id="skinGrid">
+          <button type="button" class="skin-btn active" data-skin="fair">🌸 밝은 쿨/페어</button>
+          <button type="button" class="skin-btn" data-skin="warm">🍯 따뜻한 웜/허니</button>
+          <button type="button" class="skin-btn" data-skin="tan">🤎 건강한 탄/올리브</button>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-primary" id="btnAnalyze">✨ 네일 조화도 &amp; 케어 처방 생성</button>
+        <button type="button" class="btn-ghost" id="btnAccentMix">💫 액센트 배치</button>
+        <button type="button" class="btn-ghost" id="btnRandomNail">🎲 랜덤</button>
+      </div>
+
+      <section class="report-box" id="reportBox">
+        <div class="report-top">
+          <span class="report-badge">NAIL PRESCRIPTION</span>
+          <span class="report-score" id="reportScore">조화도 96%</span>
+        </div>
+        <h2 class="report-title" id="reportTitle">시럽 로즈 아몬드 · 밸런스 아트워크</h2>
+        <div class="care-grid">
+          <div class="care-item">
+            <span class="care-k">💧 큐티클·손톱 케어</span>
+            <span class="care-v" id="careTip">호호바 오일 1방울 + 베이스코트 2레이어</span>
+          </div>
+          <div class="care-item">
+            <span class="care-k">⚠️ 리무벌·유지 주의</span>
+            <span class="care-v" id="careWarn">아세톤 프리 패드 사용 · 3주 주기 교체</span>
+          </div>
+        </div>
+
+        <div class="action-grid">
+          <button type="button" class="btn-sub btn-png" id="btnSavePng">🖼️ 10손가락 네일 레시피 카드(PNG) 저장</button>
+          <button type="button" class="btn-sub" id="btnCopyRecipe">📋 네일 레시피 복사</button>
+          <button type="button" class="btn-sub" id="btnMirrorHand">🪞 대칭 액센트 적용</button>
+        </div>
+
+        <div class="aff-card" data-aff-slot="nail-studio-recommend">
+          <strong>이 조합에 맞는 젤네일·오일 추천</strong>
+          <p id="affDesc">선택한 컬러와 피니시에 맞춘 추천 슬롯입니다.</p>
+        </div>
+        <p class="aff-disc">※ 이 영역은 제휴마케팅 링크가 포함될 수 있으며, 일정액의 수수료를 제공받을 수 있습니다.</p>
+      </section>
+    </div>
+  </main>
+
+  <article class="seo-guide-box" aria-label="네일 셰이프 및 젤네일 유지 가이드">
+    <h2>손가락 셰이프·텍스처별 네일 디자인 &amp; 케어 가이드 (Nail Studio Atelier)</h2>
+    <p>
+      <strong>Nail Studio Atelier</strong>는 오직 <strong>네일 아트</strong>에만 집중한 인터랙티브 스튜디오입니다.
+      엄지·검지·중지·약지·소지 5손가락에 각기 다른 컬러와 셰이프, 피니시를 적용해 보고
+      손등 톤과의 조화도와 큐티클 케어 루틴을 한 번에 확인할 수 있습니다.
+    </p>
+
+    <h3>네일 셰이프 선택 가이드</h3>
+    <ul>
+      <li><strong>아몬드 &amp; 라운드:</strong> 손가락이 길어 보이고 데일리 오피스·모임 어디에나 무난한 만능 셰이프입니다.</li>
+      <li><strong>스퀘어 &amp; 코핀:</strong> 모던하고 깔끔한 인상을 주며, 시럽 컬러나 프렌치 라인과 궁합이 좋습니다.</li>
+      <li><strong>스틸레토:</strong> 뾰족한 끝선이 강렬한 포인트가 되므로 파티·촬영 시즌에 추천합니다.</li>
+    </ul>
+
+    <h3>젤네일 손상을 줄이는 관리법</h3>
+    <ul>
+      <li><strong>베이스코트 보호:</strong> 착색과 박리를 막기 위해 컬러 전 투명 베이스를 얇게 도포하세요.</li>
+      <li><strong>보습 루틴:</strong> 핸드크림만 바르기보다 큐티클 오일을 손톱 뿌리(루눌라) 주변에 흡수시킨 뒤 보습막을 씌우는 것이 효과적입니다.</li>
+    </ul>
+  </article>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initNailStudio() {
+      const STORAGE_KEY = "dailycube_nail_studio_v1";
+
+      const FINGER_NAMES = ["엄지", "검지", "중지", "약지", "소지"];
+      const COLORS = [
+        { name: "시럽 로즈", hex: "#E88D9D" },
+        { name: "밀키 베이지", hex: "#EBD5C3" },
+        { name: "버건디 와인", hex: "#6D1F34" },
+        { name: "미드나잇 네이비", hex: "#233554" },
+        { name: "세이지 그린", hex: "#739A86" },
+        { name: "라벤더 시럽", hex: "#B9A3D6" },
+        { name: "실버 크롬", hex: "#CBD5E1" },
+        { name: "골드 샴페인", hex: "#E6C280" }
+      ];
+
+      const SHAPE_LABELS = { round: "라운드", almond: "아몬드", square: "스퀘어", coffin: "코핀", stiletto: "스틸레토" };
+      const FINISH_LABELS = { gloss: "글로스", matte: "매트", chrome: "크롬", cat: "캣아이", french: "프렌치" };
+
+      const PRESETS = {
+        syrup: { colorIdx: 0, shape: "almond", finish: "gloss", accentIdx: 7, accentFinish: "cat" },
+        chrome: { colorIdx: 6, shape: "coffin", finish: "chrome", accentIdx: 3, accentFinish: "gloss" },
+        velvet: { colorIdx: 2, shape: "square", finish: "matte", accentIdx: 7, accentFinish: "chrome" },
+        french: { colorIdx: 1, shape: "round", finish: "french", accentIdx: 0, accentFinish: "gloss" },
+        cat: { colorIdx: 5, shape: "stiletto", finish: "cat", accentIdx: 6, accentFinish: "chrome" }
+      };
+
+      const SKIN_ADVICE = {
+        fair: { label: "밝은 쿨/페어", care: "로즈·라벤더·실버 크롬이 투명감을 살려줍니다.", warn: "탁한 머드 컬러는 손톱만 떠 보일 수 있습니다." },
+        warm: { label: "따뜻한 웜/허니", care: "시럽 로즈·샴페인 골드·세이지 그린이 조화롭습니다.", warn: "차갑고 푸른 톤은 단독보다 프렌치 라인으로 쓰세요." },
+        tan: { label: "건강한 탄/올리브", care: "버건디·밀키 베이지·골드 하이라이트가 멋스럽습니다.", warn: "너무 연한 파스텔 1코트는 뭉개져 보일 수 있습니다." }
+      };
+
+      const state = {
+        activeFinger: 3,
+        batchAll: false,
+        skin: "fair",
+        nails: [
+          { colorIdx: 0, shape: "almond", finish: "gloss" },
+          { colorIdx: 0, shape: "almond", finish: "gloss" },
+          { colorIdx: 0, shape: "almond", finish: "gloss" },
+          { colorIdx: 7, shape: "almond", finish: "cat" },
+          { colorIdx: 0, shape: "almond", finish: "gloss" }
+        ]
+      };
+
+      let toastTimer = null;
+
+      function loadSaved() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) return arr;
+          }
+        } catch (e) {}
+        return [];
+      }
+
+      function saveCurrentDesign() {
+        const sig = state.nails.map((n) => `${n.colorIdx}${n.shape[0]}${n.finish[0]}`).join("-");
+        const list = loadSaved();
+        if (!list.includes(sig)) {
+          list.push(sig);
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+        }
+        document.getElementById("dexPill").textContent = `저장된 아트 ${list.length}개`;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function applyToTarget(updater) {
+        if (state.batchAll) {
+          state.nails.forEach((n) => updater(n));
+        } else {
+          updater(state.nails[state.activeFinger]);
+        }
+      }
+
+      function renderFingers() {
+        const row = document.getElementById("fingersRow");
+        row.innerHTML = "";
+        state.nails.forEach((n, idx) => {
+          const slot = document.createElement("button");
+          slot.type = "button";
+          slot.className = `finger-slot${idx === state.activeFinger ? " active" : ""}`;
+          const col = COLORS[n.colorIdx] || COLORS[0];
+          const isAccent = idx === 3 || idx === 1;
+          slot.innerHTML = `
+            <div class="nail-preview shape-${n.shape} finish-${n.finish}" style="background:${col.hex};"></div>
+            <span class="finger-lbl">${FINGER_NAMES[idx]}</span>
+            <span class="finger-art">${isAccent ? FINISH_LABELS[n.finish] : ""}</span>
+          `;
+          slot.addEventListener("click", () => {
+            state.activeFinger = idx;
+            renderAll();
+          });
+          row.appendChild(slot);
+        });
+      }
+
+      function renderColors() {
+        const row = document.getElementById("colorRow");
+        row.innerHTML = "";
+        const cur = state.nails[state.activeFinger];
+        COLORS.forEach((c, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `swatch-btn${idx === cur.colorIdx ? " active" : ""}`;
+          btn.style.background = c.hex;
+          btn.title = c.name;
+          btn.addEventListener("click", () => {
+            applyToTarget((n) => { n.colorIdx = idx; });
+            renderAll();
+          });
+          row.appendChild(btn);
+        });
+      }
+
+      function syncControls() {
+        const cur = state.nails[state.activeFinger];
+        const col = COLORS[cur.colorIdx] || COLORS[0];
+
+        document.getElementById("modeSingle").classList.toggle("active", !state.batchAll);
+        document.getElementById("modeAll").classList.toggle("active", state.batchAll);
+
+        document.getElementById("colorNameLbl").textContent = col.name;
+        document.getElementById("shapeNameLbl").textContent = SHAPE_LABELS[cur.shape];
+        document.getElementById("finishNameLbl").textContent = FINISH_LABELS[cur.finish];
+
+        document.querySelectorAll("#shapeGrid .pill-btn").forEach((b) => b.classList.toggle("active", b.dataset.shape === cur.shape));
+        document.querySelectorAll("#finishGrid .pill-btn").forEach((b) => b.classList.toggle("active", b.dataset.finish === cur.finish));
+        document.querySelectorAll("#skinGrid .skin-btn").forEach((b) => b.classList.toggle("active", b.dataset.skin === state.skin));
+
+        document.getElementById("activeFingerInfo").textContent =
+          `선택: ${FINGER_NAMES[state.activeFinger]} · ${SHAPE_LABELS[cur.shape]} · ${FINISH_LABELS[cur.finish]}`;
+
+        const uniqueFinishes = new Set(state.nails.map((n) => n.finish)).size;
+        const uniqueColors = new Set(state.nails.map((n) => n.colorIdx)).size;
+        const harmony = uniqueFinishes <= 2 && uniqueColors <= 3 ? "조화도 96% · 세련된 밸런스" : "조화도 89% · 개성파 믹스";
+        document.getElementById("harmonyTag").textContent = harmony;
+        document.getElementById("reportScore").textContent = harmony.split("·")[0].trim();
+
+        const skinInfo = SKIN_ADVICE[state.skin];
+        document.getElementById("reportTitle").textContent = `${col.name} ${SHAPE_LABELS[cur.shape]} · ${skinInfo.label} 매칭`;
+        document.getElementById("careTip").textContent = skinInfo.care;
+        document.getElementById("careWarn").textContent = skinInfo.warn;
+        document.getElementById("affDesc").textContent = `'${col.name}' 컬러와 '${FINISH_LABELS[cur.finish]}' 피니시 맞춤 추천 슬롯입니다.`;
+      }
+
+      function renderAll() {
+        renderFingers();
+        renderColors();
+        syncControls();
+      }
+
+      document.getElementById("modeSingle").addEventListener("click", () => { state.batchAll = false; syncControls(); });
+      document.getElementById("modeAll").addEventListener("click", () => { state.batchAll = true; syncControls(); });
+
+      document.querySelectorAll("#shapeGrid .pill-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyToTarget((n) => { n.shape = btn.dataset.shape; });
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll("#finishGrid .pill-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyToTarget((n) => { n.finish = btn.dataset.finish; });
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll("#skinGrid .skin-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.skin = btn.dataset.skin;
+          syncControls();
+        });
+      });
+
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          state.nails = state.nails.map((_, idx) => {
+            if (idx === 3) return { colorIdx: p.accentIdx, shape: p.shape, finish: p.accentFinish };
+            return { colorIdx: p.colorIdx, shape: p.shape, finish: p.finish };
+          });
+          renderAll();
+          showToast(`${btn.textContent} 프리셋이 적용되었습니다!`);
+        });
+      });
+
+      document.getElementById("btnAccentMix").addEventListener("click", () => {
+        const base = state.nails[0];
+        const nextCol = (base.colorIdx + 6) % COLORS.length;
+        state.nails[1] = { ...base, colorIdx: nextCol, finish: "chrome" };
+        state.nails[3] = { ...base, colorIdx: nextCol, finish: "cat" };
+        renderAll();
+        showToast("검지·약지 포인트 액센트가 배치되었습니다!");
+      });
+
+      document.getElementById("btnMirrorHand").addEventListener("click", () => {
+        const base = state.nails[0];
+        state.nails = state.nails.map((_, idx) => ({
+          colorIdx: idx === 3 ? (base.colorIdx + 1) % COLORS.length : base.colorIdx,
+          shape: base.shape,
+          finish: idx === 3 ? "cat" : base.finish
+        }));
+        renderAll();
+        showToast("대칭 밸런스로 정리되었습니다!");
+      });
+
+      document.getElementById("btnRandomNail").addEventListener("click", () => {
+        const shapes = Object.keys(SHAPE_LABELS);
+        const finishes = Object.keys(FINISH_LABELS);
+        const baseCol = Math.floor(Math.random() * COLORS.length);
+        const baseShape = shapes[Math.floor(Math.random() * shapes.length)];
+        const baseFin = finishes[Math.floor(Math.random() * finishes.length)];
+        state.nails = state.nails.map((_, idx) => ({
+          colorIdx: idx === 3 ? (baseCol + 2) % COLORS.length : baseCol,
+          shape: baseShape,
+          finish: idx === 3 ? finishes[Math.floor(Math.random() * finishes.length)] : baseFin
+        }));
+        renderAll();
+        showToast("랜덤 네일 조합이 완성되었습니다!");
+      });
+
+      document.getElementById("btnAnalyze").addEventListener("click", () => {
+        saveCurrentDesign();
+        syncControls();
+        showToast("네일 조화도·케어 처방이 저장되었습니다!");
+      });
+
+      document.getElementById("btnCopyRecipe").addEventListener("click", () => {
+        const summary = state.nails.map((n, i) => `${FINGER_NAMES[i]}(${COLORS[n.colorIdx].name}/${FINISH_LABELS[n.finish]})`).join(", ");
+        const txt = [
+          `💅 [DailyCube Nail Studio Atelier 레시피]`,
+          `• 피부 톤: ${SKIN_ADVICE[state.skin].label}`,
+          `• 손가락별 조합: ${summary}`,
+          `👉 내 네일 시뮬레이션: ${window.location.href}`
+        ].join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(() => {});
+        }
+        showToast("네일 레시피가 복사되었습니다!");
+      });
+
+      document.getElementById("btnSavePng").addEventListener("click", () => {
+        saveCurrentDesign();
+        const out = document.createElement("canvas");
+        out.width = 800; out.height = 680;
+        const g = out.getContext("2d");
+
+        const grad = g.createLinearGradient(0, 0, 800, 680);
+        grad.addColorStop(0, "#4B2337");
+        grad.addColorStop(1, "#0C070A");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 800, 680);
+
+        g.fillStyle = "#190E14";
+        g.beginPath(); g.roundRect(44, 44, 712, 592, 28); g.fill();
+        g.strokeStyle = "#FF8FB1"; g.lineWidth = 3;
+        g.beginPath(); g.roundRect(60, 60, 680, 560, 22); g.stroke();
+
+        g.textAlign = "center";
+        g.fillStyle = "#F6BED2";
+        g.font = "800 17px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("NAIL STUDIO ATELIER · 10-FINGER RECIPE", 400, 118);
+
+        g.fillStyle = "#FFFFFF";
+        g.font = "900 28px 'Noto Sans KR', sans-serif";
+        g.fillText(document.getElementById("reportTitle").textContent, 400, 172);
+
+        state.nails.forEach((n, idx) => {
+          const x = 148 + idx * 126;
+          g.fillStyle = COLORS[n.colorIdx].hex;
+          g.beginPath();
+          g.roundRect(x - 36, 236, 72, 130, 24);
+          g.fill();
+          g.fillStyle = "#F5E6EC";
+          g.font = "800 17px 'Noto Sans KR', sans-serif";
+          g.fillText(FINGER_NAMES[idx], x, 400);
+          g.fillStyle = "#F7D399";
+          g.font = "700 14px 'Noto Sans KR', sans-serif";
+          g.fillText(FINISH_LABELS[n.finish], x, 424);
+        });
+
+        g.fillStyle = "#C7A8B6";
+        g.font = "700 16px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("DailyCube · 10손가락 네일 셰이프·텍스처 시뮬레이터", 400, 580);
+
+        const a = document.createElement("a");
+        a.download = "nail-studio-recipe.png";
+        a.href = out.toDataURL("image/png");
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        showToast("10손가락 네일 레시피 카드(PNG)가 저장되었습니다!");
+      });
+
+      document.getElementById("dexPill").textContent = `저장된 아트 ${loadSaved().length}개`;
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
