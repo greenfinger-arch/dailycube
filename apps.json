@@ -637,6 +637,19 @@
     "featured": false
   },
     {
+    "id": "scarf-mood",
+    "title": "코트·넥라인별 인생 스카프 & 매듭법 시뮬레이터",
+    "description": "소재·패턴·매듭법·아우터 컬러·넥라인을 실시간 SVG 시뮬레이션으로 조합해 보세요! 3단계 매듭 연출법과 실전 스타일 팁, PNG 스타일 카드 저장까지 지원합니다.",
+    "category": "curation",
+    "categoryLabel": "✨ 취향·라이프 큐레이션",
+    "duration": "30초",
+    "tag": "스카프매듭법",
+    "emoji": "🧣",
+    "accentBg": "#fef3c7",
+    "path": "./scarf-mood/",
+    "featured": false
+  },
+    {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",

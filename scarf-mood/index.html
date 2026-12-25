@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>스카프 무드 &amp; 매듭 시뮬레이터 (Scarf Mood Atelier) | DailyCube</title>
+  <meta name="description" content="실크·캐시미어·모달·린넨 등 스카프 소재와 패턴, 매듭법(프렌치 노트, 아스코트, 트윌리 리본, 폭포수 드레이프)을 넥라인·코트 컬러와 조합해 시뮬레이션하는 인터랙티브 앱." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="스카프 무드 &amp; 매듭 시뮬레이터 (Scarf Mood Atelier) | DailyCube" />
+  <meta property="og:description" content="아, 맞아 맞아! 넥라인·아우터·매듭법까지 한눈에 보는 스카프 무드 시뮬레이터와 PNG 스타일 카드 저장." />
+  <meta property="og:url" content="https://dailycube.kr/scarf-mood/" />
+  <meta property="og:image" content="https://dailycube.kr/scarf-mood/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #1E1813;
+      --bg-bot: #0A0806;
+      --card: #271F18;
+      --card-sub: #17120E;
+      --text: #FAF6F0;
+      --sub: #E8C794;
+      --muted: #B9AA98;
+      --border: #433528;
+      --accent: #D9A45E;
+      --burgundy: #9E3B4A;
+      --mint: #86EFAC;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #3E2F21 0%, var(--bg-top) 48%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 64px;
+      line-height: 1.6;
+    }
+
+    .atelier-shell {
+      width: 100%;
+      max-width: 600px;
+      background: rgba(16, 12, 9, 0.96);
+      border: 1.5px solid #4F3E2F;
+      border-radius: 30px;
+      box-shadow: 0 30px 70px -16px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(217, 164, 94, 0.2);
+      overflow: hidden;
+    }
+
+    .atelier-header {
+      background: linear-gradient(135deg, #3F2F21 0%, #221A13 56%, #100C09 100%);
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(232, 199, 148, 0.26);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .app-badge {
+      font-family: var(--font-en);
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      background: rgba(217, 164, 94, 0.2);
+      border: 1px solid rgba(217, 164, 94, 0.45);
+      color: #FDECC8;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .dex-pill {
+      font-size: 0.71rem;
+      font-weight: 900;
+      color: var(--mint);
+      background: rgba(134, 239, 172, 0.12);
+      border: 1px solid rgba(134, 239, 172, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .atelier-sub {
+      font-size: 0.77rem;
+      color: #EFE2CE;
+      font-weight: 500;
+    }
+
+    .content {
+      padding: 20px 18px 26px;
+    }
+
+    h1 {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.34;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    /* 스카프 드레이프 & 매듭 스테이지 */
+    .drape-stage {
+      background: linear-gradient(165deg, #241C16 0%, #120E0B 100%);
+      border: 1px solid #49392B;
+      border-radius: 22px;
+      padding: 16px 14px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 152px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .svg-frame {
+      width: 152px;
+      height: 162px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 25%, #32271D 0%, #130F0C 100%);
+      border: 1px solid rgba(232, 199, 148, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .drape-meta h2 {
+      font-size: 1.04rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .drape-meta p {
+      font-size: 0.76rem;
+      color: #E3D4C0;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag {
+      font-size: 0.67rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(217, 164, 94, 0.16);
+      border: 1px solid rgba(217, 164, 94, 0.38);
+      color: #FDECC8;
+    }
+
+    /* 상황 프리셋 스트립 */
+    .preset-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      flex: 0 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #F5E8D5;
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .sec-box {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--sub);
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .opt-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 6px;
+      color: var(--text);
+      font-family: var(--font-ko);
+      font-size: 0.71rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+
+    .opt-btn.active {
+      background: linear-gradient(145deg, #4B3624 0%, #2B1F15 100%);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .pattern-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+
+    .pat-btn {
+      height: 36px;
+      border-radius: 11px;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pat-btn.active {
+      border-color: #FFFFFF;
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .coat-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .coat-btn {
+      height: 30px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+    }
+
+    .coat-btn.active {
+      border-color: #FFFFFF;
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    /* 매듭 튜토리얼 카드 */
+    .guide-card {
+      background: linear-gradient(160deg, #2A2017 0%, #16110D 100%);
+      border: 1.5px solid var(--accent);
+      border-radius: 22px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .guide-badge {
+      display: inline-block;
+      font-family: var(--font-en);
+      font-size: 0.67rem;
+      font-weight: 900;
+      background: var(--accent);
+      color: #16100A;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .guide-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    .steps-list {
+      padding-left: 18px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      color: #EFE2CE;
+    }
+
+    .steps-list li {
+      margin-bottom: 4px;
+    }
+
+    .aha-box {
+      background: rgba(13, 10, 8, 0.85);
+      border: 1px dashed rgba(232, 199, 148, 0.45);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      color: #FDECC8;
+      margin-bottom: 12px;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 7px;
+    }
+
+    .btn-sub {
+      padding: 11px 8px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      font-family: var(--font-ko);
+      font-size: 0.77rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-png {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #E8C794 0%, #B88646 100%);
+      color: #16100A;
+      border: none;
+      padding: 13px;
+      font-weight: 900;
+    }
+
+    /* 제휴 마케팅 슬롯 (애드센스 심사 대기 중 임시 숨김 처리) */
+    .aff-card,
+    .aff-disc {
+      display: none !important;
+    }
+
+    .aff-card {
+      background: #17120E;
+      border: 1px solid #433528;
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .aff-disc {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* 메인 하단 SEO 정보성 가이드 아티클 */
+    .seo-guide-box {
+      width: 100%;
+      max-width: 600px;
+      margin-top: 22px;
+      background: rgba(16, 12, 9, 0.94);
+      border: 1px solid #4F3E2F;
+      border-radius: 24px;
+      padding: 22px 20px;
+      color: #EFE2CE;
+    }
+
+    .seo-guide-box h2 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--sub);
+      margin-top: 14px;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box p,
+    .seo-guide-box li {
+      font-size: 0.82rem;
+      color: #D7C8B3;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box ul {
+      padding-left: 18px;
+      margin-bottom: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #FAF6F0;
+      color: #16100A;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="atelier-shell">
+    <header class="atelier-header">
+      <div class="header-top">
+        <span class="app-badge">SCARF MOOD ATELIER</span>
+        <span class="dex-pill" id="dexPill">스타일 0/12 수집</span>
+      </div>
+      <p class="atelier-sub">스카프 소재·패턴·매듭법 시뮬레이터 · 넥라인 &amp; 코트 컬러 매칭</p>
+    </header>
+
+    <div class="content">
+      <h1>스카프 무드 &amp; 매듭 시뮬레이터</h1>
+      <p class="lead"><strong>소재의 낙차, 패턴의 시선 유도, 매듭법, 코트 컬러</strong>를 조합해 보세요. "아, 맞아 맞아!" 하고 무릎을 치게 되는 3단계 매듭 가이드와 스타일 카드를 바로 만들어 줍니다.</p>
+
+      <div class="preset-strip" aria-label="상황별 스카프 프리셋">
+        <button type="button" class="preset-btn" data-preset="paris">🗼 파리지앵 프렌치</button>
+        <button type="button" class="preset-btn" data-preset="office">💼 오피스 넥타</button>
+        <button type="button" class="preset-btn" data-preset="winter">❄️ 캐시미어 볼륨</button>
+        <button type="button" class="preset-btn" data-preset="bag">👜 트윌리 핸들</button>
+      </div>
+
+      <section class="drape-stage">
+        <div class="svg-frame" id="svgFrame"></div>
+        <div class="drape-meta">
+          <h2 id="liveTitle">실크 트윌 · 프렌치 노트</h2>
+          <p id="liveDesc">목선을 가볍게 감싸며 V라인 시선을 만들어 주는 클래식 비율입니다.</p>
+          <div class="tag-row">
+            <span class="tag" id="tagFabric">낙차 우수</span>
+            <span class="tag" id="tagNeck">V넥·셔츠 최적</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="sec-box">
+        <div class="sec-head">
+          <span>1. 스카프 소재</span>
+          <span id="fabricLbl" style="color: var(--sub);">실크 트윌</span>
+        </div>
+        <div class="grid-4" id="fabricGrid">
+          <button type="button" class="opt-btn active" data-fabric="silk">실크 트윌</button>
+          <button type="button" class="opt-btn" data-fabric="cashmere">캐시미어</button>
+          <button type="button" class="opt-btn" data-fabric="modal">모달·쉬폰</button>
+          <button type="button" class="opt-btn" data-fabric="linen">코튼·린넨</button>
+        </div>
+      </div>
+
+      <div class="sec-box">
+        <div class="sec-head">
+          <span>2. 패턴 &amp; 컬러 (6종)</span>
+          <span id="patLbl" style="color: var(--sub);">버건디 페이즐리</span>
+        </div>
+        <div class="pattern-row" id="patternRow"></div>
+      </div>
+
+      <div class="sec-box">
+        <div class="sec-head">
+          <span>3. 매듭법 (4종)</span>
+          <span id="knotLbl" style="color: var(--sub);">프렌치 노트</span>
+        </div>
+        <div class="grid-4" id="knotGrid">
+          <button type="button" class="opt-btn active" data-knot="french">프렌치 노트</button>
+          <button type="button" class="opt-btn" data-knot="ascot">아스코트 타이</button>
+          <button type="button" class="opt-btn" data-knot="cascade">폭포수 드레이프</button>
+          <button type="button" class="opt-btn" data-knot="twilly">트윌리 리본</button>
+        </div>
+      </div>
+
+      <div class="sec-box">
+        <div class="sec-head">
+          <span>4. 아우터·코트 컬러 &amp; 넥라인</span>
+          <span id="neckLbl" style="color: var(--sub);">셔츠·블라우스</span>
+        </div>
+        <div class="coat-row" id="coatRow" style="margin-bottom:8px;"></div>
+        <div class="grid-3" id="neckGrid">
+          <button type="button" class="opt-btn active" data-neck="shirt">셔츠·블라우스</button>
+          <button type="button" class="opt-btn" data-neck="turtleneck">터틀넥·니트</button>
+          <button type="button" class="opt-btn" data-neck="coat">오픈 코트</button>
+        </div>
+      </div>
+
+      <section class="guide-card">
+        <span class="guide-badge" id="guideBadge">3-STEP KNOT RECIPE</span>
+        <h2 class="guide-title" id="guideTitle">프렌치 노트 연출법</h2>
+        <ol class="steps-list" id="stepsList"></ol>
+        <div class="aha-box" id="ahaBox">💡 아, 맞아 맞아 포인트: 매듭을 목 중앙에서 살짝 1.5cm 비켜 두면 답답해 보이지 않고 얼굴형이 또렷해집니다.</div>
+
+        <div class="action-grid">
+          <button type="button" class="btn-sub btn-png" id="btnSavePng">🖼️ 스카프 무드 스타일 카드(PNG) 저장</button>
+          <button type="button" class="btn-sub" id="btnRandom">🎲 랜덤 조합</button>
+          <button type="button" class="btn-sub" id="btnCopy">📋 연출법 복사</button>
+          <button type="button" class="btn-sub" id="btnReset">↩️ 기본값</button>
+        </div>
+
+        <div class="aff-card" data-aff-slot="scarf-mood-recommend">
+          <strong>이 조합과 어울리는 스카프·링 추천</strong>
+          <p id="affDesc">선택한 소재와 패턴에 맞춘 추천 슬롯입니다.</p>
+        </div>
+        <p class="aff-disc">※ 이 영역은 제휴마케팅 링크가 포함될 수 있으며, 일정액의 수수료를 제공받을 수 있습니다.</p>
+      </section>
+    </div>
+  </main>
+
+  <article class="seo-guide-box" aria-label="스카프 소재 및 매듭법 가이드">
+    <h2>소재·넥라인별 스카프 매듭법 &amp; 컬러 매칭 가이드 (Scarf Mood Atelier)</h2>
+    <p>
+      <strong>Scarf Mood Atelier</strong>는 스카프의 <strong>소재 낙차, 패턴, 매듭법, 코트 컬러</strong>를 실시간으로 조합해
+      거울 앞에서 바로 따라 할 수 있는 3단계 연출법과 스타일 카드를 제공하는 스카프 전용 시뮬레이터입니다.
+    </p>
+
+    <h3>소재별 특징과 추천 매듭</h3>
+    <ul>
+      <li><strong>실크 트윌:</strong> 탄성과 광택이 살아 있어 프렌치 노트나 트윌리 리본처럼 형태가 잡히는 매듭에 가장 잘 어울립니다.</li>
+      <li><strong>캐시미어:</strong> 볼륨과 보온력이 뛰어나 겨울 코트 위에서 한 번 감아 넘기는 볼륨 드레이프에 적합합니다.</li>
+      <li><strong>모달·쉬폰 &amp; 코튼·린넨:</strong> 흐르는 듯한 주름이 강점이므로 폭포수 드레이프나 느슨한 루프 스타일이 자연스럽습니다.</li>
+    </ul>
+
+    <h3>"아, 맞아 맞아" 스타일링 팁</h3>
+    <ul>
+      <li><strong>보색·톤온톤 공식:</strong> 네이비·차콜·블랙 코트에는 버건디·머스터드·아이보리 패턴이 얼굴빛을 살려 줍니다.</li>
+      <li><strong>스카프 링 활용:</strong> 매듭이 두꺼워지는 것이 부담스럽다면 실크 링을 통과시켜 부피를 줄여 보세요.</li>
+    </ul>
+  </article>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initScarfMoodAtelier() {
+      const STORAGE_KEY = "dailycube_scarf_mood_v1";
+
+      const FABRICS = {
+        silk: { name: "실크 트윌", tag: "탄성·광택 우수", width: 22 },
+        cashmere: { name: "캐시미어", tag: "포근한 볼륨", width: 32 },
+        modal: { name: "모달·쉬폰", tag: "유려한 낙차", width: 26 },
+        linen: { name: "코튼·린넨", tag: "내추럴 텍스처", width: 24 }
+      };
+
+      const PATTERNS = [
+        { id: "burgundy", name: "버건디 페이즐리", bg: "linear-gradient(135deg,#9E3B4A,#5C1D28)", col: "#9E3B4A" },
+        { id: "navy", name: "네이비 도트", bg: "radial-gradient(#FDECC8 20%,transparent 22%),#1F3454", col: "#1F3454" },
+        { id: "mustard", name: "머스터드 스트라이프", bg: "repeating-linear-gradient(45deg,#D9A45E,#D9A45E 6px,#8C5E24 6px,#8C5E24 12px)", col: "#D9A45E" },
+        { id: "ivory", name: "아이보리 모노", bg: "linear-gradient(180deg,#F5EDE0,#D8C7AE)", col: "#E8DEC8" },
+        { id: "emerald", name: "에메랄드 체크", bg: "linear-gradient(135deg,#256354,#11362D)", col: "#256354" },
+        { id: "rose", name: "로즈 쿼츠", bg: "linear-gradient(135deg,#E5989B,#B56576)", col: "#D98290" }
+      ];
+
+      const COATS = [
+        { name: "차콜 코트", hex: "#2E3238" },
+        { name: "카멜 코트", hex: "#B6895B" },
+        { name: "아이보리 코트", hex: "#EFE7DA" },
+        { name: "네이비 코트", hex: "#1E2B44" },
+        { name: "블랙 코트", hex: "#141416" }
+      ];
+
+      const KNOTS = {
+        french: {
+          name: "프렌치 노트",
+          desc: "목선을 가볍게 감싸며 V라인 시선을 만들어 주는 클래식 비율입니다.",
+          steps: [
+            "스카프를 삼각형으로 접어 끝이 뾰족한 면을 앞으로 두세요.",
+            "양 끝을 목 뒤로 돌려 앞으로 가져온 뒤 가볍게 한 번 묶습니다.",
+            "매듭을 살짝 느슨하게 풀어 각도를 정리하세요."
+          ],
+          aha: "💡 아, 맞아 맞아 포인트: 매듭을 정중앙 대신 1.5cm 비켜 두면 턱선이 더 갸름해 보입니다."
+        },
+        ascot: {
+          name: "아스코트 타이",
+          desc: "재킷·코트 안쪽에서 은근한 고급스러움을 내는 세미 포멀 매듭입니다.",
+          steps: [
+            "한쪽 끝을 길게 늘어뜨리고 목을 한 바퀴 감습니다.",
+            "긴 끝을 짧은 끝 위로 교차해 아래에서 위로 빼냅니다.",
+            "아우터 여밈 안으로 자연스럽게 넣어 볼륨을 정리하세요."
+          ],
+          aha: "💡 아, 맞아 맞아 포인트: 끝단을 칼각으로 접기보다 살짝 구겨 넣어야 뻣뻣하지 않습니다."
+        },
+        cascade: {
+          name: "폭포수 드레이프",
+          desc: "비대칭 길이로 세로선을 길게 뽑아 키와 비율을 정돈해 줍니다.",
+          steps: [
+            "스카프를 길게 반으로 접어 목 뒤에서 앞으로 넘깁니다.",
+            "한쪽 꼬리는 가슴선, 반대쪽은 골반선까지 길이를 다르게 둡니다.",
+            "세로 주름이 흐트러지지 않게 손바닥으로 쓸어내리세요."
+          ],
+          aha: "💡 아, 맞아 맞아 포인트: 키가 작거나 상체가 통통할수록 길이 차이를 크게 주는 게 유리합니다."
+        },
+        twilly: {
+          name: "트윌리 리본",
+          desc: "손목·가방 손잡이·넥라인 어디에나 경쾌한 리듬을 주는 포인트 연출입니다.",
+          steps: [
+            "슬림 스카프를 목에 한 번 감아 양 끝 길이를 맞춥니다.",
+            "가볍게 리본 매듭을 짓거나 한쪽만 길게 리본을 만듭니다.",
+            "리본 날개를 살짝 당겨 납작하고 단정하게 펴 주세요."
+          ],
+          aha: "💡 아, 맞아 맞아 포인트: 넥라인에 묶을 땐 리본을 크게 하지 말고 미니멀하게 유지하세요."
+        }
+      };
+
+      const NECKS = {
+        shirt: { name: "셔츠·블라우스", tag: "칼라 안쪽 매칭" },
+        turtleneck: { name: "터틀넥·니트", tag: "외곽 레이어링" },
+        coat: { name: "오픈 코트", tag: "라펠 포인트" }
+      };
+
+      const PRESETS = {
+        paris: { fabric: "silk", patIdx: 0, knot: "french", coatIdx: 1, neck: "shirt" },
+        office: { fabric: "modal", patIdx: 1, knot: "ascot", coatIdx: 3, neck: "coat" },
+        winter: { fabric: "cashmere", patIdx: 3, knot: "cascade", coatIdx: 0, neck: "turtleneck" },
+        bag: { fabric: "silk", patIdx: 2, knot: "twilly", coatIdx: 2, neck: "shirt" }
+      };
+
+      const state = {
+        fabric: "silk",
+        patIdx: 0,
+        knot: "french",
+        coatIdx: 0,
+        neck: "shirt"
+      };
+
+      let toastTimer = null;
+
+      function loadDex() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) return arr;
+          }
+        } catch (e) {}
+        return [];
+      }
+
+      function recordDex(key) {
+        const list = loadDex();
+        if (!list.includes(key)) {
+          list.push(key);
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+        }
+        document.getElementById("dexPill").textContent = `스타일 ${Math.min(12, list.length)}/12 수집`;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function renderPatterns() {
+        const wrap = document.getElementById("patternRow");
+        wrap.innerHTML = "";
+        PATTERNS.forEach((p, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `pat-btn${idx === state.patIdx ? " active" : ""}`;
+          btn.style.background = p.bg;
+          btn.title = p.name;
+          btn.addEventListener("click", () => { state.patIdx = idx; updateUI(); });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderCoats() {
+        const wrap = document.getElementById("coatRow");
+        wrap.innerHTML = "";
+        COATS.forEach((c, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `coat-btn${idx === state.coatIdx ? " active" : ""}`;
+          btn.style.background = c.hex;
+          btn.title = c.name;
+          btn.addEventListener("click", () => { state.coatIdx = idx; updateUI(); });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function updateUI() {
+        const f = FABRICS[state.fabric];
+        const p = PATTERNS[state.patIdx] || PATTERNS[0];
+        const k = KNOTS[state.knot];
+        const c = COATS[state.coatIdx] || COATS[0];
+        const n = NECKS[state.neck];
+
+        document.querySelectorAll("#fabricGrid .opt-btn").forEach((b) => b.classList.toggle("active", b.dataset.fabric === state.fabric));
+        document.querySelectorAll("#knotGrid .opt-btn").forEach((b) => b.classList.toggle("active", b.dataset.knot === state.knot));
+        document.querySelectorAll("#neckGrid .opt-btn").forEach((b) => b.classList.toggle("active", b.dataset.neck === state.neck));
+
+        document.getElementById("fabricLbl").textContent = f.name;
+        document.getElementById("patLbl").textContent = p.name;
+        document.getElementById("knotLbl").textContent = k.name;
+        document.getElementById("neckLbl").textContent = n.name;
+
+        document.getElementById("liveTitle").textContent = `${f.name} · ${k.name}`;
+        document.getElementById("liveDesc").textContent = k.desc;
+        document.getElementById("tagFabric").textContent = f.tag;
+        document.getElementById("tagNeck").textContent = `${c.name} × ${n.tag}`;
+
+        document.getElementById("guideTitle").textContent = `${k.name} 연출법 (${p.name})`;
+        document.getElementById("stepsList").innerHTML = k.steps.map((s) => `<li>${s}</li>`).join("");
+        document.getElementById("ahaBox").textContent = k.aha;
+        document.getElementById("affDesc").textContent = `'${p.name}' ${f.name} 스카프 및 ${c.name} 매칭 추천 슬롯입니다.`;
+
+        const tailOffset = state.knot === "cascade" ? 28 : 0;
+        document.getElementById("svgFrame").innerHTML = `
+          <svg viewBox="0 0 152 162" width="152" height="162" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 162 L36 66 L76 82 L116 66 L140 162 Z" fill="${c.hex}" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+            <ellipse cx="76" cy="40" rx="22" ry="26" fill="#E9C7A8"/>
+            <path d="M44 64 Q76 86 108 64 L102 80 Q76 96 50 80 Z" fill="${p.col}"/>
+            <path d="M62 78 L54 148 L74 148 L78 82 Z" fill="${p.col}" opacity="0.95"/>
+            <path d="M80 82 L94 ${124 + tailOffset * 0.45} L112 ${120 + tailOffset * 0.45} L92 78 Z" fill="${p.col}" opacity="0.82"/>
+            <circle cx="76" cy="80" r="${Math.round(f.width * 0.34)}" fill="#FDECC8" stroke="${p.col}" stroke-width="3"/>
+          </svg>
+        `;
+
+        renderPatterns();
+        renderCoats();
+        recordDex(`${state.fabric}_${state.knot}`);
+      }
+
+      document.querySelectorAll("#fabricGrid .opt-btn").forEach((b) => b.addEventListener("click", () => { state.fabric = b.dataset.fabric; updateUI(); }));
+      document.querySelectorAll("#knotGrid .opt-btn").forEach((b) => b.addEventListener("click", () => { state.knot = b.dataset.knot; updateUI(); }));
+      document.querySelectorAll("#neckGrid .opt-btn").forEach((b) => b.addEventListener("click", () => { state.neck = b.dataset.neck; updateUI(); }));
+
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pr = PRESETS[btn.dataset.preset];
+          if (!pr) return;
+          Object.assign(state, pr);
+          updateUI();
+          showToast(`${btn.textContent} 프리셋이 적용되었습니다!`);
+        });
+      });
+
+      document.getElementById("btnRandom").addEventListener("click", () => {
+        const fKeys = Object.keys(FABRICS);
+        const kKeys = Object.keys(KNOTS);
+        const nKeys = Object.keys(NECKS);
+        state.fabric = fKeys[Math.floor(Math.random() * fKeys.length)];
+        state.knot = kKeys[Math.floor(Math.random() * kKeys.length)];
+        state.neck = nKeys[Math.floor(Math.random() * nKeys.length)];
+        state.patIdx = Math.floor(Math.random() * PATTERNS.length);
+        state.coatIdx = Math.floor(Math.random() * COATS.length);
+        updateUI();
+        showToast("새로운 스카프 무드 조합이 완성되었습니다!");
+      });
+
+      document.getElementById("btnReset").addEventListener("click", () => {
+        Object.assign(state, PRESETS.paris);
+        updateUI();
+        showToast("기본 프리셋으로 되돌렸습니다.");
+      });
+
+      document.getElementById("btnCopy").addEventListener("click", () => {
+        const f = FABRICS[state.fabric];
+        const p = PATTERNS[state.patIdx];
+        const k = KNOTS[state.knot];
+        const c = COATS[state.coatIdx];
+        const txt = [
+          `🧣 [DailyCube Scarf Mood Atelier]`,
+          `• 조합: ${f.name} · ${p.name} · ${k.name}`,
+          `• 아우터: ${c.name} (${NECKS[state.neck].name})`,
+          `• 1단계: ${k.steps[0]}`,
+          `👉 내 스카프 매듭 시뮬레이션: ${window.location.href}`
+        ].join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(() => {});
+        }
+        showToast("스카프 연출법이 복사되었습니다!");
+      });
+
+      document.getElementById("btnSavePng").addEventListener("click", () => {
+        const f = FABRICS[state.fabric];
+        const p = PATTERNS[state.patIdx];
+        const k = KNOTS[state.knot];
+        const c = COATS[state.coatIdx];
+
+        const out = document.createElement("canvas");
+        out.width = 800; out.height = 680;
+        const g = out.getContext("2d");
+
+        const grad = g.createLinearGradient(0, 0, 800, 680);
+        grad.addColorStop(0, "#3F2F21");
+        grad.addColorStop(1, "#0A0806");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 800, 680);
+
+        g.fillStyle = "#16110D";
+        g.beginPath(); g.roundRect(44, 44, 712, 592, 28); g.fill();
+        g.strokeStyle = "#D9A45E"; g.lineWidth = 3;
+        g.beginPath(); g.roundRect(60, 60, 680, 560, 22); g.stroke();
+
+        g.textAlign = "center";
+        g.fillStyle = "#E8C794";
+        g.font = "800 17px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("SCARF MOOD ATELIER · STYLE CARD", 400, 120);
+
+        g.fillStyle = "#FFFFFF";
+        g.font = "900 30px 'Noto Sans KR', sans-serif";
+        g.fillText(`${f.name} · ${k.name}`, 400, 178);
+
+        g.fillStyle = p.col;
+        g.beginPath(); g.roundRect(260, 214, 280, 44, 22); g.fill();
+
+        g.fillStyle = "#FDECC8";
+        g.font = "700 20px 'Noto Sans KR', sans-serif";
+        g.fillText(`패턴: ${p.name}  |  아우터: ${c.name}`, 400, 314);
+
+        g.fillStyle = "#EFE2CE";
+        g.font = "600 18px 'Noto Sans KR', sans-serif";
+        g.fillText(`1. ${k.steps[0]}`, 400, 384);
+        g.fillText(`2. ${k.steps[1]}`, 400, 424);
+
+        g.fillStyle = "#B9AA98";
+        g.font = "700 16px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("DailyCube · 스카프 무드 & 매듭 시뮬레이터", 400, 582);
+
+        const a = document.createElement("a");
+        a.download = "scarf-mood-style-card.png";
+        a.href = out.toDataURL("image/png");
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        showToast("스카프 무드 스타일 카드(PNG)가 저장되었습니다!");
+      });
+
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
