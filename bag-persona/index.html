@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>내 가방 속 필수템으로 보는 왓츠인마이백 성향 테스트 (Bag Persona Lab) | DailyCube</title>
+  <meta name="description" content="가방 크기·무게감과 없으면 불안한 소품 3가지를 골라 나의 가방 속 페르소나를 진단하세요! 18가지 필수템 조합 분석, 데일리 백·파우치 처방, 리플레이 미션과 PNG 카드 저장까지 한 번에." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="내 가방 속 필수템으로 보는 왓츠인마이백 성향 테스트 (Bag Persona Lab) | DailyCube" />
+  <meta property="og:description" content="프로 보부상부터 마이크로 미니백까지! 18가지 소품 3픽으로 완성하는 나만의 왓츠인마이백 페르소나 리포트." />
+  <meta property="og:url" content="https://dailycube.kr/bag-persona/" />
+  <meta property="og:image" content="https://dailycube.kr/bag-persona/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #1E1712;
+      --bg-bot: #090706;
+      --card: #241C16;
+      --card-sub: #17120E;
+      --text: #FAF7F2;
+      --sub: #E4C9A0;
+      --muted: #B6A896;
+      --border: #3E3024;
+      --accent: #D6A86C;
+      --accent-2: #6EE7B7;
+      --danger: #FDA4AF;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #3B2B1E 0%, var(--bg-top) 48%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 64px;
+      line-height: 1.6;
+    }
+
+    .bag-shell {
+      width: 100%;
+      max-width: 580px;
+      background: rgba(16, 12, 9, 0.96);
+      border: 1.5px solid #453528;
+      border-radius: 30px;
+      box-shadow: 0 30px 70px -16px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(214, 168, 108, 0.22);
+      overflow: hidden;
+    }
+
+    .bag-header {
+      background: linear-gradient(135deg, #5C3D24 0%, #2D1E14 56%, #100C09 100%);
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(228, 201, 160, 0.26);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .app-badge {
+      font-family: var(--font-en);
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      background: rgba(214, 168, 108, 0.22);
+      border: 1px solid rgba(228, 201, 160, 0.48);
+      color: #FDECC8;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .step-indicator {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #E4C9A0;
+    }
+
+    .bag-sub {
+      font-size: 0.77rem;
+      color: #F3E6D3;
+      font-weight: 500;
+    }
+
+    .screen {
+      display: none;
+      padding: 22px 18px 26px;
+      animation: fadeUp 0.25s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.34;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .quest-bar {
+      background: rgba(36, 28, 22, 0.9);
+      border: 1px solid #4A382A;
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quest-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #FDE68A;
+      background: rgba(214, 168, 108, 0.16);
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 3px;
+    }
+
+    .quest-text {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #FAF7F2;
+      word-break: keep-all;
+    }
+
+    .dex-pill {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--accent-2);
+      white-space: nowrap;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .opt-group {
+      margin-bottom: 16px;
+    }
+
+    .opt-label {
+      font-size: 0.79rem;
+      font-weight: 800;
+      color: var(--sub);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .opt-hint {
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .sel-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 11px 10px;
+      color: var(--text);
+      font-family: var(--font-ko);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .sel-btn:hover {
+      border-color: rgba(214, 168, 108, 0.65);
+    }
+
+    .sel-btn.selected {
+      background: linear-gradient(145deg, #4B321E 0%, #281B12 100%);
+      border-color: var(--accent);
+      box-shadow: 0 8px 18px -6px rgba(214, 168, 108, 0.35);
+    }
+
+    .sel-title {
+      display: block;
+      font-size: 0.81rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+      word-break: keep-all;
+    }
+
+    .sel-desc {
+      display: block;
+      font-size: 0.67rem;
+      color: #D8C7B2;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .item-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .item-btn {
+      background: var(--card-sub);
+      border: 1.5px solid #32261D;
+      border-radius: 14px;
+      padding: 9px 6px;
+      color: var(--text);
+      font-family: var(--font-ko);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .item-btn:hover {
+      border-color: rgba(214, 168, 108, 0.55);
+    }
+
+    .item-btn.picked {
+      background: linear-gradient(155deg, #5A3B22 0%, #2A1C12 100%);
+      border-color: #FDE68A;
+      box-shadow: 0 6px 14px -4px rgba(253, 230, 138, 0.35);
+    }
+
+    .item-ico {
+      font-size: 1.25rem;
+      line-height: 1.1;
+    }
+
+    .item-name {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      word-break: keep-all;
+    }
+
+    .item-role {
+      font-size: 0.6rem;
+      color: var(--sub);
+    }
+
+    .picked-tray {
+      margin-top: 9px;
+      background: #140F0C;
+      border: 1px dashed #523D2B;
+      border-radius: 14px;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: #F3E6D3;
+    }
+
+    .btn-clear-picks {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(228, 201, 160, 0.3);
+      color: var(--sub);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-family: var(--font-ko);
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 14px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #E3BC84 0%, #B88649 100%);
+      color: #140E09;
+      font-family: var(--font-ko);
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 26px -8px rgba(214, 168, 108, 0.45);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-dice {
+      padding: 0 15px;
+      border-radius: 16px;
+      border: 1.5px solid #5B4431;
+      background: var(--card);
+      color: #FDE68A;
+      font-family: var(--font-ko);
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* 결과 리포트 화면 */
+    .persona-card {
+      background: linear-gradient(165deg, #3B2819 0%, #1D1510 56%, #0F0B08 100%);
+      border: 2px solid var(--accent);
+      border-radius: 24px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 18px 38px -12px rgba(0, 0, 0, 0.78);
+    }
+
+    .pc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .pc-badge {
+      display: inline-block;
+      font-family: var(--font-en);
+      font-size: 0.68rem;
+      font-weight: 900;
+      background: var(--accent);
+      color: #140E09;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+    }
+
+    .pc-weight {
+      font-size: 0.75rem;
+      font-weight: 900;
+      color: #FDE68A;
+    }
+
+    .pc-title {
+      font-size: 1.26rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1.32;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .pc-sub {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--sub);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .radar-box {
+      background: #120D0A;
+      border: 1px solid #3E3024;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .axis-row {
+      display: grid;
+      grid-template-columns: 78px 1fr 38px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      margin-bottom: 6px;
+    }
+
+    .axis-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .axis-track {
+      height: 7px;
+      background: #271E18;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .axis-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #D6A86C, #FDE68A);
+      border-radius: 999px;
+    }
+
+    .pc-block {
+      background: rgba(20, 15, 12, 0.85);
+      border: 1px solid #3A2C21;
+      border-radius: 15px;
+      padding: 12px 13px;
+      margin-bottom: 10px;
+    }
+
+    .pc-block-title {
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--sub);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .pc-block p {
+      font-size: 0.8rem;
+      color: #F3E6D3;
+      word-break: keep-all;
+    }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .rec-box {
+      background: rgba(20, 15, 12, 0.9);
+      border: 1px solid #4A382A;
+      border-radius: 15px;
+      padding: 11px 12px;
+    }
+
+    .rec-tag {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--accent-2);
+      margin-bottom: 3px;
+    }
+
+    .rec-name {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 3px;
+      word-break: keep-all;
+    }
+
+    .rec-desc {
+      display: block;
+      font-size: 0.71rem;
+      color: var(--muted);
+      line-height: 1.38;
+      word-break: keep-all;
+    }
+
+    .pc-blindspot {
+      background: rgba(127, 29, 29, 0.22);
+      border: 1px solid rgba(253, 164, 175, 0.42);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.77rem;
+      color: #FFE4E6;
+      word-break: keep-all;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-sub {
+      padding: 12px 10px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.81rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-png {
+      grid-column: 1 / -1;
+      background: #4B321E;
+      border-color: var(--accent);
+      color: #FDECC8;
+      padding: 13px;
+    }
+
+    /* 제휴 마케팅 슬롯 (애드센스 심사 대기 중 임시 숨김 처리) */
+    .aff-card,
+    .aff-disc {
+      display: none !important;
+    }
+
+    .aff-card {
+      background: #17120E;
+      border: 1px solid #3E3024;
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .aff-disc {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* 메인 하단 SEO 정보성 가이드 아티클 */
+    .seo-guide-box {
+      width: 100%;
+      max-width: 580px;
+      margin-top: 22px;
+      background: rgba(16, 12, 9, 0.94);
+      border: 1px solid #453528;
+      border-radius: 24px;
+      padding: 22px 20px;
+      color: #F3E6D3;
+    }
+
+    .seo-guide-box h2 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--sub);
+      margin-top: 14px;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box p,
+    .seo-guide-box li {
+      font-size: 0.82rem;
+      color: #D8C7B2;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box ul {
+      padding-left: 18px;
+      margin-bottom: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #FAF7F2;
+      color: #140E09;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="bag-shell">
+    <header class="bag-header">
+      <div class="header-top">
+        <span class="app-badge">BAG PERSONA LAB</span>
+        <span class="step-indicator" id="stepTxt">왓츠인마이백 진단 중</span>
+      </div>
+      <p class="bag-sub">내 가방 속 필수템으로 보는 왓츠인마이백 성향 테스트 · 데일리 백 &amp; 파우치 처방</p>
+    </header>
+
+    <section class="screen active" id="scrForm">
+      <h1>내 가방 속 필수템으로 보는 왓츠인마이백 성향 테스트</h1>
+      <p class="lead">가방의 크기·무게감과 외출 시 없으면 불안한 소품 3가지를 골라 보세요! 나의 왓츠인마이백 페르소나와 어울리는 데일리 백·파우치를 처방해 드립니다.</p>
+
+      <div class="quest-bar">
+        <div>
+          <span class="quest-tag" id="questTag">오늘의 페르소나 미션</span>
+          <p class="quest-text" id="questText"></p>
+        </div>
+        <span class="dex-pill" id="dexCounter">도감 0/8</span>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">
+          <span>1. 가방 스타일 &amp; 무게감</span>
+          <span class="opt-hint">평소 가장 손이 자주 가는 가방</span>
+        </span>
+        <div class="grid-2" id="bagGrid">
+          <button type="button" class="sel-btn selected" data-bag="big">
+            <span class="sel-title">💼 프로 보부상 빅백</span>
+            <span class="sel-desc">노트북·텀블러·파우치까지 올인원</span>
+          </button>
+          <button type="button" class="sel-btn" data-bag="tote">
+            <span class="sel-title">🛍️ 밸런스 데일리 토트</span>
+            <span class="sel-desc">태블릿·책·필수템을 깔끔하게 수납</span>
+          </button>
+          <button type="button" class="sel-btn" data-bag="cross">
+            <span class="sel-title">🎒 기동력 크로스·백팩</span>
+            <span class="sel-desc">양손 자유·출퇴근/여행 실용 중심</span>
+          </button>
+          <button type="button" class="sel-btn" data-bag="micro">
+            <span class="sel-title">👛 마이크로 미니백</span>
+            <span class="sel-desc">카드지갑·립밤만 들어가는 초경량</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">
+          <span>2. 외출 시 없으면 불안한 소품 3개 픽</span>
+          <span class="opt-hint" id="pickCountHint">0 / 3 선택됨</span>
+        </span>
+        <div class="item-grid" id="itemGrid"></div>
+        <div class="picked-tray">
+          <span id="pickedSummary">소품 3개를 골라 주세요 (예: 보조배터리, 립밤, 무선이어폰)</span>
+          <button type="button" class="btn-clear-picks" id="btnClearPicks">초기화</button>
+        </div>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">
+          <span>3. 오늘의 외출 컨텍스트</span>
+          <span class="opt-hint">상황별 코멘트 반영</span>
+        </span>
+        <div class="grid-3" id="sceneGrid">
+          <button type="button" class="sel-btn selected" data-scene="commute">
+            <span class="sel-title">🏢 출근·미팅</span>
+            <span class="sel-desc">업무 집중 &amp; 정돈된 인상</span>
+          </button>
+          <button type="button" class="sel-btn" data-scene="cafe">
+            <span class="sel-title">☕ 카페·작업</span>
+            <span class="sel-desc">감성·몰입·가벼운 외출</span>
+          </button>
+          <button type="button" class="sel-btn" data-scene="trip">
+            <span class="sel-title">✈️ 주말·나들이</span>
+            <span class="sel-desc">사진·산책·돌발 대비</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-primary" id="btnAnalyzeBag">🎒 내 왓츠인마이백 페르소나 진단하기</button>
+        <button type="button" class="btn-dice" id="btnRandomCombo">🎲 랜덤 조합</button>
+      </div>
+    </section>
+
+    <section class="screen" id="scrResult">
+      <div class="persona-card">
+        <div class="pc-top">
+          <span class="pc-badge" id="pcBadge">BAG PERSONA REPORT</span>
+          <span class="pc-weight" id="pcWeight">예상 무게: 1.8kg</span>
+        </div>
+        <h2 class="pc-title" id="pcTitle"></h2>
+        <div class="pc-sub" id="pcSub"></div>
+
+        <div class="radar-box">
+          <div class="axis-row">
+            <span>위기대비력</span>
+            <div class="axis-track"><div class="axis-fill" id="barPrep" style="width:80%"></div></div>
+            <span id="valPrep">80</span>
+          </div>
+          <div class="axis-row">
+            <span>기동성·경량</span>
+            <div class="axis-track"><div class="axis-fill" id="barLight" style="width:55%"></div></div>
+            <span id="valLight">55</span>
+          </div>
+          <div class="axis-row">
+            <span>무드·감각</span>
+            <div class="axis-track"><div class="axis-fill" id="barMood" style="width:85%"></div></div>
+            <span id="valMood">85</span>
+          </div>
+        </div>
+
+        <div class="pc-block">
+          <span class="pc-block-title">🧠 왓츠인마이백 성향 분석</span>
+          <p id="pcAnalysis"></p>
+        </div>
+
+        <div class="rec-grid">
+          <div class="rec-box">
+            <span class="rec-tag">인생 데일리 백 추천</span>
+            <span class="rec-name" id="recBagName"></span>
+            <span class="rec-desc" id="recBagDesc"></span>
+          </div>
+          <div class="rec-box">
+            <span class="rec-tag">찰떡 파우치·이너백</span>
+            <span class="rec-name" id="recPouchName"></span>
+            <span class="rec-desc" id="recPouchDesc"></span>
+          </div>
+        </div>
+
+        <div class="pc-blindspot" id="pcBlindspot"></div>
+      </div>
+
+      <div class="action-grid">
+        <button type="button" class="btn-sub btn-png" id="btnSavePng">🖼️ 왓츠인마이백 페르소나 카드(PNG) 저장</button>
+        <button type="button" class="btn-sub" id="btnRetry">🔄 다른 조합으로 재도전</button>
+        <button type="button" class="btn-sub" id="btnCopyRes">📋 페르소나 결과 복사하기</button>
+      </div>
+
+      <div class="aff-card" data-aff-slot="bag-persona-recommend">
+        <strong>내 페르소나 맞춤 데일리 백 &amp; 파우치</strong>
+        <p id="affDesc">처방된 가방·파우치 스타일에 맞는 추천 슬롯입니다.</p>
+      </div>
+      <p class="aff-disc">※ 이 영역은 제휴마케팅 링크가 포함될 수 있으며, 일정액의 수수료를 제공받을 수 있습니다.</p>
+    </section>
+  </main>
+
+  <article class="seo-guide-box" aria-label="왓츠인마이백 성향 테스트 이용 가이드">
+    <h2>내 가방 속 필수템으로 보는 왓츠인마이백 성향 테스트(Bag Persona Lab) 가이드</h2>
+    <p>
+      <strong>Bag Persona Lab</strong>은 평소 선택하는 가방 크기(프로 보부상 빅백부터 마이크로 미니백까지)와
+      외출 시 없으면 불안한 소품 18종 중 3가지를 조합해 나의 라이프스타일 페르소나와
+      어울리는 데일리 백·파우치를 처방해 주는 인터랙티브 테스트입니다.
+    </p>
+
+    <h3>이용 방법 및 조합 재미</h3>
+    <ul>
+      <li><strong>가방 무게감 선택:</strong> 수납력과 무게감 기준 4가지 가방 타입 중 평소 가장 손이 자주 가는 스타일을 고릅니다.</li>
+      <li><strong>필수템 3픽:</strong> 보조배터리, 무선이어폰, 핸드크림, 향수, 다이어리, 인공눈물 등 18가지 소품 중 3개를 선택하세요. <em>🎲 랜덤 조합</em> 버튼으로 예상 밖의 페르소나 도감 8종을 수집할 수도 있습니다.</li>
+      <li><strong>성향 축 &amp; 처방 확인:</strong> 결과 리포트에서 위기대비력·기동성·무드 지수와 함께 인생 데일리 백, 파우치 구성, 놓치기 쉬운 사각지대를 확인합니다.</li>
+    </ul>
+
+    <h3>가방 다이어트 &amp; 수납 팁</h3>
+    <p>
+      어깨 통증이나 허리 피로가 잦다면 '사용 빈도'가 아닌 '발생 확률' 기준으로 소품을 추려 보세요.
+      자주 쓰는 케이블과 립밤은 지퍼 파우치 한 곳에 모아 두면 가방을 바꿔 들 때 30초 만에 옮겨 담을 수 있습니다.
+    </p>
+
+    <h3>자주 묻는 질문 (FAQ)</h3>
+    <ul>
+      <li><strong>Q. 소품을 3개 미만으로 선택해도 진단되나요?</strong> 가장 정확한 페르소나 매칭을 위해 3개를 모두 선택해 주시면 되며, 부족한 개수는 대표 성향으로 자동 보완됩니다.</li>
+      <li><strong>Q. 페르소나 도감은 어디에 저장되나요?</strong> 브라우저 로컬 스토리지(localStorage)에 기록되어 재방문 시 수집한 페르소나 개수가 유지됩니다.</li>
+      <li><strong>Q. 결과 카드를 친구에게 공유할 수 있나요?</strong> PNG 카드 저장이나 결과 복사하기 버튼으로 SNS·메신저에 손쉽게 공유할 수 있습니다.</li>
+    </ul>
+  </article>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initBagPersonaLab() {
+      const STORAGE_KEY = "dailycube_bag_persona_v1";
+
+      const BAGS = {
+        big: { label: "프로 보부상 빅백", weight: "2.1kg", prep: 95, light: 22, mood: 62 },
+        tote: { label: "밸런스 데일리 토트", weight: "1.3kg", prep: 72, light: 58, mood: 84 },
+        cross: { label: "기동력 크로스·백팩", weight: "1.1kg", prep: 78, light: 85, mood: 68 },
+        micro: { label: "마이크로 미니백", weight: "0.4kg", prep: 30, light: 98, mood: 94 }
+      };
+
+      const SCENES = {
+        commute: { label: "출근·미팅", note: "업무 동선과 정돈된 인상이 핵심인 날" },
+        cafe: { label: "카페·작업", note: "몰입과 감성 충전이 우선인 날" },
+        trip: { label: "주말·나들이", note: "사진·산책·예상치 못한 변수에 대비하는 날" }
+      };
+
+      const ITEMS = [
+        { id: "battery", ico: "🔋", name: "보조배터리", role: "생존", tag: "prep" },
+        { id: "earbuds", ico: "🎧", name: "무선이어폰", role: "방패", tag: "mood" },
+        { id: "handcream", ico: "🧴", name: "핸드크림", role: "케어", tag: "prep" },
+        { id: "perfume", ico: "🫧", name: "향수·미스트", role: "무드", tag: "mood" },
+        { id: "diary", ico: "📓", name: "다이어리", role: "기록", tag: "prep" },
+        { id: "eyedrops", ico: "💧", name: "인공눈물", role: "컨디션", tag: "prep" },
+        { id: "lipbalm", ico: "💄", name: "립밤·틴트", role: "포인트", tag: "mood" },
+        { id: "umbrella", ico: "☂️", name: "초경량 우산", role: "방어", tag: "prep" },
+        { id: "tissue", ico: "🧻", name: "물티슈·티슈", role: "위생", tag: "prep" },
+        { id: "cardwallet", ico: "💳", name: "카드지갑", role: "미니멀", tag: "light" },
+        { id: "sunglasses", ico: "🕶️", name: "선글라스", role: "스타일", tag: "mood" },
+        { id: "pillcase", ico: "💊", name: "상비약·유산균", role: "자기관리", tag: "prep" },
+        { id: "tumbler", ico: "🥤", name: "텀블러", role: "루틴", tag: "prep" },
+        { id: "book", ico: "📚", name: "문고본·리더기", role: "사색", tag: "mood" },
+        { id: "cable", ico: "🔌", name: "충전 케이블", role: "연결", tag: "prep" },
+        { id: "mirror", ico: "🪞", name: "손거울", role: "체크", tag: "mood" },
+        { id: "mint", ico: "🍬", name: "민트·캔디", role: "리프레시", tag: "light" },
+        { id: "ecobag", ico: "🛍️", name: "폴딩 에코백", role: "확장", tag: "light" }
+      ];
+
+      const PERSONAS = [
+        {
+          id: "sentinel",
+          badge: "ALL-IN-ONE SENTINEL",
+          title: "완벽 대비 위기관리형 프로 보부상",
+          sub: "어디서 어떤 변수가 터져도 가방 안에서 해결책을 꺼내는 든든한 사령관",
+          analysis: "불확실성을 줄이는 준비성이 돋보입니다. 주변 사람들이 당황할 때 가장 먼저 도움을 줄 수 있는 현실적 감각을 지녔어요.",
+          bag: "구조감 있는 나일론·레더 빅백",
+          bagDesc: "어깨 패드가 두껍고 노트북 슬리브가 분리된 모델",
+          pouch: "모듈형 테크·케어 파우치 세트",
+          pouchDesc: "케이블·상비약·립밤을 한 번에 꺼내는 지퍼 파우치",
+          blindspot: "주의할 점: '혹시 몰라서' 넣은 500g이 누적될 수 있으니 주 1회 가방 비우기 루틴을 추천합니다."
+        },
+        {
+          id: "minimal_ace",
+          badge: "FEATHERWEIGHT ICON",
+          title: "초경량 감각주의 미니멀리스트",
+          sub: "무게를 덜어낸 대신 태도와 디테일로 존재감을 남기는 에디터",
+          analysis: "결정력이 빠르고 불필요한 군더더기를 싫어합니다. 꼭 필요한 것만 남기는 절제미가 스타일 전체를 세련되게 만듭니다.",
+          bag: "스트랩 탈착식 마이크로 미니백",
+          bagDesc: "카드·립·이어폰이 딱 떨어지는 쉐이프 백",
+          pouch: "초슬림 카드·키 홀더",
+          pouchDesc: "안감 오염을 막아 주는 얇은 새틴 슬리브",
+          blindspot: "주의할 점: 배터리 20% 이하 외출이 잦다면 맥세이프 초박형 보조배터리 하나만 추가해 보세요."
+        },
+        {
+          id: "mood_curator",
+          badge: "MOOD CURATOR",
+          title: "공기·향기·온도를 조율하는 무드 큐레이터",
+          sub: "내 공간의 감각을 스스로 세팅하는 섬세한 라이프스타일러",
+          analysis: "외출을 단순 이동이 아니라 기분 전환의 의식으로 여깁니다. 타인의 시선보다 내가 느끼는 쾌적함을 중요하게 생각합니다.",
+          bag: "소프트 쉐입 데일리 토트백",
+          bagDesc: "자연스럽게 주름지는 스웨이드·가죽 토트",
+          pouch: "벨벳 파우치 + 향수 바이알 케이스",
+          pouchDesc: "파손과 누수를 막아 주는 쿠션형 미니 파우치",
+          blindspot: "주의할 점: 향수·핸드크림 향이 겹치지 않도록 외출 코스별 1가지만 고정해 보세요."
+        },
+        {
+          id: "nomad_runner",
+          badge: "URBAN NOMAD",
+          title: "양손 자유형 스피드 노마드",
+          sub: "이동 동선과 속도를 최우선으로 두는 실전형 크리에이터",
+          analysis: "현실 감각이 뛰어나고 즉흥적인 일정 변화에도 흔들리지 않습니다. 몸이 가벼워야 아이디어도 잘 나온다고 믿는 편입니다.",
+          bag: "인체공학 크로스바디·백팩",
+          bagDesc: "지퍼 포켓이 외부에 배치된 경량 러너 백",
+          pouch: "클립형 미니 유틸리티 파우치",
+          pouchDesc: "벨트나 스트랩에 걸 수 있는 퀵 액세스 파우치",
+          blindspot: "주의할 점: 활동량이 많은 만큼 소지품 분실 방지를 위해 지퍼 잠금 습관을 들여 보세요."
+        },
+        {
+          id: "calm_planner",
+          badge: "CALM ARCHIVIST",
+          title: "기록과 루틴으로 하루를 단단히 여는 아키비스트",
+          sub: "흐트러진 일정도 노트로 정리하며 평온을 되찾는 계획가",
+          analysis: "생각을 머릿속에만 두지 않고 시각적으로 구조화할 때 안정을 느낍니다. 약속 시간과 컨디션 관리가 매우 탄탄합니다.",
+          bag: "A4·태블릿 수납 아키텍처 토트",
+          bagDesc: "내부 파티션이 나뉜 각 잡힌 데일리 토트",
+          pouch: "북커버 겸용 펜·노트 오거나이저",
+          pouchDesc: "페이지 구김을 막아 주는 하드 슬리브",
+          blindspot: "주의할 점: 완벽한 계획에 매달리기보다 15분짜리 여유 슬롯을 남겨 두면 훨씬 가벼워집니다."
+        },
+        {
+          id: "care_captain",
+          badge: "WELLNESS CAPTAIN",
+          title: "컨디션 사수형 웰니스 캡틴",
+          sub: "내 몸과 주변 사람의 컨디션을 먼저 챙기는 다정한 케어러",
+          analysis: "공감 능력이 높고 생활 습관의 디테일을 놓치지 않습니다. 건조함, 피로, 갑작스러운 날씨 변화에 민감하게 반응합니다.",
+          bag: "통기성·발수 코팅 데일리 백",
+          bagDesc: "음료 홀더와 방수 안감이 있는 실용 백",
+          pouch: "항균 메쉬 컨디션 파우치",
+          pouchDesc: "약·인공눈물·티슈를 위생적으로 분리하는 파우치",
+          blindspot: "주의할 점: 남의 짐까지 대신 챙기다 어깨가 무거워질 수 있으니 '내 몫만' 원칙을 기억하세요."
+        },
+        {
+          id: "weekend_explorer",
+          badge: "DAYTRIP EXPLORER",
+          title: "순간의 장면을 수집하는 주말 익스플로러",
+          sub: "햇살과 풍경, 우연한 골목의 매력을 놓치지 않는 여행자",
+          analysis: "호기심이 많고 경험의 밀도를 높이는 데 진심입니다. 루틴 속에서도 작은 여행 감각을 잃지 않는 밝은 에너지가 있습니다.",
+          bag: "캔버스·폴딩 믹스 데일리 백",
+          bagDesc: "가볍게 접히고 수납이 늘어나는 트래블 백",
+          pouch: "방수 스트링 드로우 파우치",
+          pouchDesc: "선글라스·에코백을 툭 넣어 두는 넉넉한 파우치",
+          blindspot: "주의할 점: 충동 구매한 소품이 늘어나기 쉬우니 '하나 넣으면 하나 비우기'를 적용해 보세요."
+        },
+        {
+          id: "smart_hybrid",
+          badge: "SMART HYBRID",
+          title: "상황에 따라 변신하는 스마트 하이브리드",
+          sub: "실용과 감각 사이에서 최적의 균형점을 찾는 현실주의자",
+          analysis: "한 가지 성향에 갇히지 않고 TPO에 맞게 유연하게 적응합니다. 과하지도 모자라지도 않은 세련된 판단력이 강점입니다.",
+          bag: "컨버터블 2-WAY 데일리 백",
+          bagDesc: "숄더·크로스·토트로 변형 가능한 하이브리드 백",
+          pouch: "탈부착 이너백 시스템",
+          pouchDesc: "가방 교체 시 통째로 옮겨 담는 스마트 이너백",
+          blindspot: "주의할 점: 다재다능한 만큼 '오늘의 최우선 1가지'를 정해 두면 집중력이 더 올라갑니다."
+        }
+      ];
+
+      const QUESTS = [
+        "미니멀·오피스 감성 조합으로 '초경량 감각주의 미니멀리스트' 만나기",
+        "보조배터리·초경량 우산 포함 조합으로 위기대비력 85 이상 달성하기",
+        "서로 다른 페르소나 도감 3종 이상 수집하기"
+      ];
+
+      function loadSaved() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return { unlockedIds: [], totalRuns: 0 };
+      }
+
+      function saveData(d) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
+        } catch (e) {}
+      }
+
+      const saved = loadSaved();
+      const state = {
+        bag: "big",
+        scene: "commute",
+        picks: ["battery", "earbuds", "lipbalm"]
+      };
+
+      let lastResult = null;
+      let toastTimer = null;
+
+      function setText(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function getTodayQuest() {
+        const d = new Date();
+        const idx = (d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate()) % QUESTS.length;
+        return QUESTS[idx];
+      }
+
+      function refreshDexUI() {
+        setText("questText", getTodayQuest());
+        const count = Array.isArray(saved.unlockedIds) ? saved.unlockedIds.length : 0;
+        setText("dexCounter", `도감 ${count}/${PERSONAS.length}`);
+      }
+
+      function renderItemGrid() {
+        const grid = document.getElementById("itemGrid");
+        grid.innerHTML = "";
+        ITEMS.forEach((it) => {
+          const picked = state.picks.includes(it.id);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `item-btn${picked ? " picked" : ""}`;
+          btn.innerHTML = `<span class="item-ico">${it.ico}</span><span class="item-name">${it.name}</span><span class="item-role">${it.role}</span>`;
+          btn.addEventListener("click", () => {
+            if (picked) {
+              state.picks = state.picks.filter((x) => x !== it.id);
+            } else {
+              if (state.picks.length >= 3) {
+                state.picks.shift();
+              }
+              state.picks.push(it.id);
+            }
+            renderItemGrid();
+          });
+          grid.appendChild(btn);
+        });
+
+        setText("pickCountHint", `${state.picks.length} / 3 선택됨`);
+        if (state.picks.length === 0) {
+          setText("pickedSummary", "소품 3개를 골라 주세요 (예: 보조배터리, 립밤, 무선이어폰)");
+        } else {
+          const names = state.picks
+            .map((id) => ITEMS.find((x) => x.id === id))
+            .filter(Boolean)
+            .map((x) => `${x.ico} ${x.name}`);
+          setText("pickedSummary", `선택됨: ${names.join(" · ")}`);
+        }
+      }
+
+      function bindSingleGroup(selector, key) {
+        document.querySelectorAll(`${selector} .sel-btn`).forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state[key] = btn.dataset[key];
+            document.querySelectorAll(`${selector} .sel-btn`).forEach((b) => {
+              b.classList.toggle("selected", b === btn);
+            });
+          });
+        });
+      }
+
+      bindSingleGroup("#bagGrid", "bag");
+      bindSingleGroup("#sceneGrid", "scene");
+
+      document.getElementById("btnClearPicks").addEventListener("click", () => {
+        state.picks = [];
+        renderItemGrid();
+        showToast("선택한 소품을 초기화했습니다.");
+      });
+
+      document.getElementById("btnRandomCombo").addEventListener("click", () => {
+        const bagKeys = Object.keys(BAGS);
+        const sceneKeys = Object.keys(SCENES);
+        state.bag = bagKeys[Math.floor(Math.random() * bagKeys.length)];
+        state.scene = sceneKeys[Math.floor(Math.random() * sceneKeys.length)];
+
+        const pool = [...ITEMS];
+        const nextPicks = [];
+        while (nextPicks.length < 3 && pool.length > 0) {
+          const idx = Math.floor(Math.random() * pool.length);
+          nextPicks.push(pool.splice(idx, 1)[0].id);
+        }
+        state.picks = nextPicks;
+
+        document.querySelectorAll("#bagGrid .sel-btn").forEach((b) => b.classList.toggle("selected", b.dataset.bag === state.bag));
+        document.querySelectorAll("#sceneGrid .sel-btn").forEach((b) => b.classList.toggle("selected", b.dataset.scene === state.scene));
+        renderItemGrid();
+        showToast("랜덤 왓츠인마이백 조합이 세팅되었습니다!");
+      });
+
+      function pickPersona(bagKey, pickedItems) {
+        const has = (id) => pickedItems.includes(id);
+        if (bagKey === "micro" && (has("cardwallet") || has("lipbalm") || has("mint"))) {
+          return PERSONAS[1];
+        }
+        if (bagKey === "big" && (has("battery") || has("umbrella") || has("pillcase"))) {
+          return PERSONAS[0];
+        }
+        if (has("perfume") || has("sunglasses") || has("mirror")) {
+          return PERSONAS[2];
+        }
+        if (bagKey === "cross" && (has("earbuds") || has("ecobag"))) {
+          return PERSONAS[3];
+        }
+        if (has("diary") || has("book")) {
+          return PERSONAS[4];
+        }
+        if (has("eyedrops") || has("handcream") || has("tumbler")) {
+          return PERSONAS[5];
+        }
+        if (state.scene === "trip") {
+          return PERSONAS[6];
+        }
+        return PERSONAS[7];
+      }
+
+      function analyzeBag() {
+        const bagMeta = BAGS[state.bag];
+        const sceneMeta = SCENES[state.scene];
+        const chosen = state.picks.map((id) => ITEMS.find((x) => x.id === id)).filter(Boolean);
+        const persona = pickPersona(state.bag, state.picks);
+
+        const prepCount = chosen.filter((x) => x.tag === "prep").length;
+        const moodCount = chosen.filter((x) => x.tag === "mood").length;
+        const prepScore = Math.min(99, Math.max(25, Math.round(bagMeta.prep * 0.65 + prepCount * 15)));
+        const lightScore = Math.min(99, Math.max(20, bagMeta.light));
+        const moodScore = Math.min(99, Math.max(30, Math.round(bagMeta.mood * 0.55 + moodCount * 18 + 14)));
+
+        if (!Array.isArray(saved.unlockedIds)) saved.unlockedIds = [];
+        if (!saved.unlockedIds.includes(persona.id)) {
+          saved.unlockedIds.push(persona.id);
+        }
+        saved.totalRuns = (saved.totalRuns || 0) + 1;
+        saveData(saved);
+        refreshDexUI();
+
+        const pickNames = chosen.length > 0 ? chosen.map((x) => `${x.ico} ${x.name}`).join(" · ") : "기본 소지품";
+
+        lastResult = {
+          persona,
+          bagMeta,
+          sceneMeta,
+          pickNames,
+          prepScore,
+          lightScore,
+          moodScore
+        };
+
+        setText("pcBadge", persona.badge);
+        setText("pcWeight", `예상 무게: ${bagMeta.weight}`);
+        setText("pcTitle", persona.title);
+        setText("pcSub", `${bagMeta.label} × ${sceneMeta.label} · ${pickNames}`);
+
+        setText("valPrep", String(prepScore));
+        setText("valLight", String(lightScore));
+        setText("valMood", String(moodScore));
+        document.getElementById("barPrep").style.width = `${prepScore}%`;
+        document.getElementById("barLight").style.width = `${lightScore}%`;
+        document.getElementById("barMood").style.width = `${moodScore}%`;
+
+        setText("pcAnalysis", `${persona.analysis} (${sceneMeta.note})`);
+        setText("recBagName", persona.bag);
+        setText("recBagDesc", persona.bagDesc);
+        setText("recPouchName", persona.pouch);
+        setText("recPouchDesc", persona.pouchDesc);
+        setText("pcBlindspot", persona.blindspot);
+        setText("affDesc", `'${persona.bag}' 및 '${persona.pouch}' 페르소나 맞춤 추천 슬롯입니다.`);
+
+        setText("stepTxt", "페르소나 처방 완료");
+        document.getElementById("scrForm").classList.remove("active");
+        document.getElementById("scrResult").classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.getElementById("btnAnalyzeBag").addEventListener("click", analyzeBag);
+
+      document.getElementById("btnRetry").addEventListener("click", () => {
+        setText("stepTxt", "왓츠인마이백 진단 중");
+        document.getElementById("scrResult").classList.remove("active");
+        document.getElementById("scrForm").classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("btnCopyRes").addEventListener("click", () => {
+        if (!lastResult) return;
+        const txt = [
+          `🎒 [DailyCube Bag Persona Lab 왓츠인마이백 결과]`,
+          `• 페르소나: ${lastResult.persona.title}`,
+          `• 조합: ${lastResult.bagMeta.label} | ${lastResult.pickNames}`,
+          `• 추천 백 & 파우치: ${lastResult.persona.bag} / ${lastResult.persona.pouch}`,
+          `👉 내 가방 속 성향 테스트: ${window.location.href}`
+        ].join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(() => {});
+        }
+        showToast("왓츠인마이백 페르소나 결과가 복사되었습니다!");
+      });
+
+      document.getElementById("btnSavePng").addEventListener("click", () => {
+        if (!lastResult) return;
+        const out = document.createElement("canvas");
+        out.width = 800;
+        out.height = 760;
+        const g = out.getContext("2d");
+
+        const grad = g.createLinearGradient(0, 0, 800, 760);
+        grad.addColorStop(0, "#4B321E");
+        grad.addColorStop(1, "#0F0B08");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 800, 760);
+
+        g.fillStyle = "#17120E";
+        g.beginPath();
+        g.roundRect(44, 44, 712, 672, 28);
+        g.fill();
+
+        g.strokeStyle = "#D6A86C";
+        g.lineWidth = 3;
+        g.beginPath();
+        g.roundRect(60, 60, 680, 640, 22);
+        g.stroke();
+
+        g.textAlign = "center";
+        g.fillStyle = "#E4C9A0";
+        g.font = "800 17px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("BAG PERSONA LAB · WHAT'S IN MY BAG", 400, 118);
+
+        g.fillStyle = "#FDE68A";
+        g.font = "900 20px 'Noto Sans KR', sans-serif";
+        g.fillText(`${lastResult.persona.badge} · ${lastResult.bagMeta.weight}`, 400, 158);
+
+        g.fillStyle = "#FFFFFF";
+        g.font = "900 29px 'Noto Sans KR', sans-serif";
+        g.fillText(lastResult.persona.title, 400, 214);
+
+        g.fillStyle = "#6EE7B7";
+        g.font = "700 19px 'Noto Sans KR', sans-serif";
+        g.fillText(`추천 백: ${lastResult.persona.bag}`, 400, 268);
+
+        const chars = Array.from(lastResult.persona.analysis);
+        const lines = [];
+        let line = "";
+        for (let i = 0; i < chars.length; i += 1) {
+          const test = line + chars[i];
+          if (g.measureText(test).width > 580 && line !== "") {
+            lines.push(line);
+            line = chars[i];
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+
+        g.fillStyle = "#F3E6D3";
+        g.font = "600 18px 'Noto Sans KR', sans-serif";
+        lines.slice(0, 3).forEach((ln, idx) => {
+          g.fillText(ln, 400, 344 + idx * 30);
+        });
+
+        g.fillStyle = "#E4C9A0";
+        g.font = "700 16px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("DailyCube · 왓츠인마이백 성향 테스트", 400, 656);
+
+        const a = document.createElement("a");
+        a.download = "bag-persona-report.png";
+        a.href = out.toDataURL("image/png");
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast("왓츠인마이백 페르소나 카드(PNG)가 저장되었습니다!");
+      });
+
+      renderItemGrid();
+      refreshDexUI();
+    })();
+  </script>
+</body>
+</html>
