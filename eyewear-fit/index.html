@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>나만의 시그니처 안경·선글라스 프레임 진단 (Eyewear Fit Lab) | DailyCube</title>
+  <meta name="description" content="얼굴 윤곽, 이목구비 비율, 평소 즐겨 입는 룩을 분석해 나에게 가장 잘 어울리는 인생 안경테·선글라스 프레임 디자인(보스턴, 웰링턴, 크라운판토, 하금테 등)과 피해야 할 프레임을 처방해 드립니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="나만의 시그니처 안경·선글라스 프레임 진단 (Eyewear Fit Lab) | DailyCube" />
+  <meta property="og:description" content="남들이 예쁘다고 해서 샀는데 나한테만 안 어울렸던 이유! 얼굴형·이목구비·무드별 인생 안경테 처방 리포트." />
+  <meta property="og:url" content="https://dailycube.kr/eyewear-fit/" />
+  <meta property="og:image" content="https://dailycube.kr/eyewear-fit/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #0D141C;
+      --bg-bot: #05080D;
+      --card: #15202E;
+      --card-sub: #0F1722;
+      --text: #F8FAFC;
+      --sub: #D6C3A5;
+      --muted: #94A3B8;
+      --border: #28384D;
+      --accent: #C8A97E;
+      --accent-2: #8AB4F8;
+      --danger: #F87171;
+      --mint: #34D399;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #243347 0%, var(--bg-top) 48%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 64px;
+      line-height: 1.6;
+    }
+
+    .lab-shell {
+      width: 100%;
+      max-width: 580px;
+      background: rgba(11, 17, 25, 0.96);
+      border: 1.5px solid #2A3B52;
+      border-radius: 30px;
+      box-shadow: 0 30px 70px -16px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(200, 169, 126, 0.2);
+      overflow: hidden;
+    }
+
+    .lab-header {
+      background: linear-gradient(135deg, #2C3E50 0%, #1F2D3D 55%, #0D141C 100%);
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(200, 169, 126, 0.28);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .app-badge {
+      font-family: var(--font-en);
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      background: rgba(200, 169, 126, 0.2);
+      border: 1px solid rgba(200, 169, 126, 0.45);
+      color: #F3E5AB;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .step-indicator {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #CBD5E1;
+    }
+
+    .lab-sub {
+      font-size: 0.77rem;
+      color: #E2E8F0;
+      font-weight: 500;
+    }
+
+    .screen {
+      display: none;
+      padding: 22px 18px 26px;
+      animation: fadeUp 0.25s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.36rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.34;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .preview-stage {
+      background: linear-gradient(180deg, #172333 0%, #0E1621 100%);
+      border: 1px solid #2A3B52;
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .svg-box {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      background: #0A1018;
+      border: 1px solid rgba(200, 169, 126, 0.35);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .preview-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    .preview-title {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 3px;
+      word-break: keep-all;
+    }
+
+    .preview-desc {
+      font-size: 0.74rem;
+      color: #CBD5E1;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    .opt-group {
+      margin-bottom: 15px;
+    }
+
+    .opt-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--sub);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .opt-hint {
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .sel-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 11px 10px;
+      color: #F8FAFC;
+      font-family: var(--font-ko);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .sel-btn:hover {
+      border-color: rgba(200, 169, 126, 0.6);
+    }
+
+    .sel-btn.selected {
+      background: linear-gradient(145deg, #2D3E52 0%, #1F2B38 100%);
+      border-color: var(--accent);
+      box-shadow: 0 8px 18px -6px rgba(200, 169, 126, 0.32);
+    }
+
+    .sel-title {
+      display: block;
+      font-size: 0.81rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+      color: #FFFFFF;
+      word-break: keep-all;
+    }
+
+    .sel-desc {
+      display: block;
+      font-size: 0.68rem;
+      color: #CBD5E1;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 14px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #D6B98C 0%, #B08D57 100%);
+      color: #0B1119;
+      font-family: var(--font-ko);
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 26px -8px rgba(200, 169, 126, 0.45);
+      transition: transform 0.15s ease;
+      margin-top: 6px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    /* 결과 리포트 화면 */
+    .rx-card {
+      background: linear-gradient(165deg, #1E2C3D 0%, #121B26 56%, #0B1119 100%);
+      border: 2px solid var(--accent);
+      border-radius: 24px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 18px 38px -12px rgba(0, 0, 0, 0.7);
+    }
+
+    .rx-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .rx-badge {
+      display: inline-block;
+      font-family: var(--font-en);
+      font-size: 0.68rem;
+      font-weight: 900;
+      background: var(--accent);
+      color: #0B1119;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+    }
+
+    .rx-match {
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--mint);
+    }
+
+    .rx-title {
+      font-size: 1.28rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1.32;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .rx-sub {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--sub);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .rx-visual {
+      background: #0A1018;
+      border: 1px solid #2A3B52;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .rx-visual svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .rx-svg-caption {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #E2E8F0;
+    }
+
+    .rx-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .spec-box {
+      background: rgba(10, 16, 24, 0.8);
+      border: 1px solid rgba(200, 169, 126, 0.25);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .spec-k {
+      display: block;
+      font-size: 0.63rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .spec-v {
+      display: block;
+      font-size: 0.79rem;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .rx-block {
+      background: rgba(15, 23, 34, 0.9);
+      border: 1px solid #28384D;
+      border-radius: 15px;
+      padding: 12px 13px;
+      margin-bottom: 10px;
+    }
+
+    .rx-block.avoid {
+      background: rgba(69, 10, 10, 0.28);
+      border-color: rgba(248, 113, 113, 0.45);
+    }
+
+    .rx-block-title {
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--sub);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .rx-block.avoid .rx-block-title {
+      color: var(--danger);
+    }
+
+    .rx-block p {
+      font-size: 0.8rem;
+      color: #E2E8F0;
+      word-break: keep-all;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .kw-chip {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #F3E5AB;
+      background: rgba(200, 169, 126, 0.16);
+      border: 1px solid rgba(200, 169, 126, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .tab-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid #28384D;
+      background: #0F1722;
+      color: #CBD5E1;
+      font-family: var(--font-ko);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0B1119;
+      border-color: var(--accent);
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-sub {
+      padding: 12px 10px;
+      background: var(--card);
+      color: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.81rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-png {
+      grid-column: 1 / -1;
+      background: #2C3E50;
+      border-color: var(--accent);
+      color: #F3E5AB;
+      padding: 13px;
+    }
+
+    /* 제휴 마케팅 슬롯 (애드센스 심사 대기 중 임시 숨김 처리) */
+    .aff-card,
+    .aff-disc {
+      display: none !important;
+    }
+
+    .aff-card {
+      background: #0F1722;
+      border: 1px solid #28384D;
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .aff-disc {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* 메인 하단 SEO 정보성 가이드 아티클 */
+    .seo-guide-box {
+      width: 100%;
+      max-width: 580px;
+      margin-top: 22px;
+      background: rgba(11, 17, 25, 0.94);
+      border: 1px solid #2A3B52;
+      border-radius: 24px;
+      padding: 22px 20px;
+      color: #E2E8F0;
+    }
+
+    .seo-guide-box h2 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--sub);
+      margin-top: 14px;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box p,
+    .seo-guide-box li {
+      font-size: 0.82rem;
+      color: #CBD5E1;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box ul {
+      padding-left: 18px;
+      margin-bottom: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #F8FAFC;
+      color: #0B1119;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="lab-shell">
+    <header class="lab-header">
+      <div class="header-top">
+        <span class="app-badge">EYEWEAR FIT LAB</span>
+        <span class="step-indicator" id="stepTxt">얼굴형·무드 진단 중</span>
+      </div>
+      <p class="lab-sub">나만의 시그니처 안경·선글라스 프레임 진단 · 얼굴 비율 &amp; 이미지 매칭 처방</p>
+    </header>
+
+    <section class="screen active" id="scrForm">
+      <h1>나만의 시그니처 안경·선글라스 프레임 진단</h1>
+      <p class="lead">남들이 예쁘다고 해서 샀는데 나한테만 어색했던 이유! 얼굴 윤곽, 이목구비 농도, 평소 룩을 조합해 인생 안경테와 피해야 할 프레임을 처방해 드립니다.</p>
+
+      <div class="preview-stage">
+        <div class="svg-box" id="liveFaceSvg"></div>
+        <div class="preview-info">
+          <span class="preview-label">LIVE FACE PROFILE</span>
+          <div class="preview-title" id="liveProfileTitle">계란형 · 부드러운 이목구비</div>
+          <p class="preview-desc" id="liveProfileDesc">현재 선택에 맞춘 얼굴 윤곽과 추천 프레임 밸런스를 실시간으로 계산 중입니다.</p>
+        </div>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">
+          <span>1. 얼굴 윤곽 선택</span>
+          <span class="opt-hint">가장 가까운 인상을 고르세요</span>
+        </span>
+        <div class="grid-4" id="shapeGrid">
+          <button type="button" class="sel-btn" data-shape="round">
+            <span class="sel-title">🟡 둥근형</span>
+            <span class="sel-desc">볼이 부드럽고 가로·세로 비율이 비슷함</span>
+          </button>
+          <button type="button" class="sel-btn" data-shape="square">
+            <span class="sel-title">🔷 각진형</span>
+            <span class="sel-desc">턱선이나 광대가 또렷하고 직선적인 느낌</span>
+          </button>
+          <button type="button" class="sel-btn selected" data-shape="oval">
+            <span class="sel-title">🥚 계란형</span>
+            <span class="sel-desc">턱으로 갈수록 완만하게 좁아지는 균형형</span>
+          </button>
+          <button type="button" class="sel-btn" data-shape="long">
+            <span class="sel-title">📏 긴 얼굴형</span>
+            <span class="sel-desc">중안부·하안부가 세로로 긴 편</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">
+          <span>2. 이목구비 농도(비율) 선택</span>
+          <span class="opt-hint">테 두께와 존재감을 결정합니다</span>
+        </span>
+        <div class="grid-2" id="featureGrid">
+          <button type="button" class="sel-btn" data-feature="bold">
+            <span class="sel-title">🔥 진함 · 뚜렷함</span>
+            <span class="sel-desc">눈썹·눈매·코선이 강하고 선명한 인상</span>
+          </button>
+          <button type="button" class="sel-btn selected" data-feature="soft">
+            <span class="sel-title">☁️ 부드러움 · 담백함</span>
+            <span class="sel-desc">선이 둥글고 여백이 편안한 순한 인상</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">
+          <span>3. 평소 즐겨 입는 룩 (무드)</span>
+          <span class="opt-hint">안경테 소재·실루엣을 맞춥니다</span>
+        </span>
+        <div class="grid-3" id="moodGrid">
+          <button type="button" class="sel-btn selected" data-mood="minimal">
+            <span class="sel-title">🤍 미니멀·오피스</span>
+            <span class="sel-desc">깔끔한 셔츠·슬랙스·모노톤</span>
+          </button>
+          <button type="button" class="sel-btn" data-mood="street">
+            <span class="sel-title">🖤 힙한 스트리트</span>
+            <span class="sel-desc">오버핏·데님·포인트 컬러</span>
+          </button>
+          <button type="button" class="sel-btn" data-mood="classic">
+            <span class="sel-title">🤎 클래식 프레피</span>
+            <span class="sel-desc">니트·블레이저·빈티지 무드</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">
+          <span>4. 안경·선글라스 주 용도</span>
+          <span class="opt-hint">추가 맞춤 코멘트 반영</span>
+        </span>
+        <div class="grid-2" id="purposeGrid">
+          <button type="button" class="sel-btn selected" data-purpose="optical">
+            <span class="sel-title">👓 데일리 도수 안경</span>
+            <span class="sel-desc">출근·공부·장시간 착용 밸런스</span>
+          </button>
+          <button type="button" class="sel-btn" data-purpose="sun">
+            <span class="sel-title">🕶️ 선글라스 · 포인트</span>
+            <span class="sel-desc">야외·여행·얼굴 소멸 핏 강조</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" id="btnDiagnose">✨ 나만의 인생 안경·선글라스 처방 받기</button>
+    </section>
+
+    <section class="screen" id="scrResult">
+      <div class="rx-card">
+        <div class="rx-top">
+          <span class="rx-badge" id="rxBadge">SIGNATURE FRAME RX</span>
+          <span class="rx-match" id="rxMatch">적합도 97%</span>
+        </div>
+        <h2 class="rx-title" id="rxTitle"></h2>
+        <div class="rx-sub" id="rxSub"></div>
+
+        <div class="rx-visual">
+          <div id="rxFrameSvgWrap"></div>
+          <div class="rx-svg-caption" id="rxSvgCaption"></div>
+        </div>
+
+        <div class="tab-row">
+          <button type="button" class="tab-btn active" id="tabOptical">👓 추천 안경 처방</button>
+          <button type="button" class="tab-btn" id="tabSun">🕶️ 추천 선글라스 처방</button>
+        </div>
+
+        <div class="rx-spec-grid">
+          <div class="spec-box">
+            <span class="spec-k">추천 소재</span>
+            <span class="spec-v" id="spMaterial">-</span>
+          </div>
+          <div class="spec-box">
+            <span class="spec-k">테 두께감</span>
+            <span class="spec-v" id="spThickness">-</span>
+          </div>
+          <div class="spec-box">
+            <span class="spec-k">추천 컬러</span>
+            <span class="spec-v" id="spColor">-</span>
+          </div>
+        </div>
+
+        <div class="rx-block">
+          <span class="rx-block-title">💡 왜 이 프레임이 인생 안경일까요?</span>
+          <p id="rxReason"></p>
+        </div>
+
+        <div class="rx-block avoid">
+          <span class="rx-block-title">⚠️ 피해야 할 프레임 경고</span>
+          <p id="rxAvoid"></p>
+        </div>
+
+        <div class="rx-block">
+          <span class="rx-block-title">🔍 쇼핑 검색용 추천 키워드 (터치 시 복사)</span>
+          <div class="chip-row" id="kwChips"></div>
+        </div>
+      </div>
+
+      <div class="action-grid">
+        <button type="button" class="btn-sub btn-png" id="btnSavePng">🖼️ 인생 안경 처방 카드(PNG) 저장</button>
+        <button type="button" class="btn-sub" id="btnRetry">🔄 다시 진단하기</button>
+        <button type="button" class="btn-sub" id="btnCopyRes">📋 처방 결과 복사하기</button>
+      </div>
+
+      <div class="aff-card" data-aff-slot="eyewear-fit-recommend">
+        <strong>내 얼굴형 맞춤 추천 안경·선글라스</strong>
+        <p id="affDesc">처방된 프레임 키워드에 맞는 추천 제품 슬롯입니다.</p>
+      </div>
+      <p class="aff-disc">※ 이 영역은 제휴마케팅 링크가 포함될 수 있으며, 일정액의 수수료를 제공받을 수 있습니다.</p>
+    </section>
+  </main>
+
+  <article class="seo-guide-box" aria-label="안경 및 선글라스 프레임 진단 가이드">
+    <h2>얼굴형별 인생 안경·선글라스 프레임 고르는 법 (Eyewear Fit Lab)</h2>
+    <p>
+      <strong>Eyewear Fit Lab</strong>은 얼굴 윤곽(둥근형, 각진형, 계란형, 긴 얼굴형)과 이목구비 농도(진함·부드러움),
+      그리고 평소 즐겨 입는 패션 무드를 교차 분석해 가장 조화로운 안경테 및 선글라스 프레임을 추천하는 맞춤 진단 도구입니다.
+    </p>
+
+    <h3>이용 방법 및 보완의 원리</h3>
+    <ul>
+      <li><strong>얼굴 윤곽 보완:</strong> 얼굴의 특징과 <em>반대되는 실루엣</em>을 선택하면 인상이 가장 균형 잡혀 보입니다. 둥근형은 직선적인 <strong>웰링턴·스퀘어</strong>, 각진형은 곡선이 살아 있는 <strong>보스턴·오벌</strong>이 유리합니다.</li>
+      <li><strong>이목구비 농도 매칭:</strong> 눈썹과 이목구비가 뚜렷하면 얇은 메탈이나 반무테로 여백을 살리고, 인상이 부드러우면 두께감 있는 아세테이트(뿔테)나 크라운판토 프레임으로 또렷함을 더할 수 있습니다.</li>
+      <li><strong>용도별 추천 탭 활용:</strong> 처방 결과 화면에서 <em>추천 안경 처방</em>과 <em>추천 선글라스 처방</em> 탭을 전환해 데일리 안경과 야외용 선글라스를 모두 비교해 보세요.</li>
+    </ul>
+
+    <h3>실패 없는 온라인 안경 쇼핑 팁</h3>
+    <p>
+      마음에 드는 디자인을 찾았다면 상세 페이지의 <strong>렌즈 가로 길이, 브릿지(코받침 간격), 전면 총 가로 길이</strong>를
+      꼭 확인해야 합니다. 평소 얼굴에 잘 맞는 기존 안경의 안쪽 다리(템플) 각인 숫자와 비교하면
+      직접 써 보지 않고도 실패 확률을 크게 줄일 수 있습니다.
+    </p>
+
+    <h3>자주 묻는 질문 (FAQ)</h3>
+    <ul>
+      <li><strong>Q. 계란형 얼굴은 아무 안경이나 다 어울리나요?</strong> 기본적인 비율 균형이 좋아 다양한 디자인을 소화할 수 있지만, 얼굴 크기보다 지나치게 큰 오버사이즈 프레임이나 너무 좁은 테는 오히려 비율을 무너뜨릴 수 있습니다.</li>
+      <li><strong>Q. 긴 얼굴형을 보완하는 가장 좋은 프레임은 무엇인가요?</strong> 세로 폭이 넉넉한 보스턴형, 웰링턴형, 또는 상단 림이 강조되는 하금테(브로우라인)를 선택하면 시선을 가로로 분산시켜 얼굴이 짧고 균형 있어 보입니다.</li>
+      <li><strong>Q. 추천 키워드는 어떻게 활용하나요?</strong> 처방 카드의 키워드 칩을 터치하면 클립보드에 자동 복사되며, 쇼핑몰 검색창에 붙여 넣어 바로 어울리는 프레임 후보를 추릴 수 있습니다.</li>
+    </ul>
+  </article>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initEyewearFitLab() {
+      const SHAPE_META = {
+        round: { name: "둥근형", desc: "부드러운 곡선을 직선감 있는 프레임으로 정돈하면 세련된 인상이 살아납니다." },
+        square: { name: "각진형", desc: "또렷한 턱선과 광대를 둥근 실루엣으로 감싸 주면 인상이 한결 유연해집니다." },
+        oval: { name: "계란형", desc: "균형 잡힌 윤곽 덕분에 평소 무드와 이목구비 농도에 맞춘 폭넓은 선택이 가능합니다." },
+        long: { name: "긴 얼굴형", desc: "세로 폭이 있는 프레임이나 상단 포인트 테로 시선을 분산해 비율을 보완합니다." }
+      };
+
+      const FEATURE_META = {
+        bold: { name: "뚜렷한 이목구비", thick: "슬림 · 얇은 림", matHint: "티타늄 / 메탈 / 반무테" },
+        soft: { name: "부드러운 이목구비", thick: "미디엄 · 볼드 림", matHint: "아세테이트 / 콤비 뿔테" }
+      };
+
+      const MOOD_META = {
+        minimal: { name: "미니멀·오피스", color: "실버·블랙·클리어 그레이" },
+        street: { name: "힙한 스트리트", color: "볼드 블랙·투명 크리스탈" },
+        classic: { name: "클래식 프레피", color: "토토이즈(호피)·다크 브라운" }
+      };
+
+      // 얼굴형 × 이목구비 × 무드 기반 핵심 처방 데이터베이스
+      const BASE_RX = {
+        round: {
+          frameType: "웰링턴형",
+          altFrame: "스퀘어 · 하금테(브로우라인)",
+          svgShape: "wellington",
+          reason: "둥근 볼과 부드러운 턱선에 상단이 반듯한 웰링턴형이나 각이 살아 있는 프레임을 얹으면 얼굴이 한층 갸름하고 또렷해 보입니다.",
+          avoid: "동그란 원형 메탈테나 세로로 지나치게 짧은 라운드 프레임은 얼굴의 둥근 느낌을 두 배로 강조하므로 피하는 것이 좋습니다.",
+          keywords: ["웰링턴 안경테", "슬림 스퀘어 뿔테", "하금테 안경", "사각 선글라스"],
+          sunType: "각진 스퀘어 · 캣아이 믹스 선글라스",
+          sunReason: "선글라스는 양옆으로 살짝 뻗은 직선형 상단 라인을 골라야 둥근 얼굴 윤곽이 날렵하게 정돈됩니다."
+        },
+        square: {
+          frameType: "보스턴형",
+          altFrame: "오벌(타원) · 크라운판토",
+          svgShape: "boston",
+          reason: "각진 턱선과 광대 라인에는 하단이 둥글게 떨어지는 보스턴형이나 부드러운 타원형 프레임이 시선을 분산시켜 부드러운 인상을 만듭니다.",
+          avoid: "모서리가 날카롭게 꺾인 직사각형 뿔테나 두꺼운 스퀘어 프레임은 턱의 각진 느낌을 강하게 부각할 수 있습니다.",
+          keywords: ["보스턴 티타늄 안경", "라운드 오벌 뿔테", "크라운판토 안경", "오벌 선글라스"],
+          sunType: "라운드 보스턴 · 에비에이터 선글라스",
+          sunReason: "곡선미가 살아 있는 라운드 틴트 선글라스나 얇은 메탈 드롭형 디자인이 세련된 대비를 만들어 줍니다."
+        },
+        oval: {
+          frameType: "크라운판토형",
+          altFrame: "미니멀 보스턴 · 무테/반무테",
+          svgShape: "crown",
+          reason: "이상적인 비율을 가진 계란형 얼굴은 상단에 은은한 각이 있고 하단은 둥근 크라운판토 프레임으로 감각적인 개성을 살릴 수 있습니다.",
+          avoid: "얼굴 폭보다 과하게 큰 오버사이즈 테나 지나치게 좁은 미니 프레임은 타고난 균형감을 가려 버릴 수 있습니다.",
+          keywords: ["크라운판토 안경테", "콤비 안경테", "무테 티타늄 안경", "미니멀 선글라스"],
+          sunType: "밸런스 웰링턴 · 캣아이 선글라스",
+          sunReason: "계란형은 웬만한 선글라스를 다 소화하므로, 룩의 무드에 맞춰 브릿지 디테일이나 틴트 렌즈로 포인트를 주세요."
+        },
+        long: {
+          frameType: "빅 보스턴 · 하금테",
+          altFrame: "볼드 웰링턴 · 콤비 프레임",
+          svgShape: "browline",
+          reason: "세로 폭이 넉넉한 프레임이나 상단 림이 또렷한 하금테(브로우라인)를 착용하면 중안부의 여백을 채워 주어 얼굴이 짧고 조화롭게 보입니다.",
+          avoid: "세로 길이가 좁고 가로로 납작한 슬림 직사각형 테나 무테 안경은 얼굴의 세로 길이를 더욱 길어 보이게 만듭니다.",
+          keywords: ["빅 보스턴 안경테", "하금테 브로우라인", "볼드 뿔테 안경", "오버핏 선글라스"],
+          sunType: "세로폭 넓은 빅 웰링턴 · 오버사이즈 선글라스",
+          sunReason: "렌즈 상하 길이가 충분한 오버사이즈 선글라스가 중안부 시선을 가로로 끊어 주어 가장 완벽한 비율을 만듭니다."
+        }
+      };
+
+      const state = {
+        shape: "oval",
+        feature: "soft",
+        mood: "minimal",
+        purpose: "optical"
+      };
+
+      let activeTab = "optical";
+      let lastRx = null;
+      let toastTimer = null;
+
+      function setText(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function getFaceSvg(shape) {
+        let path = `<ellipse cx="48" cy="48" rx="28" ry="34" fill="#1F2D3D" stroke="#C8A97E" stroke-width="2.5"/>`;
+        if (shape === "round") {
+          path = `<circle cx="48" cy="48" r="30" fill="#1F2D3D" stroke="#C8A97E" stroke-width="2.5"/>`;
+        } else if (shape === "square") {
+          path = `<rect x="20" y="18" width="56" height="60" rx="14" fill="#1F2D3D" stroke="#C8A97E" stroke-width="2.5"/>`;
+        } else if (shape === "long") {
+          path = `<ellipse cx="48" cy="48" rx="24" ry="38" fill="#1F2D3D" stroke="#C8A97E" stroke-width="2.5"/>`;
+        }
+        return `<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${path}<path d="M26 42 H70" stroke="rgba(200,169,126,0.4)" stroke-dasharray="3 3"/><circle cx="38" cy="42" r="2.2" fill="#E2E8F0"/><circle cx="58" cy="42" r="2.2" fill="#E2E8F0"/><path d="M40 62 Q48 67 56 62" stroke="#C8A97E" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+      }
+
+      function getFrameSvg(svgShape, isSun) {
+        const fill = isSun ? "rgba(15, 23, 42, 0.85)" : "rgba(138, 180, 248, 0.14)";
+        const stroke = isSun ? "#D6B98C" : "#E2E8F0";
+
+        if (svgShape === "wellington") {
+          return `<svg viewBox="0 0 260 92" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 20 H112 L106 66 Q103 74 90 74 H40 Q28 74 26 64 Z" fill="${fill}" stroke="${stroke}" stroke-width="5"/>
+            <path d="M148 20 H238 L234 64 Q232 74 220 74 H170 Q157 74 154 66 Z" fill="${fill}" stroke="${stroke}" stroke-width="5"/>
+            <path d="M112 28 Q130 22 148 28" fill="none" stroke="${stroke}" stroke-width="5" stroke-linecap="round"/>
+            <path d="M6 26 H22 M238 26 H254" stroke="${stroke}" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>`;
+        }
+        if (svgShape === "boston") {
+          return `<svg viewBox="0 0 260 92" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 26 Q66 14 110 26 Q114 76 67 76 Q20 76 24 26 Z" fill="${fill}" stroke="${stroke}" stroke-width="5"/>
+            <path d="M150 26 Q194 14 236 26 Q240 76 193 76 Q146 76 150 26 Z" fill="${fill}" stroke="${stroke}" stroke-width="5"/>
+            <path d="M110 32 Q130 24 150 32" fill="none" stroke="${stroke}" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M6 28 H24 M236 28 H254" stroke="${stroke}" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>`;
+        }
+        if (svgShape === "crown") {
+          return `<svg viewBox="0 0 260 92" xmlns="http://www.w3.org/2000/svg">
+            <path d="M26 24 L106 20 Q114 74 66 76 Q18 74 26 24 Z" fill="${fill}" stroke="${stroke}" stroke-width="5"/>
+            <path d="M154 20 L234 24 Q242 74 194 76 Q146 74 154 20 Z" fill="${fill}" stroke="${stroke}" stroke-width="5"/>
+            <path d="M106 28 Q130 22 154 28" fill="none" stroke="${stroke}" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M6 28 H26 M234 28 H254" stroke="${stroke}" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>`;
+        }
+        // browline
+        return `<svg viewBox="0 0 260 92" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 24 H112 V56 Q112 76 67 76 Q22 76 22 56 Z" fill="${fill}" stroke="${stroke}" stroke-width="3.5"/>
+          <path d="M148 24 H238 V56 Q238 76 193 76 Q148 76 148 56 Z" fill="${fill}" stroke="${stroke}" stroke-width="3.5"/>
+          <path d="M16 22 H114" stroke="#D6B98C" stroke-width="9" stroke-linecap="round"/>
+          <path d="M146 22 H244" stroke="#D6B98C" stroke-width="9" stroke-linecap="round"/>
+          <path d="M112 30 Q130 24 148 30" fill="none" stroke="${stroke}" stroke-width="4" stroke-linecap="round"/>
+        </svg>`;
+      }
+
+      function updateLivePreview() {
+        const sMeta = SHAPE_META[state.shape];
+        const fMeta = FEATURE_META[state.feature];
+        document.getElementById("liveFaceSvg").innerHTML = getFaceSvg(state.shape);
+        setText("liveProfileTitle", `${sMeta.name} · ${fMeta.name}`);
+        setText("liveProfileDesc", sMeta.desc);
+      }
+
+      function bindGroup(selector, key) {
+        document.querySelectorAll(`${selector} .sel-btn`).forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state[key] = btn.dataset[key];
+            document.querySelectorAll(`${selector} .sel-btn`).forEach((b) => {
+              b.classList.toggle("selected", b === btn);
+            });
+            updateLivePreview();
+          });
+        });
+      }
+
+      bindGroup("#shapeGrid", "shape");
+      bindGroup("#featureGrid", "feature");
+      bindGroup("#moodGrid", "mood");
+      bindGroup("#purposeGrid", "purpose");
+
+      function renderPrescription() {
+        if (!lastRx) return;
+        const isSun = activeTab === "sun";
+        document.getElementById("tabOptical").classList.toggle("active", !isSun);
+        document.getElementById("tabSun").classList.toggle("active", isSun);
+
+        document.getElementById("rxFrameSvgWrap").innerHTML = getFrameSvg(lastRx.base.svgShape, isSun);
+        setText(
+          "rxSvgCaption",
+          isSun
+            ? `추천 선글라스 실루엣: ${lastRx.base.sunType}`
+            : `추천 안경테 실루엣: ${lastRx.base.frameType} (${lastRx.base.altFrame})`
+        );
+
+        setText("rxReason", isSun ? lastRx.base.sunReason : lastRx.base.reason);
+      }
+
+      function diagnose() {
+        const base = BASE_RX[state.shape];
+        const sMeta = SHAPE_META[state.shape];
+        const fMeta = FEATURE_META[state.feature];
+        const mMeta = MOOD_META[state.mood];
+
+        const material =
+          state.feature === "bold"
+            ? state.mood === "street" ? "슬림 메탈·반투명" : "티타늄·반무테"
+            : state.mood === "minimal" ? "하금테·얇은 아세테이트" : "아세테이트·콤비 뿔테";
+
+        const matchScore = 94 + ((state.shape.length + state.mood.length) % 5);
+
+        lastRx = {
+          base,
+          sMeta,
+          fMeta,
+          mMeta,
+          material,
+          matchScore,
+          title: `${sMeta.name} × ${mMeta.name}의 정석, ${base.frameType}`,
+          sub: `${fMeta.name}에 맞춘 ${material} · ${mMeta.color} 조합`,
+          keywords: [...base.keywords, `${mMeta.name.split("·")[0]} 안경테`]
+        };
+
+        activeTab = state.purpose === "sun" ? "sun" : "optical";
+
+        setText("rxBadge", "EYEWEAR FIT PRESCRIPTION");
+        setText("rxMatch", `시그니처 적합도 ${matchScore}%`);
+        setText("rxTitle", lastRx.title);
+        setText("rxSub", lastRx.sub);
+        setText("spMaterial", material);
+        setText("spThickness", fMeta.thick);
+        setText("spColor", mMeta.color.split("·")[0]);
+        setText("rxAvoid", base.avoid);
+        setText("affDesc", `'${base.frameType}' 및 '${material}' 키워드 맞춤 추천 슬롯입니다.`);
+
+        const chipWrap = document.getElementById("kwChips");
+        chipWrap.innerHTML = "";
+        lastRx.keywords.forEach((kw) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "kw-chip";
+          btn.textContent = `#${kw}`;
+          btn.addEventListener("click", () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(kw).catch(() => {});
+            }
+            showToast(`'${kw}' 키워드가 복사되었습니다!`);
+          });
+          chipWrap.appendChild(btn);
+        });
+
+        renderPrescription();
+        setText("stepTxt", "처방 리포트 완료");
+        document.getElementById("scrForm").classList.remove("active");
+        document.getElementById("scrResult").classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.getElementById("btnDiagnose").addEventListener("click", diagnose);
+      document.getElementById("tabOptical").addEventListener("click", () => {
+        activeTab = "optical";
+        renderPrescription();
+      });
+      document.getElementById("tabSun").addEventListener("click", () => {
+        activeTab = "sun";
+        renderPrescription();
+      });
+
+      document.getElementById("btnRetry").addEventListener("click", () => {
+        setText("stepTxt", "얼굴형·무드 진단 중");
+        document.getElementById("scrResult").classList.remove("active");
+        document.getElementById("scrForm").classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("btnCopyRes").addEventListener("click", () => {
+        if (!lastRx) return;
+        const txt = [
+          `👓 [DailyCube Eyewear Fit Lab 처방 결과]`,
+          `• 내 유형: ${lastRx.sMeta.name} / ${lastRx.fMeta.name} / ${lastRx.mMeta.name}`,
+          `• 인생 프레임: ${lastRx.base.frameType} (${lastRx.material})`,
+          `• 피해야 할 프레임: ${lastRx.base.avoid}`,
+          `👉 내 안경·선글라스 진단: ${window.location.href}`
+        ].join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(() => {});
+        }
+        showToast("안경·선글라스 처방 결과가 복사되었습니다!");
+      });
+
+      document.getElementById("btnSavePng").addEventListener("click", () => {
+        if (!lastRx) return;
+        const out = document.createElement("canvas");
+        out.width = 800;
+        out.height = 760;
+        const g = out.getContext("2d");
+
+        const grad = g.createLinearGradient(0, 0, 800, 760);
+        grad.addColorStop(0, "#1E2C3D");
+        grad.addColorStop(1, "#0B1119");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 800, 760);
+
+        g.fillStyle = "#0F1722";
+        g.beginPath();
+        g.roundRect(44, 44, 712, 672, 28);
+        g.fill();
+
+        g.strokeStyle = "#C8A97E";
+        g.lineWidth = 3;
+        g.beginPath();
+        g.roundRect(60, 60, 680, 640, 22);
+        g.stroke();
+
+        g.textAlign = "center";
+        g.fillStyle = "#D6C3A5";
+        g.font = "800 17px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("EYEWEAR FIT LAB · SIGNATURE PRESCRIPTION", 400, 118);
+
+        g.fillStyle = "#34D399";
+        g.font = "900 20px 'Noto Sans KR', sans-serif";
+        g.fillText(`시그니처 적합도 ${lastRx.matchScore}%`, 400, 158);
+
+        g.fillStyle = "#FFFFFF";
+        g.font = "900 29px 'Noto Sans KR', sans-serif";
+        g.fillText(lastRx.title, 400, 214);
+
+        g.fillStyle = "#F3E5AB";
+        g.font = "700 20px 'Noto Sans KR', sans-serif";
+        g.fillText(
+          `소재: ${lastRx.material}  |  두께: ${lastRx.fMeta.thick}`,
+          400,
+          266
+        );
+
+        const wrapText = (text, startY, color) => {
+          const chars = Array.from(text);
+          const lines = [];
+          let line = "";
+          for (let i = 0; i < chars.length; i += 1) {
+            const test = line + chars[i];
+            if (g.measureText(test).width > 580 && line !== "") {
+              lines.push(line);
+              line = chars[i];
+            } else {
+              line = test;
+            }
+          }
+          if (line) lines.push(line);
+          g.fillStyle = color;
+          lines.slice(0, 3).forEach((ln, idx) => {
+            g.fillText(ln, 400, startY + idx * 30);
+          });
+        };
+
+        g.font = "600 18px 'Noto Sans KR', sans-serif";
+        wrapText(`추천 이유: ${lastRx.base.reason}`, 346, "#E2E8F0");
+        wrapText(`주의: ${lastRx.base.avoid}`, 466, "#FCA5A5");
+
+        g.fillStyle = "#D6C3A5";
+        g.font = "700 16px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("DailyCube · 나만의 시그니처 안경·선글라스 프레임 진단", 400, 656);
+
+        const a = document.createElement("a");
+        a.download = "eyewear-fit-prescription.png";
+        a.href = out.toDataURL("image/png");
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast("인생 안경 처방 카드(PNG)가 저장되었습니다!");
+      });
+
+      updateLivePreview();
+    })();
+  </script>
+</body>
+</html>

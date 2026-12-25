@@ -585,6 +585,19 @@
     "featured": false
   },
     {
+    "id": "eyewear-fit",
+    "title": "나만의 시그니처 안경·선글라스 프레임 진단",
+    "description": "내 얼굴형과 이목구비 비율, 평소 옷 스타일에 딱 맞는 인생 안경테와 선글라스 프레임을 진단해 드립니다. 보스턴형, 웰링턴형, 무테 중 나만의 시그니처 프레임을 찾아보세요.",
+    "category": "curation",
+    "categoryLabel": "✨ 취향·라이프 큐레이션",
+    "duration": "20초",
+    "tag": "안경테추천",
+    "emoji": "👓",
+    "accentBg": "#ccfbf1",
+    "path": "./eyewear-fit/",
+    "featured": false
+  },
+    {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",
