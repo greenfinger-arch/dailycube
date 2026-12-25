@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>모자 하나로 분위기 180도 반전! 인생 모자 &amp; 헤드웨어 처방전 (Cap &amp; Hat Studio) | DailyCube</title>
+  <meta name="description" content="두상과 헤어 고민(옆짱구, 광대, 둥근 볼살, 긴 얼굴 등 6종)과 오늘의 스타일 무드(6종)를 조합해 가장 얼굴이 작아 보이는 모자 핏과 헤어 연출 팁을 처방해 드립니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="모자 하나로 분위기 180도 반전! 인생 모자 &amp; 헤드웨어 처방전 (Cap &amp; Hat Studio) | DailyCube" />
+  <meta property="og:description" content="머리 안 감은 날 가리는 용도는 끝! 내 두상과 얼굴형에 찰떡인 인생 모자와 머리카락 연출 공식을 찾아보세요." />
+  <meta property="og:url" content="https://dailycube.kr/hat-studio/" />
+  <meta property="og:image" content="https://dailycube.kr/hat-studio/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #101724;
+      --bg-bot: #05080F;
+      --card: #162033;
+      --card-sub: #0D1422;
+      --text: #F8FAFC;
+      --sub: #FCD34D;
+      --muted: #94A3B8;
+      --border: #283652;
+      --accent: #38BDF8;
+      --warm: #F59E0B;
+      --mint: #34D399;
+      --rose: #FB7185;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #1E2E4A 0%, var(--bg-top) 48%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 64px;
+      line-height: 1.6;
+    }
+
+    .studio-shell {
+      width: 100%;
+      max-width: 600px;
+      background: rgba(11, 17, 29, 0.96);
+      border: 1.5px solid #2A3B5C;
+      border-radius: 30px;
+      box-shadow: 0 30px 70px -16px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(56, 189, 248, 0.18);
+      overflow: hidden;
+    }
+
+    .studio-header {
+      background: linear-gradient(135deg, #1B2C47 0%, #111C30 56%, #0B111D 100%);
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.24);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .app-badge {
+      font-family: var(--font-en);
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #BAE6FD;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .dex-pill {
+      font-size: 0.71rem;
+      font-weight: 900;
+      color: var(--sub);
+      background: rgba(252, 211, 77, 0.14);
+      border: 1px solid rgba(252, 211, 77, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .studio-sub {
+      font-size: 0.77rem;
+      color: #CBD5E1;
+      font-weight: 500;
+    }
+
+    .progress-bar {
+      height: 5px;
+      background: #1B253A;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 33%;
+      background: linear-gradient(90deg, var(--accent), var(--sub));
+      transition: width 0.25s ease;
+    }
+
+    .content {
+      padding: 20px 18px 26px;
+    }
+
+    h1 {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.34;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    /* 실시간 실루엣 & 착용 각도 피팅 룸 */
+    .fitting-room {
+      background: linear-gradient(165deg, #162238 0%, #0C1322 100%);
+      border: 1px solid #2A3C5E;
+      border-radius: 22px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 146px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .svg-box {
+      width: 146px;
+      height: 152px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 25%, #243656 0%, #0B111E 100%);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .fit-info h2 {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 3px;
+      word-break: keep-all;
+    }
+
+    .fit-info p {
+      font-size: 0.74rem;
+      color: #CBD5E1;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .angle-ctrl {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--sub);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 2px;
+    }
+
+    input[type="range"].angle-slider {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .step-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .step-btn {
+      padding: 9px 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-sub);
+      color: var(--muted);
+      font-family: var(--font-ko);
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .step-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .panel {
+      display: none;
+      animation: fadeUp 0.22s ease forwards;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sec-title {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: var(--sub);
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .choice-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 11px 10px;
+      color: var(--text);
+      font-family: var(--font-ko);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .choice-card:hover {
+      border-color: rgba(56, 189, 248, 0.65);
+    }
+
+    .choice-card.selected {
+      background: linear-gradient(145deg, #1E3354 0%, #132138 100%);
+      border-color: var(--accent);
+      box-shadow: 0 8px 18px -6px rgba(56, 189, 248, 0.32);
+    }
+
+    .c-title {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+      word-break: keep-all;
+    }
+
+    .c-desc {
+      display: block;
+      font-size: 0.67rem;
+      color: var(--muted);
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 12px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #38BDF8 0%, #0EA5E9 55%, #FCD34D 100%);
+      color: #081221;
+      font-family: var(--font-ko);
+      font-size: 0.94rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 24px -8px rgba(56, 189, 248, 0.42);
+    }
+
+    .btn-dice {
+      padding: 0 14px;
+      border-radius: 15px;
+      border: 1.5px solid #354A70;
+      background: var(--card);
+      color: var(--sub);
+      font-family: var(--font-ko);
+      font-size: 0.79rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* 처방전 결과 카드 */
+    .rx-card {
+      background: linear-gradient(165deg, #1B2A44 0%, #0F1828 56%, #090E18 100%);
+      border: 2px solid var(--accent);
+      border-radius: 22px;
+      padding: 18px 16px;
+      margin-bottom: 12px;
+    }
+
+    .rx-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .rx-badge {
+      font-family: var(--font-en);
+      font-size: 0.67rem;
+      font-weight: 900;
+      background: var(--accent);
+      color: #081221;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .rx-match {
+      font-size: 0.75rem;
+      font-weight: 900;
+      color: var(--mint);
+    }
+
+    .rx-title {
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1.32;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .rx-sub {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--sub);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .stat-box {
+      background: rgba(11, 17, 29, 0.85);
+      border: 1px solid #283652;
+      border-radius: 15px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: 78px 1fr 34px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      margin-bottom: 6px;
+    }
+
+    .stat-row:last-child { margin-bottom: 0; }
+    .stat-track { height: 7px; background: #1E2B44; border-radius: 999px; overflow: hidden; }
+    .stat-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--sub)); border-radius: 999px; }
+
+    .info-block {
+      background: rgba(11, 17, 29, 0.85);
+      border: 1px solid #283652;
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+    }
+
+    .info-block.avoid {
+      background: rgba(127, 29, 55, 0.25);
+      border-color: rgba(251, 113, 133, 0.42);
+    }
+
+    .ib-k {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--sub);
+      margin-bottom: 3px;
+    }
+
+    .info-block.avoid .ib-k { color: var(--rose); }
+    .ib-v { font-size: 0.79rem; color: #E2E8F0; word-break: keep-all; }
+
+    .kw-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .kw-chip {
+      font-size: 0.71rem;
+      font-weight: 800;
+      color: #BAE6FD;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-sub {
+      padding: 11px 10px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      font-family: var(--font-ko);
+      font-size: 0.79rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-png {
+      grid-column: 1 / -1;
+      background: #1B3654;
+      border-color: var(--accent);
+      color: #E0F2FE;
+      padding: 13px;
+    }
+
+    /* 제휴 마케팅 슬롯 (애드센스 심사 대기 중 임시 숨김 처리) */
+    .aff-card,
+    .aff-disc {
+      display: none !important;
+    }
+
+    .aff-card {
+      background: #0D1422;
+      border: 1px solid #283652;
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .aff-disc {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* 메인 하단 SEO 정보성 가이드 아티클 */
+    .seo-guide-box {
+      width: 100%;
+      max-width: 600px;
+      margin-top: 22px;
+      background: rgba(11, 17, 29, 0.94);
+      border: 1px solid #2A3B5C;
+      border-radius: 24px;
+      padding: 22px 20px;
+      color: #E2E8F0;
+    }
+
+    .seo-guide-box h2 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--sub);
+      margin-top: 14px;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box p,
+    .seo-guide-box li {
+      font-size: 0.82rem;
+      color: #CBD5E1;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box ul {
+      padding-left: 18px;
+      margin-bottom: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #F8FAFC;
+      color: #081221;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="studio-shell">
+    <header class="studio-header">
+      <div class="header-top">
+        <span class="app-badge">CAP &amp; HAT STUDIO</span>
+        <span class="dex-pill" id="dexPill">처방 도감 0/36</span>
+      </div>
+      <p class="studio-sub">두상·얼굴형·무드 맞춤 인생 모자 &amp; 헤드웨어 처방전</p>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </header>
+
+    <div class="content">
+      <h1>모자 하나로 분위기 180도 반전! 인생 모자 처방전</h1>
+      <p class="lead">두상·헤어 고민(6종)과 오늘의 스타일 무드(6종), 계절·헤어 기장을 조합해 <strong>총 36가지 이상의 중복 없는 인생 모자 처방전</strong>과 머리카락 연출 팁을 받아 보세요.</p>
+
+      <!-- 실시간 착용 실루엣 & 각도 슬라이더 -->
+      <section class="fitting-room">
+        <div class="svg-box" id="hatSvgBox"></div>
+        <div class="fit-info">
+          <h2 id="liveFitTitle">깊은 크라운 볼캡</h2>
+          <p id="liveFitDesc">선택한 두상 고민과 무드에 맞춘 모자 핏과 챙 각도를 실시간으로 미리 보고 있습니다.</p>
+          <div class="angle-ctrl">
+            <span>착용 각도 시뮬레이션</span>
+            <span id="angleVal">0° 정면</span>
+          </div>
+          <input type="range" class="angle-slider" id="angleSlider" min="-14" max="14" value="0" />
+        </div>
+      </section>
+
+      <div class="step-nav">
+        <button type="button" class="step-btn active" id="navStep1">1. 두상·고민</button>
+        <button type="button" class="step-btn" id="navStep2">2. 스타일 무드</button>
+        <button type="button" class="step-btn" id="navStep3">3. 처방전 결과</button>
+      </div>
+
+      <!-- STEP 1: 두상 & 헤어 고민 (6종) -->
+      <section class="panel active" id="panelStep1">
+        <div class="sec-title">
+          <span>두상 &amp; 헤어 고민 선택 (6종)</span>
+          <span style="font-size:0.7rem; color:var(--muted);">가장 먼저 보완하고 싶은 포인트</span>
+        </div>
+        <div class="grid-2" id="faceGrid"></div>
+
+        <div class="sec-title" style="margin-top:6px;">
+          <span>현재 헤어 기장 (보정 팁 반영)</span>
+        </div>
+        <div class="grid-3" id="hairGrid">
+          <button type="button" class="choice-card selected" data-hair="short">
+            <span class="c-title">숏컷·짧은 머리</span>
+            <span class="c-desc">구레나룻·뒷머리 볼륨</span>
+          </button>
+          <button type="button" class="choice-card" data-hair="medium">
+            <span class="c-title">단발·중단발</span>
+            <span class="c-desc">C컬·귀 옆 잔머리</span>
+          </button>
+          <button type="button" class="choice-card" data-hair="long">
+            <span class="c-title">긴 머리·웨이브</span>
+            <span class="c-desc">로우 번·사이드 땋기</span>
+          </button>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="toStep2">다음: 오늘의 스타일 무드 선택 →</button>
+          <button type="button" class="btn-dice" id="btnRandom1">🎲 랜덤</button>
+        </div>
+      </section>
+
+      <!-- STEP 2: 오늘의 스타일 무드 (6종) -->
+      <section class="panel" id="panelStep2">
+        <div class="sec-title">
+          <span>오늘의 스타일 무드 선택 (6종)</span>
+          <span style="font-size:0.7rem; color:var(--muted);">6×6 = 36가지 처방 조합</span>
+        </div>
+        <div class="grid-2" id="moodGrid"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="toStep3">✨ 인생 모자 처방전 발급받기</button>
+          <button type="button" class="btn-dice" id="btnBack1">← 이전</button>
+        </div>
+      </section>
+
+      <!-- STEP 3: 처방전 결과 -->
+      <section class="panel" id="panelStep3">
+        <div class="rx-card">
+          <div class="rx-top">
+            <span class="rx-badge" id="rxBadge">CAP &amp; HAT PRESCRIPTION</span>
+            <span class="rx-match" id="rxMatch">소두 보정률 96%</span>
+          </div>
+          <h2 class="rx-title" id="rxTitle">딥 크라운 워시드 볼캡</h2>
+          <div class="rx-sub" id="rxSub">옆짱구·광대 커버 × 스포티 애슬레저</div>
+
+          <div class="stat-box">
+            <div class="stat-row">
+              <span>소두 보정</span>
+              <div class="stat-track"><div class="stat-fill" id="barSmall" style="width:94%"></div></div>
+              <span id="valSmall">94</span>
+            </div>
+            <div class="stat-row">
+              <span>분위기 반전</span>
+              <div class="stat-track"><div class="stat-fill" id="barVibe" style="width:88%"></div></div>
+              <span id="valVibe">88</span>
+            </div>
+            <div class="stat-row">
+              <span>데일리 활용</span>
+              <div class="stat-track"><div class="stat-fill" id="barDaily" style="width:92%"></div></div>
+              <span id="valDaily">92</span>
+            </div>
+          </div>
+
+          <div class="info-block">
+            <span class="ib-k">💇 모자 벗을 때까지 완벽한 머리카락 연출 팁</span>
+            <p class="ib-v" id="rxHairTip"></p>
+          </div>
+
+          <div class="info-block">
+            <span class="ib-k">📏 실패 없는 사이즈·소재 스펙</span>
+            <p class="ib-v" id="rxSpec"></p>
+          </div>
+
+          <div class="info-block avoid">
+            <span class="ib-k">⚠️ 이 조합에서 피해야 할 NG 모자</span>
+            <p class="ib-v" id="rxAvoid"></p>
+          </div>
+
+          <div class="info-block">
+            <span class="ib-k">🔍 쇼핑 검색 추천 키워드 (터치 시 복사)</span>
+            <div class="kw-row" id="kwRow"></div>
+          </div>
+        </div>
+
+        <div class="action-grid">
+          <button type="button" class="btn-sub btn-png" id="btnSavePng">🖼️ 인생 모자 처방전(PNG) 저장</button>
+          <button type="button" class="btn-sub" id="btnRetry">🔄 다른 조합 해보기</button>
+          <button type="button" class="btn-sub" id="btnCopy">📋 처방 결과 복사</button>
+        </div>
+
+        <div class="aff-card" data-aff-slot="hat-studio-recommend">
+          <strong>내 두상 맞춤 인생 모자 추천</strong>
+          <p id="affDesc">처방된 모자 핏과 키워드에 맞춘 추천 슬롯입니다.</p>
+        </div>
+        <p class="aff-disc">※ 이 영역은 제휴마케팅 링크가 포함될 수 있으며, 일정액의 수수료를 제공받을 수 있습니다.</p>
+      </section>
+    </div>
+  </main>
+
+  <article class="seo-guide-box" aria-label="두상별 인생 모자 선택 가이드">
+    <h2>두상·얼굴형별 인생 모자 &amp; 헤드웨어 매칭 가이드 (Cap &amp; Hat Studio)</h2>
+    <p>
+      <strong>Cap &amp; Hat Studio</strong>는 <strong>옆짱구·광대, 둥근 볼살, 긴 얼굴, 높은 이마, 납작한 뒤통수, 작은 머리·얇은 목선</strong>
+      등 6가지 두상 고민과 6가지 패션 무드를 조합해 총 36가지의 세분화된 모자 핏과 헤어 연출법을 처방하는 인터랙티브 앱입니다.
+    </p>
+
+    <h3>얼굴이 작아 보이는 모자 핏의 핵심 원리</h3>
+    <ul>
+      <li><strong>깊이감(크라운):</strong> 옆짱구와 광대가 고민이라면 깊이가 16.5cm 이상인 딥 크라운 볼캡이나 버킷햇을 골라야 머리가 떠 보이지 않습니다.</li>
+      <li><strong>챙 폭과 각도:</strong> 둥근 얼굴은 살짝 커브가 들어간 챙이 세로선을 만들어 주며, 긴 얼굴은 챙이 넓고 직선인 버킷햇·캡이 비율을 안정적으로 끊어 줍니다.</li>
+      <li><strong>착용 각도 시뮬레이션:</strong> 상단의 각도 슬라이더를 움직여 정면과 사선(-14°~+14°)에서 모자 챙이 만드는 시선 변화를 미리 확인해 보세요.</li>
+    </ul>
+  </article>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initHatStudio() {
+      const STORAGE_KEY = "dailycube_hat_studio_v1";
+
+      const FACES = [
+        { id: "cheek", name: "옆짱구·광대 커버", desc: "가로 폭이 시선에 걸릴 때", tip: "깊은 크라운과 넓은 곡선 챙으로 측면 시선을 분산하세요.", avoid: "크라운이 얕은 로우 캡이나 지나치게 타이트한 비니는 광대를 부각합니다." },
+        { id: "round", name: "둥근 볼살 커버", desc: "얼굴을 갸름하고 길게", tip: "각도가 있는 6패널 캡이나 살짝 뒤로 젖힌 뉴스보이캡이 유리합니다.", avoid: "동그란 크라운이 볼에 밀착되는 짧은 숏비니는 피하세요." },
+        { id: "long", name: "긴 얼굴 비율 보완", desc: "세로 길이를 안정적으로", tip: "챙이 길고 수평인 버킷햇·깊게 눌러쓴 비니로 이마선을 조절하세요.", avoid: "정수리가 지나치게 높은 트러커캡·높은 페도라는 얼굴을 더 길어 보이게 합니다." },
+        { id: "forehead", name: "높은/넓은 이마 커버", desc: "이마 라인이 부담스러울 때", tip: "앞면 각이 잡힌 하드 프론트 캡이나 헌팅캡으로 자연스럽게 가리세요.", avoid: "힘 없이 뒤로 처지는 얇은 나일론 캡은 이마가 넓어 보일 수 있습니다." },
+        { id: "flatback", name: "납작한 뒤통수 보완", desc: "옆모습 볼륨을 살리고 싶을 때", tip: "두꺼운 울·트위드 소재의 뉴스보이캡이나 립 비니가 뒤통수 볼륨을 만듭니다.", avoid: "뒤통수에 딱 붙는 신축성 수영모 핏 비니는 피하세요." },
+        { id: "small", name: "작은 얼굴·얇은 목선", desc: "모자가 얼굴을 덮어 버릴 때", tip: "챙이 짧은 숏 브림 캡·미니 베레모로 눈썹과 목선을 시원하게 여세요.", avoid: "얼굴을 다 가리는 과도하게 큰 오버핏 버킷햇은 비율이 무거워집니다." }
+      ];
+
+      const MOODS = [
+        { id: "athleisure", name: "스포티 애슬레저", desc: "꾸안꾸·조거·러닝 룩", hat: "딥 크라운 워시드 볼캡", svgType: "cap", col: "#38BDF8", spec: "깊이 17cm 코튼 트윌 · 커브드 챙 7.5cm", kw: ["딥 크라운 볼캡", "워시드 코튼 캡", "애슬레저 모자"] },
+        { id: "amekaji", name: "빈티지 아메카지", desc: "데님·워크웨어·캠퍼스", hat: "헤비 캔버스 워크 캡", svgType: "cap", col: "#D97706", spec: "두꺼운 코튼/코듀로이 · 레트로 로고 자수", kw: ["아메카지 볼캡", "코듀로이 캠프캡", "빈티지 캡"] },
+        { id: "french", name: "프렌치 시크", desc: "트렌치·니트·슬랙스", hat: "울 뉴스보이캡 / 베레모", svgType: "beret", col: "#E879F9", spec: "부드러운 울 블렌드 · 살짝 비튼 사선 핏", kw: ["울 베레모", "뉴스보이캡", "프렌치 시크 모자"] },
+        { id: "street", name: "스트릿 힙스터", desc: "오버핏·카고·와이드", hat: "와이드 나일론 버킷햇", svgType: "bucket", col: "#34D399", spec: "구김 없는 나일론/코튼 · 아래로 떨어지는 챙 7cm", kw: ["오버핏 버킷햇", "나일론 벙거지", "스트릿 모자"] },
+        { id: "minimal", name: "미니멀 모던", desc: "코트·셔츠·모노톤", hat: "캐시미어 골지 비니", svgType: "beanie", col: "#CBD5E1", spec: "무광 블랙·차콜·오트밀 · 눈썹 위 1cm 라인", kw: ["캐시미어 비니", "미니멀 골지 비니", "무지 비니"] },
+        { id: "resort", name: "내추럴 리조트", desc: "린넨·원피스·피크닉", hat: "라피아 브림 햇", svgType: "bucket", col: "#FCD34D", spec: "통기성 좋은 라피아/종이실 · 자연스러운 웨이브 챙", kw: ["라피아 햇", "밀짚 버킷햇", "여름 챙모자"] }
+      ];
+
+      const HAIR_TIPS = {
+        short: "귀 뒤로 한쪽 머리를 가볍게 넘기고 구레나룻 라인만 살짝 빼 주면 턱선이 훨씬 정리됩니다.",
+        medium: "모자 챙 아래로 양쪽 옆머리를 1cm 가닥만 빼서 C컬로 말아 주면 소두 효과가 2배 살아납니다.",
+        long: "긴 머리를 한쪽으로 모아 느슨하게 땋거나 낮은 로우 번으로 묶어 목선을 드러내 보세요."
+      };
+
+      const state = {
+        faceId: "cheek",
+        moodId: "athleisure",
+        hair: "short",
+        angle: 0
+      };
+
+      let toastTimer = null;
+
+      function loadDex() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) return arr;
+          }
+        } catch (e) {}
+        return [];
+      }
+
+      function saveDex(key) {
+        const list = loadDex();
+        if (!list.includes(key)) {
+          list.push(key);
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+        }
+        document.getElementById("dexPill").textContent = `처방 도감 ${list.length}/36`;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function renderSvg() {
+        const m = MOODS.find((x) => x.id === state.moodId) || MOODS[0];
+        const f = FACES.find((x) => x.id === state.faceId) || FACES[0];
+        const ang = state.angle;
+        let hatSvg = "";
+
+        if (m.svgType === "cap") {
+          hatSvg = `
+            <path d="M36 68 Q73 20 110 68 Z" fill="${m.col}"/>
+            <path d="M32 68 Q73 56 128 74 Q102 82 32 68 Z" fill="#1E293B" stroke="${m.col}" stroke-width="2"/>
+          `;
+        } else if (m.svgType === "bucket") {
+          hatSvg = `
+            <path d="M44 42 L102 42 L108 68 L38 68 Z" fill="${m.col}"/>
+            <path d="M22 80 Q73 60 124 80 L108 66 L38 66 Z" fill="${m.col}" opacity="0.82"/>
+          `;
+        } else if (m.svgType === "beanie") {
+          hatSvg = `
+            <path d="M40 66 Q73 16 106 66 Z" fill="${m.col}"/>
+            <rect x="36" y="58" width="74" height="16" rx="8" fill="#1E293B" stroke="${m.col}" stroke-width="2"/>
+          `;
+        } else {
+          hatSvg = `
+            <ellipse cx="76" cy="54" rx="44" ry="20" fill="${m.col}" transform="rotate(-10 76 54)"/>
+            <rect x="44" y="60" width="60" height="8" rx="4" fill="#1E293B"/>
+          `;
+        }
+
+        document.getElementById("hatSvgBox").innerHTML = `
+          <svg viewBox="0 0 146 152" width="146" height="152" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="73" cy="96" rx="28" ry="34" fill="#E9C7A8"/>
+            <path d="M34 152 Q73 122 112 152 Z" fill="#1E293B"/>
+            <g transform="rotate(${ang} 73 66)">
+              ${hatSvg}
+            </g>
+          </svg>
+        `;
+        document.getElementById("liveFitTitle").textContent = m.hat;
+        document.getElementById("liveFitDesc").textContent = `${f.name} × ${m.name}`;
+      }
+
+      function renderChoices() {
+        const fg = document.getElementById("faceGrid");
+        fg.innerHTML = "";
+        FACES.forEach((f) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `choice-card${f.id === state.faceId ? " selected" : ""}`;
+          btn.innerHTML = `<span class="c-title">${f.name}</span><span class="c-desc">${f.desc}</span>`;
+          btn.addEventListener("click", () => { state.faceId = f.id; renderChoices(); renderSvg(); });
+          fg.appendChild(btn);
+        });
+
+        const mg = document.getElementById("moodGrid");
+        mg.innerHTML = "";
+        MOODS.forEach((m) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `choice-card${m.id === state.moodId ? " selected" : ""}`;
+          btn.innerHTML = `<span class="c-title">${m.name}</span><span class="c-desc">${m.desc}</span>`;
+          btn.addEventListener("click", () => { state.moodId = m.id; renderChoices(); renderSvg(); });
+          mg.appendChild(btn);
+        });
+      }
+
+      function goStep(stepNum) {
+        [1, 2, 3].forEach((n) => {
+          document.getElementById(`panelStep${n}`).classList.toggle("active", n === stepNum);
+          document.getElementById(`navStep${n}`).classList.toggle("active", n === stepNum);
+        });
+        document.getElementById("progressFill").style.width = `${stepNum * 33.3}%`;
+        if (stepNum === 3) buildPrescription();
+      }
+
+      function buildPrescription() {
+        const f = FACES.find((x) => x.id === state.faceId) || FACES[0];
+        const m = MOODS.find((x) => x.id === state.moodId) || MOODS[0];
+        saveDex(`${f.id}_${m.id}`);
+
+        const smallScore = 88 + ((f.id.length + m.id.length) % 10);
+        const vibeScore = 86 + ((m.name.length * 3) % 12);
+        const dailyScore = 84 + ((f.name.length * 2) % 14);
+
+        document.getElementById("rxMatch").textContent = `소두 보정률 ${smallScore}%`;
+        document.getElementById("rxTitle").textContent = m.hat;
+        document.getElementById("rxSub").textContent = `${f.name} × ${m.name}`;
+
+        document.getElementById("valSmall").textContent = String(smallScore);
+        document.getElementById("valVibe").textContent = String(vibeScore);
+        document.getElementById("valDaily").textContent = String(dailyScore);
+        document.getElementById("barSmall").style.width = `${smallScore}%`;
+        document.getElementById("barVibe").style.width = `${vibeScore}%`;
+        document.getElementById("barDaily").style.width = `${dailyScore}%`;
+
+        document.getElementById("rxHairTip").textContent = `${f.tip} ${HAIR_TIPS[state.hair]}`;
+        document.getElementById("rxSpec").textContent = m.spec;
+        document.getElementById("rxAvoid").textContent = f.avoid;
+        document.getElementById("affDesc").textContent = `'${m.hat}' 및 '${m.kw[0]}' 맞춤 추천 슬롯입니다.`;
+
+        const kwRow = document.getElementById("kwRow");
+        kwRow.innerHTML = "";
+        m.kw.forEach((k) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "kw-chip";
+          btn.textContent = `#${k}`;
+          btn.addEventListener("click", () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(k).catch(() => {});
+            }
+            showToast(`'${k}' 키워드가 복사되었습니다!`);
+          });
+          kwRow.appendChild(btn);
+        });
+      }
+
+      document.querySelectorAll("#hairGrid .choice-card").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.hair = b.dataset.hair;
+          document.querySelectorAll("#hairGrid .choice-card").forEach((x) => x.classList.toggle("selected", x === b));
+        });
+      });
+
+      document.getElementById("angleSlider").addEventListener("input", (e) => {
+        state.angle = Number(e.target.value);
+        document.getElementById("angleVal").textContent = state.angle === 0 ? "0° 정면" : `${state.angle > 0 ? "+" : ""}${state.angle}° 사선`;
+        renderSvg();
+      });
+
+      document.getElementById("navStep1").addEventListener("click", () => goStep(1));
+      document.getElementById("navStep2").addEventListener("click", () => goStep(2));
+      document.getElementById("navStep3").addEventListener("click", () => goStep(3));
+      document.getElementById("toStep2").addEventListener("click", () => goStep(2));
+      document.getElementById("btnBack1").addEventListener("click", () => goStep(1));
+      document.getElementById("toStep3").addEventListener("click", () => goStep(3));
+      document.getElementById("btnRetry").addEventListener("click", () => goStep(1));
+
+      document.getElementById("btnRandom1").addEventListener("click", () => {
+        state.faceId = FACES[Math.floor(Math.random() * FACES.length)].id;
+        state.moodId = MOODS[Math.floor(Math.random() * MOODS.length)].id;
+        renderChoices();
+        renderSvg();
+        goStep(3);
+        showToast("랜덤 인생 모자 처방전이 발급되었습니다!");
+      });
+
+      document.getElementById("btnCopy").addEventListener("click", () => {
+        const f = FACES.find((x) => x.id === state.faceId) || FACES[0];
+        const m = MOODS.find((x) => x.id === state.moodId) || MOODS[0];
+        const txt = [
+          `🧢 [DailyCube Cap & Hat Studio 처방전]`,
+          `• 조합: ${f.name} × ${m.name}`,
+          `• 인생 모자: ${m.hat} (${m.spec})`,
+          `• 헤어 연출: ${f.tip}`,
+          `👉 내 모자 처방받기: ${window.location.href}`
+        ].join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(() => {});
+        }
+        showToast("인생 모자 처방 결과가 복사되었습니다!");
+      });
+
+      document.getElementById("btnSavePng").addEventListener("click", () => {
+        const f = FACES.find((x) => x.id === state.faceId) || FACES[0];
+        const m = MOODS.find((x) => x.id === state.moodId) || MOODS[0];
+        const out = document.createElement("canvas");
+        out.width = 800; out.height = 680;
+        const g = out.getContext("2d");
+
+        const grad = g.createLinearGradient(0, 0, 800, 680);
+        grad.addColorStop(0, "#1B2C47");
+        grad.addColorStop(1, "#05080F");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 800, 680);
+
+        g.fillStyle = "#0E1626";
+        g.beginPath(); g.roundRect(44, 44, 712, 592, 28); g.fill();
+        g.strokeStyle = "#38BDF8"; g.lineWidth = 3;
+        g.beginPath(); g.roundRect(60, 60, 680, 560, 22); g.stroke();
+
+        g.textAlign = "center";
+        g.fillStyle = "#BAE6FD";
+        g.font = "800 17px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("CAP & HAT STUDIO · PRESCRIPTION", 400, 120);
+
+        g.fillStyle = "#FFFFFF";
+        g.font = "900 32px 'Noto Sans KR', sans-serif";
+        g.fillText(m.hat, 400, 188);
+
+        g.fillStyle = "#FCD34D";
+        g.font = "700 20px 'Noto Sans KR', sans-serif";
+        g.fillText(`${f.name}  ×  ${m.name}`, 400, 240);
+
+        g.fillStyle = "#E2E8F0";
+        g.font = "600 19px 'Noto Sans KR', sans-serif";
+        g.fillText(`추천 스펙: ${m.spec}`, 400, 326);
+        g.fillText(`핵심 팁: ${f.tip}`, 400, 378);
+
+        g.fillStyle = "#FB7185";
+        g.font = "600 17px 'Noto Sans KR', sans-serif";
+        g.fillText(`주의: ${f.avoid}`, 400, 446);
+
+        g.fillStyle = "#94A3B8";
+        g.font = "700 16px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("DailyCube · 인생 모자 & 헤드웨어 처방전", 400, 582);
+
+        const a = document.createElement("a");
+        a.download = "hat-studio-prescription.png";
+        a.href = out.toDataURL("image/png");
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        showToast("인생 모자 처방전(PNG)이 저장되었습니다!");
+      });
+
+      document.getElementById("dexPill").textContent = `처방 도감 ${loadDex().length}/36`;
+      renderChoices();
+      renderSvg();
+    })();
+  </script>
+</body>
+</html>
