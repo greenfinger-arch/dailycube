@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>나의 손목·주얼리 무드 진단! 시계 &amp; 액세서리 매칭기 (Jewelry Mood Atelier) | DailyCube</title>
+  <meta name="description" content="피부 톤(웜·쿨·뉴트럴), 손목 느낌, 선호하는 포인트를 조합해 가장 조화로운 메탈 컬러(샴페인 골드, 로즈골드, 써지컬 실버)와 시계·팔찌·반지 레이어링 공식을 처방해 드립니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="나의 손목·주얼리 무드 진단! 시계 &amp; 액세서리 매칭기 (Jewelry Mood Atelier) | DailyCube" />
+  <meta property="og:description" content="골드 vs 실버, 가죽 스트랩 vs 메탈 브레이슬릿! 내 피부 톤과 손목에 찰떡인 주얼리 무드와 레이어링 공식을 확인하세요." />
+  <meta property="og:url" content="https://dailycube.kr/jewelry-mood/" />
+  <meta property="og:image" content="https://dailycube.kr/jewelry-mood/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #18131A;
+      --bg-bot: #070509;
+      --card: #1F1824;
+      --card-sub: #140F18;
+      --text: #FAF7FC;
+      --sub: #E8D5B7;
+      --muted: #B8A8C2;
+      --border: #3B2F44;
+      --accent: #E2BE84;
+      --accent-rose: #E8A5A5;
+      --accent-silver: #CBD5E1;
+      --mint: #6EE7B7;
+      --danger: #FDA4AF;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #34263C 0%, var(--bg-top) 48%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 64px;
+      line-height: 1.6;
+    }
+
+    .atelier-shell {
+      width: 100%;
+      max-width: 580px;
+      background: rgba(16, 12, 20, 0.96);
+      border: 1.5px solid #42344D;
+      border-radius: 30px;
+      box-shadow: 0 30px 70px -16px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(226, 190, 132, 0.22);
+      overflow: hidden;
+    }
+
+    .atelier-header {
+      background: linear-gradient(135deg, #3D2B42 0%, #241A29 55%, #100C14 100%);
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(226, 190, 132, 0.28);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .app-badge {
+      font-family: var(--font-en);
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      background: rgba(226, 190, 132, 0.2);
+      border: 1px solid rgba(226, 190, 132, 0.45);
+      color: #F7E7CE;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .step-indicator {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--sub);
+    }
+
+    .atelier-sub {
+      font-size: 0.77rem;
+      color: #EFE5F5;
+      font-weight: 500;
+    }
+
+    .screen {
+      display: none;
+      padding: 22px 18px 26px;
+      animation: fadeUp 0.25s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.34rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.34;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    /* 미션 & 도감 바 */
+    .quest-bar {
+      background: rgba(31, 24, 36, 0.92);
+      border: 1px solid #483854;
+      border-radius: 18px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quest-tag {
+      font-size: 0.67rem;
+      font-weight: 800;
+      color: #FDE68A;
+      background: rgba(226, 190, 132, 0.16);
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 3px;
+    }
+
+    .quest-text {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: #FAF7FC;
+      word-break: keep-all;
+    }
+
+    .dex-pill {
+      font-size: 0.71rem;
+      font-weight: 900;
+      color: var(--mint);
+      white-space: nowrap;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    /* 실시간 손목 & 메탈 스와치 프리뷰 */
+    .preview-stage {
+      background: linear-gradient(180deg, #211828 0%, #130D17 100%);
+      border: 1px solid #42344D;
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .wrist-swatch-box {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      border-radius: 18px;
+      border: 1px solid rgba(226, 190, 132, 0.38);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: #0D0910;
+    }
+
+    .preview-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .preview-label {
+      font-size: 0.67rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    .preview-title {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 3px;
+      word-break: keep-all;
+    }
+
+    .preview-desc {
+      font-size: 0.73rem;
+      color: #D8CBE3;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    .opt-group {
+      margin-bottom: 15px;
+    }
+
+    .opt-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--sub);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .opt-hint {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .sel-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 11px 10px;
+      color: #FAF7FC;
+      font-family: var(--font-ko);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .sel-btn:hover {
+      border-color: rgba(226, 190, 132, 0.62);
+    }
+
+    .sel-btn.selected {
+      background: linear-gradient(145deg, #3D2B46 0%, #221828 100%);
+      border-color: var(--accent);
+      box-shadow: 0 8px 18px -6px rgba(226, 190, 132, 0.34);
+    }
+
+    .sel-title {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+      color: #FFFFFF;
+      word-break: keep-all;
+    }
+
+    .sel-desc {
+      display: block;
+      font-size: 0.67rem;
+      color: #D2C3DD;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 14px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #EED09E 0%, #C7985A 100%);
+      color: #161019;
+      font-family: var(--font-ko);
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 26px -8px rgba(226, 190, 132, 0.45);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-dice {
+      padding: 0 14px;
+      border-radius: 16px;
+      border: 1.5px solid #594666;
+      background: var(--card);
+      color: #FDE68A;
+      font-family: var(--font-ko);
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* 결과 리포트 화면 */
+    .rx-card {
+      background: linear-gradient(165deg, #2D2034 0%, #19121E 56%, #0D0910 100%);
+      border: 2px solid var(--accent);
+      border-radius: 24px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 18px 38px -12px rgba(0, 0, 0, 0.78);
+    }
+
+    .rx-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .rx-badge {
+      display: inline-block;
+      font-family: var(--font-en);
+      font-size: 0.68rem;
+      font-weight: 900;
+      background: var(--accent);
+      color: #161019;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+    }
+
+    .rx-match {
+      font-size: 0.75rem;
+      font-weight: 900;
+      color: var(--mint);
+    }
+
+    .rx-title {
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1.32;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .rx-sub {
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--sub);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    /* 메탈 컬러 스와치 스트립 */
+    .metal-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .metal-pill {
+      background: #120D16;
+      border: 1px solid #3B2F44;
+      border-radius: 14px;
+      padding: 9px 7px;
+      text-align: center;
+    }
+
+    .swatch-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      margin: 0 auto 5px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .metal-k {
+      display: block;
+      font-size: 0.62rem;
+      color: var(--muted);
+    }
+
+    .metal-v {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      word-break: keep-all;
+    }
+
+    .radar-box {
+      background: #120D16;
+      border: 1px solid #3B2F44;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .axis-row {
+      display: grid;
+      grid-template-columns: 74px 1fr 34px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      margin-bottom: 6px;
+    }
+
+    .axis-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .axis-track {
+      height: 7px;
+      background: #271E2E;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .axis-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #E2BE84, #FDE68A);
+      border-radius: 999px;
+    }
+
+    .tab-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid #3B2F44;
+      background: #140F18;
+      color: #D8CBE3;
+      font-family: var(--font-ko);
+      font-size: 0.77rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #161019;
+      border-color: var(--accent);
+    }
+
+    .rx-block {
+      background: rgba(18, 13, 22, 0.9);
+      border: 1px solid #3B2F44;
+      border-radius: 15px;
+      padding: 12px 13px;
+      margin-bottom: 10px;
+    }
+
+    .rx-block.avoid {
+      background: rgba(88, 18, 35, 0.25);
+      border-color: rgba(253, 164, 175, 0.42);
+    }
+
+    .rx-block-title {
+      font-size: 0.75rem;
+      font-weight: 900;
+      color: var(--sub);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .rx-block.avoid .rx-block-title {
+      color: var(--danger);
+    }
+
+    .rx-block p {
+      font-size: 0.8rem;
+      color: #EFE5F5;
+      word-break: keep-all;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .kw-chip {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #FDECC8;
+      background: rgba(226, 190, 132, 0.16);
+      border: 1px solid rgba(226, 190, 132, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-sub {
+      padding: 12px 10px;
+      background: var(--card);
+      color: #FAF7FC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-family: var(--font-ko);
+      font-size: 0.81rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-png {
+      grid-column: 1 / -1;
+      background: #3D2B46;
+      border-color: var(--accent);
+      color: #FDECC8;
+      padding: 13px;
+    }
+
+    /* 제휴 마케팅 슬롯 (애드센스 심사 대기 중 임시 숨김 처리) */
+    .aff-card,
+    .aff-disc {
+      display: none !important;
+    }
+
+    .aff-card {
+      background: #140F18;
+      border: 1px solid #3B2F44;
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .aff-disc {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* 메인 하단 SEO 정보성 가이드 아티클 */
+    .seo-guide-box {
+      width: 100%;
+      max-width: 580px;
+      margin-top: 22px;
+      background: rgba(16, 12, 20, 0.94);
+      border: 1px solid #42344D;
+      border-radius: 24px;
+      padding: 22px 20px;
+      color: #EFE5F5;
+    }
+
+    .seo-guide-box h2 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--sub);
+      margin-top: 14px;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box p,
+    .seo-guide-box li {
+      font-size: 0.82rem;
+      color: #D2C3DD;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box ul {
+      padding-left: 18px;
+      margin-bottom: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #FAF7FC;
+      color: #161019;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="atelier-shell">
+    <header class="atelier-header">
+      <div class="header-top">
+        <span class="app-badge">JEWELRY MOOD ATELIER</span>
+        <span class="step-indicator" id="stepTxt">손목·무드 진단 중</span>
+      </div>
+      <p class="atelier-sub">나의 손목·주얼리 무드 진단 · 시계 &amp; 액세서리 레이어링 매칭기</p>
+    </header>
+
+    <section class="screen active" id="scrForm">
+      <h1>나의 손목·주얼리 무드 진단! 시계 &amp; 액세서리 매칭기</h1>
+      <p class="lead">골드 vs 실버, 가죽 스트랩 vs 메탈 브레이슬릿, 볼드 링 vs 얇은 레이어링! 내 피부 톤과 손목 분위기에 딱 맞는 주얼리 공식을 처방해 드립니다.</p>
+
+      <div class="quest-bar">
+        <div>
+          <span class="quest-tag">오늘의 아틀리에 미션</span>
+          <p class="quest-text" id="questText"></p>
+        </div>
+        <span class="dex-pill" id="dexCounter">도감 0/9</span>
+      </div>
+
+      <div class="preview-stage">
+        <div class="wrist-swatch-box" id="liveWristSvg"></div>
+        <div class="preview-info">
+          <span class="preview-label">LIVE WRIST &amp; METAL</span>
+          <div class="preview-title" id="liveTitle">뉴트럴 톤 · 가늘고 여리여리함</div>
+          <p class="preview-desc" id="liveDesc">현재 선택에 맞춘 메탈 반사광과 스트랩 두께 밸런스를 실시간으로 미리 보고 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">
+          <span>1. 피부 톤 선택</span>
+          <span class="opt-hint">가장 혈색이 밝아 보이는 톤</span>
+        </span>
+        <div class="grid-3" id="toneGrid">
+          <button type="button" class="sel-btn" data-tone="warm">
+            <span class="sel-title">✨ 화사한 웜톤</span>
+            <span class="sel-desc">골드·브라운·따뜻한 아이보리가 찰떡</span>
+          </button>
+          <button type="button" class="sel-btn" data-tone="cool">
+            <span class="sel-title">❄️ 맑은 쿨톤</span>
+            <span class="sel-desc">실버·화이트·블루 계열이 투명함</span>
+          </button>
+          <button type="button" class="sel-btn selected" data-tone="neutral">
+            <span class="sel-title">🤍 뉴트럴 톤</span>
+            <span class="sel-desc">골드·실버 모두 무난하게 어우러짐</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">
+          <span>2. 손목 &amp; 손가락 느낌</span>
+          <span class="opt-hint">알 크기·체인 두께를 결정합니다</span>
+        </span>
+        <div class="grid-2" id="wristGrid">
+          <button type="button" class="sel-btn selected" data-wrist="slender">
+            <span class="sel-title">🌿 가늘고 여리여리함</span>
+            <span class="sel-desc">얇은 뼈대·섬세하고 긴 실루엣</span>
+          </button>
+          <button type="button" class="sel-btn" data-wrist="solid">
+            <span class="sel-title">💎 탄탄하고 존재감 있음</span>
+            <span class="sel-desc">안정적인 비율·볼드함도 잘 소화</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">
+          <span>3. 선호하는 포인트 무드</span>
+          <span class="opt-hint">레이어링 공식을 바꿉니다</span>
+        </span>
+        <div class="grid-3" id="moodGrid">
+          <button type="button" class="sel-btn selected" data-mood="effortless">
+            <span class="sel-title">☁️ 은은한 꾸안꾸</span>
+            <span class="sel-desc">데일리·자연스러운 반짝임</span>
+          </button>
+          <button type="button" class="sel-btn" data-mood="luxury">
+            <span class="sel-title">👑 럭셔리 존재감</span>
+            <span class="sel-desc">시선 집중·선명한 포인트</span>
+          </button>
+          <button type="button" class="sel-btn" data-mood="vintage">
+            <span class="sel-title">🕰️ 빈티지 아날로그</span>
+            <span class="sel-desc">클래식·가죽·엔틱 감성</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">
+          <span>4. 오늘 매칭할 주력 상황</span>
+          <span class="opt-hint">시계/주얼리 우선순위 반영</span>
+        </span>
+        <div class="grid-2" id="sceneGrid">
+          <button type="button" class="sel-btn selected" data-scene="daily">
+            <span class="sel-title">💼 데일리·오피스</span>
+            <span class="sel-desc">단정하고 오래 질리지 않는 조합</span>
+          </button>
+          <button type="button" class="sel-btn" data-scene="date">
+            <span class="sel-title">🥂 모임·데이트</span>
+            <span class="sel-desc">조명 아래 빛나는 손끝 포인트</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-primary" id="btnDiagnose">✨ 나만의 주얼리 무드 처방 받기</button>
+        <button type="button" class="btn-dice" id="btnRandom">🎲 랜덤 조합</button>
+      </div>
+    </section>
+
+    <section class="screen" id="scrResult">
+      <div class="rx-card">
+        <div class="rx-top">
+          <span class="rx-badge" id="rxBadge">ATELIER PRESCRIPTION</span>
+          <span class="rx-match" id="rxMatch">조화도 98%</span>
+        </div>
+        <h2 class="rx-title" id="rxTitle"></h2>
+        <div class="rx-sub" id="rxSub"></div>
+
+        <div class="metal-strip">
+          <div class="metal-pill">
+            <div class="swatch-dot" id="dotMain"></div>
+            <span class="metal-k">메인 메탈</span>
+            <span class="metal-v" id="valMainMetal">-</span>
+          </div>
+          <div class="metal-pill">
+            <div class="swatch-dot" id="dotSub"></div>
+            <span class="metal-k">서브 믹스</span>
+            <span class="metal-v" id="valSubMetal">-</span>
+          </div>
+          <div class="metal-pill">
+            <div class="swatch-dot" id="dotStrap"></div>
+            <span class="metal-k">추천 스트랩</span>
+            <span class="metal-v" id="valStrap">-</span>
+          </div>
+        </div>
+
+        <div class="radar-box">
+          <div class="axis-row">
+            <span>피부 화사함</span>
+            <div class="axis-track"><div class="axis-fill" id="barGlow" style="width:88%"></div></div>
+            <span id="valGlow">88</span>
+          </div>
+          <div class="axis-row">
+            <span>포인트 힘</span>
+            <div class="axis-track"><div class="axis-fill" id="barBold" style="width:65%"></div></div>
+            <span id="valBold">65</span>
+          </div>
+          <div class="axis-row">
+            <span>레이어링</span>
+            <div class="axis-track"><div class="axis-fill" id="barLayer" style="width:92%"></div></div>
+            <span id="valLayer">92</span>
+          </div>
+        </div>
+
+        <div class="tab-row">
+          <button type="button" class="tab-btn active" id="tabLayer">⌚ 시계·팔찌 레이어링</button>
+          <button type="button" class="tab-btn" id="tabRing">💍 반지·포인트 공식</button>
+        </div>
+
+        <div class="rx-block">
+          <span class="rx-block-title" id="tabBlockTitle">✨ 손목 레이어링 황금 공식</span>
+          <p id="tabBlockBody"></p>
+        </div>
+
+        <div class="rx-block avoid">
+          <span class="rx-block-title">⚠️ 손목이 답답·칙칙해 보이는 NG 조합</span>
+          <p id="rxAvoid"></p>
+        </div>
+
+        <div class="rx-block">
+          <span class="rx-block-title">🔍 쇼핑 검색용 추천 키워드 (터치 시 복사)</span>
+          <div class="chip-row" id="kwChips"></div>
+        </div>
+      </div>
+
+      <div class="action-grid">
+        <button type="button" class="btn-sub btn-png" id="btnSavePng">🖼️ 주얼리 무드 처방 카드(PNG) 저장</button>
+        <button type="button" class="btn-sub" id="btnRetry">🔄 다른 조합으로 재도전</button>
+        <button type="button" class="btn-sub" id="btnCopyRes">📋 처방 결과 복사하기</button>
+      </div>
+
+      <div class="aff-card" data-aff-slot="jewelry-mood-recommend">
+        <strong>내 손목 무드 맞춤 시계 &amp; 액세서리</strong>
+        <p id="affDesc">처방된 메탈 컬러와 레이어링 공식에 맞는 추천 아이템 슬롯입니다.</p>
+      </div>
+      <p class="aff-disc">※ 이 영역은 제휴마케팅 링크가 포함될 수 있으며, 일정액의 수수료를 제공받을 수 있습니다.</p>
+    </section>
+  </main>
+
+  <article class="seo-guide-box" aria-label="주얼리 무드 진단 및 시계 레이어링 가이드">
+    <h2>피부 톤·손목별 주얼리 &amp; 시계 매칭 가이드 (Jewelry Mood Atelier)</h2>
+    <p>
+      <strong>Jewelry Mood Atelier</strong>는 피부 톤(웜톤, 쿨톤, 뉴트럴 톤), 손목 굵기와 분위기,
+      그리고 선호하는 포인트 무드를 교차 분석해 가장 조화로운 메탈 컬러와 시계·팔찌·반지 레이어링 공식을
+      제안하는 인터랙티브 매칭 도구입니다.
+    </p>
+
+    <h3>실패 없는 메탈 컬러 &amp; 스트랩 선택 기준</h3>
+    <ul>
+      <li><strong>웜톤·쿨톤·뉴트럴 톤:</strong> 웜톤은 <strong>샴페인 골드·로즈골드·브라운 가죽</strong>이 손등을 따뜻하고 화사하게 밝혀 주며, 쿨톤은 <strong>써지컬 실버·화이트 골드·블랙 레더</strong>가 투명한 대비를 만듭니다. 뉴트럴 톤은 골드와 실버를 섞는 콤비(투톤) 스타일링이 세련됩니다.</li>
+      <li><strong>손목 비율 맞추기:</strong> 가늘고 여리여리한 손목에는 20~26mm의 슬림한 사각/원형 다이얼과 얇은 체인 팔찌를 겹쳐 착용하면 우아함이 살아납니다. 탄탄하고 존재감 있는 손목은 28~34mm 다이얼이나 매트한 뱅글·볼드 링과 균형이 잘 맞습니다.</li>
+      <li><strong>리플레이 도감 9종:</strong> 🎲 랜덤 조합 버튼을 눌러 9가지 주얼리 무드 도감을 모두 모아 보세요.</li>
+    </ul>
+
+    <h3>자주 묻는 질문 (FAQ)</h3>
+    <ul>
+      <li><strong>Q. 골드와 실버를 같이 착용해도 괜찮을까요?</strong> 네, 최근에는 투톤(콤비) 시계나 얇은 실버·골드 반지를 1:1 비율로 섞는 믹스 매치가 자연스럽고 감각적인 데일리 공식으로 자리 잡았습니다.</li>
+      <li><strong>Q. 시계와 팔찌를 같은 손목에 찰 때 주의할 점은 무엇인가요?</strong> 스크래치를 줄이려면 부드러운 가죽·패브릭 브레이슬릿이나 얇은 테니스 팔찌를 시계보다 팔꿈치 쪽(위쪽)에 여유 있게 배치하는 것이 좋습니다.</li>
+      <li><strong>Q. 처방 카드 이미지는 어디에 쓸 수 있나요?</strong> PNG 저장 버튼으로 보관해 두면 온라인 쇼핑몰에서 메탈 컬러와 스트랩 폭을 고를 때 기준표로 활용할 수 있습니다.</li>
+    </ul>
+  </article>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initJewelryMoodAtelier() {
+      const STORAGE_KEY = "dailycube_jewelry_mood_v1";
+
+      const TONE_META = {
+        warm: {
+          name: "화사한 웜톤",
+          mainMetal: "샴페인 골드",
+          mainHex: "#DFBC7E",
+          subMetal: "로즈골드",
+          subHex: "#DF9A92",
+          strap: "카멜·초코 브라운 가죽",
+          strapHex: "#7A4B2A",
+          skinHex: "#E8C3A0",
+          avoidTone: "지나치게 차가운 청백색 크롬 실버나 형광 톤의 아크릴 주얼리는 손등이 칙칙해 보일 수 있습니다."
+        },
+        cool: {
+          name: "맑은 쿨톤",
+          mainMetal: "써지컬 실버",
+          mainHex: "#CFD8E3",
+          subMetal: "화이트 골드·플래티넘",
+          subHex: "#F1F5F9",
+          strap: "블랙·네이비 레더",
+          strapHex: "#1E293B",
+          skinHex: "#F0D5D8",
+          avoidTone: "노란기가 강하게 도는 진한 옐로우 골드나 오렌지 브라운 가죽은 피부 홍조를 강조할 수 있습니다."
+        },
+        neutral: {
+          name: "뉴트럴 톤",
+          mainMetal: "투톤(골드×실버)",
+          mainHex: "linear-gradient(135deg,#DFBC7E 50%,#CFD8E3 50%)",
+          subMetal: "소프트 로즈골드",
+          subHex: "#DFB1A5",
+          strap: "토프·차콜 그레이 가죽",
+          strapHex: "#64616B",
+          skinHex: "#EAD0BC",
+          avoidTone: "채도가 과하게 높은 원색 비즈나 지나치게 매트한 황동 톤을 여러 겹 쌓으면 깔끔한 균형이 깨집니다."
+        }
+      };
+
+      const WRIST_META = {
+        slender: {
+          name: "가늘고 여리여리함",
+          dial: "20-26mm 슬림·스퀘어 다이얼",
+          watchRule: "얇은 메쉬·가죽 스트랩 시계에 1-2mm 얇은 체인 팔찌를 더해 여백을 살려 주세요.",
+          ringRule: "약지와 검지에 얇은 실반지(가드링)를 2개 겹쳐 착용하면 손가락이 더 길고 섬세해 보입니다."
+        },
+        solid: {
+          name: "탄탄하고 존재감 있음",
+          dial: "28-34mm 클래식·라운드 다이얼",
+          watchRule: "링크가 굵은 메탈 브레이슬릿이나 볼드한 뱅글을 1개만 매치해도 멋스러운 비율이 완성됩니다.",
+          ringRule: "중지나 검지에 적당한 두께의 돔 링·시그넷 링을 포인트로 두고 다른 손가락은 비워 두세요."
+        }
+      };
+
+      const MOOD_META = {
+        effortless: {
+          name: "은은한 꾸안꾸",
+          badge: "EFFORTLESS GLOW",
+          title: "스치듯 빛나는 미니멀 글로우",
+          glow: 90,
+          bold: 48,
+          layer: 92,
+          watchBonus: "미니멀 바 인덱스 시계와 얇은 뱀줄 팔찌의 조합이 가장 자연스럽습니다.",
+          ringBonus: "과한 보석보다 빛을 부드럽게 반사하는 민자 링·하트 미니 스터드를 추천합니다.",
+          keywords: ["미니멀 사각 시계", "뱀줄 팔찌", "실반지 레이어링", "데일리 목걸이"]
+        },
+        luxury: {
+          name: "럭셔리 존재감",
+          badge: "SIGNATURE LUXE",
+          title: "시선을 머무르게 하는 하이엔드 포인트",
+          glow: 94,
+          bold: 95,
+          layer: 78,
+          watchBonus: "주얼리 브레이슬릿 타입 시계에 테니스 팔찌 1줄을 곁들이면 조명 아래 존재감이 극대화됩니다.",
+          ringBonus: "컷팅이 또렷한 큐빅·스톤 링 하나를 메인으로 세우고 나머지 손은 심플하게 정리하세요.",
+          keywords: ["테니스 팔찌", "콤비 메탈 시계", "볼드 돔 링", "클래식 뱅글"]
+        },
+        vintage: {
+          name: "빈티지 아날로그",
+          badge: "TIMELESS VINTAGE",
+          title: "시간의 결이 느껴지는 클래식 아틀리에",
+          glow: 84,
+          bold: 72,
+          layer: 86,
+          watchBonus: "로마 숫자 다이얼의 가죽 스트랩 시계에 매트한 코인 팔찌나 꼬임 뱅글이 찰떡입니다.",
+          ringBonus: "유화 처리된 텍스처 링이나 진주·오닉스 원석 포인트 반지가 아날로그 무드를 깊게 만듭니다.",
+          keywords: ["빈티지 로마숫자 시계", "가죽 스트랩 시계", "진주 포인트 링", "코인 체인 팔찌"]
+        }
+      };
+
+      const QUESTS = [
+        "웜톤 × 빈티지 아날로그 조합으로 클래식 가죽 스트랩 공식 확인하기",
+        "쿨톤 × 럭셔리 존재감 조합으로 써지컬 실버 레이어링 수집하기",
+        "서로 다른 주얼리 무드 도감 3종 이상 모으기"
+      ];
+
+      function loadSaved() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return { unlocked: [] };
+      }
+
+      function saveData(d) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
+        } catch (e) {}
+      }
+
+      const saved = loadSaved();
+      const state = {
+        tone: "neutral",
+        wrist: "slender",
+        mood: "effortless",
+        scene: "daily"
+      };
+
+      let activeTab = "layer";
+      let lastRx = null;
+      let toastTimer = null;
+
+      function setText(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function refreshDexUI() {
+        const d = new Date();
+        const idx = (d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate()) % QUESTS.length;
+        setText("questText", QUESTS[idx]);
+        const cnt = Array.isArray(saved.unlocked) ? saved.unlocked.length : 0;
+        setText("dexCounter", `도감 ${cnt}/9`);
+      }
+
+      function updateLivePreview() {
+        const t = TONE_META[state.tone];
+        const w = WRIST_META[state.wrist];
+        const m = MOOD_META[state.mood];
+
+        const metalColor = state.tone === "cool" ? "#CBD5E1" : state.tone === "warm" ? "#E2BE84" : "#E5C1B0";
+        const wristH = state.wrist === "slender" ? 28 : 38;
+        const wristY = 48 - wristH / 2;
+
+        document.getElementById("liveWristSvg").innerHTML = `
+          <svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="6" y="${wristY}" width="84" height="${wristH}" rx="12" fill="${t.skinHex}" opacity="0.9"/>
+            <rect x="36" y="${wristY - 2}" width="24" height="${wristH + 4}" rx="4" fill="${t.strapHex}"/>
+            <circle cx="48" cy="48" r="${state.wrist === 'slender' ? 14 : 17}" fill="#140F18" stroke="${metalColor}" stroke-width="3.5"/>
+            <path d="M48 48 V40 M48 48 L54 51" stroke="${metalColor}" stroke-width="2" stroke-linecap="round"/>
+            <rect x="64" y="${wristY - 1}" width="5" height="${wristH + 2}" rx="2.5" fill="${metalColor}"/>
+          </svg>
+        `;
+        setText("liveTitle", `${t.name} · ${w.name}`);
+        setText("liveDesc", `${t.mainMetal} × ${m.name} 조합 프리뷰 중`);
+      }
+
+      function bindGroup(selector, key) {
+        document.querySelectorAll(`${selector} .sel-btn`).forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state[key] = btn.dataset[key];
+            document.querySelectorAll(`${selector} .sel-btn`).forEach((b) => {
+              b.classList.toggle("selected", b === btn);
+            });
+            updateLivePreview();
+          });
+        });
+      }
+
+      bindGroup("#toneGrid", "tone");
+      bindGroup("#wristGrid", "wrist");
+      bindGroup("#moodGrid", "mood");
+      bindGroup("#sceneGrid", "scene");
+
+      document.getElementById("btnRandom").addEventListener("click", () => {
+        const tones = Object.keys(TONE_META);
+        const wrists = Object.keys(WRIST_META);
+        const moods = Object.keys(MOOD_META);
+        const scenes = ["daily", "date"];
+        state.tone = tones[Math.floor(Math.random() * tones.length)];
+        state.wrist = wrists[Math.floor(Math.random() * wrists.length)];
+        state.mood = moods[Math.floor(Math.random() * moods.length)];
+        state.scene = scenes[Math.floor(Math.random() * scenes.length)];
+
+        document.querySelectorAll("#toneGrid .sel-btn").forEach((b) => b.classList.toggle("selected", b.dataset.tone === state.tone));
+        document.querySelectorAll("#wristGrid .sel-btn").forEach((b) => b.classList.toggle("selected", b.dataset.wrist === state.wrist));
+        document.querySelectorAll("#moodGrid .sel-btn").forEach((b) => b.classList.toggle("selected", b.dataset.mood === state.mood));
+        document.querySelectorAll("#sceneGrid .sel-btn").forEach((b) => b.classList.toggle("selected", b.dataset.scene === state.scene));
+        updateLivePreview();
+        showToast("랜덤 주얼리 무드 조합이 세팅되었습니다!");
+      });
+
+      function renderTab() {
+        if (!lastRx) return;
+        const isLayer = activeTab === "layer";
+        document.getElementById("tabLayer").classList.toggle("active", isLayer);
+        document.getElementById("tabRing").classList.toggle("active", !isLayer);
+        setText("tabBlockTitle", isLayer ? "⌚ 시계·팔찌 레이어링 황금 공식" : "💍 반지·손끝 포인트 공식");
+        setText("tabBlockBody", isLayer ? lastRx.layerText : lastRx.ringText);
+      }
+
+      function diagnose() {
+        const t = TONE_META[state.tone];
+        const w = WRIST_META[state.wrist];
+        const m = MOOD_META[state.mood];
+
+        const dexKey = `${state.tone}_${state.mood}`;
+        if (!Array.isArray(saved.unlocked)) saved.unlocked = [];
+        if (!saved.unlocked.includes(dexKey)) {
+          saved.unlocked.push(dexKey);
+          saveData(saved);
+        }
+        refreshDexUI();
+
+        const matchScore = 94 + ((state.tone.length + state.mood.length + state.wrist.length) % 5);
+        const sceneTip = state.scene === "date"
+          ? " 저녁 조명 아래서는 반사율이 높은 파인 체인 하나를 더해 보세요."
+          : " 데일리 오피스에서는 키보드에 걸리지 않는 슬림한 두께를 우선하세요.";
+
+        lastRx = {
+          t,
+          w,
+          m,
+          matchScore,
+          title: `${t.mainMetal} × ${m.title}`,
+          sub: `${t.name} · ${w.name} · ${w.dial}`,
+          layerText: `${w.watchRule} ${m.watchBonus}${sceneTip}`,
+          ringText: `${w.ringRule} ${m.ringBonus}`,
+          keywords: [...m.keywords, `${t.mainMetal} 시계`]
+        };
+
+        activeTab = "layer";
+        setText("rxBadge", m.badge);
+        setText("rxMatch", `조화도 ${matchScore}%`);
+        setText("rxTitle", lastRx.title);
+        setText("rxSub", lastRx.sub);
+
+        document.getElementById("dotMain").style.background = t.mainHex;
+        document.getElementById("dotSub").style.background = t.subHex;
+        document.getElementById("dotStrap").style.background = t.strapHex;
+        setText("valMainMetal", t.mainMetal);
+        setText("valSubMetal", t.subMetal);
+        setText("valStrap", t.strap.split(" ")[0]);
+
+        setText("valGlow", String(m.glow));
+        setText("valBold", String(m.bold));
+        setText("valLayer", String(m.layer));
+        document.getElementById("barGlow").style.width = `${m.glow}%`;
+        document.getElementById("barBold").style.width = `${m.bold}%`;
+        document.getElementById("barLayer").style.width = `${m.layer}%`;
+
+        setText("rxAvoid", t.avoidTone);
+        setText("affDesc", `'${t.mainMetal}' 및 '${m.keywords[0]}' 맞춤 추천 슬롯입니다.`);
+
+        const chipWrap = document.getElementById("kwChips");
+        chipWrap.innerHTML = "";
+        lastRx.keywords.forEach((kw) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "kw-chip";
+          btn.textContent = `#${kw}`;
+          btn.addEventListener("click", () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(kw).catch(() => {});
+            }
+            showToast(`'${kw}' 키워드가 복사되었습니다!`);
+          });
+          chipWrap.appendChild(btn);
+        });
+
+        renderTab();
+        setText("stepTxt", "처방 리포트 완료");
+        document.getElementById("scrForm").classList.remove("active");
+        document.getElementById("scrResult").classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.getElementById("btnDiagnose").addEventListener("click", diagnose);
+      document.getElementById("tabLayer").addEventListener("click", () => {
+        activeTab = "layer";
+        renderTab();
+      });
+      document.getElementById("tabRing").addEventListener("click", () => {
+        activeTab = "ring";
+        renderTab();
+      });
+
+      document.getElementById("btnRetry").addEventListener("click", () => {
+        setText("stepTxt", "손목·무드 진단 중");
+        document.getElementById("scrResult").classList.remove("active");
+        document.getElementById("scrForm").classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("btnCopyRes").addEventListener("click", () => {
+        if (!lastRx) return;
+        const txt = [
+          `💍 [DailyCube Jewelry Mood Atelier 처방 결과]`,
+          `• 내 유형: ${lastRx.t.name} / ${lastRx.w.name} / ${lastRx.m.name}`,
+          `• 메인 메탈 & 스트랩: ${lastRx.t.mainMetal} / ${lastRx.t.strap}`,
+          `• 레이어링 공식: ${lastRx.layerText}`,
+          `👉 내 주얼리 무드 진단: ${window.location.href}`
+        ].join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(() => {});
+        }
+        showToast("주얼리 무드 처방 결과가 복사되었습니다!");
+      });
+
+      document.getElementById("btnSavePng").addEventListener("click", () => {
+        if (!lastRx) return;
+        const out = document.createElement("canvas");
+        out.width = 800;
+        out.height = 760;
+        const g = out.getContext("2d");
+
+        const grad = g.createLinearGradient(0, 0, 800, 760);
+        grad.addColorStop(0, "#3D2B46");
+        grad.addColorStop(1, "#0D0910");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 800, 760);
+
+        g.fillStyle = "#16101B";
+        g.beginPath();
+        g.roundRect(44, 44, 712, 672, 28);
+        g.fill();
+
+        g.strokeStyle = "#E2BE84";
+        g.lineWidth = 3;
+        g.beginPath();
+        g.roundRect(60, 60, 680, 640, 22);
+        g.stroke();
+
+        g.textAlign = "center";
+        g.fillStyle = "#E8D5B7";
+        g.font = "800 17px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("JEWELRY MOOD ATELIER · PRESCRIPTION", 400, 118);
+
+        g.fillStyle = "#6EE7B7";
+        g.font = "900 20px 'Noto Sans KR', sans-serif";
+        g.fillText(`시그니처 조화도 ${lastRx.matchScore}%`, 400, 158);
+
+        g.fillStyle = "#FFFFFF";
+        g.font = "900 28px 'Noto Sans KR', sans-serif";
+        g.fillText(lastRx.title, 400, 214);
+
+        g.fillStyle = "#FDECC8";
+        g.font = "700 20px 'Noto Sans KR', sans-serif";
+        g.fillText(`메인: ${lastRx.t.mainMetal}  |  서브: ${lastRx.t.subMetal}`, 400, 266);
+
+        const wrapText = (text, startY, color) => {
+          const chars = Array.from(text);
+          const lines = [];
+          let line = "";
+          for (let i = 0; i < chars.length; i += 1) {
+            const test = line + chars[i];
+            if (g.measureText(test).width > 580 && line !== "") {
+              lines.push(line);
+              line = chars[i];
+            } else {
+              line = test;
+            }
+          }
+          if (line) lines.push(line);
+          g.fillStyle = color;
+          lines.slice(0, 3).forEach((ln, idx) => {
+            g.fillText(ln, 400, startY + idx * 30);
+          });
+        };
+
+        g.font = "600 18px 'Noto Sans KR', sans-serif";
+        wrapText(`레이어링: ${lastRx.layerText}`, 346, "#EFE5F5");
+        wrapText(`주의: ${lastRx.t.avoidTone}`, 466, "#FDA4AF");
+
+        g.fillStyle = "#E8D5B7";
+        g.font = "700 16px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("DailyCube · 나의 손목·주얼리 무드 진단", 400, 656);
+
+        const a = document.createElement("a");
+        a.download = "jewelry-mood-prescription.png";
+        a.href = out.toDataURL("image/png");
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast("주얼리 무드 처방 카드(PNG)가 저장되었습니다!");
+      });
+
+      updateLivePreview();
+      refreshDexUI();
+    })();
+  </script>
+</body>
+</html>
