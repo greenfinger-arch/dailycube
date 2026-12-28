@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>베이스×블러셔×립 황금 비율! '메이크업 온도' 실시간 조색실 (Makeup Mood Mixer) | DailyCube</title>
+  <meta name="description" content="베이스 광택, 블러셔 위치, 립 제형을 조합해 오늘의 메이크업 온도와 페르소나를 조색하는 실시간 시뮬레이터. 5가지 상황 프리셋, 채도·광택 밸런스 조절, 컬러 팁, PNG 스타일 카드를 제공합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="베이스×블러셔×립 황금 비율! '메이크업 온도' 실시간 조색실 (Makeup Mood Mixer) | DailyCube" />
+  <meta property="og:description" content="피부 광택, 치크 위치, 립 피니시로 청순 과즙부터 도회적 뮤트 시크까지 조합하고 PNG 페르소나 카드를 저장하세요." />
+  <meta property="og:url" content="https://dailycube.kr/makeup-mood-mixer/" />
+  <meta property="og:image" content="https://dailycube.kr/makeup-mood-mixer/og-image.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Makeup Mood Mixer — 메이크업 온도 실시간 조색실",
+        "url": "https://dailycube.kr/makeup-mood-mixer/",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "ko",
+        "description": "베이스 표현, 블러셔 위치, 립 피니시를 실시간 조합해 메이크업 온도와 페르소나 카드를 생성하는 인터랙티브 뷰티 시뮬레이터."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "DailyCube",
+            "item": "https://dailycube.kr/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Makeup Mood Mixer",
+            "item": "https://dailycube.kr/makeup-mood-mixer/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #261626;
+      --bg-bot: #0B0810;
+      --surface: #18101C;
+      --panel: #25172B;
+      --text: #FFF8FB;
+      --rose: #FDA4AF;
+      --muted: #CBB3C4;
+      --line: #4C3156;
+      --coral: #FB7185;
+      --peach: #FDBA74;
+      --plum: #C084FC;
+      --mint: #86EFAC;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #4A2447 0%, var(--bg-top) 46%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 64px;
+      line-height: 1.6;
+    }
+
+    .home-pill {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 99999;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: rgba(15, 23, 42, 0.86);
+      color: #FFFFFF;
+      font-family: var(--font-ko);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s ease;
+    }
+    .home-pill:hover { transform: scale(1.05); }
+
+    .mixer-shell {
+      width: 100%;
+      max-width: 630px;
+      background: rgba(18, 11, 22, 0.96);
+      border: 1.5px solid #664173;
+      border-radius: 30px;
+      box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(192, 132, 252, 0.16);
+      overflow: hidden;
+    }
+
+    .mixer-header {
+      background: linear-gradient(135deg, #4F234B 0%, #271530 58%, #130B1A 100%);
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(253, 164, 175, 0.24);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .app-badge {
+      font-family: var(--font-en);
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      background: rgba(192, 132, 252, 0.2);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      color: #F3E8FF;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .temp-pill {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--peach);
+      background: rgba(253, 186, 116, 0.14);
+      border: 1px solid rgba(253, 186, 116, 0.36);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .mixer-sub {
+      font-size: 0.78rem;
+      color: #F5E3F0;
+      font-weight: 500;
+    }
+
+    .body-pad {
+      padding: 20px 18px 26px;
+    }
+
+    h1 {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.34;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .sec-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--rose);
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mood-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .mood-strip::-webkit-scrollbar { display: none; }
+
+    .mood-chip {
+      flex: 0 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: #F7E8F3;
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .mood-chip:hover,
+    .mood-chip.active {
+      border-color: var(--peach);
+      background: rgba(253, 186, 116, 0.16);
+      color: #FFFFFF;
+    }
+
+    .canvas-stage {
+      background: linear-gradient(160deg, #2D1836 0%, #140C1B 100%);
+      border: 1.5px solid #6E457A;
+      border-radius: 24px;
+      padding: 16px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 184px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    @media (max-width: 520px) {
+      .canvas-stage { grid-template-columns: 1fr; justify-items: center; }
+    }
+
+    .face-frame {
+      width: 180px;
+      height: 204px;
+      border-radius: 22px;
+      background: radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.14), rgba(16, 9, 22, 0.92));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .face-svg {
+      width: 162px;
+      height: 190px;
+    }
+
+    .stage-meta {
+      width: 100%;
+    }
+
+    .temp-bar-wrap {
+      margin-bottom: 10px;
+    }
+    .temp-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .temp-track {
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #7DD3FC 0%, #E9D5FF 50%, #FB7185 100%);
+      position: relative;
+    }
+    .temp-marker {
+      position: absolute;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid #18101C;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      transition: left 0.25s ease;
+    }
+
+    .ratio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .ratio-box {
+      background: rgba(15, 9, 20, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+    .ratio-k { display: block; font-size: 0.62rem; color: var(--muted); }
+    .ratio-v { display: block; font-family: var(--font-en); font-size: 0.88rem; font-weight: 900; color: var(--peach); }
+
+    .tone-sliders {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .slider-card {
+      background: rgba(15, 9, 20, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+    .slider-card label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--rose);
+      margin-bottom: 4px;
+    }
+    .slider-card input[type="range"] {
+      width: 100%;
+      accent-color: var(--coral);
+      cursor: pointer;
+    }
+
+    .layer-block {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .layer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+    .layer-badge {
+      font-size: 0.65rem;
+      color: var(--plum);
+      background: rgba(192, 132, 252, 0.14);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    @media (max-width: 500px) {
+      .option-grid { grid-template-columns: 1fr; }
+    }
+
+    .opt-btn {
+      background: var(--panel);
+      border: 1.5px solid var(--line);
+      border-radius: 13px;
+      padding: 9px 8px;
+      color: var(--text);
+      font-family: var(--font-ko);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.13s ease;
+    }
+    .opt-btn:hover { border-color: rgba(253, 164, 175, 0.65); }
+    .opt-btn.active {
+      border-color: var(--coral);
+      background: linear-gradient(150deg, #4B2241 0%, #241225 100%);
+      box-shadow: 0 6px 16px -6px rgba(251, 113, 133, 0.42);
+    }
+    .opt-name { display: block; font-size: 0.75rem; font-weight: 900; color: #FFFFFF; word-break: keep-all; }
+    .opt-sub { display: block; font-size: 0.64rem; color: var(--muted); margin-top: 2px; }
+
+    .swatch-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .swatch-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 7px 6px;
+      color: var(--text);
+      font-family: var(--font-ko);
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatch-btn.active {
+      border-color: var(--peach);
+      background: rgba(253, 186, 116, 0.14);
+    }
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .persona-card {
+      background: linear-gradient(160deg, #2A1634 0%, #140B1A 100%);
+      border: 1.5px solid var(--peach);
+      border-radius: 22px;
+      padding: 16px 15px;
+      margin-bottom: 12px;
+    }
+    .persona-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .persona-tag {
+      font-family: var(--font-en);
+      font-size: 0.66rem;
+      font-weight: 900;
+      background: var(--peach);
+      color: #190D1F;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .persona-title {
+      font-size: 1.14rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+    .persona-desc {
+      font-size: 0.8rem;
+      color: #F4DCEB;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .tip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tip-item {
+      background: rgba(15, 9, 20, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 0.76rem;
+      color: #FFF7FA;
+      word-break: keep-all;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .act-btn {
+      padding: 11px 8px;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      font-family: var(--font-ko);
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .act-btn:hover { border-color: var(--rose); }
+    .act-btn.primary {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #FB7185 0%, #FDBA74 100%);
+      color: #1A0B18;
+      border: none;
+      padding: 13px;
+      font-size: 0.84rem;
+      font-weight: 900;
+    }
+
+    .aff-card,
+    .aff-disc {
+      display: none !important;
+    }
+
+    .seo-guide-box {
+      width: 100%;
+      max-width: 630px;
+      margin-top: 22px;
+      background: rgba(18, 11, 22, 0.94);
+      border: 1px solid #664173;
+      border-radius: 24px;
+      padding: 22px 20px;
+      color: #F4DCEB;
+    }
+    .seo-guide-box h2 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+    .seo-guide-box h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--rose);
+      margin-top: 14px;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+    .seo-guide-box p,
+    .seo-guide-box li {
+      font-size: 0.82rem;
+      color: #DFC3D8;
+      word-break: keep-all;
+    }
+    .seo-guide-box ul {
+      padding-left: 18px;
+      margin-bottom: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #FFF8FB;
+      color: #1A0B18;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" class="home-pill" aria-label="데일리큐브 홈으로 이동">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="mixer-shell">
+    <header class="mixer-header">
+      <div class="header-top">
+        <span class="app-badge">MAKEUP MOOD MIXER</span>
+        <span class="temp-pill" id="headerTemp">37.2°C · 과즙 온기</span>
+      </div>
+      <p class="mixer-sub">베이스 광택 · 블러셔 위치 · 립 피니시 실시간 조색 · 페르소나 카드 발급</p>
+    </header>
+
+    <div class="body-pad">
+      <h1>베이스×블러셔×립 황금 비율! '메이크업 온도' 실시간 조색실</h1>
+      <p class="lead">립 하나만 바꿔도 얼굴 전체 온도가 달라집니다. <strong>베이스 표현</strong>, <strong>블러셔 위치</strong>, <strong>립 피니시</strong>를 조합해 오늘의 메이크업 페르소나와 컬러 팁을 확인하세요.</p>
+
+      <div class="sec-title">
+        <span>✨ 상황별 무드 프리셋</span>
+        <span style="color:var(--muted); font-weight:600;">원클릭 조합</span>
+      </div>
+      <div class="mood-strip" id="moodStrip"></div>
+
+      <section class="canvas-stage">
+        <div class="face-frame">
+          <svg class="face-svg" viewBox="0 0 180 210" role="img" aria-label="메이크업 무드 실시간 프리뷰">
+            <defs>
+              <radialGradient id="baseGrad" cx="50%" cy="38%" r="58%">
+                <stop id="baseStop1" offset="0%" stop-color="#FFE8DA" />
+                <stop id="baseStop2" offset="100%" stop-color="#E9BBA6" />
+              </radialGradient>
+              <radialGradient id="cheekGrad" cx="50%" cy="50%" r="50%">
+                <stop id="cheekStop" offset="0%" stop-color="#FB7185" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#FB7185" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <path d="M64 148 L64 196 L116 196 L116 148 Z" fill="url(#baseGrad)" opacity="0.92" />
+            <path d="M22 210 Q42 174 90 174 Q138 174 158 210 Z" fill="#2F1C36" />
+            <ellipse cx="90" cy="96" rx="48" ry="62" fill="url(#baseGrad)" />
+            <ellipse id="glowHighlight" cx="68" cy="70" rx="12" ry="22" fill="#FFFFFF" opacity="0.28" transform="rotate(-14 68 70)" />
+            <ellipse id="cheekLeft" cx="61" cy="103" rx="18" ry="11" fill="url(#cheekGrad)" />
+            <ellipse id="cheekRight" cx="119" cy="103" rx="18" ry="11" fill="url(#cheekGrad)" />
+            <path d="M54 74 Q68 67 80 73" stroke="#3B2332" stroke-width="3" fill="none" stroke-linecap="round" />
+            <path d="M100 73 Q112 67 126 74" stroke="#3B2332" stroke-width="3" fill="none" stroke-linecap="round" />
+            <ellipse cx="68" cy="88" rx="7.5" ry="4.5" fill="#241320" />
+            <ellipse cx="112" cy="88" rx="7.5" ry="4.5" fill="#241320" />
+            <circle cx="66" cy="86.5" r="2" fill="#FFFFFF" />
+            <circle cx="110" cy="86.5" r="2" fill="#FFFFFF" />
+            <path d="M90 88 L87 109 Q90 113 94 110" stroke="#A97468" stroke-width="2" fill="none" stroke-linecap="round" />
+            <path id="lipShape" d="M74 132 Q82 126 90 130 Q98 126 106 132 Q98 144 90 144 Q82 144 74 132 Z" fill="#F43F5E" />
+            <ellipse id="lipGloss" cx="90" cy="136" rx="10" ry="3" fill="#FFFFFF" opacity="0.45" />
+          </svg>
+        </div>
+
+        <div class="stage-meta">
+          <div class="temp-bar-wrap">
+            <div class="temp-labels">
+              <span style="color:var(--mint);">❄️ 쿨·뮤트</span>
+              <span id="tempReadout" style="color:var(--peach);">37.2°C (과즙 온기)</span>
+              <span style="color:var(--coral);">🔥 웜·과즙</span>
+            </div>
+            <div class="temp-track">
+              <div class="temp-marker" id="tempMarker" style="left:65%;"></div>
+            </div>
+          </div>
+
+          <div class="ratio-grid">
+            <div class="ratio-box">
+              <span class="ratio-k">베이스</span>
+              <span class="ratio-v" id="ratioBase">35%</span>
+            </div>
+            <div class="ratio-box">
+              <span class="ratio-k">블러셔</span>
+              <span class="ratio-v" id="ratioCheek">32%</span>
+            </div>
+            <div class="ratio-box">
+              <span class="ratio-k">립</span>
+              <span class="ratio-v" id="ratioLip">33%</span>
+            </div>
+          </div>
+
+          <div class="tone-sliders">
+            <div class="slider-card">
+              <label for="satRange"><span>채도 밸런스</span><span id="satVal">72%</span></label>
+              <input type="range" id="satRange" min="20" max="100" value="72" />
+            </div>
+            <div class="slider-card">
+              <label for="glowRange"><span>광택 강도</span><span id="glowVal">82%</span></label>
+              <input type="range" id="glowRange" min="15" max="100" value="82" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="layer-block">
+        <div class="layer-head">
+          <span>1. 베이스 표현 (피부 광택)</span>
+          <span class="layer-badge" id="baseBadge">물먹은 속광 글로우</span>
+        </div>
+        <div class="option-grid" id="baseGrid"></div>
+      </section>
+
+      <section class="layer-block">
+        <div class="layer-head">
+          <span>2. 블러셔 위치 (혈색 설계)</span>
+          <span class="layer-badge" id="cheekBadge">눈 밑 숙취·과즙 무드</span>
+        </div>
+        <div class="option-grid" id="cheekGrid"></div>
+      </section>
+
+      <section class="layer-block">
+        <div class="layer-head">
+          <span>3. 립 피니시 (제형 무드)</span>
+          <span class="layer-badge" id="lipBadge">탕후루 유리알 틴트</span>
+        </div>
+        <div class="option-grid" id="lipGrid"></div>
+      </section>
+
+      <div class="sec-title">
+        <span>🎨 포인트 컬러 계열</span>
+        <span id="swatchLbl" style="color:var(--peach);">피치 코랄</span>
+      </div>
+      <div class="swatch-row" id="swatchRow"></div>
+
+      <section class="persona-card">
+        <div class="persona-top">
+          <span class="persona-tag">TODAY'S PERSONA</span>
+          <span id="ratioSumLbl" style="font-size:0.72rem; font-weight:800; color:var(--mint);">황금 비율 매칭</span>
+        </div>
+        <h2 class="persona-title" id="personaTitle">청순 과즙 인간 복숭아</h2>
+        <p class="persona-desc" id="personaDesc"></p>
+
+        <div class="tip-list" id="tipList"></div>
+
+        <div class="btn-row">
+          <button type="button" class="act-btn primary" id="btnSavePng">🖼️ 오늘의 페르소나 카드(PNG) 발급</button>
+          <button type="button" class="act-btn" id="btnRandom">🎲 랜덤 조색</button>
+          <button type="button" class="act-btn" id="btnCopy">📋 레시피 복사</button>
+          <button type="button" class="act-btn" id="btnReset">↺ 기본값</button>
+        </div>
+
+        <div class="aff-card" data-aff-slot="mood-mixer-recommend">
+          <strong>이 무드와 어울리는 추천 아이템</strong>
+          <p id="affText">조색 결과에 맞춘 제휴 슬롯입니다.</p>
+        </div>
+        <p class="aff-disc">※ 이 영역은 제휴마케팅 링크가 포함될 수 있으며, 일정액의 수수료를 제공받을 수 있습니다.</p>
+      </section>
+    </div>
+  </main>
+
+  <article class="seo-guide-box" aria-label="메이크업 온도 조색 가이드">
+    <h2>베이스·블러셔·립 조합으로 얼굴 온도를 바꾸는 법</h2>
+    <p>
+      <strong>Makeup Mood Mixer</strong>는 색조 개수보다 <strong>광택 대비(베이스 vs 립)</strong>와
+      <strong>치크 중심점</strong>이 인상을 결정한다는 원리를 바탕으로, 청순 과즙부터 도회적 뮤트 시크까지 조합해 보는 시뮬레이터입니다.
+    </p>
+    <h3>실패 없는 조합 공식</h3>
+    <ul>
+      <li><strong>청순·과즙 무드:</strong> 물먹은 속광 글로우 + 눈 밑 과즙 치크 + 탕후루 유리알 틴트</li>
+      <li><strong>도회적 뮤트 시크:</strong> 보송 세미매트 + 광대 외곽 셰이딩 치크 + 블러링 벨벳 매트</li>
+      <li><strong>맑은 데일리 생얼핏:</strong> 자연스러운 톤업 생얼핏 + 코끝·턱끝 혈색 포인트 + 촉촉 멜팅 밤</li>
+    </ul>
+  </article>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initMoodMixer() {
+      const PRESETS = [
+        { id: "peach", label: "🍑 청순 과즙 복숭아", base: "glow", cheek: "under", lip: "gloss", swatch: "peach", sat: 72, glow: 82 },
+        { id: "mute", label: "🖤 도회적 뮤트 시크", base: "matte", cheek: "contour", lip: "velvet", swatch: "mauve", sat: 36, glow: 28 },
+        { id: "bare", label: "🌿 맑은 톤업 생얼핏", base: "toneup", cheek: "tip", lip: "balm", swatch: "rose", sat: 52, glow: 64 },
+        { id: "berry", label: "🍒 쿨톤 탕후루 체리", base: "glow", cheek: "under", lip: "gloss", swatch: "berry", sat: 84, glow: 88 },
+        { id: "latte", label: "☕ 가을 소프트 셰이딩", base: "matte", cheek: "contour", lip: "balm", swatch: "peach", sat: 46, glow: 42 }
+      ];
+
+      const BASE_OPTS = [
+        { id: "matte", name: "보송 세미매트", sub: "모공 블러 · 단정함", temp: -0.7, baseRatio: 40, glowOpacity: 0.08 },
+        { id: "glow", name: "물먹은 속광 글로우", sub: "수분광 · 입체감", temp: 0.6, baseRatio: 35, glowOpacity: 0.46 },
+        { id: "toneup", name: "자연스러운 톤업 생얼핏", sub: "맑은 결 · 가벼움", temp: 0.2, baseRatio: 38, glowOpacity: 0.24 }
+      ];
+
+      const CHEEK_OPTS = [
+        { id: "under", name: "눈 밑 숙취·과즙 무드", sub: "동안 · 사랑스러움", temp: 0.8, cheekRatio: 32, cx: 61, cy: 103, rx: 18, ry: 11 },
+        { id: "contour", name: "광대 외곽 셰이딩 무드", sub: "입체 · 시크함", temp: -0.9, cheekRatio: 26, cx: 67, cy: 111, rx: 12, ry: 20 },
+        { id: "tip", name: "코끝·턱끝 혈색 포인트", sub: "수줍음 · 데일리", temp: 0.3, cheekRatio: 28, cx: 58, cy: 110, rx: 13, ry: 9 }
+      ];
+
+      const LIP_OPTS = [
+        { id: "gloss", name: "탕후루 유리알 틴트", sub: "도톰 광택 · 생기", temp: 0.6, lipRatio: 34, glossOpacity: 0.68 },
+        { id: "velvet", name: "블러링 벨벳 매트", sub: "소프트 포커스 · 무드", temp: -0.8, lipRatio: 36, glossOpacity: 0.06 },
+        { id: "balm", name: "촉촉 멜팅 밤", sub: "투명 결 · 편안함", temp: 0.2, lipRatio: 32, glossOpacity: 0.36 }
+      ];
+
+      const SWATCHES = [
+        { id: "peach", label: "피치 코랄", hex: "#FB7185", lipHex: "#F43F5E", skin1: "#FFE8DA", skin2: "#E9BBA6", temp: 0.8 },
+        { id: "rose", label: "로즈 핑크", hex: "#F472B6", lipHex: "#DB2777", skin1: "#FFE5EE", skin2: "#E4B7C5", temp: 0.1 },
+        { id: "mauve", label: "뮤트 모브", hex: "#C084FC", lipHex: "#9333EA", skin1: "#F3E8FF", skin2: "#C8B8D6", temp: -0.9 },
+        { id: "berry", label: "플럼 베리", hex: "#E11D48", lipHex: "#9F1239", skin1: "#FFE4EA", skin2: "#DFB0BC", temp: -0.4 }
+      ];
+
+      const state = {
+        presetId: "peach",
+        base: "glow",
+        cheek: "under",
+        lip: "gloss",
+        swatch: "peach",
+        sat: 72,
+        glow: 82
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function getOpts() {
+        return {
+          base: BASE_OPTS.find((x) => x.id === state.base) || BASE_OPTS[1],
+          cheek: CHEEK_OPTS.find((x) => x.id === state.cheek) || CHEEK_OPTS[0],
+          lip: LIP_OPTS.find((x) => x.id === state.lip) || LIP_OPTS[0],
+          swatch: SWATCHES.find((x) => x.id === state.swatch) || SWATCHES[0]
+        };
+      }
+
+      function computePersona(o) {
+        const rawScore = o.base.temp + o.cheek.temp + o.lip.temp + o.swatch.temp + (state.sat - 50) * 0.015;
+        const tempC = (36.8 + rawScore * 0.45).toFixed(1);
+        const markerPct = Math.min(94, Math.max(6, 50 + rawScore * 16));
+
+        let title = "소프트 밸런스 데일리 룩";
+        let desc = "광택과 색조의 균형이 잡혀 누구에게나 자연스럽게 어울리는 온도입니다.";
+        let tempLbl = "균형 온기";
+
+        if (rawScore >= 1.6) {
+          title = "청순 과즙 인간 복숭아";
+          desc = "맑은 광택과 촘촘한 혈색이 만나 방금 햇빛을 받은 듯 화사하고 사랑스러운 무드입니다.";
+          tempLbl = "과즙 온기";
+        } else if (rawScore <= -1.4) {
+          title = "도회적 뮤트 시크 룩";
+          desc = "절제된 광택과 셰이딩 중심의 구도가 차분하고 세련된 아우라를 만듭니다.";
+          tempLbl = "쿨·뮤트 무드";
+        } else if (o.base.id === "toneup") {
+          title = "투명 맑음 생얼핏 큐브";
+          desc = "두꺼운 커버를 덜어내고 피부 본연의 결·혈색을 살린 가벼운 데일리 룩입니다.";
+          tempLbl = "맑은 데일리";
+        } else if (o.lip.id === "gloss" && o.cheek.id === "contour") {
+          title = "글래스 시크 하이틴 무드";
+          desc = "윤곽은 또렷하게 잡고 입술에만 유리알 광택을 줘 사진발이 살아나는 조합입니다.";
+          tempLbl = "글래스 포인트";
+        }
+
+        const total = o.base.baseRatio + o.cheek.cheekRatio + o.lip.lipRatio;
+        const rBase = Math.round((o.base.baseRatio / total) * 100);
+        const rCheek = Math.round((o.cheek.cheekRatio / total) * 100);
+        const rLip = 100 - rBase - rCheek;
+
+        return { title, desc, tempC, tempLbl, markerPct, rBase, rCheek, rLip };
+      }
+
+      function renderPresets() {
+        const strip = document.getElementById("moodStrip");
+        strip.innerHTML = "";
+        PRESETS.forEach((p) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `mood-chip${state.presetId === p.id ? " active" : ""}`;
+          btn.textContent = p.label;
+          btn.addEventListener("click", () => {
+            state.presetId = p.id;
+            state.base = p.base;
+            state.cheek = p.cheek;
+            state.lip = p.lip;
+            state.swatch = p.swatch;
+            state.sat = p.sat;
+            state.glow = p.glow;
+            renderAll();
+            showToast(`${p.label} 프리셋이 적용되었습니다.`);
+          });
+          strip.appendChild(btn);
+        });
+      }
+
+      function renderOptionGroup(containerId, list, key) {
+        const el = document.getElementById(containerId);
+        el.innerHTML = "";
+        list.forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `opt-btn${state[key] === item.id ? " active" : ""}`;
+          btn.innerHTML = `<span class="opt-name">${item.name}</span><span class="opt-sub">${item.sub}</span>`;
+          btn.addEventListener("click", () => {
+            state.presetId = null;
+            state[key] = item.id;
+            renderAll();
+          });
+          el.appendChild(btn);
+        });
+      }
+
+      function renderSwatches() {
+        const row = document.getElementById("swatchRow");
+        row.innerHTML = "";
+        SWATCHES.forEach((sw) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `swatch-btn${state.swatch === sw.id ? " active" : ""}`;
+          const dot = document.createElement("span");
+          dot.className = "swatch-dot";
+          dot.style.background = sw.hex;
+          const lbl = document.createElement("span");
+          lbl.textContent = sw.label;
+          btn.append(dot, lbl);
+          btn.addEventListener("click", () => {
+            state.presetId = null;
+            state.swatch = sw.id;
+            renderAll();
+          });
+          row.appendChild(btn);
+        });
+      }
+
+      function renderAll() {
+        const o = getOpts();
+        const p = computePersona(o);
+
+        document.getElementById("satRange").value = state.sat;
+        document.getElementById("glowRange").value = state.glow;
+        document.getElementById("satVal").textContent = `${state.sat}%`;
+        document.getElementById("glowVal").textContent = `${state.glow}%`;
+
+        document.getElementById("headerTemp").textContent = `${p.tempC}°C · ${p.tempLbl}`;
+        document.getElementById("tempReadout").textContent = `${p.tempC}°C (${p.tempLbl})`;
+        document.getElementById("tempMarker").style.left = `${p.markerPct}%`;
+
+        document.getElementById("ratioBase").textContent = `${p.rBase}%`;
+        document.getElementById("ratioCheek").textContent = `${p.rCheek}%`;
+        document.getElementById("ratioLip").textContent = `${p.rLip}%`;
+
+        document.getElementById("baseBadge").textContent = o.base.name;
+        document.getElementById("cheekBadge").textContent = o.cheek.name;
+        document.getElementById("lipBadge").textContent = o.lip.name;
+        document.getElementById("swatchLbl").textContent = o.swatch.label;
+
+        document.getElementById("baseStop1").setAttribute("stop-color", o.swatch.skin1);
+        document.getElementById("baseStop2").setAttribute("stop-color", o.swatch.skin2);
+        const cheekOpacity = (0.35 + (state.sat / 100) * 0.55).toFixed(2);
+        document.getElementById("cheekStop").setAttribute("stop-color", o.swatch.hex);
+        document.getElementById("cheekStop").setAttribute("stop-opacity", cheekOpacity);
+
+        const left = document.getElementById("cheekLeft");
+        const right = document.getElementById("cheekRight");
+        left.setAttribute("cx", o.cheek.cx);
+        left.setAttribute("cy", o.cheek.cy);
+        left.setAttribute("rx", o.cheek.rx);
+        left.setAttribute("ry", o.cheek.ry);
+        right.setAttribute("cx", 180 - o.cheek.cx);
+        right.setAttribute("cy", o.cheek.cy);
+        right.setAttribute("rx", o.cheek.rx);
+        right.setAttribute("ry", o.cheek.ry);
+
+        document.getElementById("glowHighlight").setAttribute(
+          "opacity",
+          (o.base.glowOpacity * (state.glow / 70)).toFixed(2)
+        );
+        document.getElementById("lipShape").setAttribute("fill", o.swatch.lipHex);
+        document.getElementById("lipGloss").setAttribute(
+          "opacity",
+          (o.lip.glossOpacity * (state.glow / 75)).toFixed(2)
+        );
+
+        document.getElementById("personaTitle").textContent = p.title;
+        document.getElementById("personaDesc").textContent = p.desc;
+
+        const tips = [
+          `💡 베이스 팁: ${o.base.name} 위주로 얇게 레이어링하고, 광택 강도 ${state.glow}%에 맞춰 T존만 가볍게 정리하세요.`,
+          `🌸 블러셔 팁: ${o.swatch.label} 컬러를 '${o.cheek.name}' 위치에 얹어 채도 ${state.sat}% 밸런스를 유지하세요.`,
+          `💋 립 팁: ${o.lip.name}로 마무리하되, 입술 산 경계를 살짝 풀면 전체 온도가 더 자연스러워집니다.`
+        ];
+        const tipList = document.getElementById("tipList");
+        tipList.innerHTML = "";
+        tips.forEach((t) => {
+          const div = document.createElement("div");
+          div.className = "tip-item";
+          div.textContent = t;
+          tipList.appendChild(div);
+        });
+
+        document.getElementById("affText").textContent = `'${p.title}' (${o.swatch.label}) 조합에 맞춘 추천 슬롯입니다.`;
+
+        renderPresets();
+        renderOptionGroup("baseGrid", BASE_OPTS, "base");
+        renderOptionGroup("cheekGrid", CHEEK_OPTS, "cheek");
+        renderOptionGroup("lipGrid", LIP_OPTS, "lip");
+        renderSwatches();
+      }
+
+      document.getElementById("satRange").addEventListener("input", (e) => {
+        state.presetId = null;
+        state.sat = Number(e.target.value);
+        renderAll();
+      });
+
+      document.getElementById("glowRange").addEventListener("input", (e) => {
+        state.presetId = null;
+        state.glow = Number(e.target.value);
+        renderAll();
+      });
+
+      document.getElementById("btnRandom").addEventListener("click", () => {
+        state.presetId = null;
+        state.base = BASE_OPTS[Math.floor(Math.random() * BASE_OPTS.length)].id;
+        state.cheek = CHEEK_OPTS[Math.floor(Math.random() * CHEEK_OPTS.length)].id;
+        state.lip = LIP_OPTS[Math.floor(Math.random() * LIP_OPTS.length)].id;
+        state.swatch = SWATCHES[Math.floor(Math.random() * SWATCHES.length)].id;
+        state.sat = 35 + Math.floor(Math.random() * 60);
+        state.glow = 25 + Math.floor(Math.random() * 70);
+        renderAll();
+        showToast("새로운 메이크업 온도 레시피를 조색했습니다!");
+      });
+
+      document.getElementById("btnCopy").addEventListener("click", () => {
+        const o = getOpts();
+        const p = computePersona(o);
+        const txt = [
+          `🎨 [DailyCube Makeup Mood Mixer 레시피]`,
+          `• 페르소나: ${p.title} (${p.tempC}°C · ${p.tempLbl})`,
+          `• 조합: ${o.base.name} × ${o.cheek.name} × ${o.lip.name} (${o.swatch.label})`,
+          `• 비율: 베이스 ${p.rBase}% / 블러셔 ${p.rCheek}% / 립 ${p.rLip}%`,
+          `👉 ${window.location.href}`
+        ].join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(() => {});
+        }
+        showToast("메이크업 레시피가 클립보드에 복사되었습니다!");
+      });
+
+      document.getElementById("btnReset").addEventListener("click", () => {
+        const first = PRESETS[0];
+        state.presetId = first.id;
+        state.base = first.base;
+        state.cheek = first.cheek;
+        state.lip = first.lip;
+        state.swatch = first.swatch;
+        state.sat = first.sat;
+        state.glow = first.glow;
+        renderAll();
+        showToast("기본 프리셋으로 되돌렸습니다.");
+      });
+
+      document.getElementById("btnSavePng").addEventListener("click", () => {
+        const o = getOpts();
+        const p = computePersona(o);
+        const out = document.createElement("canvas");
+        out.width = 800;
+        out.height = 720;
+        const g = out.getContext("2d");
+
+        const grad = g.createLinearGradient(0, 0, 800, 720);
+        grad.addColorStop(0, "#4F234B");
+        grad.addColorStop(1, "#0B0810");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 800, 720);
+
+        function drawRound(ctx, x, y, w, h, r) {
+          if (typeof ctx.roundRect === "function") {
+            ctx.beginPath();
+            ctx.roundRect(x, y, w, h, r);
+            return;
+          }
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.arcTo(x + w, y, x + w, y + h, r);
+          ctx.arcTo(x + w, y + h, x, y + h, r);
+          ctx.arcTo(x, y + h, x, y, r);
+          ctx.arcTo(x, y, x + w, y, r);
+          ctx.closePath();
+        }
+
+        g.fillStyle = "#18101C";
+        drawRound(g, 44, 44, 712, 632, 28);
+        g.fill();
+        g.strokeStyle = "#FDBA74";
+        g.lineWidth = 3;
+        drawRound(g, 60, 60, 680, 600, 22);
+        g.stroke();
+
+        g.fillStyle = o.swatch.hex;
+        drawRound(g, 360, 108, 80, 24, 12);
+        g.fill();
+
+        g.textAlign = "center";
+        g.fillStyle = "#FDA4AF";
+        g.font = "800 17px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText(`MAKEUP MOOD MIXER · ${p.tempC}°C`, 400, 174);
+
+        g.fillStyle = "#FFFFFF";
+        g.font = "900 34px 'Noto Sans KR', sans-serif";
+        g.fillText(p.title, 400, 232);
+
+        g.fillStyle = "#FDBA74";
+        g.font = "800 20px 'Noto Sans KR', sans-serif";
+        g.fillText(`${o.base.name}  ×  ${o.cheek.name}`, 400, 294);
+        g.fillText(`립: ${o.lip.name}  ·  컬러: ${o.swatch.label}`, 400, 332);
+
+        g.fillStyle = "#86EFAC";
+        g.font = "800 19px 'Noto Sans KR', sans-serif";
+        g.fillText(`황금 비율  |  베이스 ${p.rBase}% · 블러셔 ${p.rCheek}% · 립 ${p.rLip}%`, 400, 392);
+
+        g.fillStyle = "#FFF8FB";
+        g.font = "600 17px 'Noto Sans KR', sans-serif";
+        g.fillText(`채도 ${state.sat}%  /  광택 ${state.glow}%  /  무드: ${p.tempLbl}`, 400, 446);
+
+        g.fillStyle = "#CBB3C4";
+        g.font = "700 15px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("DailyCube · 메이크업 온도 실시간 조색실", 400, 616);
+
+        const a = document.createElement("a");
+        a.download = `makeup-mood-${state.swatch}.png`;
+        a.href = out.toDataURL("image/png");
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast("오늘의 메이크업 페르소나 카드(PNG)가 저장되었습니다!");
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

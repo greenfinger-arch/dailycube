@@ -715,16 +715,16 @@
     "featured": false
   },
     {
-    "id": "Touch-Up-Lab",
-    "title": "수정 화장 3분 컷! 오후 3시 '무너짐 복구' 파우치 처방전",
-    "description": "T존 유분 폭발, 각질 들뜸, 다크닝, 아이 메이크업 번짐까지! 오후 3시 무너짐 증상을 고르면 떡지지 않는 3단계 복구 순서와 파우치 필수 구원템을 처방해 드립니다.",
+    "id": "Makeup-Mood-Mixer",
+    "title": "베이스×블러셔×립 황금 비율! '메이크업 온도' 실시간 조색실",
+    "description": "피부 광택(베이스)과 블러셔 위치, 립 피니시를 조합해 나만의 메이크업 무드를 실험해 보세요! 청순 과즙 복숭아부터 도회적 뮤트 시크까지 페르소나와 PNG 스타일 카드를 발급합니다.",
     "category": "curation",
     "categoryLabel": "✨ 취향·라이프 큐레이션",
-    "duration": "20초",
-    "tag": "수정화장꿀팁",
-    "emoji": "💄",
+    "duration": "25초",
+    "tag": "메이크업조색실",
+    "emoji": "💋",
     "accentBg": "#fce7f3",
-    "path": "./Touch-Up-Lab/",
+    "path": "./Makeup-Mood-Mixer/",
     "featured": false
   },
     {
