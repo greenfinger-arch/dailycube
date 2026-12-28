@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>향기·질감·소리로 입는 '옷장 속 ASMR 패브릭 무드' 테스트 (Fabric Texture Lab) | DailyCube</title>
+  <meta name="description" content="색깔이나 디자인이 아닌 촉감·소리·온도감으로 나의 패션 무드를 찾는 감각 심리 테스트! 고밀도 코튼 포플린, 실크 새틴, 헤비 울 니트, 생지 셀비지 데님 등 8가지 원단 스와치를 터치해 나만의 패브릭 페르소나와 이질적 소재 믹스매치 공식을 만나보세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="향기·질감·소리로 입는 '옷장 속 ASMR 패브릭 무드' 테스트 (Fabric Texture Lab) | DailyCube" />
+  <meta property="og:description" content="손끝에 닿았을 때 가장 기분 좋은 원단을 고르고, 나의 내면 기질·대인관계 온도·향기 노트·이질적 소재 믹스매치 공식을 확인해 보세요." />
+  <meta property="og:url" content="https://dailycube.kr/fabric-texture-lab/" />
+  <meta property="og:image" content="https://dailycube.kr/fabric-texture-lab/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #18161E;
+      --bg-bot: #09080C;
+      --card: #221F2A;
+      --card-sub: #141219;
+      --text: #FAF7F2;
+      --sub: #E9C89B;
+      --muted: #A9A2B3;
+      --border: #3B3647;
+      --accent: #D8B4FE;
+      --warm: #E9C89B;
+      --mint: #86EFAC;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #2D2638 0%, var(--bg-top) 48%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 64px;
+      line-height: 1.6;
+    }
+
+    .lab-shell {
+      width: 100%;
+      max-width: 600px;
+      background: rgba(14, 12, 18, 0.96);
+      border: 1.5px solid #413B4F;
+      border-radius: 30px;
+      box-shadow: 0 30px 70px -16px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(233, 200, 155, 0.16);
+      overflow: hidden;
+    }
+
+    .lab-header {
+      background: linear-gradient(135deg, #2E273A 0%, #1B1722 56%, #0F0D14 100%);
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(233, 200, 155, 0.22);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .app-badge {
+      font-family: var(--font-en);
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      background: rgba(233, 200, 155, 0.16);
+      border: 1px solid rgba(233, 200, 155, 0.42);
+      color: #F5E1C3;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .sound-toggle {
+      font-size: 0.71rem;
+      font-weight: 800;
+      color: #FAF7F2;
+      background: rgba(216, 180, 254, 0.16);
+      border: 1px solid rgba(216, 180, 254, 0.42);
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .sound-toggle.off {
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border);
+    }
+
+    .lab-sub {
+      font-size: 0.77rem;
+      color: #E3DCEB;
+      font-weight: 500;
+    }
+
+    .content {
+      padding: 20px 18px 26px;
+    }
+
+    h1 {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.34;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .step-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .step-pill {
+      padding: 8px 6px;
+      border-radius: 12px;
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .step-pill.active {
+      background: rgba(233, 200, 155, 0.16);
+      border-color: var(--warm);
+      color: #FFFFFF;
+    }
+
+    .panel { display: none; animation: fadeUp 0.24s ease forwards; }
+    .panel.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 8종 원단 스와치 터치 카드 */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .swatch-card {
+      position: relative;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 11px;
+      color: var(--text);
+      font-family: var(--font-ko);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      overflow: hidden;
+    }
+
+    .swatch-card:hover {
+      border-color: rgba(233, 200, 155, 0.65);
+      transform: translateY(-2px);
+    }
+
+    .swatch-card.selected {
+      border-color: var(--warm);
+      box-shadow: 0 10px 22px -8px rgba(233, 200, 155, 0.35);
+      background: linear-gradient(155deg, #2D2638 0%, #1B1722 100%);
+    }
+
+    .swatch-tex {
+      width: 100%;
+      height: 54px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .swatch-onomatopoeia {
+      position: absolute;
+      right: 7px;
+      bottom: 5px;
+      font-size: 0.63rem;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(15, 13, 20, 0.62);
+      padding: 2px 7px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .sw-name {
+      display: block;
+      font-size: 0.81rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+      word-break: keep-all;
+    }
+
+    .sw-meta {
+      display: block;
+      font-size: 0.67rem;
+      color: var(--muted);
+    }
+
+    /* CSS 원단 직조 질감 패턴 */
+    .tex-poplin {
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.14) 0px, rgba(255,255,255,0.14) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.1) 0px, rgba(255,255,255,0.1) 1px, transparent 1px, transparent 4px),
+        linear-gradient(135deg, #F1ECE3, #CFC7B8);
+    }
+    .tex-silk {
+      background: linear-gradient(125deg, #3B283A 0%, #B48A9E 34%, #F2D8DF 52%, #7D5B6E 76%, #2F1F2E 100%);
+    }
+    .tex-wool {
+      background:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 3px, transparent 3px, transparent 7px),
+        repeating-linear-gradient(-45deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 3px, transparent 3px, transparent 7px),
+        linear-gradient(135deg, #6E5847, #3E3026);
+    }
+    .tex-denim {
+      background:
+        repeating-linear-gradient(135deg, rgba(255,255,255,0.1) 0px, rgba(255,255,255,0.1) 1px, transparent 1px, transparent 3px),
+        linear-gradient(135deg, #273E5F, #132136);
+    }
+    .tex-cashmere {
+      background:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,0.22), transparent 60%),
+        linear-gradient(135deg, #D9C9BC, #9C8A7D);
+    }
+    .tex-linen {
+      background:
+        repeating-linear-gradient(0deg, rgba(90,72,50,0.18) 0px, rgba(90,72,50,0.18) 1px, transparent 1px, transparent 6px),
+        repeating-linear-gradient(90deg, rgba(90,72,50,0.12) 0px, rgba(90,72,50,0.12) 2px, transparent 2px, transparent 8px),
+        linear-gradient(135deg, #E2D5BE, #B9A688);
+    }
+    .tex-velvet {
+      background: radial-gradient(circle at 35% 25%, #6B2A48 0%, #3A1326 52%, #1E0813 100%);
+    }
+    .tex-leather {
+      background:
+        radial-gradient(circle at 68% 22%, rgba(255,255,255,0.24) 0%, transparent 45%),
+        linear-gradient(145deg, #323238 0%, #17171B 60%, #0D0D10 100%);
+    }
+
+    /* 스텝2 감각 보정(온도·소리·무드) */
+    .sense-card {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+
+    .sense-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--warm);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .pill-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .sense-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      color: var(--text);
+      font-family: var(--font-ko);
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .sense-btn.active {
+      border-color: var(--accent);
+      background: rgba(216, 180, 254, 0.18);
+      color: #FFFFFF;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 12px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #E9C89B 0%, #D8B4FE 100%);
+      color: #16111D;
+      font-family: var(--font-ko);
+      font-size: 0.94rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 24px -8px rgba(233, 200, 155, 0.36);
+    }
+
+    /* 확장 결과지 */
+    .rx-card {
+      background: linear-gradient(165deg, #272133 0%, #16131E 56%, #0D0B12 100%);
+      border: 2px solid var(--warm);
+      border-radius: 22px;
+      padding: 18px 16px;
+      margin-bottom: 12px;
+    }
+
+    .rx-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .rx-badge {
+      font-family: var(--font-en);
+      font-size: 0.66rem;
+      font-weight: 900;
+      background: var(--warm);
+      color: #16111D;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .rx-temp {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .rx-title {
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1.32;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .rx-sub {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--warm);
+      margin-bottom: 12px;
+    }
+
+    .gauge-box {
+      background: rgba(12, 10, 16, 0.85);
+      border: 1px solid #3B3647;
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+
+    .g-row {
+      display: grid;
+      grid-template-columns: 78px 1fr 34px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      margin-bottom: 6px;
+    }
+    .g-row:last-child { margin-bottom: 0; }
+    .g-track { height: 7px; background: #262230; border-radius: 999px; overflow: hidden; }
+    .g-fill { height: 100%; background: linear-gradient(90deg, var(--warm), var(--accent)); border-radius: 999px; }
+
+    .info-block {
+      background: rgba(12, 10, 16, 0.85);
+      border: 1px solid #3B3647;
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+    }
+
+    .info-block.mix {
+      background: rgba(59, 44, 74, 0.42);
+      border-color: rgba(216, 180, 254, 0.45);
+    }
+
+    .ib-k {
+      display: block;
+      font-size: 0.71rem;
+      font-weight: 900;
+      color: var(--warm);
+      margin-bottom: 3px;
+    }
+
+    .info-block.mix .ib-k { color: var(--accent); }
+    .ib-v { font-size: 0.79rem; color: #EFEAF5; word-break: keep-all; }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-sub {
+      padding: 11px 10px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      font-family: var(--font-ko);
+      font-size: 0.79rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-png {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #E9C89B 0%, #D8B4FE 100%);
+      color: #16111D;
+      border: none;
+      padding: 13px;
+      font-weight: 900;
+    }
+
+    /* 제휴 마케팅 슬롯 (애드센스 심사 대기 중 임시 숨김 처리) */
+    .aff-card,
+    .aff-disc {
+      display: none !important;
+    }
+
+    .aff-card {
+      background: #141219;
+      border: 1px solid #3B3647;
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .aff-disc {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* 메인 하단 SEO 정보성 가이드 아티클 */
+    .seo-guide-box {
+      width: 100%;
+      max-width: 600px;
+      margin-top: 22px;
+      background: rgba(14, 12, 18, 0.94);
+      border: 1px solid #413B4F;
+      border-radius: 24px;
+      padding: 22px 20px;
+      color: #EFEAF5;
+    }
+
+    .seo-guide-box h2 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--warm);
+      margin-top: 14px;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box p,
+    .seo-guide-box li {
+      font-size: 0.82rem;
+      color: #C9C1D4;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box ul {
+      padding-left: 18px;
+      margin-bottom: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #FAF7F2;
+      color: #16111D;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="lab-shell">
+    <header class="lab-header">
+      <div class="header-top">
+        <span class="app-badge">FABRIC TEXTURE LAB</span>
+        <button type="button" class="sound-toggle" id="soundToggle">🔊 ASMR 사운드 ON</button>
+      </div>
+      <p class="lab-sub">향기·질감·소리로 입는 옷장 속 ASMR 패브릭 무드 테스트</p>
+    </header>
+
+    <div class="content">
+      <h1>향기·질감·소리로 입는 'ASMR 패브릭 무드' 테스트</h1>
+      <p class="lead">색깔과 디자인은 잠시 잊으세요. 손끝에 닿았을 때 <strong>가장 기분 좋은 원단 스와치(8종)</strong>를 터치해 나의 내면 기질과 대인관계 온도, 이질적 소재 믹스매치 공식을 알아보세요.</p>
+
+      <div class="step-row">
+        <button type="button" class="step-pill active" id="pill1">1. 원단 스와치</button>
+        <button type="button" class="step-pill" id="pill2">2. 감각 보정</button>
+        <button type="button" class="step-pill" id="pill3">3. 페르소나 리포트</button>
+      </div>
+
+      <!-- STEP 1: 원단 스와치 8종 터치 -->
+      <section class="panel active" id="panel1">
+        <div class="swatch-grid" id="swatchGrid"></div>
+        <button type="button" class="btn-primary" id="toStep2">다음: 나의 온도·소리 무드 보정 →</button>
+      </section>
+
+      <!-- STEP 2: 감각 보정 -->
+      <section class="panel" id="panel2">
+        <div class="sense-card">
+          <div class="sense-title"><span>선호하는 대인관계 온도감</span><span style="font-size:0.68rem; color:var(--muted);">오늘의 기분</span></div>
+          <div class="pill-group" id="tempGroup">
+            <button type="button" class="sense-btn" data-temp="cool">❄️ 쿨하고 정돈된</button>
+            <button type="button" class="sense-btn active" data-temp="warm">🌤️ 은은하고 다정한</button>
+            <button type="button" class="sense-btn" data-temp="cozy">🔥 포근하고 깊은</button>
+          </div>
+        </div>
+
+        <div class="sense-card">
+          <div class="sense-title"><span>끌리는 옷의 소리(ASMR)</span><span style="font-size:0.68rem; color:var(--muted);">움직일 때의 리듬</span></div>
+          <div class="pill-group" id="soundGroup">
+            <button type="button" class="sense-btn active" data-snd="crisp">바스락·사각사각</button>
+            <button type="button" class="sense-btn" data-snd="silent">무음·부드러운 스침</button>
+            <button type="button" class="sense-btn" data-snd="heavy">묵직하고 탄탄한 결</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" id="toStep3">✨ 패브릭 페르소나 리포트 열기</button>
+      </section>
+
+      <!-- STEP 3: 확장 결과지 -->
+      <section class="panel" id="panel3">
+        <div class="rx-card">
+          <div class="rx-top">
+            <span class="rx-badge">FABRIC PERSONA REPORT</span>
+            <span class="rx-temp" id="rxTemp">대인관계 온도 36.8°C</span>
+          </div>
+          <h2 class="rx-title" id="rxTitle"></h2>
+          <div class="rx-sub" id="rxSub"></div>
+
+          <div class="gauge-box">
+            <div class="g-row">
+              <span>접근 친근감</span>
+              <div class="g-track"><div class="g-fill" id="barFriend" style="width:88%"></div></div>
+              <span id="valFriend">88</span>
+            </div>
+            <div class="g-row">
+              <span>아우라 깊이</span>
+              <div class="g-track"><div class="g-fill" id="barAura" style="width:94%"></div></div>
+              <span id="valAura">94</span>
+            </div>
+            <div class="g-row">
+              <span>감각 민감도</span>
+              <div class="g-track"><div class="g-fill" id="barSense" style="width:91%"></div></div>
+              <span id="valSense">91</span>
+            </div>
+          </div>
+
+          <div class="info-block">
+            <span class="ib-k">🧠 내면 기질 &amp; 인간관계 온도 분석</span>
+            <p class="ib-v" id="rxPersona"></p>
+          </div>
+
+          <div class="info-block mix">
+            <span class="ib-k">⚡ 매력을 200% 끌어올리는 이질적 소재 믹스매치 공식</span>
+            <p class="ib-v" id="rxMix"></p>
+          </div>
+
+          <div class="info-block">
+            <span class="ib-k">🌿 어울리는 향기 노트 (Scents &amp; Mood)</span>
+            <p class="ib-v" id="rxScent"></p>
+          </div>
+
+          <div class="info-block">
+            <span class="ib-k">🧺 세탁·보관 및 핏 유지 한 줄 팁</span>
+            <p class="ib-v" id="rxCare"></p>
+          </div>
+        </div>
+
+        <div class="action-grid">
+          <button type="button" class="btn-sub btn-png" id="btnSavePng">🖼️ 패브릭 페르소나 카드(PNG) 저장</button>
+          <button type="button" class="btn-sub" id="btnRetry">🔄 다른 원단 만져보기</button>
+          <button type="button" class="btn-sub" id="btnCopy">📋 분석 결과 복사</button>
+        </div>
+
+        <div class="aff-card" data-aff-slot="fabric-texture-recommend">
+          <strong>내 페르소나 맞춤 패브릭·향수 추천</strong>
+          <p id="affDesc">선택한 원단과 향기 노트에 맞춘 추천 슬롯입니다.</p>
+        </div>
+        <p class="aff-disc">※ 이 영역은 제휴마케팅 링크가 포함될 수 있으며, 일정액의 수수료를 제공받을 수 있습니다.</p>
+      </section>
+    </div>
+  </main>
+
+  <article class="seo-guide-box" aria-label="패브릭 질감과 이질적 소재 믹스매치 가이드">
+    <h2>촉감과 소리로 완성하는 감각 패션 심리 가이드 (Fabric Texture Lab)</h2>
+    <p>
+      <strong>Fabric Texture Lab</strong>은 옷을 시각적 컬러나 로고가 아닌 <strong>원단의 촉감, 움직일 때 나는 ASMR 소리,
+      피부에 전해지는 온도감</strong>으로 해석하는 새로운 감각 패션 테스트입니다.
+    </p>
+
+    <h3>고급스러운 룩을 만드는 이질적 소재 믹스매치 원칙</h3>
+    <ul>
+      <li><strong>매트(Matte) + 글로시(Glossy):</strong> 포근한 헤비 울 니트나 거친 생지 데님에 매끈한 실크 새틴 스커트·가죽 벨트를 섞으면 단색 코디도 입체적으로 살아납니다.</li>
+      <li><strong>크리스프(Crisp) + 소프트(Soft):</strong> 바스락거리는 고밀도 코튼 포플린 셔츠 위에 부드러운 캐시미어 가디건을 걸치면 단정함과 여유로움이 공존합니다.</li>
+      <li><strong>소리(ASMR)의 균형:</strong> 스와치 카드를 터치할 때마다 Web Audio API로 구현한 은은한 직조 사운드가 재생되어 실제 원단을 만지는 듯한 몰입감을 제공합니다.</li>
+    </ul>
+  </article>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initFabricTextureLab() {
+      const FABRICS = [
+        {
+          id: "poplin",
+          name: "고밀도 코튼 포플린",
+          texClass: "tex-poplin",
+          soundLabel: "사각사각·바스락",
+          meta: "청량한 · 정돈된 · 35.8°C",
+          temp: "35.8°C (맑은 아침 공기)",
+          scores: [82, 86, 94],
+          freq: 2200,
+          persona: "당신은 군더더기 없는 정리정돈과 투명한 태도를 중시하는 사람입니다. 복잡하게 꾸미지 않아도 단정한 신뢰감을 주며, 관계에서도 적당한 거리와 예의를 지킬 때 가장 빛납니다.",
+          mix: "바스락거리는 코튼 포플린 셔츠 × '부드러운 캐시미어 니트' 또는 '빈티지 가죽 벨트'를 매치해 차가운 정돈감에 온기를 더하세요.",
+          scent: "화이트 코튼 · 베르가못 · 비누향(Aldehyde)",
+          care: "탈수는 약하게, 젖은 상태에서 탁탁 털어 말리면 특유의 기분 좋은 바스락거림이 살아납니다."
+        },
+        {
+          id: "silk",
+          name: "실크 새틴",
+          texClass: "tex-silk",
+          soundLabel: "스르르·흐르는 결",
+          meta: "우아한 · 관능적인 · 36.2°C",
+          temp: "36.2°C (고요한 밤바람)",
+          scores: [78, 96, 95],
+          freq: 1400,
+          persona: "섬세한 감수성과 유연한 직관을 지닌 타입입니다. 강한 주장보다 부드러운 흐름으로 분위기를 주도하며, 가까이 다가갈수록 깊은 여운을 남기는 매력이 있습니다.",
+          mix: "부드럽게 흐르는 실크 새틴 × '거칠고 묵직한 오버핏 레더 재킷' 또는 '헤비 그레이 맨투맨'으로 반전 매력을 극대화하세요.",
+          scent: "화이트 머스크 · 피오니 · 샌달우드",
+          care: "직사광선을 피해 그늘에서 뉘어 말리고, 스팀 다리미는 천을 한 겹 대고 약하게 사용하세요."
+        },
+        {
+          id: "wool",
+          name: "헤비 울 니트",
+          texClass: "tex-wool",
+          soundLabel: "포근·묵직한 울림",
+          meta: "따뜻한 · 안정적인 · 38.2°C",
+          temp: "38.2°C (벽난로 앞 코코아)",
+          scores: [95, 84, 88],
+          freq: 520,
+          persona: "주변 사람에게 묵직한 안심감과 품을 내어주는 든든한 기질입니다. 말수가 많지 않아도 진심이 느껴지며, 시간이 지날수록 더 오래 찾게 되는 깊은 온도를 가졌습니다.",
+          mix: "포근하고 묵직한 헤비 울 니트 × '찰랑거리는 플리츠 새틴 스커트' 또는 '바스락 나일론 팬츠'로 가벼움을 섞어 주세요.",
+          scent: "시더우드 · 바닐라 빈 · 앰버(Amber)",
+          care: "자주 세탁하기보다 착용 후 브러시로 결을 빗고 통풍되는 곳에서 하루 쉬게 해 주세요."
+        },
+        {
+          id: "denim",
+          name: "생지 셀비지 데님",
+          texClass: "tex-denim",
+          soundLabel: "사각·탄탄한 마찰",
+          meta: "솔직한 · 강단 있는 · 36.5°C",
+          temp: "36.5°C (단단한 오후 햇살)",
+          scores: [84, 92, 86],
+          freq: 980,
+          persona: "시간이 흐를수록 나만의 색과 주름으로 길들여지는 단단한 내면의 소유자입니다. 유행에 휩쓸리기보다 자신만의 기준이 뚜렷하며, 솔직하고 쿨한 의리가 돋보입니다.",
+          mix: "거칠고 탄탄한 생지 데님 × '여리여리한 시스루 레이스 블라우스' 또는 '진주 네크리스'로 우아한 대비를 만들어 보세요.",
+          scent: "베티버 · 블랙티 · 드라이 우디",
+          care: "초기에는 단독 손세탁 후 뒤집어 그늘에 말려야 자연스러운 워싱과 형태가 유지됩니다."
+        },
+        {
+          id: "cashmere",
+          name: "브러시드 캐시미어",
+          texClass: "tex-cashmere",
+          soundLabel: "무음·구름 같은 촉감",
+          meta: "섬세한 · 여유로운 · 37.6°C",
+          temp: "37.6°C (오후의 나른한 창가)",
+          scores: [92, 91, 96],
+          freq: 420,
+          persona: "겉으로 요란하게 드러내지 않아도 결이 다른 취향을 지닌 사람입니다. 스스로를 돌볼 줄 알고, 타인의 작은 피로도 금방 알아차리는 섬세한 공감 능력이 빛납니다.",
+          mix: "구름 같은 캐시미어 × '각이 잡힌 생지 데님' 또는 '광택 있는 로퍼'를 매치해 지나치게 늘어지지 않게 중심을 잡으세요.",
+          scent: "아이리스 · 파우더리 머스크 · 피그(무화과)",
+          care: "옷걸이에 걸면 어깨가 늘어나므로 반드시 접어서 보관하고 보풀은 전용 빗으로 정리하세요."
+        },
+        {
+          id: "linen",
+          name: "워시드 내추럴 린넨",
+          texClass: "tex-linen",
+          soundLabel: "바삭·자연스러운 구김",
+          meta: "자유로운 · 담백한 · 35.9°C",
+          temp: "35.9°C (초여름 해변 바람)",
+          scores: [89, 85, 90],
+          freq: 1850,
+          persona: "완벽함보다 자연스러운 구김마저 멋으로 품는 여유로운 영혼입니다. 억지스러운 관계나 격식을 피하고, 숨 쉬기 편한 솔직한 대화를 사랑합니다.",
+          mix: "건조하고 내추럴한 린넨 × '매끈한 골드 주얼리' 또는 '글로시 레더 백'을 더해 도시적인 완성도를 높이세요.",
+          scent: "네롤리 · 그린티 · 시트러스 우드",
+          care: "세탁 후 약간의 물기가 남았을 때 손으로 펴서 말리면 자연스러운 주름결이 예쁘게 살아납니다."
+        },
+        {
+          id: "velvet",
+          name: "딥 벨벳",
+          texClass: "tex-velvet",
+          soundLabel: "고급스러운 · 깊은 스침",
+          meta: "매혹적인 · 몰입감 · 37.9°C",
+          temp: "37.9°C (극장의 벨벳 커튼)",
+          scores: [76, 98, 93],
+          freq: 620,
+          persona: "쉽게 속을 드러내지 않지만 한 번 마음을 열면 누구보다 깊고 진한 애정을 쏟는 타입입니다. 남다른 취향과 예술적 감각으로 존재감을 각인시킵니다.",
+          mix: "무겁고 깊은 벨벳 × '워시드 데님 팬츠' 또는 '화이트 코튼 티셔츠'로 힘을 살짝 빼면 데일리로 완벽합니다.",
+          scent: "로즈 우드 · 오우드 · 스파이시 앰버",
+          care: "압력이 가해지면 눌림 자국이 생기므로 넉넉한 간격으로 걸어 보관하고 스팀으로 결을 살리세요."
+        },
+        {
+          id: "leather",
+          name: "부드러운 램스킨 레더",
+          texClass: "tex-leather",
+          soundLabel: "쫀득·시크한 마찰",
+          meta: "도회적인 · 카리스마 · 36.1°C",
+          temp: "36.1°C (비 온 뒤 새벽 아스팔트)",
+          scores: [79, 97, 91],
+          freq: 1120,
+          persona: "단단한 보호막 안에 부드러운 결을 숨긴 반전 매력의 소유자입니다. 위기 상황에서도 흔들림이 적고, 자신만의 속도로 목표를 밀고 나가는 추진력이 강점입니다.",
+          mix: "시크한 램스킨 레더 × '보들보들한 모헤어 니트' 또는 '화이트 린넨 원피스'로 차가운 아우라를 유연하게 풀어 주세요.",
+          scent: "레더 · 블랙페퍼 · 아이리스 루트",
+          care: "습기에 약하므로 제습제와 함께 통풍되는 곳에 두고, 오염은 마른 극세사 천으로 톡톡 닦아내세요."
+        }
+      ];
+
+      const state = {
+        fabricId: "poplin",
+        temp: "warm",
+        snd: "crisp",
+        soundOn: true
+      };
+
+      let audioCtx = null;
+      let toastTimer = null;
+
+      function playSwatchSound(freq) {
+        if (!state.soundOn) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          // 짧은 화이트노이즈 필터링으로 원단 스치는 ASMR 질감 구현
+          const duration = 0.14;
+          const bufferSize = Math.floor(audioCtx.sampleRate * duration);
+          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufferSize) * Math.PI);
+          }
+
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.value = freq || 1200;
+          filter.Q.value = 1.6;
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          noise.start();
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function renderSwatches() {
+        const grid = document.getElementById("swatchGrid");
+        grid.innerHTML = "";
+        FABRICS.forEach((f) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `swatch-card${f.id === state.fabricId ? " selected" : ""}`;
+          btn.innerHTML = `
+            <div class="swatch-tex ${f.texClass}">
+              <span class="swatch-onomatopoeia">${f.soundLabel}</span>
+            </div>
+            <span class="sw-name">${f.name}</span>
+            <span class="sw-meta">${f.meta}</span>
+          `;
+          btn.addEventListener("click", () => {
+            state.fabricId = f.id;
+            playSwatchSound(f.freq);
+            renderSwatches();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function goStep(num) {
+        [1, 2, 3].forEach((n) => {
+          document.getElementById(`panel${n}`).classList.toggle("active", n === num);
+          document.getElementById(`pill${n}`).classList.toggle("active", n === num);
+        });
+        if (num === 3) renderResult();
+      }
+
+      function renderResult() {
+        const f = FABRICS.find((x) => x.id === state.fabricId) || FABRICS[0];
+        document.getElementById("rxTemp").textContent = `대인관계 온도 ${f.temp}`;
+        document.getElementById("rxTitle").textContent = f.name;
+        document.getElementById("rxSub").textContent = `ASMR 질감: ${f.soundLabel}`;
+
+        const [s1, s2, s3] = f.scores;
+        document.getElementById("valFriend").textContent = String(s1);
+        document.getElementById("valAura").textContent = String(s2);
+        document.getElementById("valSense").textContent = String(s3);
+        document.getElementById("barFriend").style.width = `${s1}%`;
+        document.getElementById("barAura").style.width = `${s2}%`;
+        document.getElementById("barSense").style.width = `${s3}%`;
+
+        document.getElementById("rxPersona").textContent = f.persona;
+        document.getElementById("rxMix").textContent = f.mix;
+        document.getElementById("rxScent").textContent = f.scent;
+        document.getElementById("rxCare").textContent = f.care;
+        document.getElementById("affDesc").textContent = `'${f.name}' 및 '${f.scent.split("·")[0].trim()}' 맞춤 추천 슬롯입니다.`;
+      }
+
+      document.getElementById("soundToggle").addEventListener("click", (e) => {
+        state.soundOn = !state.soundOn;
+        e.currentTarget.textContent = state.soundOn ? "🔊 ASMR 사운드 ON" : "🔇 ASMR 사운드 OFF";
+        e.currentTarget.classList.toggle("off", !state.soundOn);
+        showToast(state.soundOn ? "원단 터치 ASMR 사운드가 켜졌습니다." : "ASMR 사운드가 꺼졌습니다.");
+      });
+
+      document.querySelectorAll("#tempGroup .sense-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.temp = b.dataset.temp;
+          document.querySelectorAll("#tempGroup .sense-btn").forEach((x) => x.classList.toggle("active", x === b));
+        });
+      });
+
+      document.querySelectorAll("#soundGroup .sense-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.snd = b.dataset.snd;
+          document.querySelectorAll("#soundGroup .sense-btn").forEach((x) => x.classList.toggle("active", x === b));
+        });
+      });
+
+      document.getElementById("pill1").addEventListener("click", () => goStep(1));
+      document.getElementById("pill2").addEventListener("click", () => goStep(2));
+      document.getElementById("pill3").addEventListener("click", () => goStep(3));
+      document.getElementById("toStep2").addEventListener("click", () => goStep(2));
+      document.getElementById("toStep3").addEventListener("click", () => goStep(3));
+      document.getElementById("btnRetry").addEventListener("click", () => goStep(1));
+
+      document.getElementById("btnCopy").addEventListener("click", () => {
+        const f = FABRICS.find((x) => x.id === state.fabricId) || FABRICS[0];
+        const txt = [
+          `🧵 [DailyCube Fabric Texture Lab 리포트]`,
+          `• 나의 패브릭: ${f.name} (${f.soundLabel})`,
+          `• 대인관계 온도: ${f.temp}`,
+          `• 믹스매치 공식: ${f.mix}`,
+          `• 어울리는 향기: ${f.scent}`,
+          `👉 내 원단 페르소나 보기: ${window.location.href}`
+        ].join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(() => {});
+        }
+        showToast("패브릭 페르소나 결과가 복사되었습니다!");
+      });
+
+      document.getElementById("btnSavePng").addEventListener("click", () => {
+        const f = FABRICS.find((x) => x.id === state.fabricId) || FABRICS[0];
+        const out = document.createElement("canvas");
+        out.width = 800; out.height = 680;
+        const g = out.getContext("2d");
+
+        const grad = g.createLinearGradient(0, 0, 800, 680);
+        grad.addColorStop(0, "#2E273A");
+        grad.addColorStop(1, "#09080C");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 800, 680);
+
+        g.fillStyle = "#16131E";
+        g.beginPath(); g.roundRect(44, 44, 712, 592, 28); g.fill();
+        g.strokeStyle = "#E9C89B"; g.lineWidth = 3;
+        g.beginPath(); g.roundRect(60, 60, 680, 560, 22); g.stroke();
+
+        g.textAlign = "center";
+        g.fillStyle = "#E9C89B";
+        g.font = "800 17px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("FABRIC TEXTURE LAB · ASMR PERSONA", 400, 120);
+
+        g.fillStyle = "#FFFFFF";
+        g.font = "900 34px 'Noto Sans KR', sans-serif";
+        g.fillText(f.name, 400, 188);
+
+        g.fillStyle = "#D8B4FE";
+        g.font = "700 20px 'Noto Sans KR', sans-serif";
+        g.fillText(`${f.soundLabel}  ·  ${f.temp}`, 400, 238);
+
+        g.fillStyle = "#EFEAF5";
+        g.font = "600 18px 'Noto Sans KR', sans-serif";
+        g.fillText(f.mix.slice(0, 40), 400, 326);
+        if (f.mix.length > 40) g.fillText(f.mix.slice(40, 82), 400, 358);
+
+        g.fillStyle = "#E9C89B";
+        g.font = "700 19px 'Noto Sans KR', sans-serif";
+        g.fillText(`향기 노트: ${f.scent}`, 400, 434);
+
+        g.fillStyle = "#A9A2B3";
+        g.font = "700 16px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("DailyCube · 옷장 속 ASMR 패브릭 무드 테스트", 400, 582);
+
+        const a = document.createElement("a");
+        a.download = "fabric-texture-persona.png";
+        a.href = out.toDataURL("image/png");
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        showToast("패브릭 페르소나 카드(PNG)가 저장되었습니다!");
+      });
+
+      renderSwatches();
+    })();
+  </script>
+</body>
+</html>
