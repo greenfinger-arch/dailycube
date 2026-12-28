@@ -676,6 +676,19 @@
     "featured": false
   },
     {
+    "id": "bag-charm",
+    "title": "가방·지갑·키링의 한 끗 차이! '백꾸' 찰떡 키링 & 참 조합기",
+    "description": "블랙 레더, 아이보리 캔버스, 실버 나일론, 브라운 스웨이드 가방에 봉제 인형 키링, 실버 카라비너, 트윌리 리본을 직접 걸어보세요! 황금 밸런스 지수와 PNG 스타일 카드 저장을 지원합니다.",
+    "category": "curation",
+    "categoryLabel": "✨ 취향·라이프 큐레이션",
+    "duration": "25초",
+    "tag": "백꾸키링조합",
+    "emoji": "🧸",
+    "accentBg": "#f3e8ff",
+    "path": "./bag-charm/",
+    "featured": false
+  },
+    {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",

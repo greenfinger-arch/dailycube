@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>가방·지갑·키링의 한 끗 차이! '백꾸(가방 꾸미기)' 찰떡 키링 &amp; 참 조합기 (Bag Charm Atelier) | DailyCube</title>
+  <meta name="description" content="블랙 레더, 아이보리 캔버스, 실버 나일론, 브라운 스웨이드 등 8가지 가방 베이스에 봉제 인형 키링, 빈티지 실버 카라비너, 트윌리 리본 스카프, 아크릴 하트 참 등을 1~3개 레이어링해 보는 실시간 SVG 백꾸 커스터마이저." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="가방·지갑·키링의 한 끗 차이! '백꾸(가방 꾸미기)' 찰떡 키링 &amp; 참 조합기 (Bag Charm Atelier) | DailyCube" />
+  <meta property="og:description" content="내 가방 컬러·재질에 어울리는 키링·인형·스카프 참을 실시간 SVG로 달아보고 황금 밸런스 지수와 PNG 스타일 카드를 저장해 보세요." />
+  <meta property="og:url" content="https://dailycube.kr/bag-charm/" />
+  <meta property="og:image" content="https://dailycube.kr/bag-charm/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #1D1521;
+      --bg-bot: #09060C;
+      --card: #271C2D;
+      --card-sub: #17101C;
+      --text: #FAF5FF;
+      --sub: #F5B8E4;
+      --muted: #BBA8C9;
+      --border: #463252;
+      --accent: #E879F9;
+      --gold: #FCD34D;
+      --mint: #86EFAC;
+      --rose: #FB7185;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #3E264B 0%, var(--bg-top) 48%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 64px;
+      line-height: 1.6;
+    }
+
+    .atelier-shell {
+      width: 100%;
+      max-width: 600px;
+      background: rgba(16, 11, 20, 0.96);
+      border: 1.5px solid #523961;
+      border-radius: 30px;
+      box-shadow: 0 30px 70px -16px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(232, 121, 249, 0.2);
+      overflow: hidden;
+    }
+
+    .atelier-header {
+      background: linear-gradient(135deg, #40244D 0%, #221429 56%, #100B14 100%);
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(245, 184, 228, 0.25);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .app-badge {
+      font-family: var(--font-en);
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      background: rgba(232, 121, 249, 0.2);
+      border: 1px solid rgba(232, 121, 249, 0.45);
+      color: #FBE4FF;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .dex-pill {
+      font-size: 0.71rem;
+      font-weight: 900;
+      color: var(--gold);
+      background: rgba(252, 211, 77, 0.14);
+      border: 1px solid rgba(252, 211, 77, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .atelier-sub {
+      font-size: 0.77rem;
+      color: #F0D9F7;
+      font-weight: 500;
+    }
+
+    .content {
+      padding: 20px 18px 26px;
+    }
+
+    h1 {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.34;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    /* 실시간 가방 + 참 레이어링 SVG 스테이지 */
+    .stage-card {
+      background: linear-gradient(165deg, #25192B 0%, #120C16 100%);
+      border: 1px solid #4A3457;
+      border-radius: 22px;
+      padding: 14px 12px 12px;
+      margin-bottom: 14px;
+      text-align: center;
+      position: relative;
+    }
+
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding: 0 4px;
+      flex-wrap: wrap;
+    }
+
+    .stage-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--sub);
+    }
+
+    .balance-badge {
+      font-size: 0.73rem;
+      font-weight: 900;
+      color: #0F172A;
+      background: linear-gradient(135deg, #86EFAC, #FCD34D);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .balance-badge.over {
+      background: linear-gradient(135deg, #FB7185, #FBBF24);
+    }
+
+    .svg-wrap {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      background: radial-gradient(circle at 50% 35%, rgba(232, 121, 249, 0.14) 0%, transparent 72%);
+      border-radius: 18px;
+      padding: 6px 0 4px;
+    }
+
+    @keyframes charmSway {
+      0%, 100% { transform: rotate(-2.2deg); }
+      50% { transform: rotate(2.2deg); }
+    }
+
+    .charm-sway {
+      transform-origin: center top;
+      animation: charmSway 3.6s ease-in-out infinite;
+    }
+
+    .slot-strip {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .slot-chip {
+      font-size: 0.69rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid #4F385C;
+      color: #F3E8FF;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .slot-chip.filled {
+      border-color: var(--accent);
+      background: rgba(232, 121, 249, 0.18);
+      color: #FFFFFF;
+    }
+
+    /* 원클릭 무드 프리셋 */
+    .preset-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      flex: 0 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #F5E8FF;
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .sec-box {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--sub);
+    }
+
+    .bag-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .bag-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 4px;
+      color: var(--text);
+      font-family: var(--font-ko);
+      font-size: 0.69rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+    }
+
+    .bag-btn.active {
+      border-color: var(--accent);
+      background: rgba(232, 121, 249, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .bag-swatch {
+      width: 24px;
+      height: 16px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .charm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .charm-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 9px 10px;
+      color: var(--text);
+      font-family: var(--font-ko);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.14s ease;
+    }
+
+    .charm-btn.active {
+      border-color: var(--gold);
+      background: linear-gradient(145deg, #3A2545 0%, #23152A 100%);
+      box-shadow: 0 6px 14px -6px rgba(252, 211, 77, 0.35);
+    }
+
+    .c-emoji {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .c-name {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .c-tag {
+      display: block;
+      font-size: 0.64rem;
+      color: var(--muted);
+    }
+
+    .pos-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .pos-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 7px 6px;
+      color: var(--text);
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .pos-btn.active {
+      background: #4B2A59;
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 12px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #E879F9 0%, #C084FC 52%, #FCD34D 100%);
+      color: #16091F;
+      font-family: var(--font-ko);
+      font-size: 0.9rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 24px -8px rgba(232, 121, 249, 0.42);
+    }
+
+    .btn-ghost {
+      padding: 0 12px;
+      border-radius: 15px;
+      border: 1.5px solid #593E69;
+      background: var(--card);
+      color: var(--gold);
+      font-family: var(--font-ko);
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* 확장된 스타일 처방 결과지 */
+    .result-box {
+      background: linear-gradient(160deg, #281930 0%, #140D19 100%);
+      border: 1.5px solid var(--accent);
+      border-radius: 22px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .res-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .res-badge {
+      font-family: var(--font-en);
+      font-size: 0.66rem;
+      font-weight: 900;
+      background: var(--accent);
+      color: #16091F;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .res-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .res-desc {
+      font-size: 0.79rem;
+      color: #E9D5FF;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .meter-box {
+      background: rgba(14, 9, 18, 0.85);
+      border: 1px solid #442E52;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .m-row {
+      display: grid;
+      grid-template-columns: 74px 1fr 34px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.71rem;
+      margin-bottom: 6px;
+    }
+
+    .m-row:last-child { margin-bottom: 0; }
+    .m-track { height: 7px; background: #2B1C34; border-radius: 999px; overflow: hidden; }
+    .m-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--gold)); border-radius: 999px; }
+
+    .tip-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tip-item {
+      background: rgba(14, 9, 18, 0.85);
+      border: 1px solid #442E52;
+      border-radius: 13px;
+      padding: 10px 11px;
+    }
+
+    .t-k {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    .t-v {
+      display: block;
+      font-size: 0.75rem;
+      color: #F3E8FF;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-sub {
+      padding: 11px 10px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      font-family: var(--font-ko);
+      font-size: 0.79rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-png {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #E879F9 0%, #A855F7 100%);
+      color: #FFFFFF;
+      border: none;
+      padding: 13px;
+      font-weight: 900;
+    }
+
+    /* 제휴 마케팅 슬롯 (애드센스 심사 대기 중 임시 숨김 처리) */
+    .aff-card,
+    .aff-disc {
+      display: none !important;
+    }
+
+    .aff-card {
+      background: #17101C;
+      border: 1px solid #463252;
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .aff-disc {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* 메인 하단 SEO 정보성 가이드 아티클 */
+    .seo-guide-box {
+      width: 100%;
+      max-width: 600px;
+      margin-top: 22px;
+      background: rgba(16, 11, 20, 0.94);
+      border: 1px solid #523961;
+      border-radius: 24px;
+      padding: 22px 20px;
+      color: #F0D9F7;
+    }
+
+    .seo-guide-box h2 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--sub);
+      margin-top: 14px;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box p,
+    .seo-guide-box li {
+      font-size: 0.82rem;
+      color: #D7C1E3;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box ul {
+      padding-left: 18px;
+      margin-bottom: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #FAF5FF;
+      color: #16091F;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="atelier-shell">
+    <header class="atelier-header">
+      <div class="header-top">
+        <span class="app-badge">BAG CHARM ATELIER</span>
+        <span class="dex-pill" id="dexPill">저장된 백꾸 0개</span>
+      </div>
+      <p class="atelier-sub">실시간 SVG 백꾸 커스터마이저 · 키링·인형·스카프 참 황금 밸런스 계산기</p>
+    </header>
+
+    <div class="content">
+      <h1>가방·지갑·키링의 한 끗 차이! '백꾸' 참 조합기</h1>
+      <p class="lead"><strong>8가지 가방 베이스</strong>에 <strong>키링·인형·트윌리·아크릴 참을 1~3개</strong> 직접 걸어 보세요. 과하지 않은 <strong>황금 밸런스 지수</strong>와 PNG 스타일 카드를 바로 저장할 수 있습니다.</p>
+
+      <div class="preset-strip" aria-label="백꾸 무드 원클릭 프리셋">
+        <button type="button" class="preset-btn" data-preset="y2k">💿 실버 Y2K 힙</button>
+        <button type="button" class="preset-btn" data-preset="lovely">🎀 발레코어 러블리</button>
+        <button type="button" class="preset-btn" data-preset="minimal">🖤 시크 미니멀</button>
+        <button type="button" class="preset-btn" data-preset="vintage">🐻 빈티지 스웨이드</button>
+      </div>
+
+      <!-- 실시간 SVG 가방 & 참 스테이지 -->
+      <section class="stage-card">
+        <div class="stage-top">
+          <span class="stage-label" id="stageBagName">블랙 레더 백</span>
+          <span class="balance-badge" id="balanceBadge">황금 밸런스 96점</span>
+        </div>
+        <div class="svg-wrap" id="svgWrap"></div>
+        <div class="slot-strip" id="slotStrip"></div>
+      </section>
+
+      <div class="sec-box">
+        <div class="sec-head">
+          <span>1. 내 가방 베이스 선택 (8종)</span>
+          <span id="bagTextureLbl" style="color: var(--gold);">글로시 레더</span>
+        </div>
+        <div class="bag-grid" id="bagGrid"></div>
+      </div>
+
+      <div class="sec-box">
+        <div class="sec-head">
+          <span>2. 참(Charm) 레이어링 (1~3개 선택)</span>
+          <span id="charmCountLbl" style="color: var(--gold);">2 / 3 장착</span>
+        </div>
+        <div class="charm-grid" id="charmGrid"></div>
+      </div>
+
+      <div class="sec-box">
+        <div class="sec-head">
+          <span>3. 걸어둘 위치</span>
+          <span style="font-size:0.69rem; color:var(--muted);">실시간 배치 반영</span>
+        </div>
+        <div class="pos-row" id="posRow">
+          <button type="button" class="pos-btn active" data-pos="left">왼쪽 핸들</button>
+          <button type="button" class="pos-btn" data-pos="center">중앙 스트랩</button>
+          <button type="button" class="pos-btn" data-pos="right">오른쪽 핸들</button>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-primary" id="btnSaveDex">✨ 백꾸 밸런스 진단 &amp; 저장</button>
+        <button type="button" class="btn-ghost" id="btnRandom">🎲 랜덤</button>
+        <button type="button" class="btn-ghost" id="btnClear">비우기</button>
+      </div>
+
+      <!-- 확장 결과지 -->
+      <section class="result-box" id="resultBox">
+        <div class="res-top">
+          <span class="res-badge">BAG CHARM REPORT</span>
+          <span id="resVibeTag" style="font-size:0.74rem; font-weight:900; color:var(--mint);">시크 키치 믹스</span>
+        </div>
+        <h2 class="res-title" id="resTitle">블랙 레더 백 × 실버·리본 황금 조합</h2>
+        <p class="res-desc" id="resDesc">묵직한 가방 컬러 위에 가벼운 광택과 움직임을 더해 과하지 않으면서 시선을 사로잡는 밸런스입니다.</p>
+
+        <div class="meter-box">
+          <div class="m-row">
+            <span>황금 밸런스</span>
+            <div class="m-track"><div class="m-fill" id="barBal" style="width:96%"></div></div>
+            <span id="valBal">96</span>
+          </div>
+          <div class="m-row">
+            <span>힙·트렌드</span>
+            <div class="m-track"><div class="m-fill" id="barHip" style="width:92%"></div></div>
+            <span id="valHip">92</span>
+          </div>
+          <div class="m-row">
+            <span>데일리 실용</span>
+            <div class="m-track"><div class="m-fill" id="barUse" style="width:90%"></div></div>
+            <span id="valUse">90</span>
+          </div>
+        </div>
+
+        <div class="tip-grid">
+          <div class="tip-item">
+            <span class="t-k">🔩 추천 하드웨어·고정 팁</span>
+            <span class="t-v" id="tipHardware">실버 카라비너 1개로 묶어야 찰랑거림이 깔끔합니다.</span>
+          </div>
+          <div class="tip-item">
+            <span class="t-k">✨ 찰떡 코디·지갑 매칭</span>
+            <span class="t-v" id="tipMatch">미니 카드지갑·무채색 아우터와 매치해 보세요.</span>
+          </div>
+        </div>
+
+        <div class="action-grid">
+          <button type="button" class="btn-sub btn-png" id="btnSavePng">🖼️ 백꾸 스타일 카드(PNG) 저장</button>
+          <button type="button" class="btn-sub" id="btnCopy">📋 조합 레시피 복사</button>
+          <button type="button" class="btn-sub" id="btnReset">↩️ 기본 조합</button>
+        </div>
+
+        <div class="aff-card" data-aff-slot="bag-charm-recommend">
+          <strong>이 조합에 어울리는 키링·참 추천</strong>
+          <p id="affDesc">선택한 가방과 참 조합에 맞춘 추천 슬롯입니다.</p>
+        </div>
+        <p class="aff-disc">※ 이 영역은 제휴마케팅 링크가 포함될 수 있으며, 일정액의 수수료를 제공받을 수 있습니다.</p>
+      </section>
+    </div>
+  </main>
+
+  <article class="seo-guide-box" aria-label="백꾸 가방 꾸미기 황금 비율 가이드">
+    <h2>실패 없는 '백꾸(가방 꾸미기)' 3대 황금 비율 가이드 (Bag Charm Atelier)</h2>
+    <p>
+      <strong>Bag Charm Atelier</strong>는 블랙 레더, 아이보리 캔버스, 실버 나일론, 브라운 스웨이드 등 8가지 가방 베이스에
+      봉제 인형 키링, 빈티지 실버 카라비너, 트윌리 리본 스카프, 아크릴 하트 참 등을 최대 3개까지 조합해 보는 실시간 백꾸 시뮬레이터입니다.
+    </p>
+
+    <h3>과하지 않게 예쁜 참 레이어링 공식</h3>
+    <ul>
+      <li><strong>2~3개 제한 룰:</strong> 서로 다른 질감(예: 금속 카라비너 + 패브릭 리본 + 아크릴 참)을 2~3개만 조합해야 산만해 보이지 않고 '한 끗 차이'가 살아납니다.</li>
+      <li><strong>높낮이(길이) 단차:</strong> 짧은 키링과 긴 트윌리 스카프, 중간 크기의 인형 참을 섞어 역삼각형 실루엣을 만들면 훨씬 입체적입니다.</li>
+      <li><strong>하드웨어 톤 통일:</strong> 가방 지퍼·버클이 실버라면 실버 카라비너·진주 참으로, 골드·브라운 계열이라면 빈티지 골드 참과 스웨이드 테슬로 맞춰 보세요.</li>
+    </ul>
+  </article>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initBagCharmAtelier() {
+      const STORAGE_KEY = "dailycube_bag_charm_v1";
+
+      const BAGS = [
+        { id: "black_leather", name: "블랙 레더", texture: "글로시 레더", body: "#1E1E24", handle: "#111115", trim: "#52525B", vibe: "시크한 기본 베이스" },
+        { id: "ivory_canvas", name: "아이보리 캔버스", texture: "코튼 캔버스", body: "#F3EDE2", handle: "#D9CCB8", trim: "#C2B29C", vibe: "내추럴 데일리 무드" },
+        { id: "silver_nylon", name: "실버 나일론", texture: "메탈릭 나일론", body: "#CBD5E1", handle: "#64748B", trim: "#94A3B8", vibe: "Y2K 스포티 엣지" },
+        { id: "brown_suede", name: "브라운 스웨이드", texture: "매트 스웨이드", body: "#8B5E3C", handle: "#5C3A21", trim: "#A97B55", vibe: "빈티지 가을 감성" },
+        { id: "denim_blue", name: "데님 블루", texture: "워시드 데님", body: "#4A6FA5", handle: "#2C4870", trim: "#7CA0CE", vibe: "캐주얼 스트릿 룩" },
+        { id: "baby_pink", name: "베이비 핑크", texture: "새틴/레더", body: "#F4B6C2", handle: "#D88999", trim: "#FCD5DC", vibe: "발레코어 러블리" },
+        { id: "olive_khaki", name: "올리브 카키", texture: "워크 나일론", body: "#5E6B4F", handle: "#3D4732", trim: "#849471", vibe: "아메카지 유틸리티" },
+        { id: "burgundy", name: "버건디 에나멜", texture: "페이턴트 광택", body: "#6B1D2F", handle: "#42101C", trim: "#9A344B", vibe: "클래식 포인트" }
+      ];
+
+      const CHARMS = [
+        { id: "plush", emoji: "🧸", name: "봉제 인형 키링", tag: "포근한 볼륨 포인트", weight: 2, color: "#D6A87C", style: "키치·러블리" },
+        { id: "carabiner", emoji: "🔗", name: "빈티지 실버 카라비너", tag: "쿨한 메탈 뼈대", weight: 1, color: "#CBD5E1", style: "Y2K·미니멀" },
+        { id: "twilly", emoji: "🎀", name: "트윌리 리본 스카프", tag: "우아한 컬러 포인트", weight: 1, color: "#F472B6", style: "프렌치·러블리" },
+        { id: "heart", emoji: "💖", name: "아크릴 하트 참", tag: "투명·경쾌한 광택", weight: 1, color: "#FB7185", style: "하이틴·Y2K" },
+        { id: "pearl", emoji: "🤍", name: "진주 비즈 스트랩", tag: "은은한 클래식 무드", weight: 1, color: "#F8FAFC", style: "발레코어·클래식" },
+        { id: "leather_tag", emoji: "🏷️", name: "레더 네임택/미러", tag: "실용·단정한 마무리", weight: 1, color: "#A16207", style: "미니멀·오피스" },
+        { id: "cherry", emoji: "🍒", name: "에나멜 체리 참", tag: "상큼한 원포인트", weight: 1, color: "#E11D48", style: "키치·데일리" },
+        { id: "headphone", emoji: "🎧", name: "미니 메탈 키링", tag: "힙한 스트릿 무드", weight: 1, color: "#38BDF8", style: "스트릿·힙" }
+      ];
+
+      const PRESETS = {
+        y2k: { bagId: "silver_nylon", charms: ["carabiner", "heart", "headphone"], pos: "left" },
+        lovely: { bagId: "baby_pink", charms: ["twilly", "pearl", "plush"], pos: "left" },
+        minimal: { bagId: "black_leather", charms: ["carabiner", "leather_tag"], pos: "right" },
+        vintage: { bagId: "brown_suede", charms: ["plush", "cherry"], pos: "center" }
+      };
+
+      const state = {
+        bagId: "black_leather",
+        charms: ["carabiner", "twilly"],
+        pos: "left"
+      };
+
+      let toastTimer = null;
+
+      function loadDex() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) return arr;
+          }
+        } catch (e) {}
+        return [];
+      }
+
+      function saveCurrentToDex() {
+        const sig = `${state.bagId}:${state.charms.join(",")}`;
+        const list = loadDex();
+        if (!list.includes(sig)) {
+          list.push(sig);
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+        }
+        document.getElementById("dexPill").textContent = `저장된 백꾸 ${list.length}개`;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function computeBalance() {
+        const count = state.charms.length;
+        const totalWeight = state.charms.reduce((acc, id) => {
+          const c = CHARMS.find((x) => x.id === id);
+          return acc + (c ? c.weight : 1);
+        }, 0);
+
+        let bal = 94;
+        if (count === 0) bal = 65;
+        else if (count === 1) bal = 86;
+        else if (count === 2) bal = 96;
+        else if (count === 3 && totalWeight <= 3) bal = 93;
+        else if (count === 3 && totalWeight > 3) bal = 84;
+
+        const hip = count === 0 ? 60 : Math.min(98, 76 + count * 7);
+        const use = count <= 2 ? 95 : 83;
+        return { bal, hip, use, isOver: totalWeight >= 4 };
+      }
+
+      function renderBagSvg() {
+        const bag = BAGS.find((b) => b.id === state.bagId) || BAGS[0];
+        const anchorX = state.pos === "left" ? 114 : state.pos === "center" ? 160 : 206;
+        const anchorY = 104;
+
+        let charmsSvg = "";
+        state.charms.forEach((cid, i) => {
+          const c = CHARMS.find((x) => x.id === cid);
+          if (!c) return;
+          const dx = (i - (state.charms.length - 1) / 2) * 26;
+          const dy = 24 + (i % 2) * 18;
+          const cx = anchorX + dx;
+          const cy = anchorY + dy;
+
+          charmsSvg += `
+            <g class="charm-sway" style="animation-delay:${i * 0.45}s;">
+              <line x1="${anchorX}" y1="${anchorY}" x2="${cx}" y2="${cy - 8}" stroke="#E2E8F0" stroke-width="2"/>
+              <circle cx="${cx}" cy="${cy}" r="16" fill="${c.color}" fill-opacity="0.26" stroke="${c.color}" stroke-width="2"/>
+              <text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="18">${c.emoji}</text>
+            </g>
+          `;
+        });
+
+        document.getElementById("svgWrap").innerHTML = `
+          <svg viewBox="0 0 320 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="가방과 참 미리보기">
+            <!-- 가방 핸들 -->
+            <path d="M112 108 C112 42, 208 42, 208 108" fill="none" stroke="${bag.handle}" stroke-width="14" stroke-linecap="round"/>
+            <path d="M112 108 C112 42, 208 42, 208 108" fill="none" stroke="${bag.trim}" stroke-width="2" stroke-dasharray="4 4" opacity="0.5"/>
+            <!-- 가방 바디 -->
+            <path d="M76 108 Q76 98 88 98 L232 98 Q244 98 244 108 L254 196 Q256 212 238 212 L82 212 Q64 212 66 196 Z" fill="${bag.body}" stroke="${bag.trim}" stroke-width="2.5"/>
+            <!-- 중앙 플랩/스티치 디테일 -->
+            <path d="M88 122 L232 122" stroke="${bag.trim}" stroke-width="1.5" opacity="0.6"/>
+            <rect x="148" y="114" width="24" height="14" rx="4" fill="#FCD34D" opacity="0.88"/>
+            <!-- 참 레이어링 -->
+            ${charmsSvg}
+          </svg>
+        `;
+      }
+
+      function renderSlots() {
+        const strip = document.getElementById("slotStrip");
+        strip.innerHTML = "";
+        [0, 1, 2].forEach((idx) => {
+          const cid = state.charms[idx];
+          const chip = document.createElement("span");
+          if (cid) {
+            const c = CHARMS.find((x) => x.id === cid);
+            chip.className = "slot-chip filled";
+            chip.textContent = `${c.emoji} ${c.name}`;
+          } else {
+            chip.className = "slot-chip";
+            chip.textContent = `슬롯 ${idx + 1} 비어 있음`;
+          }
+          strip.appendChild(chip);
+        });
+      }
+
+      function renderBagGrid() {
+        const grid = document.getElementById("bagGrid");
+        grid.innerHTML = "";
+        BAGS.forEach((b) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `bag-btn${b.id === state.bagId ? " active" : ""}`;
+          btn.innerHTML = `<span class="bag-swatch" style="background:${b.body};"></span><span>${b.name}</span>`;
+          btn.addEventListener("click", () => {
+            state.bagId = b.id;
+            updateAll();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderCharmGrid() {
+        const grid = document.getElementById("charmGrid");
+        grid.innerHTML = "";
+        CHARMS.forEach((c) => {
+          const isOn = state.charms.includes(c.id);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `charm-btn${isOn ? " active" : ""}`;
+          btn.innerHTML = `
+            <span class="c-emoji">${c.emoji}</span>
+            <span>
+              <span class="c-name">${c.name}</span>
+              <span class="c-tag">${c.tag}</span>
+            </span>
+          `;
+          btn.addEventListener("click", () => {
+            if (isOn) {
+              state.charms = state.charms.filter((id) => id !== c.id);
+            } else {
+              if (state.charms.length >= 3) {
+                showToast("과하지 않은 황금 밸런스를 위해 최대 3개까지 달 수 있어요!");
+                return;
+              }
+              state.charms.push(c.id);
+            }
+            updateAll();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function updateReport() {
+        const bag = BAGS.find((b) => b.id === state.bagId) || BAGS[0];
+        const { bal, hip, use, isOver } = computeBalance();
+        const chosen = state.charms.map((id) => CHARMS.find((x) => x.id === id)).filter(Boolean);
+
+        document.getElementById("stageBagName").textContent = `${bag.name} 백`;
+        document.getElementById("bagTextureLbl").textContent = bag.texture;
+        document.getElementById("charmCountLbl").textContent = `${chosen.length} / 3 장착`;
+
+        const bBadge = document.getElementById("balanceBadge");
+        bBadge.textContent = isOver ? `조금 풍성함 ${bal}점` : `황금 밸런스 ${bal}점`;
+        bBadge.classList.toggle("over", isOver);
+
+        document.getElementById("valBal").textContent = String(bal);
+        document.getElementById("valHip").textContent = String(hip);
+        document.getElementById("valUse").textContent = String(use);
+        document.getElementById("barBal").style.width = `${bal}%`;
+        document.getElementById("barHip").style.width = `${hip}%`;
+        document.getElementById("barUse").style.width = `${use}%`;
+
+        const charmNames = chosen.length ? chosen.map((c) => c.name).join(" + ") : "참 미선택 (미니멀 모드)";
+        document.getElementById("resTitle").textContent = `${bag.name} × ${chosen.length ? chosen[0].style : "미니멀"} 조합`;
+        document.getElementById("resDesc").textContent = chosen.length
+          ? `[${charmNames}] 레이어링으로 ${bag.vibe} 위에 입체감과 재치를 더한 조합입니다.`
+          : "참을 1~3개 추가하면 나만의 백꾸 밸런스 지수와 스타일 처방이 완성됩니다.";
+
+        document.getElementById("resVibeTag").textContent = chosen.length ? chosen[0].style : "미니멀 베이직";
+        document.getElementById("tipHardware").textContent = chosen.length >= 2
+          ? "가장 큰 참을 뒤쪽에, 작은 키링을 앞쪽에 두면 사진이 훨씬 예쁘게 나옵니다."
+          : "실버/골드 O링 카라비너를 활용하면 가방 핸들에 상처 없이 쉽게 탈부착됩니다.";
+        document.getElementById("tipMatch").textContent = `${bag.texture} 재질과 어울리는 미니 카드지갑·동일 톤 아우터로 마무리하세요.`;
+        document.getElementById("affDesc").textContent = `'${bag.name}' 가방과 '${chosen.length ? chosen[0].name : "실버 카라비너"}' 맞춤 추천 슬롯입니다.`;
+      }
+
+      function updateAll() {
+        document.querySelectorAll("#posRow .pos-btn").forEach((b) => b.classList.toggle("active", b.dataset.pos === state.pos));
+        renderBagGrid();
+        renderCharmGrid();
+        renderBagSvg();
+        renderSlots();
+        updateReport();
+      }
+
+      document.querySelectorAll("#posRow .pos-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.pos = btn.dataset.pos;
+          updateAll();
+        });
+      });
+
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          state.bagId = p.bagId;
+          state.charms = [...p.charms];
+          state.pos = p.pos;
+          updateAll();
+          showToast(`${btn.textContent} 프리셋이 적용되었습니다!`);
+        });
+      });
+
+      document.getElementById("btnRandom").addEventListener("click", () => {
+        state.bagId = BAGS[Math.floor(Math.random() * BAGS.length)].id;
+        const shuffled = [...CHARMS].sort(() => Math.random() - 0.5);
+        const cnt = Math.random() > 0.45 ? 3 : 2;
+        state.charms = shuffled.slice(0, cnt).map((c) => c.id);
+        updateAll();
+        showToast("랜덤 백꾸 조합이 완성되었습니다!");
+      });
+
+      document.getElementById("btnClear").addEventListener("click", () => {
+        state.charms = [];
+        updateAll();
+        showToast("참 슬롯을 비웠습니다.");
+      });
+
+      document.getElementById("btnReset").addEventListener("click", () => {
+        state.bagId = "black_leather";
+        state.charms = ["carabiner", "twilly"];
+        state.pos = "left";
+        updateAll();
+        showToast("기본 조합으로 되돌렸습니다.");
+      });
+
+      document.getElementById("btnSaveDex").addEventListener("click", () => {
+        saveCurrentToDex();
+        updateReport();
+        showToast("백꾸 조합이 저장되었습니다!");
+      });
+
+      document.getElementById("btnCopy").addEventListener("click", () => {
+        const bag = BAGS.find((b) => b.id === state.bagId) || BAGS[0];
+        const names = state.charms.map((id) => CHARMS.find((x) => x.id === id)?.name).filter(Boolean).join(", ");
+        const { bal } = computeBalance();
+        const txt = [
+          `👜 [DailyCube Bag Charm Atelier 백꾸 레시피]`,
+          `• 가방 베이스: ${bag.name} (${bag.texture})`,
+          `• 참 조합: ${names || "미선택"}`,
+          `• 황금 밸런스: ${bal}점`,
+          `👉 나만의 백꾸 조합하기: ${window.location.href}`
+        ].join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(() => {});
+        }
+        showToast("백꾸 조합 레시피가 복사되었습니다!");
+      });
+
+      document.getElementById("btnSavePng").addEventListener("click", () => {
+        saveCurrentToDex();
+        const bag = BAGS.find((b) => b.id === state.bagId) || BAGS[0];
+        const chosen = state.charms.map((id) => CHARMS.find((x) => x.id === id)).filter(Boolean);
+        const { bal } = computeBalance();
+
+        const out = document.createElement("canvas");
+        out.width = 800; out.height = 680;
+        const g = out.getContext("2d");
+
+        const grad = g.createLinearGradient(0, 0, 800, 680);
+        grad.addColorStop(0, "#40244D");
+        grad.addColorStop(1, "#09060C");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 800, 680);
+
+        g.fillStyle = "#160E1C";
+        g.beginPath(); g.roundRect(44, 44, 712, 592, 28); g.fill();
+        g.strokeStyle = "#E879F9"; g.lineWidth = 3;
+        g.beginPath(); g.roundRect(60, 60, 680, 560, 22); g.stroke();
+
+        g.textAlign = "center";
+        g.fillStyle = "#F5B8E4";
+        g.font = "800 17px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("BAG CHARM ATELIER · STYLE CARD", 400, 120);
+
+        g.fillStyle = "#FFFFFF";
+        g.font = "900 32px 'Noto Sans KR', sans-serif";
+        g.fillText(`${bag.name} 백꾸 조합`, 400, 182);
+
+        g.fillStyle = "#FCD34D";
+        g.font = "800 22px 'Noto Sans KR', sans-serif";
+        g.fillText(`황금 밸런스 ${bal}점`, 400, 232);
+
+        g.fillStyle = bag.body;
+        g.strokeStyle = "#F5B8E4";
+        g.lineWidth = 3;
+        g.beginPath(); g.roundRect(300, 270, 200, 110, 22); g.fill(); g.stroke();
+
+        g.fillStyle = "#F3E8FF";
+        g.font = "700 22px 'Noto Sans KR', sans-serif";
+        const charmText = chosen.length ? chosen.map((c) => `${c.emoji} ${c.name}`).join("  ·  ") : "미니멀 베이직 모드";
+        g.fillText(charmText, 400, 442);
+
+        g.fillStyle = "#BBA8C9";
+        g.font = "700 16px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("DailyCube · 백꾸(가방 꾸미기) 키링 & 참 조합기", 400, 582);
+
+        const a = document.createElement("a");
+        a.download = "bag-charm-style-card.png";
+        a.href = out.toDataURL("image/png");
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        showToast("백꾸 스타일 카드(PNG)가 저장되었습니다!");
+      });
+
+      document.getElementById("dexPill").textContent = `저장된 백꾸 ${loadDex().length}개`;
+      updateAll();
+    })();
+  </script>
+</body>
+</html>
