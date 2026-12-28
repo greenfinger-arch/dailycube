@@ -4,28 +4,63 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>수정 화장 3분 컷! 오후 3시 '무너짐 복구' 파우치 처방전 (Touch-Up Lab) | DailyCube</title>
-  <meta name="description" content="오후 3시 T존 유분 폭발, 각질 들뜸, 다크닝, 팬더 눈을 3분 컷으로 복구하는 인터랙티브 수정 메이크업 시뮬레이터 &amp; 타이머. 3단계 복구 시퀀스와 파우치 필수템 처방전을 확인하세요." />
+  <meta name="description" content="오후 3시 T존 유분 폭발, 각질 들뜸, 다크닝, 팬더 눈 등 메이크업 무너짐을 3분 컷으로 복구하는 실전 수정 화장 시뮬레이터. 상황별 프리셋, 180초 라이브 타이머, 파우치 체크리스트, PNG 처방전 카드를 제공합니다." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="수정 화장 3분 컷! 오후 3시 '무너짐 복구' 파우치 처방전 (Touch-Up Lab) | DailyCube" />
-  <meta property="og:description" content="덧바를수록 떡지는 실수를 막는 3단계 복구 시퀀스, 180초 라이브 타이머, 파우치 체크리스트, PNG 처방전 카드를 제공합니다." />
+  <meta property="og:description" content="덧바를수록 떡지는 실수를 막는 3단계 복구 시퀀스, 긴급 상황 대처법, 180초 타이머, 파우치 구원템 처방전을 한 번에 확인하세요." />
   <meta property="og:url" content="https://dailycube.kr/touch-up-lab/" />
   <meta property="og:image" content="https://dailycube.kr/touch-up-lab/og-image.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Touch-Up Lab — 수정 화장 3분 컷 파우치 처방전",
+        "url": "https://dailycube.kr/touch-up-lab/",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "ko",
+        "description": "오후 3시 T존 유분 폭발, 각질 들뜸, 다크닝, 팬더 눈, 코 옆 끼임 등 메이크업 무너짐을 3분 컷으로 복구하는 인터랙티브 수정 메이크업 시뮬레이터 및 180초 타이머."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "DailyCube",
+            "item": "https://dailycube.kr/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Touch-Up Lab",
+            "item": "https://dailycube.kr/touch-up-lab/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-top: #261622;
-      --bg-bot: #0B070C;
-      --card: #2E1B2A;
-      --card-sub: #1A1018;
+      --bg-top: #281523;
+      --bg-bot: #09060B;
+      --card: #311C2D;
+      --card-sub: #1B1019;
       --text: #FFF7FA;
       --sub: #FDA4AF;
-      --muted: #C7A8B6;
-      --border: #4D2D46;
+      --muted: #C9AAB8;
+      --border: #52304A;
       --accent: #FB7185;
+      --accent-strong: #F43F5E;
       --gold: #FCD34D;
       --mint: #86EFAC;
+      --sky: #7DD3FC;
       --font-ko: 'Noto Sans KR', sans-serif;
       --font-en: 'Plus Jakarta Sans', sans-serif;
     }
@@ -38,7 +73,7 @@
     }
 
     body {
-      background: radial-gradient(circle at 50% 0%, #4A243B 0%, var(--bg-top) 48%, var(--bg-bot) 100%);
+      background: radial-gradient(circle at 50% 0%, #522640 0%, var(--bg-top) 48%, var(--bg-bot) 100%);
       color: var(--text);
       font-family: var(--font-ko);
       min-height: 100vh;
@@ -49,18 +84,41 @@
       line-height: 1.6;
     }
 
+    .home-pill {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 99999;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: rgba(15, 23, 42, 0.86);
+      color: #FFFFFF;
+      font-family: var(--font-ko);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s ease;
+    }
+    .home-pill:hover { transform: scale(1.05); }
+
     .lab-shell {
       width: 100%;
-      max-width: 600px;
-      background: rgba(18, 10, 16, 0.96);
-      border: 1.5px solid #5E3755;
+      max-width: 620px;
+      background: rgba(19, 10, 17, 0.96);
+      border: 1.5px solid #63395A;
       border-radius: 30px;
       box-shadow: 0 30px 70px -16px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(251, 113, 133, 0.18);
       overflow: hidden;
     }
 
     .lab-header {
-      background: linear-gradient(135deg, #4D213B 0%, #271321 56%, #130A11 100%);
+      background: linear-gradient(135deg, #52223F 0%, #2B1424 56%, #140A12 100%);
       padding: 18px 20px;
       border-bottom: 1px solid rgba(253, 164, 175, 0.24);
     }
@@ -98,8 +156,8 @@
     }
 
     .lab-sub {
-      font-size: 0.77rem;
-      color: #F5DCE6;
+      font-size: 0.78rem;
+      color: #F6DDE8;
       font-weight: 500;
     }
 
@@ -108,7 +166,7 @@
     }
 
     h1 {
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       font-weight: 900;
       color: #FFFFFF;
       letter-spacing: -0.03em;
@@ -122,6 +180,47 @@
       color: var(--muted);
       margin-bottom: 14px;
       word-break: keep-all;
+    }
+
+    /* 긴급 상황 프리셋 스트립 */
+    .sec-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--sub);
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .preset-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .preset-strip::-webkit-scrollbar { display: none; }
+
+    .preset-btn {
+      flex: 0 0 auto;
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      color: #F9E5EE;
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .preset-btn:hover,
+    .preset-btn.active {
+      border-color: var(--gold);
+      background: rgba(252, 211, 77, 0.16);
+      color: #FFFFFF;
     }
 
     /* 증상 스캔 그리드 */
@@ -142,18 +241,29 @@
       text-align: left;
       cursor: pointer;
       transition: all 0.14s ease;
+      position: relative;
     }
-
+    .sym-btn:hover { border-color: rgba(251, 113, 133, 0.65); }
     .sym-btn.active {
       border-color: var(--accent);
-      background: linear-gradient(150deg, #472038 0%, #24121E 100%);
-      box-shadow: 0 8px 18px -8px rgba(251, 113, 133, 0.42);
+      background: linear-gradient(150deg, #4B223C 0%, #261220 100%);
+      box-shadow: 0 8px 20px -8px rgba(251, 113, 133, 0.46);
     }
 
-    .sym-emoji {
-      font-size: 1.25rem;
-      display: block;
+    .sym-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 4px;
+    }
+    .sym-emoji { font-size: 1.25rem; }
+    .sym-tag {
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: var(--gold);
+      background: rgba(252, 211, 77, 0.14);
+      padding: 2px 7px;
+      border-radius: 999px;
     }
 
     .sym-name {
@@ -167,60 +277,93 @@
 
     .sym-sub {
       display: block;
-      font-size: 0.66rem;
+      font-size: 0.67rem;
       color: var(--muted);
     }
 
-    /* 피부 타입·보정 칩 */
-    .skin-bar {
+    /* 피부 타입 & 무너짐 강도 */
+    .filter-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
       margin-bottom: 14px;
     }
+    @media (max-width: 480px) {
+      .filter-row { grid-template-columns: 1fr; }
+    }
 
-    .skin-btn {
+    .mini-box {
       background: var(--card-sub);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 8px 6px;
+      border-radius: 14px;
+      padding: 10px;
+    }
+    .mini-title {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .chip-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .skin-btn, .sev-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 4px;
       color: var(--muted);
       font-family: var(--font-ko);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       cursor: pointer;
     }
-
     .skin-btn.active {
       border-color: var(--gold);
       color: #FFFFFF;
-      background: rgba(252, 211, 77, 0.14);
+      background: rgba(252, 211, 77, 0.16);
+    }
+    .sev-btn.active {
+      border-color: var(--sky);
+      color: #FFFFFF;
+      background: rgba(125, 211, 252, 0.16);
     }
 
-    /* 3분 라이브 복구 타이머 */
+    /* 3분 라이브 복구 타이머 & 게이지 */
     .timer-card {
-      background: linear-gradient(160deg, #2D1827 0%, #150C13 100%);
+      background: linear-gradient(160deg, #321A2C 0%, #150C14 100%);
       border: 1.5px solid var(--accent);
       border-radius: 22px;
       padding: 15px 14px;
       margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .timer-card.running {
+      box-shadow: 0 0 24px -6px rgba(251, 113, 133, 0.55);
     }
 
     .timer-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       gap: 8px;
       flex-wrap: wrap;
     }
 
     .timer-clock {
       font-family: var(--font-en);
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       font-weight: 900;
       color: var(--gold);
       letter-spacing: 0.04em;
+      line-height: 1.1;
     }
 
     .timer-controls {
@@ -239,11 +382,26 @@
       font-weight: 800;
       cursor: pointer;
     }
-
     .t-btn.go {
       background: linear-gradient(135deg, #FB7185, #F43F5E);
       border: none;
       color: #FFFFFF;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #FB7185, #FCD34D, #86EFAC);
+      border-radius: 999px;
+      transition: width 0.35s ease;
     }
 
     .step-seq {
@@ -254,21 +412,20 @@
 
     .seq-card {
       background: rgba(16, 9, 14, 0.86);
-      border: 1.5px solid #472940;
+      border: 1.5px solid #4A2B43;
       border-radius: 14px;
       padding: 10px 9px;
       cursor: pointer;
       transition: all 0.14s ease;
     }
-
     .seq-card.current {
       border-color: var(--gold);
       box-shadow: 0 0 0 1px rgba(252, 211, 77, 0.35);
+      transform: translateY(-1px);
     }
-
     .seq-card.done {
       border-color: var(--mint);
-      background: rgba(20, 46, 33, 0.45);
+      background: rgba(20, 48, 35, 0.45);
     }
 
     .seq-num {
@@ -278,7 +435,6 @@
       color: var(--sub);
       display: block;
     }
-
     .seq-title {
       font-size: 0.77rem;
       font-weight: 900;
@@ -287,10 +443,21 @@
       margin: 2px 0;
       word-break: keep-all;
     }
-
     .seq-sec {
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       color: var(--muted);
+      display: block;
+    }
+
+    .step-guide-bar {
+      margin-top: 9px;
+      background: rgba(9, 6, 11, 0.62);
+      border: 1px dashed rgba(252, 211, 77, 0.35);
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: 0.75rem;
+      color: #FCECF3;
+      word-break: keep-all;
     }
 
     /* 파우치 처방전 결과지 */
@@ -335,11 +502,49 @@
       word-break: keep-all;
     }
 
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .score-pill {
+      background: rgba(49, 28, 45, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+    .score-k { display: block; font-size: 0.64rem; color: var(--muted); }
+    .score-v { display: block; font-size: 0.84rem; font-weight: 900; color: var(--gold); }
+
+    .warn-box {
+      background: rgba(251, 113, 133, 0.13);
+      border: 1px solid rgba(251, 113, 133, 0.42);
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 0.76rem;
+      color: #FFE4E6;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .alt-box {
+      background: rgba(125, 211, 252, 0.1);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 0.75rem;
+      color: #E0F2FE;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
     .checklist {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .chk-item {
@@ -353,42 +558,34 @@
       font-size: 0.77rem;
       color: #FFF7FA;
       cursor: pointer;
+      transition: all 0.12s ease;
     }
-
+    .chk-item:hover { border-color: rgba(252, 211, 77, 0.5); }
     .chk-item.checked {
       border-color: var(--mint);
       color: var(--mint);
       text-decoration: line-through;
-      opacity: 0.82;
-    }
-
-    .warn-box {
-      background: rgba(251, 113, 133, 0.12);
-      border: 1px solid rgba(251, 113, 133, 0.4);
-      border-radius: 13px;
-      padding: 10px 12px;
-      font-size: 0.76rem;
-      color: #FFE4E6;
-      margin-bottom: 10px;
+      opacity: 0.84;
     }
 
     .action-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
     .btn-sub {
-      padding: 11px 10px;
+      padding: 11px 8px;
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 13px;
       font-family: var(--font-ko);
-      font-size: 0.79rem;
+      font-size: 0.76rem;
       font-weight: 800;
       cursor: pointer;
     }
+    .btn-sub:hover { border-color: var(--sub); }
 
     .btn-png {
       grid-column: 1 / -1;
@@ -396,6 +593,7 @@
       color: #1A0B14;
       border: none;
       padding: 13px;
+      font-size: 0.84rem;
       font-weight: 900;
     }
 
@@ -404,7 +602,6 @@
     .aff-disc {
       display: none !important;
     }
-
     .aff-card {
       background: #1A1018;
       border: 1px solid #4D2D46;
@@ -412,7 +609,6 @@
       padding: 14px;
       margin-top: 12px;
     }
-
     .aff-disc {
       font-size: 0.68rem;
       color: var(--muted);
@@ -422,10 +618,10 @@
     /* 메인 하단 SEO 정보성 가이드 아티클 */
     .seo-guide-box {
       width: 100%;
-      max-width: 600px;
+      max-width: 620px;
       margin-top: 22px;
-      background: rgba(18, 10, 16, 0.94);
-      border: 1px solid #5E3755;
+      background: rgba(19, 10, 17, 0.94);
+      border: 1px solid #63395A;
       border-radius: 24px;
       padding: 22px 20px;
       color: #F5DCE6;
@@ -480,7 +676,6 @@
       max-width: 92vw;
       text-align: center;
     }
-
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
@@ -489,26 +684,7 @@
 </head>
 <body>
 
-  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
-    position: fixed;
-    top: 14px;
-    left: 14px;
-    z-index: 99999;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 14px;
-    background: rgba(15, 23, 42, 0.85);
-    color: #ffffff;
-    font-family: 'Noto Sans KR', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    border-radius: 999px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
-    backdrop-filter: blur(6px);
-    transition: transform 0.2s ease;
-  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+  <a href="../" class="home-pill" aria-label="데일리큐브 홈으로 이동">
     <span>🏠</span>
     <span>DailyCube</span>
   </a>
@@ -519,34 +695,60 @@
         <span class="app-badge">TOUCH-UP LAB</span>
         <span class="time-pill">3분 컷 복구 루틴</span>
       </div>
-      <p class="lab-sub">오후 3시 무너짐 스캔 · 180초 복구 타이머 · 파우치 필수템 처방전</p>
+      <p class="lab-sub">오후 3시 무너짐 스캔 · 상황별 긴급 처방 · 180초 라이브 타이머 · 파우치 체크리스트</p>
     </header>
 
     <div class="content">
       <h1>수정 화장 3분 컷! 오후 3시 '무너짐 복구' 파우치 처방전</h1>
-      <p class="lead">지금 내 얼굴의 <strong>무너짐 증상</strong>을 스캔하세요. 덧바를수록 떡지는 실수를 막는 <strong>3단계 복구 시퀀스</strong>와 <strong>180초 타이머</strong>, 파우치 체크리스트를 제공합니다.</p>
+      <p class="lead">지금 내 얼굴의 <strong>무너짐 증상</strong>과 <strong>긴급 상황</strong>을 선택하세요. 덧바를수록 떡지는 실수를 막는 <strong>기름종이 → 미스트/쿠션 퍼프 두드림 → 톤업 치크</strong> 3단계 복구 순서와 파우치 구원템을 처방합니다.</p>
 
+      <div class="sec-label">
+        <span>⚡ 잦은 위기 상황 원클릭 프리셋</span>
+        <span style="color:var(--muted); font-weight:600;">눌러서 바로 세팅</span>
+      </div>
+      <div class="preset-strip" id="presetStrip"></div>
+
+      <div class="sec-label">
+        <span>1. 현재 무너짐 증상 스캔</span>
+        <span id="symCountLbl" style="color:var(--gold);">6가지 유형</span>
+      </div>
       <div class="symptom-grid" id="symptomGrid"></div>
 
-      <div class="skin-bar" id="skinBar">
-        <button type="button" class="skin-btn" data-skin="oily">지성·수부지</button>
-        <button type="button" class="skin-btn active" data-skin="combo">복합성</button>
-        <button type="button" class="skin-btn" data-skin="dry">건성·속건조</button>
+      <div class="filter-row">
+        <div class="mini-box">
+          <div class="mini-title"><span>2. 피부 타입 보정</span><span id="skinHint" style="color:var(--gold);">복합성</span></div>
+          <div class="chip-row" id="skinBar">
+            <button type="button" class="skin-btn" data-skin="oily">지성·수부지</button>
+            <button type="button" class="skin-btn active" data-skin="combo">복합성</button>
+            <button type="button" class="skin-btn" data-skin="dry">건성·속건조</button>
+          </div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-title"><span>3. 무너짐 강도</span><span id="sevHint" style="color:var(--sky);">중간</span></div>
+          <div class="chip-row" id="sevBar">
+            <button type="button" class="sev-btn" data-sev="light">가벼움</button>
+            <button type="button" class="sev-btn active" data-sev="mid">중간</button>
+            <button type="button" class="sev-btn" data-sev="heavy">심각</button>
+          </div>
+        </div>
       </div>
 
       <!-- 3분 라이브 복구 타이머 & 3단계 시퀀스 -->
-      <section class="timer-card">
+      <section class="timer-card" id="timerCard">
         <div class="timer-top">
           <div>
-            <div style="font-size:0.71rem; color:var(--sub); font-weight:800;" id="timerStageLbl">STEP 1 · 유분·잔여물 걷어내기</div>
+            <div style="font-size:0.72rem; color:var(--sub); font-weight:800;" id="timerStageLbl">STEP 1 · 유분·잔여물 걷어내기</div>
             <div class="timer-clock" id="timerClock">03:00</div>
           </div>
           <div class="timer-controls">
             <button type="button" class="t-btn go" id="btnTimerToggle">▶ 시작</button>
+            <button type="button" class="t-btn" id="btnTimerSkip">다음 단계</button>
             <button type="button" class="t-btn" id="btnTimerReset">리셋</button>
           </div>
         </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
         <div class="step-seq" id="stepSeq"></div>
+        <div class="step-guide-bar" id="stepGuideBar"></div>
       </section>
 
       <!-- 파우치 처방전 & 체크리스트 -->
@@ -558,7 +760,23 @@
         <h2 class="rx-title" id="rxTitle"></h2>
         <p class="rx-desc" id="rxDesc"></p>
 
+        <div class="score-grid">
+          <div class="score-pill">
+            <span class="score-k">권장 소요</span>
+            <span class="score-v" id="metaTime">3분 00초</span>
+          </div>
+          <div class="score-pill">
+            <span class="score-k">피부 맞춤</span>
+            <span class="score-v" id="metaSkin">복합성</span>
+          </div>
+          <div class="score-pill">
+            <span class="score-k">핵심 키워드</span>
+            <span class="score-v" id="metaKey">유분 리셋</span>
+          </div>
+        </div>
+
         <div class="warn-box" id="rxWarn"></div>
+        <div class="alt-box" id="rxAlt"></div>
 
         <div class="checklist" id="checklist"></div>
 
@@ -566,6 +784,7 @@
           <button type="button" class="btn-sub btn-png" id="btnSavePng">🖼️ 3분 복구 처방전 카드(PNG) 저장</button>
           <button type="button" class="btn-sub" id="btnCopy">📋 처방전 복사</button>
           <button type="button" class="btn-sub" id="btnClearChk">✓ 체크 초기화</button>
+          <button type="button" class="btn-sub" id="btnNextSymptom">🔄 다른 증상</button>
         </div>
 
         <div class="aff-card" data-aff-slot="touch-up-recommend">
@@ -580,15 +799,22 @@
   <article class="seo-guide-box" aria-label="오후 3시 수정 화장 3분 컷 가이드">
     <h2>떡짐 없는 오후 3시 수정 화장 3단계 원칙 (Touch-Up Lab)</h2>
     <p>
-      <strong>Touch-Up Lab</strong>은 T존 유분 폭발, 볼·입가 각질 들뜸, 다크닝, 팬더 눈 등 오후 3시 메이크업 무너짐을
-      3분 안에 되돌리는 실전 처방 시뮬레이터입니다.
+      <strong>Touch-Up Lab</strong>은 T존 유분 폭발, 볼·입가 각질 들뜸, 다크닝, 팬더 눈, 코 옆·팔자 끼임,
+      마스크·야외 열감 무너짐 등 오후 3시에 자주 겪는 메이크업 위기를 3분 안에 되돌리는 실전 처방 시뮬레이터입니다.
     </p>
 
     <h3>덧바를수록 두꺼워지는 실수를 피하는 법</h3>
     <ul>
-      <li><strong>1단계 (45초):</strong> 기름종이나 티슈로 뭉친 유분·잔여물을 먼저 눌러 걷어냅니다. 문지르면 각질과 베이스가 함께 밀립니다.</li>
-      <li><strong>2단계 (90초):</strong> 안개 미스트를 1~2회 가볍게 뿌린 뒤, 잔여물이 남은 쿠션 퍼프로 톡톡 두드려 경계를 녹입니다.</li>
-      <li><strong>3단계 (45초):</strong> 톤업 치크나 크림 블러셔를 광대 상단에 소량 얹어 다크닝으로 꺼진 혈색을 되살립니다.</li>
+      <li><strong>1단계 (45초):</strong> 기름종이나 티슈로 뭉친 유분·잔여물을 먼저 꾹꾹 눌러 걷어냅니다. 문지르면 각질과 베이스가 함께 밀립니다.</li>
+      <li><strong>2단계 (90초):</strong> 미세 안개 미스트를 1-2회 가볍게 뿌린 뒤, 잔여물이 남은 쿠션 퍼프로 톡톡 두드려 경계를 녹입니다.</li>
+      <li><strong>3단계 (45초):</strong> 톤업 치크나 크림 블러셔를 광대 상단에 소량 얹어 다크닝으로 꺼진 혈색과 생기를 되살립니다.</li>
+    </ul>
+
+    <h3>피부 타입별 파우치 핵심 구원템</h3>
+    <ul>
+      <li><strong>지성·수부지:</strong> 논코메도제닉 기름종이, 미세 파우더 소량, 맑은 핑크·코랄 톤업 치크</li>
+      <li><strong>복합성:</strong> 티존용 기름종이 + U존용 안개 미스트 + 깨끗한 여분 쿠션 퍼프</li>
+      <li><strong>건성·속건조:</strong> 수분 미스트, 멀티 수분 밤(스틱/튜브), 글로우 타입 톤업 치크</li>
     </ul>
   </article>
 
@@ -596,19 +822,42 @@
 
   <script>
     (function initTouchUpLab() {
+      const PRESETS = [
+        { id: "meeting", label: "💼 5분 뒤 회의", sym: "oil", skin: "combo", sev: "mid" },
+        { id: "date", label: "🌆 퇴근 후 약속", sym: "darkening", skin: "combo", sev: "heavy" },
+        { id: "outdoor", label: "☀️ 야외·장마철", sym: "panda", skin: "oily", sev: "heavy" },
+        { id: "heater", label: "🌬️ 히터·건조 사무실", sym: "flake", skin: "dry", sev: "mid" },
+        { id: "mask", label: "😷 마스크·코 끼임", sym: "crease", skin: "oily", sev: "mid" }
+      ];
+
+      const SKIN_TIPS = {
+        oily: { label: "지성·수부지", note: "기름종이를 2장 겹쳐 T존부터 압착하고, 파우더는 브러시나 미니 퍼프 잔여량으로만 가볍게 얹으세요." },
+        combo: { label: "복합성", note: "T존은 기름종이로 걷어내고, 볼·입가 U존은 미스트를 1회 분사한 뒤 퍼프로 두드려 유수분 균형을 맞추세요." },
+        dry: { label: "건성·속건조", note: "기름종이 대신 미스트를 뿌린 티슈로 살짝 눌러 들뜸만 정리하고, 수분 밤을 콩알만큼 녹여 두드리세요." }
+      };
+
+      const SEV_CONFIG = {
+        light: { label: "가벼움", totalSec: 120, s1: 30, s2: 60, s3: 30, note: "가벼운 무너짐이라 2분 빠른 터치로 충분합니다." },
+        mid: { label: "중간", totalSec: 180, s1: 45, s2: 90, s3: 45, note: "가장 이상적인 3분 표준 복구 시퀀스입니다." },
+        heavy: { label: "심각", totalSec: 210, s1: 60, s2: 105, s3: 45, note: "1단계 제거 시간을 넉넉히 잡아야 덧바를 때 떡지지 않습니다." }
+      };
+
       const SYMPTOMS = [
         {
           id: "oil",
           emoji: "💦",
+          tag: "유분",
+          key: "유분 리셋",
           name: "T존 유분 폭발 & 모공 끼임",
           sub: "번들거림 · 프라이머 뭉침",
           title: "유분 리셋 + 보송 결 정돈 처방",
-          desc: "과잉 피지를 걷어낸 뒤 퍼프 잔여량으로만 모공을 메워야 떡지지 않습니다.",
-          warn: "절대 금지: 유분 위에 바로 쿠션·파우더를 얹으면 회색빛 뭉침이 생깁니다.",
+          desc: "과잉 피지를 먼저 걷어낸 뒤 퍼프 잔여량으로만 모공을 메워야 떡지지 않습니다.",
+          warn: "절대 금지: 유분 위에 바로 쿠션·파우더를 덧바르면 회색빛 뭉침이 생깁니다.",
+          alt: "🆘 기름종이가 없다면? 깨끗한 미용 티슈 한 겹을 떼어 손바닥 체온으로 3초씩 꾹꾹 눌러 주세요.",
           steps: [
-            { num: "STEP 1", title: "기름종이 프레스", sec: "45초 · 꾹꾹 누름" },
-            { num: "STEP 2", title: "퍼프 두드림", sec: "90초 · 잔여량 밀착" },
-            { num: "STEP 3", title: "톤업 치크 포인트", sec: "45초 · 광대 혈색" }
+            { num: "STEP 1", title: "기름종이 프레스", guide: "이마·콧망울·턱을 문지르지 말고 꾹꾹 눌러 과잉 피지를 흡수합니다." },
+            { num: "STEP 2", title: "미스트·퍼프 두드림", guide: "미스트 1회 분사 후 새 쿠션 대신 퍼프 잔여량으로 모공 경계를 톡톡 메웁니다." },
+            { num: "STEP 3", title: "톤업 치크 포인트", guide: "맑은 핑크·코랄 치크를 광대 상단에 얇게 얹어 깔끔한 혈색을 복구합니다." }
           ],
           items: [
             "1. 기름종이 / 논코메도제닉 블로팅 페이퍼",
@@ -619,58 +868,111 @@
         {
           id: "flake",
           emoji: "❄️",
+          tag: "건조",
+          key: "수분 코팅",
           name: "볼·입가 하얀 각질 들뜸",
           sub: "속건조 · 베이스 갈라짐",
           title: "수분 코팅 + 밀착 복구 처방",
-          desc: "각질을 억지로 긁어내지 말고 수분 에센스/밤으로 코팅한 뒤 얇게 펴 바르세요.",
-          warn: "절대 금지: 매트 파우더를 덧바르면 각질 경계가 더 하얗게 도드라집니다.",
+          desc: "각질을 억지로 긁어내지 말고 수분 미스트와 멀티 밤으로 결을 재운 뒤 얇게 두드리세요.",
+          warn: "절대 금지: 매트 파우더나 세미매트 쿠션을 덧바르면 각질 경계가 더 하얗게 도드라집니다.",
+          alt: "🆘 멀티 밤이 없다면? 립밤(무색·무향)을 손등에 아주 소량 녹여 들뜬 부위에만 톡톡 얹으세요.",
           steps: [
-            { num: "STEP 1", title: "미스트·티슈 오프", sec: "45초 · 들뜸 진정" },
-            { num: "STEP 2", title: "수분밤 + 퍼프 탭", sec: "90초 · 결 코팅" },
-            { num: "STEP 3", title: "글로우 톤업 치크", sec: "45초 · 생기 부여" }
+            { num: "STEP 1", title: "미스트·티슈 오프", guide: "들뜬 부위에 미스트를 뿌리고 티슈로 가볍게 눌러 잔각질을 진정시킵니다." },
+            { num: "STEP 2", title: "수분밤 + 퍼프 탭", guide: "수분 밤을 소량 얹은 뒤 촉촉한 쿠션 퍼프로 톡톡 두드려 결을 붙입니다." },
+            { num: "STEP 3", title: "글로우 톤업 치크", guide: "크림·밤 타입 치크로 볼 중앙에 촉촉한 생기를 더해 갈라짐 시선을 분산합니다." }
           ],
           items: [
-            "1. 수분 미스트 + 면봉/티슈",
+            "1. 수분 미스트 + 부드러운 면봉/티슈",
             "2. 멀티 수분 밤(스틱/튜브) + 촉촉 퍼프",
-            "3. 글로우 톤업 치크 &amp; 립 오일"
+            "3. 글로우 톤업 치크 & 립 오일"
           ]
         },
         {
           id: "darkening",
           emoji: "🌑",
+          tag: "산화",
+          key: "톤업 부스팅",
           name: "다크닝으로 칙칙해진 안색",
           sub: "산화 · 톤 다운",
           title: "산화 중화 + 톤업 부스팅 처방",
-          desc: "어두워진 베이스를 두껍게 덮기보다 밝은 톤업 치크와 미스트로 명도를 끌어올리세요.",
-          warn: "절대 금지: 한 톤 밝은 쿠션을 얼굴 전체에 바르면 목과 경계가 뜹니다.",
+          desc: "어두워진 베이스를 두껍게 덮기보다 산화층을 닦아내고 밝은 톤업 치크로 명도를 끌어올리세요.",
+          warn: "절대 금지: 한 톤 밝은 쿠션을 얼굴 전체에 덧바르면 회색빛으로 들뜨고 목과 경계가 생깁니다.",
+          alt: "🆘 톤업 치크가 없다면? 립 틴트/립스틱을 손등에 펴 바른 뒤 볼 상단에 아주 얇게 두드려 생기를 주세요.",
           steps: [
-            { num: "STEP 1", title: "유분·산화층 제거", sec: "45초 · 가벼운 압착" },
-            { num: "STEP 2", title: "미스트 + 퍼프 리터치", sec: "90초 · 얇은 레이어" },
-            { num: "STEP 3", title: "라벤더/피치 톤업 치크", sec: "45초 · 안색 정화" }
+            { num: "STEP 1", title: "유분·산화층 제거", guide: "기름종이나 스킨 패드로 산화돼 어두워진 표면 유분층을 먼저 걷어냅니다." },
+            { num: "STEP 2", title: "미스트 + 퍼프 리터치", guide: "미스트로 수분감을 채운 뒤 중앙(눈 밑·팔자)에만 소량 리터치합니다." },
+            { num: "STEP 3", title: "라벤더/피치 톤업 치크", guide: "노란기·칙칙함을 잡는 라벤더·피치 치크로 안색 명도를 한 톤 끌어올립니다." }
           ],
           items: [
-            "1. 기름종이 또는 스킨 패드 1장",
-            "2. 수분 미스트 + 쿠션 퍼프",
+            "1. 기름종이 또는 수분 스킨 패드 1장",
+            "2. 미세 안개 미스트 + 쿠션 퍼프",
             "3. 라벤더·피치 톤업 치크"
           ]
         },
         {
           id: "panda",
           emoji: "🐼",
+          tag: "번짐",
+          key: "스팟 클린",
           name: "아이 메이크업 번짐(팬더 눈)",
           sub: "마스카라·아이라인 스머지",
           title: "스머지 클린 + 언더 리셋 처방",
-          desc: "번진 부분을 넓게 문지르지 말고 클렌징 밤/로션 면봉으로 점 찍듯 지운 뒤 고정하세요.",
-          warn: "절대 금지: 손가락으로 슥 닦아내면 눈가 주름 사이로 번짐이 확장됩니다.",
+          desc: "번진 부분을 넓게 문지르지 말고 면봉으로 점 찍듯 지운 뒤 유분막을 차단해야 재번짐을 막습니다.",
+          warn: "절대 금지: 손가락으로 슥 닦아내면 눈가 잔주름 사이로 검은 번짐이 더 넓게 퍼집니다.",
+          alt: "🆘 클렌징 면봉이 없다면? 마른 면봉에 립밤·핸드크림을 아주 살짝 묻혀 검은 가루만 콕 찍어내세요.",
           steps: [
-            { num: "STEP 1", title: "면봉 스팟 클린", sec: "45초 · 번짐 제거" },
-            { num: "STEP 2", title: "퍼프 잔여량 고정", sec: "90초 · 유분 차단" },
-            { num: "STEP 3", title: "치크·애교살 정리", sec: "45초 · 시선 분산" }
+            { num: "STEP 1", title: "면봉 스팟 클린", guide: "로션/클렌징 적신 면봉을 굴리지 말고 번진 점만 수직으로 찍어 지웁니다." },
+            { num: "STEP 2", title: "퍼프 잔여량 고정", guide: "눈 밑을 퍼프 잔여량으로 정돈하고 파우더 소량으로 유분을 차단합니다." },
+            { num: "STEP 3", title: "톤업 치크·시선 정리", guide: "광대 윗부분에 치크를 가볍게 연결해 피곤해 보이는 눈 밑을 환하게 보정합니다." }
           ],
           items: [
-            "1. 로션/클렌징 적신 면봉",
+            "1. 로션/클렌징 적신 개별 포장 면봉",
             "2. 미니 퍼프 + 루스 파우더 소량",
-            "3. 톤업 치크 &amp; 워터프루프 브로우"
+            "3. 톤업 치크 & 눈 밑 브라이트닝"
+          ]
+        },
+        {
+          id: "crease",
+          emoji: "😷",
+          tag: "끼임",
+          key: "결 스무딩",
+          name: "코 옆·팔자·마스크 자국 끼임",
+          sub: "주름 뭉침 · 경계 자국",
+          title: "뭉침 걷어내기 + 경계 블렌딩 처방",
+          desc: "끼인 파운데이션을 덮지 말고 면봉이나 퍼프 모서리로 걷어낸 뒤 경계를 펴서 복구하세요.",
+          warn: "절대 금지: 주름·콧방울에 쿠션을 추가로 찍어 바르면 10분 뒤 더 깊게 갈라집니다.",
+          alt: "🆘 거울과 시간이 없다면? 중지(약지) 끝으로 끼인 자국만 톡톡 두드려 편 뒤 미스트로 마무리하세요.",
+          steps: [
+            { num: "STEP 1", title: "기름종이·면봉 정리", guide: "콧방울 옆 유분과 팔자에 뭉친 잔여물을 면봉 끝으로 깔끔히 긁어냅니다." },
+            { num: "STEP 2", title: "미스트·퍼프 모서리", guide: "미스트를 살짝 뿌리고 퍼프 모서리로 경계가 없는 듯 얇게 두드려 폅니다." },
+            { num: "STEP 3", title: "치크 블러링 연결", guide: "볼 중앙 위쪽에 블러 느낌 톤업 치크를 얹어 코 옆 시선을 자연스럽게 분산합니다." }
+          ],
+          items: [
+            "1. 기름종이 + 뾰족 면봉",
+            "2. 안개 미스트 + 각진 쿠션 퍼프",
+            "3. 보송한 톤업 치크(블러 타입)"
+          ]
+        },
+        {
+          id: "redness",
+          emoji: "🌡️",
+          tag: "열감",
+          key: "쿨링 진정",
+          name: "홍조·오후 열감으로 붉은 무너짐",
+          sub: "속열 · 붉은기 올라옴",
+          title: "쿨링 진정 + 톤 밸런싱 처방",
+          desc: "열이 오른 피부에 두꺼운 베이스를 올리면 금방 다시 무너집니다. 온도를 먼저 내린 뒤 복구하세요.",
+          warn: "절대 금지: 붉은 볼 위에 붉은 톤 치크를 덧얹으면 열감이 과하게 강조됩니다.",
+          alt: "🆘 쿨링 미스트가 없다면? 찬물에 적신 티슈나 차가운 캔 음료를 손수건에 감싸 5초간 볼에 대세요.",
+          steps: [
+            { num: "STEP 1", title: "유분·열기 압착", guide: "티슈나 기름종이로 땀·유분을 걷어내고 시원한 공기로 10초간 열기를 식힙니다." },
+            { num: "STEP 2", title: "수분 미스트·퍼프 진정", guide: "진정 미스트를 20cm 거리에서 분사하고 퍼프로 톡톡 두드려 붉은기를 가라앉힙니다." },
+            { num: "STEP 3", title: "라이트 톤업 치크", guide: "붉은기 바깥쪽(광대 외곽)에만 살구·누드 톤업 치크를 소량 연결합니다." }
+          ],
+          items: [
+            "1. 기름종이 / 부드러운 미용 티슈",
+            "2. 진정 수분 미스트 + 깨끗한 쿠션 퍼프",
+            "3. 살구·피치·라벤더 톤업 치크"
           ]
         }
       ];
@@ -678,9 +980,12 @@
       const state = {
         symptomId: "oil",
         skin: "combo",
+        sev: "mid",
+        presetId: null,
         checked: [false, false, false],
         activeStep: 0,
         secondsLeft: 180,
+        totalSeconds: 180,
         running: false
       };
 
@@ -692,13 +997,44 @@
         el.textContent = msg;
         el.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
       }
 
       function formatClock(sec) {
-        const m = String(Math.floor(sec / 60)).padStart(2, "0");
-        const s = String(sec % 60).padStart(2, "0");
+        const sVal = Math.max(0, sec);
+        const m = String(Math.floor(sVal / 60)).padStart(2, "0");
+        const s = String(sVal % 60).padStart(2, "0");
         return `${m}:${s}`;
+      }
+
+      function getCurrentSymptom() {
+        return SYMPTOMS.find((x) => x.id === state.symptomId) || SYMPTOMS[0];
+      }
+
+      function getSevConfig() {
+        return SEV_CONFIG[state.sev] || SEV_CONFIG.mid;
+      }
+
+      function renderPresets() {
+        const strip = document.getElementById("presetStrip");
+        strip.innerHTML = "";
+        PRESETS.forEach((p) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `preset-btn${state.presetId === p.id ? " active" : ""}`;
+          btn.textContent = p.label;
+          btn.addEventListener("click", () => {
+            state.presetId = p.id;
+            state.symptomId = p.sym;
+            state.skin = p.skin;
+            state.sev = p.sev;
+            state.checked = [false, false, false];
+            resetTimerOnly();
+            renderAll();
+            showToast(`${p.label} 상황 맞춤 처방전이 적용되었습니다.`);
+          });
+          strip.appendChild(btn);
+        });
       }
 
       function renderSymptoms() {
@@ -709,13 +1045,18 @@
           btn.type = "button";
           btn.className = `sym-btn${sym.id === state.symptomId ? " active" : ""}`;
           btn.innerHTML = `
-            <span class="sym-emoji">${sym.emoji}</span>
+            <div class="sym-top">
+              <span class="sym-emoji">${sym.emoji}</span>
+              <span class="sym-tag">${sym.tag}</span>
+            </div>
             <span class="sym-name">${sym.name}</span>
             <span class="sym-sub">${sym.sub}</span>
           `;
           btn.addEventListener("click", () => {
+            state.presetId = null;
             state.symptomId = sym.id;
             state.checked = [false, false, false];
+            state.activeStep = 0;
             renderAll();
           });
           grid.appendChild(btn);
@@ -723,7 +1064,10 @@
       }
 
       function renderSteps() {
-        const sym = SYMPTOMS.find((x) => x.id === state.symptomId) || SYMPTOMS[0];
+        const sym = getCurrentSymptom();
+        const sc = getSevConfig();
+        const durations = [`${sc.s1}초`, `${sc.s2}초`, `${sc.s3}초`];
+
         const seq = document.getElementById("stepSeq");
         seq.innerHTML = "";
         sym.steps.forEach((st, idx) => {
@@ -732,7 +1076,7 @@
           card.innerHTML = `
             <span class="seq-num">${st.num}</span>
             <span class="seq-title">${st.title}</span>
-            <span class="seq-sec">${st.sec}</span>
+            <span class="seq-sec">${durations[idx]} 권장</span>
           `;
           card.addEventListener("click", () => {
             state.activeStep = idx;
@@ -741,24 +1085,42 @@
           });
           seq.appendChild(card);
         });
-        document.getElementById("timerStageLbl").textContent = `${sym.steps[state.activeStep].num} · ${sym.steps[state.activeStep].title}`;
+
+        const curStep = sym.steps[state.activeStep] || sym.steps[0];
+        document.getElementById("timerStageLbl").textContent = `${curStep.num} · ${curStep.title}`;
+        document.getElementById("stepGuideBar").textContent = `💡 실행 가이드: ${curStep.guide}`;
       }
 
       function renderPrescription() {
-        const sym = SYMPTOMS.find((x) => x.id === state.symptomId) || SYMPTOMS[0];
+        const sym = getCurrentSymptom();
+        const skinInfo = SKIN_TIPS[state.skin] || SKIN_TIPS.combo;
+        const sc = getSevConfig();
         const doneCount = state.checked.filter(Boolean).length;
+
+        document.getElementById("skinHint").textContent = skinInfo.label;
+        document.getElementById("sevHint").textContent = sc.label;
         document.getElementById("chkSummary").textContent = `${doneCount} / 3 완료`;
         document.getElementById("rxTitle").textContent = sym.title;
-        document.getElementById("rxDesc").textContent = sym.desc;
-        document.getElementById("rxWarn").textContent = sym.warn;
-        document.getElementById("affDesc").textContent = `'${sym.name}' 증상 및 '${state.skin}' 피부 맞춤 구원템 슬롯입니다.`;
+        document.getElementById("rxDesc").textContent = `${sym.desc} (${sc.note})`;
+
+        document.getElementById("metaTime").textContent = formatClock(sc.totalSec);
+        document.getElementById("metaSkin").textContent = skinInfo.label;
+        document.getElementById("metaKey").textContent = sym.key;
+
+        document.getElementById("rxWarn").textContent = `${sym.warn} · 피부 팁: ${skinInfo.note}`;
+        document.getElementById("rxAlt").textContent = sym.alt;
+        document.getElementById("affDesc").textContent = `'${sym.name}' 증상 및 '${skinInfo.label}' 피부 맞춤 구원템 슬롯입니다.`;
 
         const list = document.getElementById("checklist");
         list.innerHTML = "";
         sym.items.forEach((txt, idx) => {
           const item = document.createElement("div");
           item.className = `chk-item${state.checked[idx] ? " checked" : ""}`;
-          item.innerHTML = `<span>${state.checked[idx] ? "✅" : "⬜"}</span><span>${txt}</span>`;
+          const icon = document.createElement("span");
+          icon.textContent = state.checked[idx] ? "✅" : "⬜";
+          const label = document.createElement("span");
+          label.textContent = txt;
+          item.append(icon, label);
           item.addEventListener("click", () => {
             state.checked[idx] = !state.checked[idx];
             renderAll();
@@ -767,10 +1129,30 @@
         });
       }
 
-      function renderAll() {
+      function updateTimerUI() {
         document.getElementById("timerClock").textContent = formatClock(state.secondsLeft);
         document.getElementById("btnTimerToggle").textContent = state.running ? "⏸ 일시정지" : "▶ 시작";
+        document.getElementById("timerCard").classList.toggle("running", state.running);
+        const pct = state.totalSeconds > 0
+          ? Math.min(100, Math.max(0, ((state.totalSeconds - state.secondsLeft) / state.totalSeconds) * 100))
+          : 0;
+        document.getElementById("progressFill").style.width = `${pct.toFixed(1)}%`;
+      }
+
+      function resetTimerOnly() {
+        state.running = false;
+        if (timerId) { clearInterval(timerId); timerId = null; }
+        const sc = getSevConfig();
+        state.totalSeconds = sc.totalSec;
+        state.secondsLeft = sc.totalSec;
+        state.activeStep = 0;
+      }
+
+      function renderAll() {
         document.querySelectorAll("#skinBar .skin-btn").forEach((b) => b.classList.toggle("active", b.dataset.skin === state.skin));
+        document.querySelectorAll("#sevBar .sev-btn").forEach((b) => b.classList.toggle("active", b.dataset.sev === state.sev));
+        updateTimerUI();
+        renderPresets();
         renderSymptoms();
         renderSteps();
         renderPrescription();
@@ -783,105 +1165,180 @@
         });
       });
 
+      document.querySelectorAll("#sevBar .sev-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.sev = btn.dataset.sev;
+          resetTimerOnly();
+          renderAll();
+          showToast(`무너짐 강도 '${getSevConfig().label}'에 맞춰 타이머가 조정되었습니다.`);
+        });
+      });
+
       document.getElementById("btnTimerToggle").addEventListener("click", () => {
         state.running = !state.running;
         if (state.running) {
           timerId = setInterval(() => {
+            const sc = getSevConfig();
             if (state.secondsLeft > 0) {
               state.secondsLeft -= 1;
-              if (state.secondsLeft === 135) state.activeStep = 1;
-              if (state.secondsLeft === 45) state.activeStep = 2;
-              document.getElementById("timerClock").textContent = formatClock(state.secondsLeft);
+              const elapsed = state.totalSeconds - state.secondsLeft;
+              if (elapsed === sc.s1 && state.activeStep === 0) {
+                state.checked[0] = true;
+                state.activeStep = 1;
+                showToast("STEP 1 완료! 이제 미스트·퍼프 두드림으로 넘어가세요.");
+              } else if (elapsed === sc.s1 + sc.s2 && state.activeStep <= 1) {
+                state.checked[0] = true;
+                state.checked[1] = true;
+                state.activeStep = 2;
+                showToast("STEP 2 완료! 마지막으로 톤업 치크를 얹어 주세요.");
+              }
+              updateTimerUI();
               renderSteps();
+              renderPrescription();
             } else {
               state.running = false;
+              state.checked = [true, true, true];
               clearInterval(timerId);
+              timerId = null;
               renderAll();
-              showToast("3분 컷 수정 화장 완료! 오늘도 완벽해요 ✨");
+              showToast("복구 완료! 오늘 오후도 방금 화장한 것처럼 완벽해요 ✨");
             }
           }, 1000);
-        } else {
+        } else if (timerId) {
           clearInterval(timerId);
+          timerId = null;
+        }
+        updateTimerUI();
+      });
+
+      document.getElementById("btnTimerSkip").addEventListener("click", () => {
+        const sc = getSevConfig();
+        if (state.activeStep === 0) {
+          state.checked[0] = true;
+          state.activeStep = 1;
+          state.secondsLeft = sc.s2 + sc.s3;
+        } else if (state.activeStep === 1) {
+          state.checked[1] = true;
+          state.activeStep = 2;
+          state.secondsLeft = sc.s3;
+        } else {
+          state.checked[2] = true;
+          state.secondsLeft = 0;
+          state.running = false;
+          if (timerId) { clearInterval(timerId); timerId = null; }
+          showToast("3단계 복구 완료! 체크리스트를 확인해 보세요 ✨");
         }
         renderAll();
       });
 
       document.getElementById("btnTimerReset").addEventListener("click", () => {
-        state.running = false;
-        clearInterval(timerId);
-        state.secondsLeft = 180;
-        state.activeStep = 0;
+        resetTimerOnly();
         renderAll();
-        showToast("3분 타이머를 초기화했습니다.");
+        showToast("복구 타이머를 초기화했습니다.");
       });
 
       document.getElementById("btnClearChk").addEventListener("click", () => {
         state.checked = [false, false, false];
         renderAll();
-        showToast("체크리스트를 초기화했습니다.");
+        showToast("파우치 체크리스트를 초기화했습니다.");
+      });
+
+      document.getElementById("btnNextSymptom").addEventListener("click", () => {
+        const idx = SYMPTOMS.findIndex((x) => x.id === state.symptomId);
+        const next = SYMPTOMS[(idx + 1) % SYMPTOMS.length];
+        state.presetId = null;
+        state.symptomId = next.id;
+        state.checked = [false, false, false];
+        state.activeStep = 0;
+        renderAll();
+        showToast(`${next.emoji} ${next.name} 처방전으로 전환했습니다.`);
       });
 
       document.getElementById("btnCopy").addEventListener("click", () => {
-        const sym = SYMPTOMS.find((x) => x.id === state.symptomId) || SYMPTOMS[0];
+        const sym = getCurrentSymptom();
+        const skinInfo = SKIN_TIPS[state.skin] || SKIN_TIPS.combo;
+        const sc = getSevConfig();
         const txt = [
-          `💄 [DailyCube Touch-Up Lab 3분 컷 처방전]`,
-          `• 증상: ${sym.name}`,
-          `• 3단계 루틴: 기름종이 → 미스트/쿠션 퍼프 두드림 → 톤업 치크`,
+          `💄 [DailyCube Touch-Up Lab ${formatClock(sc.totalSec)} 컷 처방전]`,
+          `• 증상: ${sym.name} (${skinInfo.label} / 강도: ${sc.label})`,
+          `• 3단계 루틴: ${sym.steps.map((s) => s.title).join(" → ")}`,
           `• 주의: ${sym.warn}`,
+          `• 대안 팁: ${sym.alt}`,
           `👉 내 파우치 처방전 보기: ${window.location.href}`
         ].join("\n");
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(txt).catch(() => {});
         }
-        showToast("3분 컷 처방전이 복사되었습니다!");
+        showToast("복구 처방전이 클립보드에 복사되었습니다!");
       });
 
       document.getElementById("btnSavePng").addEventListener("click", () => {
-        const sym = SYMPTOMS.find((x) => x.id === state.symptomId) || SYMPTOMS[0];
+        const sym = getCurrentSymptom();
+        const skinInfo = SKIN_TIPS[state.skin] || SKIN_TIPS.combo;
+        const sc = getSevConfig();
         const out = document.createElement("canvas");
-        out.width = 800; out.height = 680;
+        out.width = 800;
+        out.height = 720;
         const g = out.getContext("2d");
 
-        const grad = g.createLinearGradient(0, 0, 800, 680);
-        grad.addColorStop(0, "#4D213B");
-        grad.addColorStop(1, "#0B070C");
+        const grad = g.createLinearGradient(0, 0, 800, 720);
+        grad.addColorStop(0, "#52223F");
+        grad.addColorStop(1, "#09060B");
         g.fillStyle = grad;
-        g.fillRect(0, 0, 800, 680);
+        g.fillRect(0, 0, 800, 720);
 
-        g.fillStyle = "#1A1018";
-        g.beginPath(); g.roundRect(44, 44, 712, 592, 28); g.fill();
-        g.strokeStyle = "#FB7185"; g.lineWidth = 3;
-        g.beginPath(); g.roundRect(60, 60, 680, 560, 22); g.stroke();
+        g.fillStyle = "#1B1019";
+        g.beginPath();
+        g.roundRect(44, 44, 712, 632, 28);
+        g.fill();
+        g.strokeStyle = "#FB7185";
+        g.lineWidth = 3;
+        g.beginPath();
+        g.roundRect(60, 60, 680, 600, 22);
+        g.stroke();
 
         g.textAlign = "center";
         g.fillStyle = "#FDA4AF";
         g.font = "800 17px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
-        g.fillText("TOUCH-UP LAB · 3-MIN PRESCRIPTION", 400, 120);
+        g.fillText(`TOUCH-UP LAB · ${formatClock(sc.totalSec)} PRESCRIPTION`, 400, 118);
 
         g.fillStyle = "#FFFFFF";
         g.font = "900 32px 'Noto Sans KR', sans-serif";
-        g.fillText(`${sym.emoji} ${sym.title}`, 400, 188);
+        g.fillText(`${sym.emoji} ${sym.title}`, 400, 184);
+
+        g.fillStyle = "#7DD3FC";
+        g.font = "700 18px 'Noto Sans KR', sans-serif";
+        g.fillText(`피부 타입: ${skinInfo.label}  |  무너짐 강도: ${sc.label}`, 400, 228);
 
         g.fillStyle = "#FCD34D";
         g.font = "800 21px 'Noto Sans KR', sans-serif";
-        g.fillText("기름종이 → 미스트/쿠션 퍼프 두드림 → 톤업 치크", 400, 252);
+        g.fillText(sym.steps.map((s) => s.title).join("  →  "), 400, 284);
 
         g.fillStyle = "#FFF7FA";
         g.font = "700 19px 'Noto Sans KR', sans-serif";
         sym.items.forEach((line, i) => {
-          const clean = line.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
-          g.fillText(clean, 400, 332 + i * 44);
+          g.fillText(line, 400, 356 + i * 44);
         });
 
-        g.fillStyle = "#C7A8B6";
-        g.font = "700 16px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
-        g.fillText("DailyCube · 오후 3시 무너짐 복구 파우치 처방전", 400, 582);
+        g.fillStyle = "#FFE4E6";
+        g.font = "600 15px 'Noto Sans KR', sans-serif";
+        g.fillText(sym.warn.slice(0, 44), 400, 526);
+
+        g.fillStyle = "#C9AAB8";
+        g.font = "700 15px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("DailyCube · 오후 3시 무너짐 복구 파우치 처방전", 400, 616);
 
         const a = document.createElement("a");
         a.download = "touch-up-prescription.png";
         a.href = out.toDataURL("image/png");
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        showToast("3분 복구 처방전 카드(PNG)가 저장되었습니다!");
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast("복구 처방전 카드(PNG)가 저장되었습니다!");
+      });
+
+      window.addEventListener("beforeunload", () => {
+        if (timerId) clearInterval(timerId);
       });
 
       renderAll();
