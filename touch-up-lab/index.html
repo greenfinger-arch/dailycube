@@ -1287,14 +1287,27 @@
         g.fillStyle = grad;
         g.fillRect(0, 0, 800, 720);
 
+        function drawRoundedRect(ctx, x, y, w, h, r) {
+          if (typeof ctx.roundRect === "function") {
+            ctx.beginPath();
+            ctx.roundRect(x, y, w, h, r);
+            return;
+          }
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.arcTo(x + w, y, x + w, y + h, r);
+          ctx.arcTo(x + w, y + h, x, y + h, r);
+          ctx.arcTo(x, y + h, x, y, r);
+          ctx.arcTo(x, y, x + w, y, r);
+          ctx.closePath();
+        }
+
         g.fillStyle = "#1B1019";
-        g.beginPath();
-        g.roundRect(44, 44, 712, 632, 28);
+        drawRoundedRect(g, 44, 44, 712, 632, 28);
         g.fill();
         g.strokeStyle = "#FB7185";
         g.lineWidth = 3;
-        g.beginPath();
-        g.roundRect(60, 60, 680, 600, 22);
+        drawRoundedRect(g, 60, 60, 680, 600, 22);
         g.stroke();
 
         g.textAlign = "center";
@@ -1329,7 +1342,7 @@
         g.fillText("DailyCube · 오후 3시 무너짐 복구 파우치 처방전", 400, 616);
 
         const a = document.createElement("a");
-        a.download = "touch-up-prescription.png";
+        a.download = `touch-up-${sym.id}-prescription.png`;
         a.href = out.toDataURL("image/png");
         document.body.appendChild(a);
         a.click();
