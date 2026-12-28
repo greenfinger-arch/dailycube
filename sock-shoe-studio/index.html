@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>신발 하나로 룩의 80%가 바뀐다! '슈즈 &amp; 삭스(양말)' 한 끗 발끝 스타일링 (Sock &amp; Shoe Studio) | DailyCube</title>
+  <meta name="description" content="와이드 데님, 크롭 슬랙스, 미디 스커트와 로퍼, 스니커즈, 메리제인 플랫, 첼시 부츠에 화이트 골지·버건디·네이비·시스루 삭스를 매치해 보는 실시간 SVG 발끝 스타일링 시뮬레이터." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="신발 하나로 룩의 80%가 바뀐다! '슈즈 &amp; 삭스(양말)' 한 끗 발끝 스타일링 (Sock &amp; Shoe Studio) | DailyCube" />
+  <meta property="og:description" content="바지 기장, 신발 굽 높이, 양말 컬러와 루즈핏 주름을 실시간 SVG로 튜닝하고 황금 발목 비율 공식과 PNG 스타일 카드를 저장해 보세요." />
+  <meta property="og:url" content="https://dailycube.kr/sock-shoe-studio/" />
+  <meta property="og:image" content="https://dailycube.kr/sock-shoe-studio/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #151924;
+      --bg-bot: #07090F;
+      --card: #1E2434;
+      --card-sub: #121622;
+      --text: #F8FAFC;
+      --sub: #93C5FD;
+      --muted: #94A3B8;
+      --border: #334155;
+      --accent: #38BDF8;
+      --gold: #FBBF24;
+      --mint: #4ADE80;
+      --rose: #FB7185;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #24324D 0%, var(--bg-top) 48%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 64px;
+      line-height: 1.6;
+    }
+
+    .studio-shell {
+      width: 100%;
+      max-width: 600px;
+      background: rgba(11, 15, 25, 0.96);
+      border: 1.5px solid #3B4C6B;
+      border-radius: 30px;
+      box-shadow: 0 30px 70px -16px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(56, 189, 248, 0.16);
+      overflow: hidden;
+    }
+
+    .studio-header {
+      background: linear-gradient(135deg, #1E3254 0%, #141C2E 56%, #0B0F19 100%);
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(147, 197, 253, 0.22);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .app-badge {
+      font-family: var(--font-en);
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #E0F2FE;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .score-pill {
+      font-size: 0.71rem;
+      font-weight: 900;
+      color: var(--gold);
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .studio-sub {
+      font-size: 0.77rem;
+      color: #CBD5E1;
+      font-weight: 500;
+    }
+
+    .content {
+      padding: 20px 18px 26px;
+    }
+
+    h1 {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.34;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    /* 프리셋 스트립 */
+    .preset-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      flex: 0 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #E2E8F0;
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* 실시간 발끝 SVG 무대 */
+    .stage-card {
+      background: linear-gradient(165deg, #1B2436 0%, #0D121D 100%);
+      border: 1px solid #334563;
+      border-radius: 22px;
+      padding: 14px 12px 12px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding: 0 4px;
+      flex-wrap: wrap;
+    }
+
+    .stage-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--sub);
+    }
+
+    .ratio-badge {
+      font-size: 0.73rem;
+      font-weight: 900;
+      color: #09121E;
+      background: linear-gradient(135deg, #4ADE80, #FBBF24);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .ratio-badge.warn {
+      background: linear-gradient(135deg, #FB7185, #FBBF24);
+    }
+
+    .svg-wrap {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      background: radial-gradient(circle at 50% 65%, rgba(56, 189, 248, 0.14) 0%, transparent 72%);
+      border-radius: 18px;
+      padding: 4px 0;
+    }
+
+    .sec-box {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--sub);
+    }
+
+    .opt-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .opt-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .opt-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 6px;
+      color: var(--text);
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.14s ease;
+    }
+
+    .opt-btn.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.18);
+      color: #FFFFFF;
+    }
+
+    .swatch-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .slider-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+
+    .slider-lbl {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.71rem;
+      font-weight: 800;
+      color: #E2E8F0;
+      margin-bottom: 5px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 12px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #38BDF8 0%, #818CF8 55%, #FBBF24 100%);
+      color: #09101D;
+      font-family: var(--font-ko);
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 24px -8px rgba(56, 189, 248, 0.36);
+    }
+
+    .btn-ghost {
+      padding: 0 14px;
+      border-radius: 15px;
+      border: 1.5px solid #475569;
+      background: var(--card);
+      color: var(--gold);
+      font-family: var(--font-ko);
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* 확장 결과지 */
+    .result-box {
+      background: linear-gradient(160deg, #1A253A 0%, #0E1420 100%);
+      border: 1.5px solid var(--accent);
+      border-radius: 22px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .res-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .res-badge {
+      font-family: var(--font-en);
+      font-size: 0.66rem;
+      font-weight: 900;
+      background: var(--accent);
+      color: #09101D;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .res-title {
+      font-size: 1.14rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .res-desc {
+      font-size: 0.79rem;
+      color: #CBD5E1;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .formula-box {
+      background: rgba(9, 13, 22, 0.88);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+
+    .f-k {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    .f-v {
+      font-size: 0.81rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      word-break: keep-all;
+    }
+
+    .meter-box {
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .m-row {
+      display: grid;
+      grid-template-columns: 78px 1fr 34px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.71rem;
+      margin-bottom: 6px;
+    }
+    .m-row:last-child { margin-bottom: 0; }
+    .m-track { height: 7px; background: #1E293B; border-radius: 999px; overflow: hidden; }
+    .m-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--mint)); border-radius: 999px; }
+
+    .tip-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tip-item {
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid #334155;
+      border-radius: 13px;
+      padding: 10px 11px;
+    }
+
+    .t-k {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--sub);
+      margin-bottom: 2px;
+    }
+
+    .t-v {
+      display: block;
+      font-size: 0.75rem;
+      color: #F1F5F9;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-sub {
+      padding: 11px 10px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      font-family: var(--font-ko);
+      font-size: 0.79rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-png {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #38BDF8 0%, #6366F1 100%);
+      color: #FFFFFF;
+      border: none;
+      padding: 13px;
+      font-weight: 900;
+    }
+
+    /* 제휴 마케팅 슬롯 (애드센스 심사 대기 중 임시 숨김 처리) */
+    .aff-card,
+    .aff-disc {
+      display: none !important;
+    }
+
+    .aff-card {
+      background: #121622;
+      border: 1px solid #334155;
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .aff-disc {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* 메인 하단 SEO 정보성 가이드 아티클 */
+    .seo-guide-box {
+      width: 100%;
+      max-width: 600px;
+      margin-top: 22px;
+      background: rgba(11, 15, 25, 0.94);
+      border: 1px solid #3B4C6B;
+      border-radius: 24px;
+      padding: 22px 20px;
+      color: #E2E8F0;
+    }
+
+    .seo-guide-box h2 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--sub);
+      margin-top: 14px;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box p,
+    .seo-guide-box li {
+      font-size: 0.82rem;
+      color: #CBD5E1;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box ul {
+      padding-left: 18px;
+      margin-bottom: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #F8FAFC;
+      color: #09101D;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="studio-shell">
+    <header class="studio-header">
+      <div class="header-top">
+        <span class="app-badge">SOCK &amp; SHOE STUDIO</span>
+        <span class="score-pill" id="ratioScorePill">발목 비율 94점</span>
+      </div>
+      <p class="studio-sub">바지 기장·신발 굽·양말 컬러·루즈핏 주름으로 완성하는 황금 발목 비율 시뮬레이터</p>
+    </header>
+
+    <div class="content">
+      <h1>신발 하나로 룩의 80%가 바뀐다! '슈즈 &amp; 삭스' 발끝 스타일링</h1>
+      <p class="lead"><strong>바지 기장, 신발, 양말 컬러, 루즈핏 주름·굽 높이</strong>를 실시간 SVG로 맞춰 보세요. 발목이 가장 얇고 길어 보이는 <strong>황금 발목 비율 공식</strong>과 스타일 카드를 저장할 수 있습니다.</p>
+
+      <div class="preset-strip" aria-label="발끝 스타일링 프리셋">
+        <button type="button" class="preset-btn" data-preset="preppy">🎓 프레피 로퍼 + 화이트 골지</button>
+        <button type="button" class="preset-btn" data-preset="cherry">🍒 버건디 포인트 + 메리제인</button>
+        <button type="button" class="preset-btn" data-preset="street">👟 와이드 데님 + 스니커즈</button>
+        <button type="button" class="preset-btn" data-preset="sheer">✨ 미디 스커트 + 시스루 삭스</button>
+      </div>
+
+      <!-- 실시간 SVG 발끝 무대 -->
+      <section class="stage-card">
+        <div class="stage-top">
+          <span class="stage-label" id="stageComboLbl">크롭 슬랙스 × 로퍼 × 화이트 골지</span>
+          <span class="ratio-badge" id="ratioBadge">황금 비율 1 : 2.4</span>
+        </div>
+        <div class="svg-wrap" id="svgWrap"></div>
+      </section>
+
+      <div class="sec-box">
+        <div class="sec-head"><span>1. 바지·하의 기장 선택</span><span id="bottomHint" style="color:var(--gold);">발목 노출 균형</span></div>
+        <div class="opt-grid-3" id="bottomGrid"></div>
+      </div>
+
+      <div class="sec-box">
+        <div class="sec-head"><span>2. 신발 실루엣 선택</span><span id="shoeHint" style="color:var(--gold);">클래식 굽</span></div>
+        <div class="opt-grid-4" id="shoeGrid"></div>
+      </div>
+
+      <div class="sec-box">
+        <div class="sec-head"><span>3. 양말 컬러 &amp; 소재</span><span id="sockHint" style="color:var(--gold);">골지 텍스처</span></div>
+        <div class="opt-grid-4" id="sockGrid"></div>
+
+        <div class="slider-row">
+          <div class="slider-box">
+            <div class="slider-lbl"><span>루즈핏 주름</span><span id="scrunchVal">2단</span></div>
+            <input type="range" id="scrunchRange" min="0" max="4" step="1" value="2" />
+          </div>
+          <div class="slider-box">
+            <div class="slider-lbl"><span>신발 굽 높이</span><span id="heelVal">3.5cm</span></div>
+            <input type="range" id="heelRange" min="1" max="7" step="0.5" value="3.5" />
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-primary" id="btnDiagnose">📐 황금 발목 비율 공식 진단하기</button>
+        <button type="button" class="btn-ghost" id="btnRandom">🎲 랜덤</button>
+      </div>
+
+      <!-- 확장 결과지 -->
+      <section class="result-box" id="resultBox">
+        <div class="res-top">
+          <span class="res-badge">ANKLE RATIO FORMULA</span>
+          <span id="resGrade" style="font-size:0.74rem; font-weight:900; color:var(--mint);">S등급 황금 비율</span>
+        </div>
+        <h2 class="res-title" id="resTitle">발목 절개선·컬러 연결이 완벽한 밸런스</h2>
+        <p class="res-desc" id="resDesc">하의 밑단과 양말 상단 사이의 여백이 적당해 다리가 길어 보이고 발목이 가늘게 정돈됩니다.</p>
+
+        <div class="formula-box">
+          <span class="f-k">🧮 황금 발목 비율 공식 (Golden Ankle Formula)</span>
+          <p class="f-v" id="resFormula">크롭 밑단 + 골지 양말 2단 주름 + 3.5cm 로퍼 = 다리 연장 지수 +14%</p>
+        </div>
+
+        <div class="meter-box">
+          <div class="m-row">
+            <span>발목 슬림</span>
+            <div class="m-track"><div class="m-fill" id="barSlim" style="width:94%"></div></div>
+            <span id="valSlim">94</span>
+          </div>
+          <div class="m-row">
+            <span>컬러 조화</span>
+            <div class="m-track"><div class="m-fill" id="barColor" style="width:92%"></div></div>
+            <span id="valColor">92</span>
+          </div>
+          <div class="m-row">
+            <span>착화·보행감</span>
+            <div class="m-track"><div class="m-fill" id="barWalk" style="width:90%"></div></div>
+            <span id="valWalk">90</span>
+          </div>
+        </div>
+
+        <div class="tip-grid">
+          <div class="tip-item">
+            <span class="t-k">⚠️ 피해야 할 미스매치</span>
+            <span class="t-v" id="tipAvoid">발목 중간을 딱 자르는 두꺼운 스트랩은 피하세요.</span>
+          </div>
+          <div class="tip-item">
+            <span class="t-k">💡 한 끗 디테일 처방</span>
+            <span class="t-v" id="tipFix">양말 컬러를 상의나 가방 포인트와 1회 반복해 보세요.</span>
+          </div>
+        </div>
+
+        <div class="action-grid">
+          <button type="button" class="btn-sub btn-png" id="btnSavePng">🖼️ 발끝 스타일링 카드(PNG) 저장</button>
+          <button type="button" class="btn-sub" id="btnCopy">📋 비율 공식 복사</button>
+          <button type="button" class="btn-sub" id="btnReset">↩️ 기본 세팅</button>
+        </div>
+
+        <div class="aff-card" data-aff-slot="sock-shoe-recommend">
+          <strong>이 비율에 어울리는 양말·슈즈 추천</strong>
+          <p id="affDesc">선택한 조합에 맞춘 추천 슬롯입니다.</p>
+        </div>
+        <p class="aff-disc">※ 이 영역은 제휴마케팅 링크가 포함될 수 있으며, 일정액의 수수료를 제공받을 수 있습니다.</p>
+      </section>
+    </div>
+  </main>
+
+  <article class="seo-guide-box" aria-label="황금 발목 비율 공식 가이드">
+    <h2>실패 없는 발끝 스타일링: 황금 발목 비율 공식 (Sock &amp; Shoe Studio)</h2>
+    <p>
+      <strong>Sock &amp; Shoe Studio</strong>는 와이드 데님, 크롭 슬랙스, 미디 스커트와 로퍼, 스니커즈, 메리제인 플랫,
+      첼시 부츠 위에 화이트 골지·버건디·네이비·시스루 삭스를 매치해 발목이 가장 얇고 길어 보이는 비율을 계산합니다.
+    </p>
+
+    <h3>발끝 미스매치를 막는 3가지 실전 규칙</h3>
+    <ul>
+      <li><strong>루즈핏 주름은 1~2단만:</strong> 주름이 4단 이상 쌓이면 발목 가장 가는 부위가 가려져 짧아 보일 수 있습니다.</li>
+      <li><strong>포인트 컬러는 상·하의 중 1곳과 연결:</strong> 버건디·네이비 삭스를 신을 때는 니트, 캡, 가방 참 중 하나와 톤을 맞추면 의도된 스타일링이 됩니다.</li>
+      <li><strong>굽 높이(3~4.5cm)의 마법:</strong> 플랫과 굽의 중간인 3.5cm 내외 로퍼·메리제인은 착화감을 해치지 않으면서 발등 라인을 정돈해 줍니다.</li>
+    </ul>
+  </article>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initSockShoeStudio() {
+      const BOTTOMS = [
+        { id: "crop_slacks", name: "크롭 슬랙스", color: "#273043", hemY: 94, hint: "발목 노출 균형" },
+        { id: "wide_denim", name: "와이드 데님", color: "#4B6FA5", hemY: 112, hint: "신등 덮는 드레이프" },
+        { id: "midi_skirt", name: "미디 스커트", color: "#6B5B7B", hemY: 74, hint: "양말 존재감 극대화" }
+      ];
+
+      const SHOES = [
+        { id: "loafer", name: "로퍼", body: "#1E1B18", hint: "클래식 굽" },
+        { id: "sneaker", name: "스니커즈", body: "#F1F5F9", hint: "캐주얼 쿠션" },
+        { id: "maryjane", name: "메리제인", body: "#3B1D2A", hint: "러블리 스트랩" },
+        { id: "chelsea", name: "첼시 부츠", body: "#3F2E21", hint: "매끈한 앵클" }
+      ];
+
+      const SOCKS = [
+        { id: "white_rib", name: "화이트 골지", color: "#F8FAFC", opacity: 1, hint: "골지 텍스처" },
+        { id: "burgundy", name: "버건디", color: "#7F1D2D", opacity: 1, hint: "딥 포인트" },
+        { id: "navy", name: "네이비", color: "#1E3A8A", opacity: 1, hint: "단정한 톤" },
+        { id: "sheer", name: "시스루 삭스", color: "#E2E8F0", opacity: 0.45, hint: "투명 레이어" }
+      ];
+
+      const PRESETS = {
+        preppy: { bottomId: "crop_slacks", shoeId: "loafer", sockId: "white_rib", scrunch: 2, heel: 3.5 },
+        cherry: { bottomId: "midi_skirt", shoeId: "maryjane", sockId: "burgundy", scrunch: 1, heel: 3.0 },
+        street: { bottomId: "wide_denim", shoeId: "sneaker", sockId: "navy", scrunch: 3, heel: 2.5 },
+        sheer: { bottomId: "midi_skirt", shoeId: "loafer", sockId: "sheer", scrunch: 1, heel: 4.0 }
+      };
+
+      const state = {
+        bottomId: "crop_slacks",
+        shoeId: "loafer",
+        sockId: "white_rib",
+        scrunch: 2,
+        heel: 3.5
+      };
+
+      let toastTimer = null;
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function computeMetrics() {
+        let slim = 92;
+        if (state.scrunch >= 4) slim -= 11;
+        else if (state.scrunch === 2) slim += 3;
+        if (state.bottomId === "midi_skirt" && state.sockId === "sheer") slim += 3;
+        if (state.heel >= 3 && state.heel <= 5) slim += 2;
+        slim = Math.max(66, Math.min(99, slim));
+
+        const color = state.sockId === "white_rib" || state.sockId === "sheer" ? 95 : 91;
+        const walk = Math.max(68, Math.min(98, Math.round(100 - Math.max(0, state.heel - 3.5) * 7 - state.scrunch * 1.5)));
+        const score = Math.round((slim + color + walk) / 3);
+        const ratio = (2.0 + (state.heel * 0.12) - (state.scrunch * 0.08)).toFixed(1);
+        return { slim, color, walk, score, ratio };
+      }
+
+      function renderSvg() {
+        const bottom = BOTTOMS.find((b) => b.id === state.bottomId) || BOTTOMS[0];
+        const shoe = SHOES.find((s) => s.id === state.shoeId) || SHOES[0];
+        const sock = SOCKS.find((k) => k.id === state.sockId) || SOCKS[0];
+        const heelPx = Math.round(state.heel * 3.2);
+        const shoeY = 192 - heelPx;
+
+        let folds = "";
+        for (let i = 0; i < state.scrunch; i++) {
+          const fy = bottom.hemY + 14 + i * 13;
+          folds += `<path d="M126 ${fy} Q160 ${fy + 7} 194 ${fy}" fill="none" stroke="rgba(15,23,42,0.28)" stroke-width="2.5" stroke-linecap="round"/>`;
+        }
+
+        document.getElementById("svgWrap").innerHTML = `
+          <svg viewBox="0 0 320 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="바지·양말·신발 실시간 미리보기">
+            <!-- 바닥 그림자 -->
+            <ellipse cx="168" cy="212" rx="88" ry="8" fill="rgba(0,0,0,0.45)"/>
+            <!-- 양말 레이어 -->
+            <path d="M128 ${bottom.hemY} L192 ${bottom.hemY} L196 ${shoeY + 12} L128 ${shoeY + 12} Z" fill="${sock.color}" fill-opacity="${sock.opacity}" stroke="#CBD5E1" stroke-width="1.2"/>
+            ${folds}
+            <!-- 하의 밑단 -->
+            <path d="M104 20 L216 20 L206 ${bottom.hemY} L114 ${bottom.hemY} Z" fill="${bottom.color}"/>
+            <!-- 신발 굽 -->
+            <rect x="122" y="${shoeY + 18}" width="118" height="${heelPx}" rx="5" fill="#0F172A"/>
+            <!-- 신발 바디 -->
+            <path d="M120 ${shoeY} L196 ${shoeY} Q242 ${shoeY + 2} 250 ${shoeY + 14} Q252 ${shoeY + 22} 234 ${shoeY + 22} L120 ${shoeY + 22} Z" fill="${shoe.body}" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+            ${shoe.id === "maryjane" ? `<rect x="192" y="${shoeY - 1}" width="9" height="23" rx="3" fill="#FBBF24"/>` : ""}
+          </svg>
+        `;
+      }
+
+      function renderGrids() {
+        const bGrid = document.getElementById("bottomGrid");
+        bGrid.innerHTML = "";
+        BOTTOMS.forEach((b) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `opt-btn${b.id === state.bottomId ? " active" : ""}`;
+          btn.innerHTML = `<span class="swatch-dot" style="background:${b.color};"></span><span>${b.name}</span>`;
+          btn.addEventListener("click", () => { state.bottomId = b.id; updateAll(); });
+          bGrid.appendChild(btn);
+        });
+
+        const sGrid = document.getElementById("shoeGrid");
+        sGrid.innerHTML = "";
+        SHOES.forEach((s) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `opt-btn${s.id === state.shoeId ? " active" : ""}`;
+          btn.innerHTML = `<span class="swatch-dot" style="background:${s.body};"></span><span>${s.name}</span>`;
+          btn.addEventListener("click", () => { state.shoeId = s.id; updateAll(); });
+          sGrid.appendChild(btn);
+        });
+
+        const kGrid = document.getElementById("sockGrid");
+        kGrid.innerHTML = "";
+        SOCKS.forEach((k) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `opt-btn${k.id === state.sockId ? " active" : ""}`;
+          btn.innerHTML = `<span class="swatch-dot" style="background:${k.color}; opacity:${Math.max(0.55, k.opacity)};"></span><span>${k.name}</span>`;
+          btn.addEventListener("click", () => { state.sockId = k.id; updateAll(); });
+          kGrid.appendChild(btn);
+        });
+      }
+
+      function updateReport() {
+        const bottom = BOTTOMS.find((b) => b.id === state.bottomId) || BOTTOMS[0];
+        const shoe = SHOES.find((s) => s.id === state.shoeId) || SHOES[0];
+        const sock = SOCKS.find((k) => k.id === state.sockId) || SOCKS[0];
+        const { slim, color, walk, score, ratio } = computeMetrics();
+
+        document.getElementById("scrunchVal").textContent = `${state.scrunch}단`;
+        document.getElementById("heelVal").textContent = `${state.heel}cm`;
+        document.getElementById("bottomHint").textContent = bottom.hint;
+        document.getElementById("shoeHint").textContent = shoe.hint;
+        document.getElementById("sockHint").textContent = sock.hint;
+
+        document.getElementById("stageComboLbl").textContent = `${bottom.name} × ${shoe.name} × ${sock.name}`;
+        document.getElementById("ratioScorePill").textContent = `발목 비율 ${score}점`;
+
+        const badge = document.getElementById("ratioBadge");
+        badge.textContent = `황금 비율 1 : ${ratio}`;
+        badge.classList.toggle("warn", score < 82);
+
+        document.getElementById("valSlim").textContent = String(slim);
+        document.getElementById("valColor").textContent = String(color);
+        document.getElementById("valWalk").textContent = String(walk);
+        document.getElementById("barSlim").style.width = `${slim}%`;
+        document.getElementById("barColor").style.width = `${color}%`;
+        document.getElementById("barWalk").style.width = `${walk}%`;
+
+        document.getElementById("resGrade").textContent = score >= 90 ? "S등급 황금 비율" : score >= 82 ? "A등급 밸런스" : "주름·굽 조정 추천";
+        document.getElementById("resTitle").textContent = `${bottom.name} + ${sock.name} + ${shoe.name} 조합`;
+        document.getElementById("resDesc").textContent = `루즈핏 ${state.scrunch}단과 ${state.heel}cm 굽이 만드는 발끝 실루엣 진단 결과입니다.`;
+        document.getElementById("resFormula").textContent = `${bottom.name} + ${sock.name} ${state.scrunch}단 + ${state.heel}cm ${shoe.name} = 황금 비율 1:${ratio} (${score}점)`;
+
+        document.getElementById("tipAvoid").textContent = state.scrunch >= 3
+          ? "주름이 3단 이상이면 발목 라인이 가려질 수 있으니 1~2단으로 줄여 보세요."
+          : "양말과 신발 대비가 너무 강하면 발목이 잘려 보일 수 있습니다.";
+        document.getElementById("tipFix").textContent = `${sock.name} 컬러를 상의나 가방 포인트와 1회 반복해 통일감을 주세요.`;
+        document.getElementById("affDesc").textContent = `'${bottom.name}'에 어울리는 '${sock.name}' 및 '${shoe.name}' 추천 슬롯입니다.`;
+      }
+
+      function updateAll() {
+        document.getElementById("scrunchRange").value = String(state.scrunch);
+        document.getElementById("heelRange").value = String(state.heel);
+        renderGrids();
+        renderSvg();
+        updateReport();
+      }
+
+      document.getElementById("scrunchRange").addEventListener("input", (e) => {
+        state.scrunch = Number(e.target.value);
+        updateAll();
+      });
+
+      document.getElementById("heelRange").addEventListener("input", (e) => {
+        state.heel = Number(e.target.value);
+        updateAll();
+      });
+
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          Object.assign(state, p);
+          updateAll();
+          showToast(`${btn.textContent} 프리셋이 적용되었습니다!`);
+        });
+      });
+
+      document.getElementById("btnRandom").addEventListener("click", () => {
+        state.bottomId = BOTTOMS[Math.floor(Math.random() * BOTTOMS.length)].id;
+        state.shoeId = SHOES[Math.floor(Math.random() * SHOES.length)].id;
+        state.sockId = SOCKS[Math.floor(Math.random() * SOCKS.length)].id;
+        state.scrunch = Math.floor(Math.random() * 5);
+        state.heel = (Math.floor(Math.random() * 9) + 2) * 0.5;
+        updateAll();
+        showToast("랜덤 발끝 스타일링이 완성되었습니다!");
+      });
+
+      document.getElementById("btnDiagnose").addEventListener("click", () => {
+        updateAll();
+        showToast("황금 발목 비율 공식이 업데이트되었습니다!");
+      });
+
+      document.getElementById("btnReset").addEventListener("click", () => {
+        Object.assign(state, PRESETS.preppy);
+        updateAll();
+        showToast("기본 세팅으로 되돌렸습니다.");
+      });
+
+      document.getElementById("btnCopy").addEventListener("click", () => {
+        const bottom = BOTTOMS.find((b) => b.id === state.bottomId) || BOTTOMS[0];
+        const shoe = SHOES.find((s) => s.id === state.shoeId) || SHOES[0];
+        const sock = SOCKS.find((k) => k.id === state.sockId) || SOCKS[0];
+        const { score, ratio } = computeMetrics();
+        const txt = [
+          `🧦 [DailyCube Sock & Shoe Studio 황금 발목 비율]`,
+          `• 조합: ${bottom.name} + ${sock.name}(${state.scrunch}단) + ${shoe.name}(${state.heel}cm)`,
+          `• 비율 공식: 1 : ${ratio} (${score}점)`,
+          `👉 내 발끝 비율 계산하기: ${window.location.href}`
+        ].join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(() => {});
+        }
+        showToast("황금 발목 비율 공식이 복사되었습니다!");
+      });
+
+      document.getElementById("btnSavePng").addEventListener("click", () => {
+        const bottom = BOTTOMS.find((b) => b.id === state.bottomId) || BOTTOMS[0];
+        const shoe = SHOES.find((s) => s.id === state.shoeId) || SHOES[0];
+        const sock = SOCKS.find((k) => k.id === state.sockId) || SOCKS[0];
+        const { score, ratio } = computeMetrics();
+
+        const out = document.createElement("canvas");
+        out.width = 800; out.height = 680;
+        const g = out.getContext("2d");
+
+        const grad = g.createLinearGradient(0, 0, 800, 680);
+        grad.addColorStop(0, "#1E3254");
+        grad.addColorStop(1, "#07090F");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 800, 680);
+
+        g.fillStyle = "#0E1420";
+        g.beginPath(); g.roundRect(44, 44, 712, 592, 28); g.fill();
+        g.strokeStyle = "#38BDF8"; g.lineWidth = 3;
+        g.beginPath(); g.roundRect(60, 60, 680, 560, 22); g.stroke();
+
+        g.textAlign = "center";
+        g.fillStyle = "#93C5FD";
+        g.font = "800 17px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("SOCK & SHOE STUDIO · ANKLE RATIO CARD", 400, 120);
+
+        g.fillStyle = "#FFFFFF";
+        g.font = "900 32px 'Noto Sans KR', sans-serif";
+        g.fillText(`${bottom.name} × ${shoe.name}`, 400, 188);
+
+        g.fillStyle = "#FBBF24";
+        g.font = "800 24px 'Noto Sans KR', sans-serif";
+        g.fillText(`황금 비율 1 : ${ratio}  (${score}점)`, 400, 244);
+
+        g.fillStyle = "#E2E8F0";
+        g.font = "700 21px 'Noto Sans KR', sans-serif";
+        g.fillText(`양말: ${sock.name} · 루즈핏 ${state.scrunch}단 · 굽 ${state.heel}cm`, 400, 354);
+
+        g.fillStyle = "#94A3B8";
+        g.font = "700 16px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText("DailyCube · 슈즈 & 삭스 발끝 스타일링 시뮬레이터", 400, 582);
+
+        const a = document.createElement("a");
+        a.download = "sock-shoe-ratio-card.png";
+        a.href = out.toDataURL("image/png");
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        showToast("발끝 스타일링 카드(PNG)가 저장되었습니다!");
+      });
+
+      updateAll();
+    })();
+  </script>
+</body>
+</html>
