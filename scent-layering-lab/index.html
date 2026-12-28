@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>향수보다 은은한 살냄새 치트키! '바디·헤어 레이어링' 향기 조향소 (Scent Layering Lab) | DailyCube</title>
+  <meta name="description" content="독한 향수 대신 바디로션·헤어미스트·핸드크림으로 은은한 살냄새를 설계하는 3단 레이어링 향기 조향소. 4가지 잔향 이미지, 착향 포인트 가이드, 지속력 부스터 타이머, PNG 향기 처방전을 제공합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="향수보다 은은한 살냄새 치트키! '바디·헤어 레이어링' 향기 조향소 (Scent Layering Lab) | DailyCube" />
+  <meta property="og:description" content="비누향·코튼향·바닐라 머스크·무화과 그린 잔향과 바디(베이스)·헤어(미들)·핸드(탑) 3단 레이어링 레시피를 조합하세요." />
+  <meta property="og:url" content="https://dailycube.kr/scent-layering-lab/" />
+  <meta property="og:image" content="https://dailycube.kr/scent-layering-lab/og-image.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Scent Layering Lab — 바디·헤어 레이어링 향기 조향소",
+        "url": "https://dailycube.kr/scent-layering-lab/",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "ko",
+        "description": "바디로션, 헤어미스트, 핸드크림 3단 레이어링으로 은은한 살냄새 조합과 착향 포인트를 설계하는 인터랙티브 조향 시뮬레이터."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "DailyCube",
+            "item": "https://dailycube.kr/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Scent Layering Lab",
+            "item": "https://dailycube.kr/scent-layering-lab/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #152221;
+      --bg-bot: #090E10;
+      --surface: #111B1D;
+      --panel: #19272A;
+      --text: #F4FAF8;
+      --sage: #86EFAC;
+      --muted: #A9C2BC;
+      --line: #2C4646;
+      --amber: #FCD34D;
+      --mist: #7DD3FC;
+      --rose: #F9A8D4;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #24403D 0%, var(--bg-top) 48%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 64px;
+      line-height: 1.6;
+    }
+
+    .home-pill {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 99999;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: rgba(15, 23, 42, 0.86);
+      color: #FFFFFF;
+      font-family: var(--font-ko);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s ease;
+    }
+    .home-pill:hover { transform: scale(1.05); }
+
+    .lab-shell {
+      width: 100%;
+      max-width: 640px;
+      background: rgba(12, 20, 22, 0.96);
+      border: 1.5px solid #385B5A;
+      border-radius: 30px;
+      box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(134, 239, 172, 0.12);
+      overflow: hidden;
+    }
+
+    .lab-header {
+      background: linear-gradient(135deg, #21413F 0%, #132527 60%, #0B1214 100%);
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(134, 239, 172, 0.22);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .app-badge {
+      font-family: var(--font-en);
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      background: rgba(134, 239, 172, 0.16);
+      border: 1px solid rgba(134, 239, 172, 0.42);
+      color: #DCFCE7;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .longevity-pill {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--amber);
+      background: rgba(252, 211, 77, 0.14);
+      border: 1px solid rgba(252, 211, 77, 0.36);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .lab-sub {
+      font-size: 0.78rem;
+      color: #D7ECE6;
+    }
+
+    .body-pad {
+      padding: 20px 18px 26px;
+    }
+
+    h1 {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.34;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .sec-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--sage);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* 4가지 잔향 이미지 선택 */
+    .scent-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 500px) {
+      .scent-grid { grid-template-columns: 1fr; }
+    }
+
+    .scent-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+      color: var(--text);
+      font-family: var(--font-ko);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .scent-card:hover { border-color: rgba(134, 239, 172, 0.55); }
+    .scent-card.active {
+      border-color: var(--sage);
+      background: linear-gradient(155deg, #1F3C39 0%, #111F21 100%);
+      box-shadow: 0 8px 20px -8px rgba(134, 239, 172, 0.35);
+    }
+    .scent-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .scent-name { font-size: 0.84rem; font-weight: 900; color: #FFFFFF; }
+    .scent-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .scent-desc { font-size: 0.7rem; color: var(--muted); word-break: keep-all; }
+
+    /* 바디·헤어 착향 포인트 맵 */
+    .map-card {
+      background: linear-gradient(160deg, #1A2F30 0%, #0E1719 100%);
+      border: 1.5px solid #3C6362;
+      border-radius: 24px;
+      padding: 16px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    @media (max-width: 540px) {
+      .map-card { grid-template-columns: 1fr; justify-items: center; }
+    }
+
+    .body-svg {
+      width: 158px;
+      height: 196px;
+    }
+
+    .pulse-zone {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .pulse-zone:hover { transform: scale(1.12); }
+
+    .ratio-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .layer-row {
+      background: rgba(10, 18, 20, 0.76);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 9px 11px;
+    }
+    .layer-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .bar-bg {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* 상황별 고민 & 강도 조절 */
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 500px) {
+      .controls-row { grid-template-columns: 1fr; }
+    }
+    .ctrl-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 11px 12px;
+    }
+    .ctrl-box label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--mist);
+      margin-bottom: 5px;
+    }
+    .ctrl-box select,
+    .ctrl-box input[type="range"] {
+      width: 100%;
+      accent-color: var(--sage);
+    }
+    .ctrl-box select {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-family: var(--font-ko);
+      font-size: 0.75rem;
+    }
+
+    /* 지속력 2배 부스터 타이머 */
+    .booster-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .booster-info strong { display: block; font-size: 0.8rem; color: #FFFFFF; }
+    .booster-info span { font-size: 0.7rem; color: var(--muted); }
+    .booster-actions { display: flex; align-items: center; gap: 8px; }
+    .timer-readout {
+      font-family: var(--font-en);
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--amber);
+      min-width: 58px;
+      text-align: center;
+    }
+
+    /* 3단 레이어링 처방전 카드 */
+    .recipe-card {
+      background: linear-gradient(160deg, #172B2C 0%, #0D1618 100%);
+      border: 1.5px solid var(--sage);
+      border-radius: 22px;
+      padding: 16px 15px;
+    }
+    .recipe-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .recipe-tag {
+      font-family: var(--font-en);
+      font-size: 0.66rem;
+      font-weight: 900;
+      background: var(--sage);
+      color: #091816;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .recipe-title { font-size: 1.12rem; font-weight: 900; color: #FFFFFF; margin-bottom: 4px; }
+    .recipe-desc { font-size: 0.8rem; color: #D7ECE6; margin-bottom: 10px; }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .step-item {
+      background: rgba(9, 16, 18, 0.75);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 9px 11px;
+      font-size: 0.76rem;
+      color: #F4FAF8;
+    }
+    .step-item strong { color: var(--amber); }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .act-btn {
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      font-family: var(--font-ko);
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .act-btn:hover { border-color: var(--sage); }
+    .act-btn.primary {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #86EFAC 0%, #7DD3FC 100%);
+      color: #08181A;
+      border: none;
+      padding: 13px;
+      font-size: 0.84rem;
+      font-weight: 900;
+    }
+
+    .aff-card,
+    .aff-disc {
+      display: none !important;
+    }
+
+    .seo-guide-box {
+      width: 100%;
+      max-width: 640px;
+      margin-top: 22px;
+      background: rgba(12, 20, 22, 0.94);
+      border: 1px solid #385B5A;
+      border-radius: 24px;
+      padding: 22px 20px;
+      color: #D7ECE6;
+    }
+    .seo-guide-box h2 { font-size: 1.08rem; font-weight: 900; color: #FFFFFF; margin-bottom: 10px; }
+    .seo-guide-box h3 { font-size: 0.92rem; font-weight: 800; color: var(--sage); margin-top: 14px; margin-bottom: 6px; }
+    .seo-guide-box p,
+    .seo-guide-box li { font-size: 0.82rem; color: #B6D0CA; }
+    .seo-guide-box ul { padding-left: 18px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #F4FAF8;
+      color: #08181A;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <a href="../" class="home-pill" aria-label="데일리큐브 홈으로 이동">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="lab-shell">
+    <header class="lab-header">
+      <div class="header-top">
+        <span class="app-badge">SCENT LAYERING LAB</span>
+        <span class="longevity-pill" id="headerLongevity">지속력 약 6.5시간 · 2x 부스트</span>
+      </div>
+      <p class="lab-sub">바디로션(베이스) · 헤어미스트(미들) · 핸드크림(탑) 3단 살냄새 조향소</p>
+    </header>
+
+    <div class="body-pad">
+      <h1>향수보다 은은한 살냄새 치트키! '바디·헤어 레이어링' 향기 조향소</h1>
+      <p class="lead">독한 향수 대신 머리카락 끝과 손목에서 은은하게 올라오는 <strong>3단 레이어링 레시피</strong>와 지속력을 2배로 늘리는 착향 포인트를 설계해 보세요.</p>
+
+      <div class="sec-title">
+        <span>1. 원하는 잔향 이미지 선택</span>
+        <span id="activeScentLbl" style="color:var(--amber);">포근한 비누향</span>
+      </div>
+      <div class="scent-grid" id="scentGrid"></div>
+
+      <section class="map-card">
+        <svg class="body-svg" viewBox="0 0 160 200" role="img" aria-label="착향 포인트 가이드">
+          <!-- 헤어 미들 존 -->
+          <path d="M44 48 Q80 10 116 48 Q128 84 118 118 L42 118 Q32 84 44 48 Z" fill="#1F3B3E" stroke="#7DD3FC" stroke-width="1.5" />
+          <!-- 얼굴·목 -->
+          <ellipse cx="80" cy="64" rx="25" ry="30" fill="#2A4244" />
+          <rect x="69" y="88" width="22" height="22" rx="8" fill="#2A4244" />
+          <!-- 바디 베이스 존 -->
+          <path d="M36 114 Q80 104 124 114 L132 188 L28 188 Z" fill="#192D30" stroke="#86EFAC" stroke-width="1.5" />
+          <!-- 핸드 탑 존 -->
+          <circle cx="34" cy="166" r="11" fill="#253E40" stroke="#FCD34D" stroke-width="1.5" />
+          <circle cx="126" cy="166" r="11" fill="#253E40" stroke="#FCD34D" stroke-width="1.5" />
+          <!-- 클릭 가능한 착향 포인트 -->
+          <g class="pulse-zone" data-zone="hair">
+            <circle cx="106" cy="76" r="9" fill="#7DD3FC" opacity="0.88" />
+            <text x="106" y="79" text-anchor="middle" font-size="9" font-weight="900" fill="#08181A">M</text>
+          </g>
+          <g class="pulse-zone" data-zone="body">
+            <circle cx="80" cy="134" r="10" fill="#86EFAC" opacity="0.9" />
+            <text x="80" y="137" text-anchor="middle" font-size="9" font-weight="900" fill="#08181A">B</text>
+          </g>
+          <g class="pulse-zone" data-zone="hand">
+            <circle cx="34" cy="166" r="9" fill="#FCD34D" opacity="0.92" />
+            <text x="34" y="169" text-anchor="middle" font-size="9" font-weight="900" fill="#08181A">T</text>
+          </g>
+        </svg>
+
+        <div>
+          <div class="ratio-stack">
+            <div class="layer-row">
+              <div class="layer-top"><span style="color:var(--sage);">B · 바디로션 (베이스)</span><span id="ratioBody">45%</span></div>
+              <div class="bar-bg"><div class="bar-fill" id="barBody" style="width:45%; background:var(--sage);"></div></div>
+            </div>
+            <div class="layer-row">
+              <div class="layer-top"><span style="color:var(--mist);">M · 헤어미스트 (미들)</span><span id="ratioHair">35%</span></div>
+              <div class="bar-bg"><div class="bar-fill" id="barHair" style="width:35%; background:var(--mist);"></div></div>
+            </div>
+            <div class="layer-row">
+              <div class="layer-top"><span style="color:var(--amber);">T · 핸드크림 (탑)</span><span id="ratioHand">20%</span></div>
+              <div class="bar-bg"><div class="bar-fill" id="barHand" style="width:20%; background:var(--amber);"></div></div>
+            </div>
+          </div>
+          <p id="zoneTip" style="font-size:0.74rem; color:#D7ECE6;">포인트를 눌러 착향 순서를 확인하세요: <strong>B(쇄골·어깨) → M(모발 끝) → T(손목·손등)</strong></p>
+        </div>
+      </section>
+
+      <div class="controls-row">
+        <div class="ctrl-box">
+          <label for="worrySelect">오늘의 향기 고민</label>
+          <select id="worrySelect">
+            <option value="office">사무실·회의실 민폐 없는 은은함</option>
+            <option value="date">가까이 갔을 때만 나는 포근한 살냄새</option>
+            <option value="food">고기·카페 냄새 덮는 리프레시</option>
+            <option value="sleep">잠들기 전 베개에 남는 클린 무드</option>
+          </select>
+        </div>
+        <div class="ctrl-box">
+          <label for="strengthRange">잔향 강도: <span id="strengthVal">45% (초미세)</span></label>
+          <input type="range" id="strengthRange" min="20" max="90" value="45" />
+        </div>
+      </div>
+
+      <section class="booster-box">
+        <div class="booster-info">
+          <strong>⏱️ 3분 착향 골든타임 타이머</strong>
+          <span>바디 보습 직후 180초 안에 레이어링하면 지속력이 2배로 늘어납니다.</span>
+        </div>
+        <div class="booster-actions">
+          <span class="timer-readout" id="timerReadout">03:00</span>
+          <button type="button" class="act-btn" id="btnTimer">시작</button>
+        </div>
+      </section>
+
+      <section class="recipe-card">
+        <div class="recipe-head">
+          <span class="recipe-tag">3-STEP SCENT RECIPE</span>
+          <span id="noteBadge" style="font-size:0.72rem; font-weight:800; color:var(--sage);">SOAP · MUSK</span>
+        </div>
+        <h2 class="recipe-title" id="recipeTitle">샤워 직후 포근한 비누 살냄새 레이어</h2>
+        <p class="recipe-desc" id="recipeDesc"></p>
+
+        <div class="step-list" id="stepList"></div>
+
+        <div class="btn-row">
+          <button type="button" class="act-btn primary" id="btnSaveCard">🧴 3단 레이어링 처방전(PNG) 저장</button>
+          <button type="button" class="act-btn" id="btnShuffle">🎲 다른 조합</button>
+          <button type="button" class="act-btn" id="btnCopy">📋 레시피 복사</button>
+          <button type="button" class="act-btn" id="btnReset">↺ 초기화</button>
+        </div>
+
+        <div class="aff-card" data-aff-slot="scent-layering-recommend">
+          <strong>추천 레이어링 세트</strong>
+          <p id="affText">향기 조합에 맞춘 제휴 슬롯입니다.</p>
+        </div>
+        <p class="aff-disc">※ 이 영역은 제휴마케팅 링크가 포함될 수 있으며, 일정액의 수수료를 제공받을 수 있습니다.</p>
+      </section>
+    </div>
+  </main>
+
+  <article class="seo-guide-box" aria-label="바디 헤어 레이어링 가이드">
+    <h2>향수 없이 살냄새 지속력을 2배로 늘리는 3단 레이어링</h2>
+    <p>
+      <strong>Scent Layering Lab</strong>은 알코올 비중이 높은 향수 대신 유분·수분 층이 다른
+      <strong>바디로션(베이스) + 헤어미스트(미들) + 핸드크림(탑)</strong>을 겹쳐 잔향을 오래 머물게 하는 조향 가이드입니다.
+    </p>
+    <h3>핵심 착향 팁</h3>
+    <ul>
+      <li><strong>보습 선행:</strong> 물기가 살짝 남은 상태에서 바디로션을 바르면 휘발 속도가 느려집니다.</li>
+      <li><strong>동일 계열 매칭:</strong> 같은 향조를 쓰되 농도만 달리하면 향이 뭉개지지 않습니다.</li>
+      <li><strong>마찰 금지:</strong> 손목 핸드크림은 문지르지 말고 톡톡 두드려 탑 노트를 살리세요.</li>
+    </ul>
+  </article>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initScentLab() {
+      const SCENTS = [
+        {
+          id: "soap",
+          name: "🧼 포근한 비누향",
+          color: "#86EFAC",
+          badge: "SOAP · WHITE MUSK",
+          desc: "방금 샤워하고 나온 듯 깨끗하고 정돈된 살냄새를 만듭니다.",
+          body: "화이트 머스크 바디로션",
+          hair: "알코올 프리 클린 헤어미스트",
+          hand: "파우더리 코튼 핸드크림",
+          ratios: [45, 35, 20],
+          hours: "6.5h"
+        },
+        {
+          id: "cotton",
+          name: "👕 깨끗한 코튼향",
+          color: "#7DD3FC",
+          badge: "COTTON · ALDEHYDE",
+          desc: "햇살에 잘 말린 흰 셔츠처럼 담백하고 투명한 잔향이 남습니다.",
+          body: "무향·시어버터 베이스 로션",
+          hair: "린넨 코튼 헤어 에센스",
+          hand: "시트러스 머스크 핸드크림",
+          ratios: [40, 40, 20],
+          hours: "6.0h"
+        },
+        {
+          id: "vanilla",
+          name: "🍦 바닐라·머스크 살냄새",
+          color: "#FCD34D",
+          badge: "VANILLA · SKIN MUSK",
+          desc: "달콤함이 과하지 않게 체온과 섞여 포근한 여운을 남깁니다.",
+          body: "밀크·바닐라 바디 크림",
+          hair: "앰버 머스크 헤어 오일미스트",
+          hand: "통카빈 소프트 핸드밤",
+          ratios: [50, 30, 20],
+          hours: "8.0h"
+        },
+        {
+          id: "fig",
+          name: "🌿 무화과·그린향",
+          color: "#A7F3D0",
+          badge: "FIG · GREEN LEAF",
+          desc: "으깬 무화과 잎과 풀잎의 싱그러움으로 답답함을 덜어냅니다.",
+          body: "그린티·보태니컬 바디로션",
+          hair: "무화과 우드 헤어미스트",
+          hand: "베르가못 그린 핸드크림",
+          ratios: [40, 35, 25],
+          hours: "7.0h"
+        }
+      ];
+
+      const WORRY_TIPS = {
+        office: "사무실 환기가 부족할 때는 헤어미스트를 1회만 줄이고 바디·핸드 비중을 높이세요.",
+        date: "쇄골 안쪽과 귀 뒤 1cm 아래에 바디로션을 소량 레이어링하면 가까이 갈 때만 반응합니다.",
+        food: "외식 후에는 모발 끝(미들)에 그린·코튼 미스트를 25cm 거리에서 한 번만 감싸 주세요.",
+        sleep: "잠옷 소매와 손등에 핸드크림을 얇게 펴 바르면 아침까지 잔향이 남습니다."
+      };
+
+      const ZONE_TIPS = {
+        body: "B(베이스 · 바디로션): 쇄골·어깨·무릎 뒤처럼 체온이 완만하게 올라가는 부위에 바릅니다.",
+        hair: "M(미들 · 헤어미스트): 고개를 움직일 때마다 잔향이 퍼지도록 모발 끝 10cm 위주로 분사합니다.",
+        hand: "T(탑 · 핸드크림): 대화할 때 가장 먼저 닿는 손등·손목 안쪽에 얇게 얹습니다."
+      };
+
+      const state = {
+        scentId: "soap",
+        worry: "office",
+        strength: 45,
+        secondsLeft: 180,
+        timerId: null
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function currentScent() {
+        return SCENTS.find((s) => s.id === state.scentId) || SCENTS[0];
+      }
+
+      function renderScents() {
+        const grid = document.getElementById("scentGrid");
+        grid.innerHTML = "";
+        SCENTS.forEach((s) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `scent-card${state.scentId === s.id ? " active" : ""}`;
+          btn.innerHTML = `
+            <div class="scent-top">
+              <span class="scent-name">${s.name}</span>
+              <span class="scent-dot" style="background:${s.color};"></span>
+            </div>
+            <p class="scent-desc">${s.desc}</p>
+          `;
+          btn.addEventListener("click", () => {
+            state.scentId = s.id;
+            renderAll();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderAll() {
+        const s = currentScent();
+        const [b, m, t] = s.ratios;
+
+        document.getElementById("activeScentLbl").textContent = s.name;
+        document.getElementById("headerLongevity").textContent = `지속력 ${s.hours} · 2x 부스트`;
+        document.getElementById("noteBadge").textContent = s.badge;
+
+        document.getElementById("ratioBody").textContent = `${b}%`;
+        document.getElementById("ratioHair").textContent = `${m}%`;
+        document.getElementById("ratioHand").textContent = `${t}%`;
+        document.getElementById("barBody").style.width = `${b}%`;
+        document.getElementById("barHair").style.width = `${m}%`;
+        document.getElementById("barHand").style.width = `${t}%`;
+
+        const sLbl = state.strength < 40 ? "초미세" : state.strength < 70 ? "은은함" : "선명함";
+        document.getElementById("strengthVal").textContent = `${state.strength}% (${sLbl})`;
+
+        document.getElementById("recipeTitle").textContent = `${s.name} 3단 살냄새 레이어`;
+        document.getElementById("recipeDesc").textContent = `${s.desc} ${WORRY_TIPS[state.worry]}`;
+
+        const steps = [
+          `1. 베이스 (${b}%): <strong>${s.body}</strong> — 샤워 후 3분 이내 쇄골·어깨·종아리에 흡수`,
+          `2. 미들 (${m}%): <strong>${s.hair}</strong> — 빗질 전 모발 끝과 뒷목 라인에 은은하게 코팅`,
+          `3. 탑 (${t}%): <strong>${s.hand}</strong> — 손등·손목 맥박점에 얹어 대화할 때만 잔향 발현`
+        ];
+        const list = document.getElementById("stepList");
+        list.innerHTML = "";
+        steps.forEach((html) => {
+          const div = document.createElement("div");
+          div.className = "step-item";
+          div.innerHTML = html;
+          list.appendChild(div);
+        });
+
+        document.getElementById("affText").textContent = `${s.name} 레이어링 추천 세트 슬롯입니다.`;
+        renderScents();
+      }
+
+      document.querySelectorAll(".pulse-zone").forEach((el) => {
+        el.addEventListener("click", () => {
+          const z = el.dataset.zone;
+          document.getElementById("zoneTip").innerHTML = ZONE_TIPS[z] || "";
+        });
+      });
+
+      document.getElementById("worrySelect").addEventListener("change", (e) => {
+        state.worry = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById("strengthRange").addEventListener("input", (e) => {
+        state.strength = Number(e.target.value);
+        renderAll();
+      });
+
+      function updateTimerText() {
+        const m = String(Math.floor(state.secondsLeft / 60)).padStart(2, "0");
+        const sec = String(state.secondsLeft % 60).padStart(2, "0");
+        document.getElementById("timerReadout").textContent = `${m}:${sec}`;
+      }
+
+      document.getElementById("btnTimer").addEventListener("click", () => {
+        const btn = document.getElementById("btnTimer");
+        if (state.timerId) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+          btn.textContent = "시작";
+          return;
+        }
+        if (state.secondsLeft <= 0) state.secondsLeft = 180;
+        btn.textContent = "일시정지";
+        state.timerId = setInterval(() => {
+          state.secondsLeft -= 1;
+          updateTimerText();
+          if (state.secondsLeft <= 0) {
+            clearInterval(state.timerId);
+            state.timerId = null;
+            btn.textContent = "다시시작";
+            showToast("3분 착향 골든타임 완료! 잔향이 잘 고정되었습니다.");
+          }
+        }, 1000);
+      });
+
+      document.getElementById("btnShuffle").addEventListener("click", () => {
+        const idx = Math.floor(Math.random() * SCENTS.length);
+        state.scentId = SCENTS[idx].id;
+        state.strength = 25 + Math.floor(Math.random() * 60);
+        renderAll();
+        showToast("다른 잔향 레이어 조합으로 바꿨습니다.");
+      });
+
+      document.getElementById("btnCopy").addEventListener("click", () => {
+        const s = currentScent();
+        const [b, m, t] = s.ratios;
+        const txt = [
+          `🌿 [DailyCube Scent Layering Lab 레시피]`,
+          `• 잔향: ${s.name} (지속력 ${s.hours})`,
+          `• 3단 비율: 바디 ${b}% / 헤어 ${m}% / 핸드 ${t}%`,
+          `• 조합: ${s.body} + ${s.hair} + ${s.hand}`,
+          `👉 ${window.location.href}`
+        ].join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(() => {});
+        }
+        showToast("3단 레이어링 레시피가 복사되었습니다.");
+      });
+
+      document.getElementById("btnReset").addEventListener("click", () => {
+        state.scentId = "soap";
+        state.worry = "office";
+        state.strength = 45;
+        document.getElementById("worrySelect").value = "office";
+        document.getElementById("strengthRange").value = 45;
+        renderAll();
+        showToast("초기 상태로 되돌렸습니다.");
+      });
+
+      document.getElementById("btnSaveCard").addEventListener("click", () => {
+        const s = currentScent();
+        const [b, m, t] = s.ratios;
+        const canvas = document.createElement("canvas");
+        canvas.width = 760;
+        canvas.height = 640;
+        const g = canvas.getContext("2d");
+
+        const grad = g.createLinearGradient(0, 0, 760, 640);
+        grad.addColorStop(0, "#21413F");
+        grad.addColorStop(1, "#090E10");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 760, 640);
+
+        g.fillStyle = "#111B1D";
+        g.fillRect(42, 42, 676, 556);
+        g.strokeStyle = s.color;
+        g.lineWidth = 3;
+        g.strokeRect(58, 58, 644, 524);
+
+        g.textAlign = "center";
+        g.fillStyle = s.color;
+        g.font = "800 18px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText(`SCENT LAYERING LAB · ${s.badge}`, 380, 148);
+
+        g.fillStyle = "#FFFFFF";
+        g.font = "900 34px 'Noto Sans KR', sans-serif";
+        g.fillText(`${s.name} 3단 처방전`, 380, 212);
+
+        g.fillStyle = "#FCD34D";
+        g.font = "800 20px 'Noto Sans KR', sans-serif";
+        g.fillText(`비율  |  바디 ${b}% · 헤어 ${m}% · 핸드 ${t}%`, 380, 286);
+
+        g.fillStyle = "#D7ECE6";
+        g.font = "600 18px 'Noto Sans KR', sans-serif";
+        g.fillText(`베이스: ${s.body}`, 380, 344);
+        g.fillText(`미들: ${s.hair}`, 380, 384);
+        g.fillText(`탑: ${s.hand}`, 380, 424);
+
+        g.fillStyle = "#A9C2BC";
+        g.font = "700 15px 'Noto Sans KR', sans-serif";
+        g.fillText(`예상 지속력 ${s.hours} · DailyCube`, 380, 534);
+
+        const a = document.createElement("a");
+        a.download = `scent-layering-${s.id}.png`;
+        a.href = canvas.toDataURL("image/png");
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast("3단 레이어링 처방전(PNG)을 저장했습니다.");
+      });
+
+      updateTimerText();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
