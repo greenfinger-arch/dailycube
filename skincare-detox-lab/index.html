@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>스킨케어 다이어트! '과잉 영양 vs 수분 부족' 화장대 미니멀리즘 진단 (Skincare Detox Lab) | DailyCube</title>
+  <meta name="description" content="5~6단계 스킨케어 과부하를 스캔하고 성분 충돌 조합을 경고한 뒤 내 피부에 맞는 3-STEP 미니멀 루틴으로 줄여주는 실용 진단 툴. 7일 디톡스 챌린지, 레시피 복사, PNG 처방전 카드를 제공합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="스킨케어 다이어트! '과잉 영양 vs 수분 부족' 화장대 미니멀리즘 진단 (Skincare Detox Lab) | DailyCube" />
+  <meta property="og:description" content="평소 바르는 스킨케어 단계와 활성 성분을 체크해 과부하 지수, 성분 충돌 경고, 3-STEP 미니멀 루틴 처방전을 확인하세요." />
+  <meta property="og:url" content="https://dailycube.kr/skincare-detox-lab/" />
+  <meta property="og:image" content="https://dailycube.kr/skincare-detox-lab/og-image.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Skincare Detox Lab — 화장대 미니멀리즘 진단",
+        "url": "https://dailycube.kr/skincare-detox-lab/",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "ko",
+        "description": "다단계 스킨케어 과부하와 성분 충돌 조합을 진단하고 3-STEP 미니멀 루틴 및 7일 디톡스 처방전을 제공하는 인터랙티브 뷰티 툴."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "DailyCube",
+            "item": "https://dailycube.kr/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Skincare Detox Lab",
+            "item": "https://dailycube.kr/skincare-detox-lab/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #13211C;
+      --bg-bot: #080C0B;
+      --surface: #101A17;
+      --panel: #172521;
+      --text: #F2FBF7;
+      --mint: #6EE7B7;
+      --muted: #A6BFB5;
+      --line: #29423A;
+      --warn: #FBBF24;
+      --alert: #FB7185;
+      --sky: #7DD3FC;
+      --font-ko: 'Noto Sans KR', sans-serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #1F3B32 0%, var(--bg-top) 48%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: var(--font-ko);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 68px 14px 64px;
+      line-height: 1.6;
+    }
+
+    .home-pill {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 99999;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: rgba(15, 23, 42, 0.86);
+      color: #FFFFFF;
+      font-family: var(--font-ko);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s ease;
+    }
+    .home-pill:hover { transform: scale(1.05); }
+
+    .lab-shell {
+      width: 100%;
+      max-width: 640px;
+      background: rgba(11, 18, 16, 0.96);
+      border: 1.5px solid #33574B;
+      border-radius: 30px;
+      box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(110, 231, 183, 0.14);
+      overflow: hidden;
+    }
+
+    .lab-header {
+      background: linear-gradient(135deg, #1E3E33 0%, #11221D 58%, #09110E 100%);
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(110, 231, 183, 0.22);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .app-badge {
+      font-family: var(--font-en);
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      background: rgba(110, 231, 183, 0.16);
+      border: 1px solid rgba(110, 231, 183, 0.42);
+      color: #D1FAE5;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .load-pill {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--warn);
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .lab-sub {
+      font-size: 0.78rem;
+      color: #CFE9DE;
+    }
+
+    .body-pad {
+      padding: 20px 18px 26px;
+    }
+
+    h1 {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.34;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .lead {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .sec-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--mint);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* 스킨케어 단계 체크 그리드 */
+    .step-check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 500px) {
+      .step-check-grid { grid-template-columns: 1fr; }
+    }
+
+    .step-chk {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 15px;
+      padding: 10px 11px;
+      color: var(--text);
+      font-family: var(--font-ko);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.14s ease;
+    }
+    .step-chk:hover { border-color: rgba(110, 231, 183, 0.55); }
+    .step-chk.active {
+      border-color: var(--mint);
+      background: linear-gradient(150deg, #1B382F 0%, #101C18 100%);
+    }
+    .step-chk-name { font-size: 0.78rem; font-weight: 800; color: #FFFFFF; }
+    .step-chk-tag {
+      font-size: 0.63rem;
+      font-weight: 800;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .step-chk.active .step-chk-tag {
+      color: #071913;
+      background: var(--mint);
+    }
+
+    /* 활성 성분 충돌 스캐너 */
+    .active-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .act-chip {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 11px;
+      color: var(--muted);
+      font-family: var(--font-ko);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .act-chip.active {
+      border-color: var(--warn);
+      background: rgba(251, 191, 36, 0.15);
+      color: #FFFFFF;
+    }
+
+    /* 과부하 vs 수분부족 게이지 보드 */
+    .meter-card {
+      background: linear-gradient(160deg, #172B25 0%, #0D1613 100%);
+      border: 1.5px solid #355C4F;
+      border-radius: 22px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+    .meter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .meter-score {
+      font-family: var(--font-en);
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--warn);
+    }
+    .meter-verdict {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .bar-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .bar-pair { grid-template-columns: 1fr; }
+    }
+    .bar-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* 화장대 처방전 결과지 */
+    .rx-card {
+      background: linear-gradient(160deg, #162923 0%, #0C1412 100%);
+      border: 1.5px solid var(--mint);
+      border-radius: 24px;
+      padding: 16px 15px;
+      margin-bottom: 12px;
+    }
+    .rx-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .rx-badge {
+      font-family: var(--font-en);
+      font-size: 0.66rem;
+      font-weight: 900;
+      background: var(--mint);
+      color: #071913;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .rx-title { font-size: 1.12rem; font-weight: 900; color: #FFFFFF; margin-bottom: 4px; }
+    .rx-desc { font-size: 0.8rem; color: #CFE9DE; margin-bottom: 10px; }
+
+    .conflict-box {
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-size: 0.77rem;
+      color: #FFE4E6;
+      margin-bottom: 10px;
+    }
+    .conflict-box.safe {
+      background: rgba(110, 231, 183, 0.12);
+      border-color: rgba(110, 231, 183, 0.42);
+      color: #D1FAE5;
+    }
+
+    .minimal-3step {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 520px) {
+      .minimal-3step { grid-template-columns: 1fr; }
+    }
+    .m-step {
+      background: rgba(9, 16, 14, 0.78);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+    }
+    .m-step span { font-family: var(--font-en); font-size: 0.64rem; font-weight: 900; color: var(--sky); display: block; }
+    .m-step strong { font-size: 0.8rem; color: #FFFFFF; display: block; margin: 2px 0; }
+    .m-step p { font-size: 0.69rem; color: var(--muted); }
+
+    /* 7일 디톡스 체크리스트 */
+    .days-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .day-btn {
+      padding: 7px 2px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--font-ko);
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .day-btn.done {
+      border-color: var(--mint);
+      background: rgba(110, 231, 183, 0.2);
+      color: #FFFFFF;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .act-btn {
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      font-family: var(--font-ko);
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .act-btn:hover { border-color: var(--mint); }
+    .act-btn.primary {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #6EE7B7 0%, #7DD3FC 100%);
+      color: #071913;
+      border: none;
+      padding: 13px;
+      font-size: 0.84rem;
+      font-weight: 900;
+    }
+
+    .aff-card,
+    .aff-disc {
+      display: none !important;
+    }
+
+    .seo-guide-box {
+      width: 100%;
+      max-width: 640px;
+      margin-top: 22px;
+      background: rgba(11, 18, 16, 0.94);
+      border: 1px solid #33574B;
+      border-radius: 24px;
+      padding: 22px 20px;
+      color: #CFE9DE;
+    }
+    .seo-guide-box h2 { font-size: 1.08rem; font-weight: 900; color: #FFFFFF; margin-bottom: 10px; }
+    .seo-guide-box h3 { font-size: 0.92rem; font-weight: 800; color: var(--mint); margin-top: 14px; margin-bottom: 6px; }
+    .seo-guide-box p,
+    .seo-guide-box li { font-size: 0.82rem; color: #A6BFB5; }
+    .seo-guide-box ul { padding-left: 18px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #F2FBF7;
+      color: #071913;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100002;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <a href="../" class="home-pill" aria-label="데일리큐브 홈으로 이동">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="lab-shell">
+    <header class="lab-header">
+      <div class="header-top">
+        <span class="app-badge">SKINCARE DETOX LAB</span>
+        <span class="load-pill" id="headerLoad">과부하 지수 62 · 주의</span>
+      </div>
+      <p class="lab-sub">다단계 루틴 스캔 · 성분 충돌 경고 · 3-STEP 미니멀 처방전 · 7일 디톡스</p>
+    </header>
+
+    <div class="body-pad">
+      <h1>스킨케어 다이어트! '과잉 영양 vs 수분 부족' 화장대 미니멀리즘 진단</h1>
+      <p class="lead">5~6단계씩 겹쳐 바르다 트러블이 올라온다면 지금 필요한 건 추가 앰플이 아니라 <strong>화장대 다이어트</strong>입니다. 평소 쓰는 단계와 활성 성분을 체크해 보세요.</p>
+
+      <div class="sec-title">
+        <span>1. 현재 바르는 루틴 단계 체크</span>
+        <span id="stepCountLbl" style="color:var(--warn);">4 / 7 단계 선택</span>
+      </div>
+      <div class="step-check-grid" id="stepGrid"></div>
+
+      <div class="sec-title">
+        <span>2. 함께 쓰는 활성 성분 스캔 (충돌 조합 감지)</span>
+        <span style="color:var(--muted); font-weight:600;">복수 선택</span>
+      </div>
+      <div class="active-pills" id="activePills"></div>
+
+      <section class="meter-card">
+        <div class="meter-top">
+          <div>
+            <div style="font-size:0.7rem; color:var(--muted);">화장대 과부하 지수</div>
+            <div class="meter-score" id="overloadScore">62 / 100</div>
+          </div>
+          <span class="meter-verdict" id="verdictBadge">과잉 영양 + 속건조 의심</span>
+        </div>
+        <div class="bar-pair">
+          <div class="bar-item">
+            <label><span style="color:var(--alert);">과잉 영양·자극도</span><span id="overPct">68%</span></label>
+            <div class="track"><div class="fill" id="overBar" style="width:68%; background:var(--alert);"></div></div>
+          </div>
+          <div class="bar-item">
+            <label><span style="color:var(--sky);">수분 부족·장벽 피로</span><span id="dryPct">54%</span></label>
+            <div class="track"><div class="fill" id="dryBar" style="width:54%; background:var(--sky);"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="rx-card">
+        <div class="rx-head">
+          <span class="rx-badge">DETOX PRESCRIPTION</span>
+          <span id="daysDoneLbl" style="font-size:0.72rem; font-weight:800; color:var(--mint);">7일 디톡스 0/7일</span>
+        </div>
+        <h2 class="rx-title" id="rxTitle"></h2>
+        <p class="rx-desc" id="rxDesc"></p>
+
+        <div class="conflict-box" id="conflictBox"></div>
+
+        <div class="minimal-3step" id="minimalSteps"></div>
+
+        <div class="sec-title" style="margin-bottom:6px;">
+          <span>📅 7일 미니멀 디톡스 로그</span>
+          <span style="color:var(--muted); font-weight:600;">눌러서 기록</span>
+        </div>
+        <div class="days-row" id="daysRow"></div>
+
+        <div class="btn-row">
+          <button type="button" class="act-btn primary" id="btnSavePng">📋 화장대 미니멀 처방전(PNG) 저장</button>
+          <button type="button" class="act-btn" id="btnCopy">📄 처방전 복사</button>
+          <button type="button" class="act-btn" id="btnPresetHeavy">💥 풀세트 과부하</button>
+          <button type="button" class="act-btn" id="btnReset">↺ 초기화</button>
+        </div>
+
+        <div class="aff-card" data-aff-slot="detox-recommend">
+          <strong>3-STEP 미니멀 추천 아이템</strong>
+          <p id="affText">진단 결과에 맞춘 제휴 슬롯입니다.</p>
+        </div>
+        <p class="aff-disc">※ 이 영역은 제휴마케팅 링크가 포함될 수 있으며, 일정액의 수수료를 제공받을 수 있습니다.</p>
+      </section>
+    </div>
+  </main>
+
+  <article class="seo-guide-box" aria-label="스킨케어 다이어트 가이드">
+    <h2>트러블을 줄이는 화장대 미니멀리즘 3원칙</h2>
+    <p>
+      <strong>Skincare Detox Lab</strong>은 여러 기능성 제품을 동시에 레이어링할 때 발생하는
+      pH 불균형과 장벽 자극을 줄이고, 수분 진정·장벽 보습·자외선 차단 중심의 <strong>3-STEP 루틴</strong>으로 전환하도록 돕습니다.
+    </p>
+    <h3>피해야 할 대표 성분 충돌</h3>
+    <ul>
+      <li><strong>각질제거(AHA/BHA/PHA) + 고함량 레티놀:</strong> 동일 밤 루틴 병행 시 홍조와 각질 탈락 위험이 큽니다.</li>
+      <li><strong>비타민C + 고농도 산 성분:</strong> 자극 지수가 높아져 민감성 피부에서 따가움을 유발할 수 있습니다.</li>
+      <li><strong>고영양 크림 + 페이스 오일 과다:</strong> 모공 막힘과 좁쌀 트러블의 원인이 됩니다.</li>
+    </ul>
+  </article>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initDetoxLab() {
+      const ROUTINE_STEPS = [
+        { id: "pad", name: "토너패드", tag: "각질·정돈", over: 10, dry: 8 },
+        { id: "boost", name: "부스팅 에센스", tag: "수분·결", over: 6, dry: -6 },
+        { id: "amp2", name: "기능성 앰플 2종 이상", tag: "고농축", over: 22, dry: 10 },
+        { id: "rich", name: "고영양 크림", tag: "유분·영양", over: 16, dry: -10 },
+        { id: "oil", name: "페이스 오일", tag: "오일막", over: 15, dry: -8 },
+        { id: "sleep", name: "슬리핑 팩", tag: "밀폐·야간", over: 14, dry: -6 },
+        { id: "mist", name: "잦은 미스트 레이어", tag: "수분·증발", over: 4, dry: 14 }
+      ];
+
+      const ACTIVES = [
+        { id: "aha", label: "AHA/BHA 각질제거" },
+        { id: "retinol", label: "고함량 레티놀" },
+        { id: "vitc", label: "고농도 비타민C" },
+        { id: "niacin", label: "나이아신아마이드 10%+" }
+      ];
+
+      const state = {
+        steps: ["pad", "amp2", "rich", "sleep"],
+        actives: ["aha", "retinol"],
+        days: [false, false, false, false, false, false, false]
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function detectConflict() {
+        const a = state.actives;
+        if (a.includes("aha") && a.includes("retinol")) {
+          return {
+            safe: false,
+            text: "⚠️ 빼야 할 충돌 조합: '각질제거(AHA/BHA) + 고함량 레티놀' 동시 사용 — 같은 날 겹치지 말고 격일로 분리하세요."
+          };
+        }
+        if (a.includes("vitc") && (a.includes("aha") || a.includes("retinol"))) {
+          return {
+            safe: false,
+            text: "⚠️ 빼야 할 충돌 조합: '산/레티놀 + 고농도 비타민C' — 아침 비타민C, 저녁 진정·보습으로 시간대를 나누세요."
+          };
+        }
+        if (a.length >= 3) {
+          return {
+            safe: false,
+            text: "⚠️ 활성 성분 과다: 3가지 이상을 한 번에 쓰면 장벽 회복이 늦어집니다. 1가지만 남기고 나머지는 휴식하세요."
+          };
+        }
+        return {
+          safe: true,
+          text: "✅ 치명적 성분 충돌이 감지되지 않았습니다. 현재는 단계 수만 줄여도 충분합니다."
+        };
+      }
+
+      function calcMetrics() {
+        let over = 16;
+        let dry = 24;
+        state.steps.forEach((id) => {
+          const item = ROUTINE_STEPS.find((x) => x.id === id);
+          if (item) {
+            over += item.over;
+            dry += item.dry;
+          }
+        });
+        over += state.actives.length * 8;
+        const conflict = detectConflict();
+        if (!conflict.safe) over += 12;
+
+        over = Math.min(98, Math.max(12, over));
+        dry = Math.min(95, Math.max(15, dry));
+        const score = Math.round(over * 0.65 + dry * 0.35);
+
+        let verdict = "밸런스 양호";
+        let title = "가벼운 미니멀 유지 처방";
+        if (score >= 72) {
+          verdict = "극심한 스킨케어 과부하";
+          title = "화장대 7일 긴급 다이어트 처방";
+        } else if (score >= 52) {
+          verdict = "과잉 영양 + 속건조 의심";
+          title = "3-STEP 장벽 리셋 처방";
+        }
+
+        const hasOilHeavy = state.steps.includes("rich") || state.steps.includes("oil") || state.steps.includes("sleep");
+        const steps3 = hasOilHeavy
+          ? [
+              { s: "STEP 1", n: "미온수 · 약산성 세안", d: "피지·잔여물만 부드럽게 제거" },
+              { s: "STEP 2", n: "수분 진정 세럼", d: "판테놀·세라마이드 1회 레이어" },
+              { s: "STEP 3", n: "장벽 크림 (낮엔 선크림)", d: "오일·팩은 겹치지 않고 얇게 마무리" }
+            ]
+          : [
+              { s: "STEP 1", n: "순한 수분 토너/에센스", d: "패드 문지름 대신 손바닥 흡수" },
+              { s: "STEP 2", n: "단일 진정 앰플", d: "충돌 성분 없이 1종만 선택" },
+              { s: "STEP 3", n: "수분-유분 균형 로션", d: "당김이 느껴지는 부위만 덧바름" }
+            ];
+
+        return { over, dry, score, verdict, title, conflict, steps3 };
+      }
+
+      function renderStepGrid() {
+        const grid = document.getElementById("stepGrid");
+        grid.innerHTML = "";
+        ROUTINE_STEPS.forEach((st) => {
+          const active = state.steps.includes(st.id);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `step-chk${active ? " active" : ""}`;
+          btn.innerHTML = `<span class="step-chk-name">${active ? "☑ " : "☐ "}${st.name}</span><span class="step-chk-tag">${st.tag}</span>`;
+          btn.addEventListener("click", () => {
+            if (active) state.steps = state.steps.filter((x) => x !== st.id);
+            else state.steps.push(st.id);
+            renderAll();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderActives() {
+        const wrap = document.getElementById("activePills");
+        wrap.innerHTML = "";
+        ACTIVES.forEach((ac) => {
+          const active = state.actives.includes(ac.id);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `act-chip${active ? " active" : ""}`;
+          btn.textContent = `${active ? "✓ " : "+ "}${ac.label}`;
+          btn.addEventListener("click", () => {
+            if (active) state.actives = state.actives.filter((x) => x !== ac.id);
+            else state.actives.push(ac.id);
+            renderAll();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderDays() {
+        const row = document.getElementById("daysRow");
+        row.innerHTML = "";
+        state.days.forEach((done, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `day-btn${done ? " done" : ""}`;
+          btn.textContent = `D${idx + 1}`;
+          btn.addEventListener("click", () => {
+            state.days[idx] = !state.days[idx];
+            renderAll();
+          });
+          row.appendChild(btn);
+        });
+      }
+
+      function renderAll() {
+        const m = calcMetrics();
+        const doneDays = state.days.filter(Boolean).length;
+
+        document.getElementById("stepCountLbl").textContent = `${state.steps.length} / ${ROUTINE_STEPS.length} 단계 선택`;
+        document.getElementById("headerLoad").textContent = `과부하 지수 ${m.score} · ${m.verdict}`;
+        document.getElementById("overloadScore").textContent = `${m.score} / 100`;
+        document.getElementById("verdictBadge").textContent = m.verdict;
+
+        document.getElementById("overPct").textContent = `${m.over}%`;
+        document.getElementById("dryPct").textContent = `${m.dry}%`;
+        document.getElementById("overBar").style.width = `${m.over}%`;
+        document.getElementById("dryBar").style.width = `${m.dry}%`;
+
+        document.getElementById("daysDoneLbl").textContent = `7일 디톡스 ${doneDays}/7일`;
+        document.getElementById("rxTitle").textContent = m.title;
+        document.getElementById("rxDesc").textContent = `현재 ${state.steps.length}단계 루틴과 활성 성분 ${state.actives.length}종을 기준으로 산출한 미니멀 처방입니다.`;
+
+        const cBox = document.getElementById("conflictBox");
+        cBox.className = `conflict-box${m.conflict.safe ? " safe" : ""}`;
+        cBox.textContent = m.conflict.text;
+
+        const mGrid = document.getElementById("minimalSteps");
+        mGrid.innerHTML = "";
+        m.steps3.forEach((item) => {
+          const div = document.createElement("div");
+          div.className = "m-step";
+          div.innerHTML = `<span>${item.s}</span><strong>${item.n}</strong><p>${item.d}</p>`;
+          mGrid.appendChild(div);
+        });
+
+        document.getElementById("affText").textContent = `${m.verdict} 상태에 맞춘 3-STEP 추천 슬롯입니다.`;
+
+        renderStepGrid();
+        renderActives();
+        renderDays();
+      }
+
+      document.getElementById("btnPresetHeavy").addEventListener("click", () => {
+        state.steps = ROUTINE_STEPS.map((x) => x.id);
+        state.actives = ["aha", "retinol", "vitc"];
+        renderAll();
+        showToast("풀세트 과부하 시나리오를 불러왔습니다.");
+      });
+
+      document.getElementById("btnReset").addEventListener("click", () => {
+        state.steps = ["pad", "amp2", "rich", "sleep"];
+        state.actives = ["aha", "retinol"];
+        renderAll();
+        showToast("기본 진단 상태로 초기화했습니다.");
+      });
+
+      document.getElementById("btnCopy").addEventListener("click", () => {
+        const m = calcMetrics();
+        const txt = [
+          `🌿 [DailyCube Skincare Detox Lab 처방전]`,
+          `• 과부하 지수: ${m.score}/100 (${m.verdict})`,
+          `• ${m.conflict.text}`,
+          `• 3-STEP 루틴: ${m.steps3.map((x) => x.n).join(" → ")}`,
+          `👉 ${window.location.href}`
+        ].join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(() => {});
+        }
+        showToast("화장대 처방전이 복사되었습니다.");
+      });
+
+      document.getElementById("btnSavePng").addEventListener("click", () => {
+        const m = calcMetrics();
+        const canvas = document.createElement("canvas");
+        canvas.width = 760;
+        canvas.height = 640;
+        const g = canvas.getContext("2d");
+
+        const grad = g.createLinearGradient(0, 0, 760, 640);
+        grad.addColorStop(0, "#1E3E33");
+        grad.addColorStop(1, "#080C0B");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 760, 640);
+
+        g.fillStyle = "#101A17";
+        g.fillRect(42, 42, 676, 556);
+        g.strokeStyle = "#6EE7B7";
+        g.lineWidth = 3;
+        g.strokeRect(58, 58, 644, 524);
+
+        g.textAlign = "center";
+        g.fillStyle = "#6EE7B7";
+        g.font = "800 18px 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif";
+        g.fillText(`SKINCARE DETOX LAB · SCORE ${m.score}/100`, 380, 146);
+
+        g.fillStyle = "#FFFFFF";
+        g.font = "900 32px 'Noto Sans KR', sans-serif";
+        g.fillText(m.title, 380, 206);
+
+        g.fillStyle = "#FBBF24";
+        g.font = "800 19px 'Noto Sans KR', sans-serif";
+        g.fillText(`과잉 영양 ${m.over}%  |  수분 부족 ${m.dry}%`, 380, 266);
+
+        g.fillStyle = "#FFE4E6";
+        g.font = "700 16px 'Noto Sans KR', sans-serif";
+        g.fillText(m.conflict.text.slice(0, 48), 380, 326);
+
+        g.fillStyle = "#F2FBF7";
+        g.font = "700 19px 'Noto Sans KR', sans-serif";
+        m.steps3.forEach((st, i) => {
+          g.fillText(`${st.s}: ${st.n}`, 380, 392 + i * 42);
+        });
+
+        g.fillStyle = "#A6BFB5";
+        g.font = "700 15px 'Noto Sans KR', sans-serif";
+        g.fillText("DailyCube · 화장대 미니멀리즘 처방전", 380, 544);
+
+        const a = document.createElement("a");
+        a.download = `skincare-detox-${m.score}.png`;
+        a.href = canvas.toDataURL("image/png");
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast("화장대 미니멀 처방전(PNG)을 저장했습니다.");
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
