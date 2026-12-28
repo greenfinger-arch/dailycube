@@ -247,19 +247,6 @@
     "featured": false
   },
   {
-    "id": "desk-interior-test",
-    "title": "나에게 딱 맞는 데스크테리어 스타일 찾기",
-    "description": "나의 업무 몰입 스타일과 공간 취향을 분석해 집중력을 높여주는 찰떡궁합 책상 인테리어 유형을 추천해 드립니다.",
-    "category": "curation",
-    "categoryLabel": "✨ 취향·라이프 큐레이션",
-    "duration": "1분",
-    "tag": "데스크테리어",
-    "emoji": "🖥️",
-    "accentBg": "#e0f2fe",
-    "path": "./desk-interior-test/",
-    "featured": false
-  },
-  {
     "id": "instinct-detector",
     "title": "나를 지배하는 원초적 본능 · 야성 감지기",
     "description": "위기와 본능의 갈림길에서 내가 내리는 직관적 선택을 분석해 내면에 잠든 야성 유형과 생존 본능을 측정해 드립니다.",
