@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Silhouette-Ratio-Lab | 상·하의 실루엣 &amp; 기장 황금 비율 조율실</title>
+  <meta name="description" content="입을 옷 없는 아침 30초 컷! 주인공 아이템 1개를 고르면 X·A·I라인 실루엣 파트너, 넣어 입기(풀 턱인·프렌치 턱·꺼내 입기), 최적 신발 굽 높이와 캔버스 비율 카드를 처방해 드립니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2543168889330434" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --paper: #ffffff;
+      --ink: #16181d;
+      --muted: #5c6270;
+      --line: #e3dfd6;
+      --accent: #1d4ed8;
+      --accent-soft: #eef2ff;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --good: #0f766e;
+      --good-soft: #f0fdfa;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
+      background: radial-gradient(circle at top right, #e9eefc 0%, var(--bg) 48%, #efeae0 100%);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px 14px 136px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+    }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 22px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 3.2vw, 2.25rem); line-height: 1.2; }
+    .hero p { margin: 0; color: var(--muted); max-width: 760px; }
+    .workspace { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; align-items: start; }
+    @media (max-width: 920px) { .workspace { grid-template-columns: 1fr; } }
+    .panel, .stage-card, .seo-guide-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .panel-title { margin: 0 0 4px; font-size: 1.05rem; font-weight: 800; }
+    .panel-sub { margin: 0 0 14px; font-size: 0.86rem; color: var(--muted); }
+    .hero-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 560px) { .hero-grid { grid-template-columns: 1fr; } }
+    .pick-btn {
+      text-align: left;
+      border: 1.5px solid var(--line);
+      background: #fcfbf9;
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .pick-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+    .pick-slot { font-size: 0.72rem; font-weight: 800; color: var(--muted); }
+    .pick-name { display: block; font-size: 0.96rem; font-weight: 800; margin-top: 2px; }
+    .pick-meta { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .slider-row { margin-top: 14px; }
+    .slider-head { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .stage-card { position: sticky; top: 82px; }
+    .ratio-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin-bottom: 14px;
+    }
+    .score-num { font-size: 1.65rem; font-weight: 900; color: var(--accent); line-height: 1; }
+    .verdict-pill { font-size: 0.8rem; font-weight: 800; padding: 5px 11px; border-radius: 999px; background: var(--good-soft); color: var(--good); }
+    .verdict-pill.warn { background: var(--warn-soft); color: var(--warn); }
+    .svg-box { background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%); border: 1px solid var(--line); border-radius: 16px; padding: 12px; display: flex; justify-content: center; }
+    .svg-box svg { width: 100%; max-width: 340px; height: auto; }
+    .rx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .rx-box { border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; background: #fcfbf9; }
+    .rx-label { font-size: 0.72rem; font-weight: 800; color: var(--muted); display: block; }
+    .rx-val { font-size: 0.94rem; font-weight: 800; margin-top: 2px; display: block; }
+    .rx-note { font-size: 0.78rem; color: var(--muted); margin-top: 3px; display: block; }
+    .warning-box { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--warn-soft); border: 1px solid #fde68a; color: #78350f; font-size: 0.85rem; font-weight: 600; }
+    .aff-card { margin-top: 16px; padding: 14px 16px; border-radius: 14px; border: 1px dashed #cbd5e1; background: #f8fafc; font-size: 0.85rem; color: var(--muted); }
+    .aff-disc { font-size: 0.75rem; color: #94a3b8; margin-top: 6px; }
+    body.hide-aff .aff-card { display: none; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: var(--ink); color: #fff;
+      padding: 10px 16px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+      opacity: 0; transform: translateY(8px); transition: all 0.2s ease; z-index: 9999; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="hide-aff">
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed; top: 14px; left: 14px; z-index: 99999;
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.85); color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif; font-size: 13px; font-weight: 700;
+    text-decoration: none; border-radius: 999px; box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px); transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span><span>DailyCube</span>
+  </a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./"><span>SILHOUETTE RATIO LAB</span><span class="brand-tag">30s FIT</span></a>
+      <div class="actions">
+        <button type="button" class="btn" id="randomBtn">랜덤 비율 조합</button>
+        <button type="button" class="btn btn-primary" id="saveCardBtn">PNG 비율 카드 저장</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">VOLUME &amp; HEM PROPORTION ENGINE</span>
+      <h1>입을 옷 없는 아침 30초 컷!<br />상·하의 실루엣 &amp; 기장 황금 비율 조율실</h1>
+      <p>색상보다 먼저 맞춰야 할 것은 <strong>부피(볼륨) 대비와 기장 비율</strong>입니다. 주인공 아이템 1개를 고르면 X·A·I라인 파트너, 넣어 입기 공식, 최적 신발 굽 높이를 즉시 계산합니다.</p>
+    </section>
+
+    <div class="workspace">
+      <div>
+        <section class="panel">
+          <h2 class="panel-title">1. 오늘의 주인공 아이템 1개 픽</h2>
+          <p class="panel-sub">가장 먼저 입을 기준 아이템을 선택하세요.</p>
+          <div class="hero-grid" id="heroPicker"></div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">2. 실루엣 대비 라인 (X · A · I)</h2>
+          <div class="chip-row" id="linePicker">
+            <button type="button" class="chip active" data-line="X">X라인 (허리 강조)</button>
+            <button type="button" class="chip" data-line="A">A라인 (하단 확장)</button>
+            <button type="button" class="chip" data-line="I">I라인 (수직 연장)</button>
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>넣어 입기(Tuck) 방식</span><span id="tuckLabel">프렌치 턱</span></div>
+            <div class="chip-row" id="tuckPicker">
+              <button type="button" class="chip" data-tuck="full">풀 턱인</button>
+              <button type="button" class="chip active" data-tuck="french">프렌치 턱</button>
+              <button type="button" class="chip" data-tuck="out">꺼내 입기</button>
+            </div>
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>신발 굽 높이 보정</span><span id="heelVal">3.5 cm</span></div>
+            <input type="range" id="heelRange" min="0" max="9" step="0.5" value="3.5" />
+          </div>
+        </section>
+      </div>
+
+      <aside class="stage-card">
+        <div class="ratio-banner">
+          <div><div class="pick-slot">GOLDEN RATIO SCORE</div><div class="score-num" id="scoreDisplay">92점</div></div>
+          <span class="verdict-pill" id="verdictBadge">황금 밸런스</span>
+        </div>
+        <div class="svg-box">
+          <svg id="ratioSvg" viewBox="0 0 320 390" role="img" aria-label="상하의 실루엣 비율 시뮬레이터">
+            <circle cx="160" cy="42" r="22" fill="#e2e8f0" stroke="#334155" stroke-width="2" />
+            <rect x="151" y="62" width="18" height="20" rx="6" fill="#cbd5e1" />
+            <polygon id="svgTop" points="118,82 202,82 214,176 106,176" fill="#1d4ed8" fill-opacity="0.88" stroke="#0f172a" stroke-width="2" />
+            <line x1="80" y1="178" x2="240" y2="178" stroke="#64748b" stroke-dasharray="5 4" stroke-width="1.5" />
+            <polygon id="svgBottom" points="106,178 214,178 236,332 84,332" fill="#334155" fill-opacity="0.88" stroke="#0f172a" stroke-width="2" />
+            <rect x="98" y="334" width="52" height="16" rx="5" fill="#0f172a" />
+            <rect x="170" y="334" width="52" height="16" rx="5" fill="#0f172a" />
+            <text x="160" y="378" text-anchor="middle" font-size="12" font-weight="700" fill="#475569" id="svgCaption">X-LINE · 3.5cm</text>
+          </svg>
+        </div>
+        <div class="rx-grid">
+          <div class="rx-box"><span class="rx-label">추천 파트너</span><span class="rx-val" id="partnerName">-</span><span class="rx-note" id="partnerReason">-</span></div>
+          <div class="rx-box"><span class="rx-label">최적 신발 굽</span><span class="rx-val" id="heelRx">-</span><span class="rx-note" id="shoeRx">-</span></div>
+        </div>
+        <div class="warning-box" id="collisionNote"></div>
+      </aside>
+    </div>
+
+    <article class="seo-guide-box">
+      <h2>실루엣 비율 조율 가이드</h2>
+      <p>컬러보다 먼저 볼륨 대비와 기장 비율을 맞추면 다리 라인이 훨씬 정돈됩니다.</p>
+      <div class="aff-card">추천 스타일링 아이템 슬롯<div class="aff-disc">일부 제휴 링크가 포함될 수 있습니다.</div></div>
+    </article>
+  </main>
+
+  <div class="toast" id="toast">저장 완료</div>
+  <script>
+    const HERO_ITEMS = [
+      { id: 'crop-cardigan', slot: 'TOP · HERO', name: '크롭 가디건', meta: '짧은 기장 · 컴팩트', vol: 35, len: 38, partner: '와이드 슬랙스', reason: '짧은 상의 + 긴 하의로 1:2 비율 극대화', bestLine: 'A', bestTuck: 'out', heel: 3.0, shoe: '스퀘어 토 로퍼 / 슬링백' },
+      { id: 'oversized-shirt', slot: 'TOP · HERO', name: '오버핏 셔츠', meta: '넉넉한 볼륨 · 힙 커버', vol: 82, len: 68, partner: '미디 H라인 스커트', reason: '상단 볼륨을 슬림한 직선 하의로 진정', bestLine: 'X', bestTuck: 'french', heel: 4.5, shoe: '포인티드 펌프스 / 부츠' },
+      { id: 'wide-slacks', slot: 'BOTTOM · HERO', name: '와이드 슬랙스', meta: '롱 기장 · 드레이프', vol: 78, len: 92, partner: '크롭 가디건', reason: '하단 기장이 길수록 상단은 짧고 타이트하게', bestLine: 'I', bestTuck: 'full', heel: 5.0, shoe: '플랫폼 더비 / 히든 굽' },
+      { id: 'midi-h-skirt', slot: 'BOTTOM · HERO', name: '미디 H라인 스커트', meta: '무릎 아래 · 슬림', vol: 42, len: 64, partner: '오버핏 셔츠', reason: '직선 스커트에 루즈 셔츠를 더해 세련된 대비', bestLine: 'X', bestTuck: 'french', heel: 4.0, shoe: '키튼힐 / 슬림 앵클부츠' },
+      { id: 'pleated-long-skirt', slot: 'BOTTOM · HERO', name: '플리츠 롱스커트', meta: '발목 기장 · 풍성', vol: 86, len: 95, partner: '타이트 니트 탑', reason: '주름 볼륨이 크므로 상체는 슬림하게 고정', bestLine: 'A', bestTuck: 'full', heel: 2.5, shoe: '심플 스니커즈 / 발레 플랫' },
+      { id: 'bootcut-denim', slot: 'BOTTOM · HERO', name: '부츠컷 데님', meta: '무릎 아래 플레어', vol: 62, len: 88, partner: '숏 재킷 · 크롭 탑', reason: '플레어 라인이 종아리 비율을 길게 연장', bestLine: 'X', bestTuck: 'full', heel: 5.5, shoe: '청키 로퍼 / 웨스턴 부츠' }
+    ];
+    const state = { heroId: HERO_ITEMS[0].id, line: 'X', tuck: 'french', heel: 3.5 };
+    const heroPicker = document.getElementById('heroPicker');
+    const linePicker = document.getElementById('linePicker');
+    const tuckPicker = document.getElementById('tuckPicker');
+    const heelRange = document.getElementById('heelRange');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 1800);
+    }
+    function computeFit() {
+      const hero = HERO_ITEMS.find(i => i.id === state.heroId) || HERO_ITEMS[0];
+      let score = 84 + (state.line === hero.bestLine ? 7 : 0) + (state.tuck === hero.bestTuck ? 5 : 0);
+      score += Math.max(0, 6 - Math.round(Math.abs(state.heel - hero.heel) * 2));
+      if (hero.vol >= 75 && state.tuck === 'out') score -= 12;
+      if (hero.len >= 88 && state.heel < 2) score -= 9;
+      score = Math.max(55, Math.min(99, score));
+      let warning = `비율 안정: ${hero.name} 기준 ${state.line}라인과 ${state.heel.toFixed(1)}cm 굽 조합이 하체 라인을 정돈합니다.`;
+      if (hero.vol >= 75 && state.tuck === 'out') warning = '부피 충돌 주의: 볼륨이 큰 아이템을 꺼내 입으면 허리선이 사라집니다. 프렌치 턱 또는 풀 턱인을 권장합니다.';
+      else if (hero.len >= 88 && state.heel < 2) warning = '기장 끌림 주의: 롱/와이드 하의에 굽이 너무 낮으면 밑단이 접힐 수 있습니다.';
+      return { hero, score, warning };
+    }
+    function render() {
+      heroPicker.innerHTML = HERO_ITEMS.map(item => `
+        <button type="button" class="pick-btn ${item.id === state.heroId ? 'active' : ''}" data-hero="${item.id}">
+          <span class="pick-slot">${item.slot}</span><span class="pick-name">${item.name}</span><span class="pick-meta">${item.meta}</span>
+        </button>`).join('');
+      const { hero, score, warning } = computeFit();
+      const tuckNames = { full: '풀 턱인', french: '프렌치 턱', out: '꺼내 입기' };
+      document.getElementById('tuckLabel').textContent = tuckNames[state.tuck];
+      document.getElementById('heelVal').textContent = `${state.heel.toFixed(1)} cm`;
+      document.getElementById('scoreDisplay').textContent = `${score}점`;
+      const badge = document.getElementById('verdictBadge');
+      badge.textContent = score >= 88 ? '황금 밸런스' : '비율 재조율 권장';
+      badge.classList.toggle('warn', score < 88);
+      document.getElementById('partnerName').textContent = hero.partner;
+      document.getElementById('partnerReason').textContent = hero.reason;
+      document.getElementById('heelRx').textContent = `${hero.heel.toFixed(1)} cm 추천`;
+      document.getElementById('shoeRx').textContent = hero.shoe;
+      document.getElementById('collisionNote').textContent = warning;
+
+      const topSpread = state.line === 'A' ? 26 : state.line === 'X' ? 40 : 34;
+      const topBottom = state.tuck === 'out' ? 196 : state.tuck === 'french' ? 184 : 178;
+      const botSpread = state.line === 'A' ? 78 : state.line === 'X' ? 66 : 54;
+      const hemY = 332 - Math.min(18, state.heel * 2);
+      document.getElementById('svgTop').setAttribute('points', `${160 - topSpread},82 ${160 + topSpread},82 ${160 + topSpread + 10},${topBottom} ${160 - topSpread - 10},${topBottom}`);
+      document.getElementById('svgBottom').setAttribute('points', `${160 - topSpread - 8},178 ${160 + topSpread + 8},178 ${160 + botSpread},${hemY} ${160 - botSpread},${hemY}`);
+      document.getElementById('svgCaption').textContent = `${state.line}-LINE · ${state.heel.toFixed(1)}cm`;
+    }
+    heroPicker.addEventListener('click', e => {
+      const btn = e.target.closest('[data-hero]'); if (!btn) return;
+      state.heroId = btn.dataset.hero;
+      const item = HERO_ITEMS.find(i => i.id === state.heroId);
+      if (item) {
+        state.line = item.bestLine; state.tuck = item.bestTuck; state.heel = item.heel; heelRange.value = item.heel;
+        linePicker.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.line === state.line));
+        tuckPicker.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.tuck === state.tuck));
+      }
+      render();
+    });
+    linePicker.addEventListener('click', e => {
+      const btn = e.target.closest('[data-line]'); if (!btn) return;
+      state.line = btn.dataset.line;
+      linePicker.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.line === state.line));
+      render();
+    });
+    tuckPicker.addEventListener('click', e => {
+      const btn = e.target.closest('[data-tuck]'); if (!btn) return;
+      state.tuck = btn.dataset.tuck;
+      tuckPicker.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.tuck === state.tuck));
+      render();
+    });
+    heelRange.addEventListener('input', () => { state.heel = Number(heelRange.value); render(); });
+    document.getElementById('randomBtn').addEventListener('click', () => {
+      const item = HERO_ITEMS[Math.floor(Math.random() * HERO_ITEMS.length)];
+      const lines = ['X', 'A', 'I'], tucks = ['full', 'french', 'out'];
+      state.heroId = item.id; state.line = lines[Math.floor(Math.random() * 3)]; state.tuck = tucks[Math.floor(Math.random() * 3)];
+      state.heel = Math.floor(Math.random() * 13) * 0.5 + 1.5; heelRange.value = state.heel;
+      linePicker.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.line === state.line));
+      tuckPicker.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.tuck === state.tuck));
+      render(); showToast('랜덤 비율 조합 생성');
+    });
+    document.getElementById('saveCardBtn').addEventListener('click', () => {
+      const { hero, score } = computeFit();
+      const canvas = document.createElement('canvas'); canvas.width = 900; canvas.height = 520;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#f6f4ef'; ctx.fillRect(0, 0, 900, 520);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(36, 36, 828, 448);
+      ctx.fillStyle = '#1d4ed8'; ctx.font = 'bold 20px "Noto Sans KR", sans-serif'; ctx.fillText('SILHOUETTE RATIO LAB · 처방 카드', 74, 96);
+      ctx.fillStyle = '#16181d'; ctx.font = '900 44px "Noto Sans KR", sans-serif'; ctx.fillText(`${score}점 · ${hero.name} + ${hero.partner}`, 74, 175);
+      ctx.fillStyle = '#475569'; ctx.font = '600 24px "Noto Sans KR", sans-serif';
+      ctx.fillText(`실루엣: ${state.line}라인 | 턱인: ${state.tuck} | 굽: ${state.heel.toFixed(1)}cm`, 74, 245);
+      ctx.fillText(`추천 슈즈: ${hero.shoe}`, 74, 305);
+      const a = document.createElement('a'); a.download = 'silhouette-ratio-card.png'; a.href = canvas.toDataURL('image/png'); a.click();
+      showToast('PNG 비율 카드 다운로드 완료');
+    });
+    render();
+  </script>
+</body>
+</html>
