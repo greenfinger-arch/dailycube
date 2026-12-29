@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TPO 드레스코드 처방전 | 상황별 호감도 200% 시뮬레이터 (TPO-dresscode-lab)</title>
+  <meta name="description" content="소개팅·하객룩·면접·여행지까지! 과하지도 부족하지도 않은 TPO 드레스코드 처방전. 추천 원피스·셋업 실루엣, NG 디테일 경고, 대화 시선이 머무는 상반신 포인트와 처방 카드를 발급합니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2543168889330434" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --paper: #ffffff;
+      --paper-soft: #faf7f2;
+      --ink: #181a20;
+      --muted: #5e6472;
+      --line: #e5dfd5;
+      --accent: #7c3f58;
+      --accent-soft: #f8eff3;
+      --gold: #9a6b2f;
+      --gold-soft: #fbf5ea;
+      --good: #0f766e;
+      --good-soft: #f0fdfa;
+      --warn: #b45309;
+      --warn-soft: #fff7ed;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --shadow: 0 16px 40px rgba(24, 26, 32, 0.06);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 6% 2%, #f4e8ed 0%, transparent 40%),
+        radial-gradient(circle at 94% 0%, #f4ecde 0%, transparent 38%),
+        var(--bg);
+      line-height: 1.56;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 상단 헤더 (홈 버튼 간섭 방지 여백 포함) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 13px 20px 13px 136px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 0.98rem;
+    }
+    .brand-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+    }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #622f44; border-color: #622f44; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 26px 20px 72px; }
+
+    /* 히어로 */
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 28px 30px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.38fr 0.62fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.48rem, 3vw, 2.18rem);
+      line-height: 1.22;
+      letter-spacing: -0.03em;
+    }
+    .hero p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .hero-stats {
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: grid;
+      gap: 9px;
+    }
+    .stat-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; }
+    .stat-row span { color: var(--muted); font-weight: 600; }
+    .stat-row strong { color: var(--ink); font-weight: 800; }
+
+    /* 워크스페이스 */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(24, 26, 32, 0.03);
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .panel-title { margin: 0; font-size: 1.04rem; font-weight: 800; }
+    .step-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .panel-sub { margin: 0 0 14px; font-size: 0.85rem; color: var(--muted); }
+
+    /* 일정 선택 카드 */
+    .occ-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .occ-card {
+      text-align: left;
+      border: 1.5px solid var(--line);
+      background: var(--paper-soft);
+      border-radius: 16px;
+      padding: 13px 14px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+    .occ-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .occ-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .occ-emoji { font-size: 1.25rem; display: block; margin-bottom: 4px; }
+    .occ-name { font-size: 0.94rem; font-weight: 800; color: var(--ink); display: block; }
+    .occ-desc { font-size: 0.77rem; color: var(--muted); margin-top: 3px; display: block; }
+
+    /* 분위기 밸런스 슬라이더 */
+    .vibe-box {
+      margin-top: 16px;
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .vibe-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .vibe-center { color: var(--accent); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    /* 칩 선택 */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chip:hover { border-color: var(--accent); }
+    .chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+    /* 실루엣 옵션 */
+    .sil-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .sil-card {
+      text-align: left;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      padding: 11px 13px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .sil-card:hover { border-color: var(--accent); }
+    .sil-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .sil-name { font-size: 0.9rem; font-weight: 800; color: var(--ink); display: block; }
+    .sil-tag { font-size: 0.74rem; color: var(--muted); display: block; margin-top: 2px; }
+
+    /* 처방전 스테이지 */
+    .rx-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      position: sticky;
+      top: 78px;
+      box-shadow: var(--shadow);
+    }
+    .rx-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1.5px dashed var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+    .rx-code { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; color: var(--gold); }
+    .rx-title { margin: 2px 0 0; font-size: 1.24rem; font-weight: 900; }
+    .like-meter { text-align: right; }
+    .like-num { font-size: 1.55rem; font-weight: 900; color: var(--accent); line-height: 1; }
+    .like-sub { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+
+    .stage-visual {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 14px;
+      align-items: center;
+      background: linear-gradient(180deg, #faf7f2 0%, #f1ece4 100%);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .stage-visual svg { width: 100%; max-width: 190px; height: auto; margin: 0 auto; display: block; }
+    .zone-list { display: grid; gap: 8px; }
+    .zone-box {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .zone-label { font-size: 0.71rem; font-weight: 800; color: var(--accent); display: block; }
+    .zone-val { font-size: 0.86rem; font-weight: 800; color: var(--ink); display: block; margin-top: 1px; }
+    .zone-desc { font-size: 0.76rem; color: var(--muted); display: block; margin-top: 2px; }
+
+    .alert-ng {
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .alert-ng.safe {
+      background: var(--good-soft);
+      border-color: #99f6e4;
+      color: #115e59;
+    }
+
+    .point-box {
+      border-radius: 14px;
+      padding: 13px 14px;
+      background: var(--gold-soft);
+      border: 1px solid #ead8b7;
+      color: #5c3d14;
+      font-size: 0.84rem;
+    }
+    .point-box strong { display: block; font-size: 0.88rem; margin-bottom: 3px; }
+
+    /* 하단 체크리스트 & 에티켓 매트릭스 */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 6px;
+    }
+    .etiquette-list { display: grid; gap: 8px; }
+    .et-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      font-size: 0.83rem;
+    }
+    .et-key { font-weight: 800; color: var(--ink); }
+    .et-val { font-weight: 700; color: var(--accent); text-align: right; }
+
+    .check-list { display: grid; gap: 8px; }
+    .check-item {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+    .check-item input { margin-top: 3px; accent-color: var(--accent); }
+
+    /* SEO 가이드 & 제휴 슬롯 */
+    .seo-guide-box {
+      margin-top: 24px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .seo-guide-box h2 { margin: 0 0 8px; font-size: 1.06rem; color: var(--ink); }
+    .aff-card {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .aff-disc { font-size: 0.74rem; color: #94a3b8; margin-top: 6px; }
+    body.hide-aff .aff-card { display: none; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+      z-index: 9999;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .hero, .workspace, .bottom-grid { grid-template-columns: 1fr; }
+      .rx-card { position: static; }
+      .stage-visual { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 12px 14px 12px 128px; }
+      .occ-grid, .sil-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="hide-aff">
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    background: rgba(15, 23, 42, 0.88);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span>TPO DRESSCODE LAB</span>
+        <span class="brand-tag">200% IMPRESSION</span>
+      </a>
+      <div class="top-actions">
+        <button type="button" class="btn" id="bestFitBtn">상황별 최적 처방</button>
+        <button type="button" class="btn" id="copyRxBtn">처방전 복사</button>
+        <button type="button" class="btn btn-primary" id="saveCardBtn">PNG 처방 카드 저장</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">OCCASION · SILHOUETTE · EYE-LINE PRESCRIPTION</span>
+        <h1>소개팅·하객룩·면접·여행지!<br />상황별 호감도 200% TPO 드레스코드 처방전</h1>
+        <p>너무 꾸미면 부담스럽고 대충 입으면 성의 없어 보이는 미묘한 자리에서, 상대방의 시선이 머무는 <strong>상반신(얼굴 주변) 포인트</strong>와 <strong>원피스·셋업 실루엣</strong>, 피해야 할 <strong>NG 디테일</strong>까지 한 장의 처방전으로 정리해 드립니다.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-row"><span>선택한 일정</span><strong id="heroOcc">첫 만남 · 소개팅</strong></div>
+        <div class="stat-row"><span>강조 무드</span><strong id="heroVibe">부드러운 온화함 70%</strong></div>
+        <div class="stat-row"><span>추천 실루엣</span><strong id="heroSil">A라인 니트 원피스</strong></div>
+        <div class="stat-row"><span>호감도 지수</span><strong id="heroScore">184 / 200</strong></div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <!-- 좌측 컨트롤 -->
+      <div>
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">1. 오늘의 핵심 일정 &amp; 강조할 분위기</h2>
+            <span class="step-badge">STEP 1</span>
+          </div>
+          <p class="panel-sub">자리의 성격과 나만의 강점(온화함 vs 프로페셔널함)을 선택하세요.</p>
+
+          <div class="occ-grid" id="occGrid">
+            <button type="button" class="occ-card active" data-occ="date">
+              <span class="occ-emoji">💐</span>
+              <span class="occ-name">설레는 첫 만남 · 소개팅</span>
+              <span class="occ-desc">경계심을 낮추고 기억에 남는 한 끗 디테일</span>
+            </button>
+            <button type="button" class="occ-card" data-occ="wedding">
+              <span class="occ-emoji">🥂</span>
+              <span class="occ-name">민폐 없는 세련된 하객룩</span>
+              <span class="occ-desc">주인공을 해치지 않으면서 사진에서 단정한 핏</span>
+            </button>
+            <button type="button" class="occ-card" data-occ="interview">
+              <span class="occ-emoji">💼</span>
+              <span class="occ-name">신뢰감 주는 면접·PT</span>
+              <span class="occ-desc">자세와 발성까지 돋보이는 구조적 상반신</span>
+            </button>
+            <button type="button" class="occ-card" data-occ="trip">
+              <span class="occ-emoji">📸</span>
+              <span class="occ-name">인생샷 남기는 여행·브런치</span>
+              <span class="occ-desc">자연광과 움직임에 반응하는 경쾌한 실루엣</span>
+            </button>
+          </div>
+
+          <div class="vibe-box">
+            <div class="vibe-labels">
+              <span>부드러운 온화함</span>
+              <span class="vibe-center" id="vibeCenterLabel">온화 65 : 35 프로</span>
+              <span>세련된 프로페셔널함</span>
+            </div>
+            <input type="range" id="vibeSlider" min="0" max="100" step="5" value="35" />
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">2. 추천 원피스·셋업 실루엣 선택</h2>
+            <span class="step-badge">STEP 2</span>
+          </div>
+          <p class="panel-sub">좌석에 앉았을 때와 서서 인사할 때의 라인을 함께 고려해 고르세요.</p>
+          <div class="sil-grid" id="silGrid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">3. 상반신(얼굴 주변) 포인트 &amp; NG 디테일 점검</h2>
+            <span class="step-badge">STEP 3</span>
+          </div>
+          <p class="panel-sub">대화할 때 상대방 시선이 가장 오래 머무는 넥라인·액세서리·NG 요소를 조합해 보세요.</p>
+
+          <div class="chip-row" id="neckChips" style="margin-bottom:12px;">
+            <button type="button" class="chip active" data-neck="soft-v">소프트 V넥 · 라운드</button>
+            <button type="button" class="chip" data-neck="collar">테일러드 카라 · 블라우스</button>
+            <button type="button" class="chip" data-neck="boat">보트넥 · 쇄골 프레임</button>
+            <button type="button" class="chip" data-neck="mock">클린 모크넥</button>
+          </div>
+
+          <div class="chip-row" id="ngChips">
+            <button type="button" class="chip" data-ng="none">NG 없음 (정돈 완료)</button>
+            <button type="button" class="chip active" data-ng="loud-logo">과한 로고·화이트 하객</button>
+            <button type="button" class="chip" data-ng="wrinkle">구김 심한 린넨·치마</button>
+            <button type="button" class="chip" data-ng="heavy-acc">과도한 샹들리에 귀걸이</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- 우측 처방전 카드 -->
+      <aside class="rx-card">
+        <div class="rx-header">
+          <div>
+            <span class="rx-code" id="rxCode">RX · DATE-200</span>
+            <h2 class="rx-title" id="rxTitle">첫 만남 호감도 처방전</h2>
+          </div>
+          <div class="like-meter">
+            <div class="like-num" id="scoreNum">184점</div>
+            <div class="like-sub">만점 200점</div>
+          </div>
+        </div>
+
+        <div class="stage-visual">
+          <svg id="tpoSvg" viewBox="0 0 220 270" role="img" aria-label="TPO 실루엣 및 시선 포인트">
+            <!-- 시선 가이드 링 (얼굴 주변) -->
+            <circle cx="110" cy="44" r="30" fill="none" stroke="#9a6b2f" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.7" />
+            <circle cx="110" cy="44" r="21" fill="#efe6dc" stroke="#334155" stroke-width="1.6" />
+            <!-- 상반신 실루엣 -->
+            <path id="svgDress" d="M74,78 L146,78 L168,236 L52,236 Z" fill="#7c3f58" fill-opacity="0.88" stroke="#181a20" stroke-width="1.8" />
+            <!-- 넥라인 강조 -->
+            <path id="svgNeck" d="M88,78 Q110,116 132,78" fill="#faf7f2" stroke="#181a20" stroke-width="1.6" />
+            <!-- 포인트 마커 -->
+            <circle cx="110" cy="104" r="5" fill="#d97706" />
+            <text x="110" y="258" text-anchor="middle" font-size="11" font-weight="800" fill="#475569" id="svgLabel">EYE-LINE FOCUS</text>
+          </svg>
+
+          <div class="zone-list">
+            <div class="zone-box">
+              <span class="zone-label">추천 실루엣</span>
+              <span class="zone-val" id="rxSil">-</span>
+              <span class="zone-desc" id="rxSilDesc">-</span>
+            </div>
+            <div class="zone-box">
+              <span class="zone-label">시선 머무는 상반신 포인트</span>
+              <span class="zone-val" id="rxEye">-</span>
+              <span class="zone-desc" id="rxEyeDesc">-</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert-ng" id="ngBox"></div>
+
+        <div class="point-box">
+          <strong id="rxHeadline">한 끗 디테일 처방</strong>
+          <span id="rxBody">-</span>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 하단 매너 매트릭스 & 출발 전 체크 -->
+    <div class="bottom-grid">
+      <section class="panel" style="margin-bottom:0;">
+        <div class="panel-head">
+          <h2 class="panel-title">자리별 호감도 매너 요약</h2>
+          <span class="step-badge">ETIQUETTE</span>
+        </div>
+        <div class="etiquette-list" id="etiquetteList"></div>
+      </section>
+
+      <section class="panel" style="margin-bottom:0;">
+        <div class="panel-head">
+          <h2 class="panel-title">거울 앞 15초 최종 점검</h2>
+          <span class="step-badge">CHECK</span>
+        </div>
+        <div class="check-list">
+          <label class="check-item"><input type="checkbox" /> <span>착석 시 기장이 허벅지·무릎 선에서 민망하게 올라가지 않나요?</span></label>
+          <label class="check-item"><input type="checkbox" /> <span>향수·섬유유연제가 좁은 실내/차 안에서 과하지 않나요?</span></label>
+          <label class="check-item"><input type="checkbox" /> <span>사진 촬영 시 얼굴 톤을 죽이는 어두운 그림자가 없나요?</span></label>
+        </div>
+      </section>
+    </div>
+
+    <article class="seo-guide-box">
+      <h2>상황별 TPO 드레스코드가 호감을 좌우하는 이유</h2>
+      <p>첫인상의 핵심은 화려함보다 <strong>맥락 일치</strong>입니다. 소개팅에서는 경계심을 낮추는 부드러운 곡선과 쇄골 주변의 여백이, 하객룩에서는 사진 속에서 깔끔하게 정돈되는 톤 온 톤 셋업이, 면접·PT에서는 어깨선과 넥라인의 직선적 안정감이 신뢰를 만듭니다. 대화할 때 상대의 시선이 가장 오래 머무는 얼굴·목선 주변에 과한 장식 대신 정제된 포인트 하나만 두세요.</p>
+      <div class="aff-card">
+        추천 TPO 원피스·블라우스·액세서리 슬롯 (AdSense 심사 후 활성화)
+        <div class="aff-disc">일부 제휴 링크가 포함될 수 있습니다.</div>
+      </div>
+    </article>
+  </main>
+
+  <div class="toast" id="toast">복사 완료</div>
+
+  <script>
+    const OCCASIONS = {
+      date: {
+        code: 'RX · DATE-200',
+        name: '첫 만남 · 소개팅',
+        title: '첫 만남 호감도 처방전',
+        bestSil: 'knit-dress',
+        bestNeck: 'soft-v',
+        color: '#7c3f58',
+        eye: '쇄골 프레임 & 은은한 광택',
+        eyeDesc: '마주 앉았을 때 시선이 자연스럽게 얼굴로 모이는 넥라인',
+        body: '너무 완벽해 보이는 차림보다 살짝 여유 있는 니트 원피스와 따뜻한 톤의 립·귀걸이가 대화 분위기를 부드럽게 만듭니다.'
+      },
+      wedding: {
+        code: 'RX · WEDDING-200',
+        name: '민폐 없는 하객룩',
+        title: '하객룩 단정 처방전',
+        bestSil: 'setup-suit',
+        bestNeck: 'collar',
+        color: '#3f566e',
+        eye: '미니멀 카라 & 톤온톤 재킷',
+        eyeDesc: '단체사진에서도 튀지 않고 품격을 유지하는 상반신 라인',
+        body: '화이트·과한 시퀸·노출을 피하고, 재킷을 벗어도 깔끔한 셋업이나 미디 기장 원피스로 격식을 갖추세요.'
+      },
+      interview: {
+        code: 'RX · INTERVIEW-200',
+        name: '신뢰감 주는 면접·PT',
+        title: '프로페셔널 신뢰 처방전',
+        bestSil: 'tailored-onepiece',
+        bestNeck: 'mock',
+        color: '#1f2937',
+        eye: '정돈된 네크라인 & 노-글레어',
+        eyeDesc: '발표·질의응답 중 흔들림 없는 어깨와 단정한 페이스라인',
+        body: '착석 자세가 무너지지 않는 구조적 원피스나 블레이저 셋업으로 준비된 인상을 전달하세요.'
+      },
+      trip: {
+        code: 'RX · TRIP-200',
+        name: '인생샷 남기는 여행·브런치',
+        title: '여행·브런치 무드 처방전',
+        bestSil: 'wrap-midi',
+        bestNeck: 'boat',
+        color: '#9a6b2f',
+        eye: '자연광 반사 텍스처 & 스카프',
+        eyeDesc: '야외 테이블과 산책 동선에서 생기를 더하는 포인트',
+        body: '가벼운 셔링·랩 디테일과 편안한 슈즈 매치로 피로도를 낮추면서 사진 속 여백을 살리세요.'
+      }
+    };
+
+    const SILHOUETTES = [
+      { id: 'knit-dress', name: 'A라인 니트 원피스', tag: '부드러운 곡선 · 체형 커버', poly: '76,78 144,78 176,236 44,236' },
+      { id: 'setup-suit', name: '크롭 자켓 + 슬랙스 셋업', tag: '단정한 비율 · 탈착 유리', poly: '68,78 152,78 164,236 56,236' },
+      { id: 'tailored-onepiece', name: '테일러드 H라인 원피스', tag: '직선적 신뢰감 · 자세 교정', poly: '74,78 146,78 154,236 66,236' },
+      { id: 'wrap-midi', name: '소프트 랩 미디 원피스', tag: '허리선 강조 · 자연스러운 무브', poly: '78,78 142,78 172,236 48,236' }
+    ];
+
+    const NG_INFO = {
+      none: { text: 'NG 디테일 없음: 자리의 맥락과 상반신 밸런스가 깔끔하게 정돈되었습니다.', safe: true, penalty: 0 },
+      'loud-logo': { text: 'NG 주의: 과한 로고나 하객룩 화이트는 시선을 분산시키고 분위기를 경직시킵니다.', safe: false, penalty: 18 },
+      wrinkle: { text: 'NG 주의: 좌석 착석 후 남는 심한 구김은 준비 부족 인상을 줄 수 있습니다.', safe: false, penalty: 14 },
+      'heavy-acc': { text: 'NG 주의: 대화 중 소리가 나거나 큰 귀걸이는 얼굴보다 장식에 시선을 빼앗습니다.', safe: false, penalty: 10 }
+    };
+
+    const state = {
+      occ: 'date',
+      vibe: 35, // 0: 온화, 100: 프로페셔널
+      sil: 'knit-dress',
+      neck: 'soft-v',
+      ng: 'loud-logo'
+    };
+
+    const toastEl = document.getElementById('toast');
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 1800);
+    }
+
+    function compute() {
+      const occ = OCCASIONS[state.occ];
+      const sil = SILHOUETTES.find(s => s.id === state.sil) || SILHOUETTES[0];
+      const ng = NG_INFO[state.ng] || NG_INFO.none;
+
+      const softPct = 100 - state.vibe;
+      const proPct = state.vibe;
+
+      let score = 192;
+      if (state.sil === occ.bestSil) score += 6;
+      if (state.neck === occ.bestNeck) score += 4;
+      score -= ng.penalty;
+      score = Math.max(120, Math.min(200, score));
+
+      return { occ, sil, ng, softPct, proPct, score };
+    }
+
+    function render() {
+      const d = compute();
+
+      document.querySelectorAll('.occ-card').forEach(b => b.classList.toggle('active', b.dataset.occ === state.occ));
+      document.getElementById('vibeCenterLabel').textContent = `온화 ${d.softPct} : ${d.proPct} 프로`;
+
+      document.getElementById('silGrid').innerHTML = SILHOUETTES.map(s => `
+        <button type="button" class="sil-card ${s.id === state.sil ? 'active' : ''}" data-sil="${s.id}">
+          <span class="sil-name">${s.name}</span>
+          <span class="sil-tag">${s.tag}</span>
+        </button>`).join('');
+
+      document.querySelectorAll('#neckChips .chip').forEach(b => b.classList.toggle('active', b.dataset.neck === state.neck));
+      document.querySelectorAll('#ngChips .chip').forEach(b => b.classList.toggle('active', b.dataset.ng === state.ng));
+
+      // Hero & RX Card
+      document.getElementById('heroOcc').textContent = d.occ.name;
+      document.getElementById('heroVibe').textContent = d.softPct >= 55 ? `부드러운 온화함 ${d.softPct}%` : `세련된 프로 ${d.proPct}%`;
+      document.getElementById('heroSil').textContent = d.sil.name;
+      document.getElementById('heroScore').textContent = `${d.score} / 200`;
+
+      document.getElementById('rxCode').textContent = d.occ.code;
+      document.getElementById('rxTitle').textContent = d.occ.title;
+      document.getElementById('scoreNum').textContent = `${d.score}점`;
+      document.getElementById('rxSil').textContent = d.sil.name;
+      document.getElementById('rxSilDesc').textContent = d.sil.tag;
+      document.getElementById('rxEye').textContent = d.occ.eye;
+      document.getElementById('rxEyeDesc').textContent = d.occ.eyeDesc;
+      document.getElementById('rxBody').textContent = d.occ.body;
+
+      const ngBox = document.getElementById('ngBox');
+      ngBox.textContent = d.ng.text;
+      ngBox.className = `alert-ng ${d.ng.safe ? 'safe' : ''}`;
+
+      // SVG 업데이트
+      const dress = document.getElementById('svgDress');
+      dress.setAttribute('points', d.sil.poly);
+      dress.setAttribute('fill', d.occ.color);
+      document.getElementById('svgLabel').textContent = `${d.occ.name.split(' ')[0]} · ${d.score}점`;
+
+      // 매너 요약
+      const rows = [
+        ['첫 만남·소개팅', '과한 드레스업보다 쇄골 여백과 온기'],
+        ['하객룩', '화이트 회피 · 톤온톤 재킷으로 단정함'],
+        ['면접·PT', '직선 어깨선 · 노-글레어 넥라인'],
+        ['여행·브런치', '자연광 텍스처 · 착석 편한 미디 기장']
+      ];
+      document.getElementById('etiquetteList').innerHTML = rows.map(([k, v]) => `
+        <div class="et-row"><span class="et-key">${k}</span><span class="et-val">${v}</span></div>`).join('');
+    }
+
+    document.getElementById('occGrid').addEventListener('click', e => {
+      const btn = e.target.closest('[data-occ]'); if (!btn) return;
+      state.occ = btn.dataset.occ;
+      const o = OCCASIONS[state.occ];
+      state.sil = o.bestSil;
+      state.neck = o.bestNeck;
+      render();
+      showToast(`${o.name} 처방전 전환`);
+    });
+    document.getElementById('vibeSlider').addEventListener('input', e => { state.vibe = Number(e.target.value); render(); });
+    document.getElementById('silGrid').addEventListener('click', e => {
+      const btn = e.target.closest('[data-sil]'); if (!btn) return;
+      state.sil = btn.dataset.sil; render();
+    });
+    document.getElementById('neckChips').addEventListener('click', e => {
+      const btn = e.target.closest('[data-neck]'); if (!btn) return;
+      state.neck = btn.dataset.neck; render();
+    });
+    document.getElementById('ngChips').addEventListener('click', e => {
+      const btn = e.target.closest('[data-ng]'); if (!btn) return;
+      state.ng = btn.dataset.ng; render();
+    });
+
+    document.getElementById('bestFitBtn').addEventListener('click', () => {
+      const o = OCCASIONS[state.occ];
+      state.sil = o.bestSil;
+      state.neck = o.bestNeck;
+      state.ng = 'none';
+      state.vibe = state.occ === 'interview' ? 80 : state.occ === 'wedding' ? 65 : state.occ === 'trip' ? 25 : 35;
+      document.getElementById('vibeSlider').value = state.vibe;
+      render();
+      showToast('호감도 200% 최적 조합 적용');
+    });
+
+    document.getElementById('copyRxBtn').addEventListener('click', async () => {
+      const d = compute();
+      const txt = `[TPO 드레스코드 처방전] ${d.occ.name} (${d.score}/200점)\n- 실루엣: ${d.sil.name}\n- 상반신 포인트: ${d.occ.eye}\n- 점검: ${d.ng.text}`;
+      try { await navigator.clipboard.writeText(txt); showToast('처방전 텍스트 복사 완료'); }
+      catch { showToast('복사 권한을 확인해 주세요'); }
+    });
+
+    document.getElementById('saveCardBtn').addEventListener('click', () => {
+      const d = compute();
+      const c = document.createElement('canvas'); c.width = 960; c.height = 560;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#f6f3ee'; ctx.fillRect(0, 0, 960, 560);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(36, 36, 888, 488);
+      ctx.fillStyle = '#7c3f58'; ctx.font = 'bold 20px "Noto Sans KR", sans-serif';
+      ctx.fillText(`TPO DRESSCODE LAB · ${d.occ.code}`, 74, 96);
+      ctx.fillStyle = '#181a20'; ctx.font = '900 40px "Noto Sans KR", sans-serif';
+      ctx.fillText(`${d.occ.name} · ${d.score}점`, 74, 162);
+      ctx.fillStyle = '#334155'; ctx.font = '700 24px "Noto Sans KR", sans-serif';
+      ctx.fillText(`추천 실루엣: ${d.sil.name}`, 74, 240);
+      ctx.fillText(`상반신 포인트: ${d.occ.eye}`, 74, 290);
+      ctx.fillStyle = '#5e6472'; ctx.font = '600 20px "Noto Sans KR", sans-serif';
+      ctx.fillText(`무드 밸런스: 온화 ${d.softPct} : ${d.proPct} 프로페셔널`, 74, 352);
+      ctx.fillStyle = '#991b1b'; ctx.font = '600 18px "Noto Sans KR", sans-serif';
+      ctx.fillText(d.ng.text.slice(0, 54), 74, 412);
+      ctx.fillStyle = '#64748b'; ctx.font = '500 16px "Noto Sans KR", sans-serif';
+      ctx.fillText('dailycube.kr/TPO-dresscode-lab/', 74, 492);
+      const a = document.createElement('a'); a.download = 'TPO-dresscode-prescription.png'; a.href = c.toDataURL('image/png'); a.click();
+      showToast('PNG 처방 카드 저장 완료');
+    });
+
+    render();
+  </script>
+</body>
+</html>
