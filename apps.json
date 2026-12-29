@@ -754,6 +754,19 @@
     "featured": false
   },
     {
+    "id": "neckline-hair-studio",
+    "title": "목선·쇄골·어깨 라인의 한 끗! '넥라인 & 헤어' 황금 비율 매칭기",
+    "description": "목 길이·승모근, 오늘의 헤어스타일, 추구하는 무드만 고르세요! 얼굴이 작아 보이는 인생 넥라인(스퀘어넥, 보트넥, 랩 V넥 등)과 워스트 넥라인 경고, 네크리스 길이까지 처방해 드립니다.",
+    "category": "curation",
+    "categoryLabel": "✨ 취향·라이프 큐레이션",
+    "duration": "20초",
+    "tag": "넥라인코디추천",
+    "emoji": "👚",
+    "accentBg": "#fce7f3",
+    "path": "./neckline-hair-studio/",
+    "featured": false
+  },
+    {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",
