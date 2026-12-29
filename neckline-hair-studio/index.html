@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>넥라인 &amp; 헤어 황금 비율 매칭기 | Neckline &amp; Hair Studio</title>
+  <meta name="description" content="목선·쇄골·어깨 라인과 헤어스타일의 충돌을 분석해 인생 넥라인, 워스트 넥라인 경고, 네크리스 길이, PNG 비율 카드를 처방하는 인터랙티브 스튜디오." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --panel: #ffffff;
+      --ink: #171614;
+      --muted: #625d55;
+      --line: #e4dfd6;
+      --accent: #8c5a3c;
+      --accent-soft: #f3eae3;
+      --warn: #b43b2a;
+      --warn-soft: #fdeceb;
+      --ok: #26614d;
+      --ok-soft: #e7f3ee;
+      --radius: 20px;
+      --shadow: 0 14px 36px rgba(23, 22, 20, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 12% 0%, #efe9df 0%, var(--bg) 52%, #ebe5db 100%);
+      color: var(--ink);
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(246, 244, 240, 0.88);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+    }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.65rem, 3.2vw, 2.45rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+    .hero p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 0.96rem;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .studio-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card + .card { margin-top: 18px; }
+    .step-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+    .step-num {
+      font-size: 0.76rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+    .opt-btn {
+      text-align: left;
+      border: 1.5px solid var(--line);
+      background: #fcfbf9;
+      border-radius: 14px;
+      padding: 12px 13px;
+      cursor: pointer;
+      transition: 0.16s ease;
+      font-family: inherit;
+    }
+    .opt-btn:hover { border-color: #b79b84; }
+    .opt-btn.is-active {
+      border-color: var(--ink);
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 1px var(--ink);
+    }
+    .opt-title { display: block; font-weight: 800; font-size: 0.9rem; color: var(--ink); }
+    .opt-sub { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+
+    .sliders {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+    }
+    .slider-box label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .slider-box input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+    .stage-wrap {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #f3eee6 0%, #e7e0d5 100%);
+      border: 1px solid var(--line);
+      aspect-ratio: 4 / 4.4;
+      display: grid;
+      place-items: center;
+    }
+    .stage-hud-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .hud-pill {
+      background: rgba(23, 22, 20, 0.78);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+    .stage-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .chip-toggle {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #faf8f5;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .chip-toggle.is-on {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .rx-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .rx-code {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+    .rx-title { margin: 2px 0 0; font-size: 1.35rem; font-weight: 900; letter-spacing: -0.02em; }
+    .score-pill {
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-weight: 900;
+      font-size: 0.88rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .metric {
+      background: #faf8f5;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 13px;
+    }
+    .metric-label { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+    .metric-val { font-size: 1.05rem; font-weight: 900; margin-top: 2px; }
+    .bar { height: 6px; border-radius: 999px; background: #e8e2d8; overflow: hidden; margin-top: 6px; }
+    .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.35s ease; }
+
+    .rx-boxes { display: grid; gap: 10px; margin-bottom: 16px; }
+    .rx-box {
+      border-radius: 14px;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+    }
+    .rx-box.best { background: var(--ok-soft); border-color: #bfe0d3; }
+    .rx-box.worst { background: var(--warn-soft); border-color: #f3c4be; }
+    .rx-box.chain { background: var(--accent-soft); border-color: #e4cfc0; }
+    .rx-box h3 { margin: 0 0 4px; font-size: 0.88rem; font-weight: 900; }
+    .rx-box p { margin: 0; font-size: 0.87rem; color: var(--ink); }
+
+    .neck-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .neck-chip {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .neck-chip.is-active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .sop-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .sop-list li + li { margin-top: 6px; }
+
+    .cta-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+    @media (max-width: 540px) { .cta-row { grid-template-columns: 1fr; } }
+
+    .aff-card {
+      margin-top: 18px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      border: 1px dashed #cbbba8;
+      background: #fcfaf6;
+    }
+    .aff-disc { font-size: 0.72rem; color: var(--muted); margin: 0 0 6px; }
+    .aff-title { font-size: 0.92rem; font-weight: 800; margin: 0 0 4px; }
+    .aff-desc { font-size: 0.82rem; color: var(--muted); margin: 0; }
+
+    .seo-guide-box {
+      margin-top: 26px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .seo-guide-box h2 { margin: 0 0 10px; font-size: 1.15rem; font-weight: 900; }
+    .seo-guide-box p { margin: 0 0 10px; color: var(--muted); font-size: 0.92rem; }
+    .seo-guide-box p:last-child { margin-bottom: 0; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.22s ease;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* AdSense 심사 전 제휴 카드 숨김 토글용 클래스 */
+    body.hide-aff .aff-card { display: none; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span>NECKLINE &amp; HAIR STUDIO</span>
+        <span class="brand-badge">PRO RATIO</span>
+      </a>
+      <div class="top-actions">
+        <button type="button" class="btn" id="randomBtn">랜덤 조합</button>
+        <button type="button" class="btn btn-primary" id="downloadPngBtn">PNG 비율 카드 저장</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">ANATOMICAL PROPORTION &amp; SILHOUETTE LAB</span>
+        <h1>목선·쇄골·어깨 라인의 한 끗!<br />넥라인 &amp; 헤어 황금 비율 매칭기</h1>
+        <p>상의 넥라인과 당일 헤어 실루엣의 충돌을 3D 감각의 SVG 비율 시뮬레이터로 진단하고, 나만의 처방 코드·워스트 경고·네크리스 길이를 발급합니다.</p>
+      </div>
+    </section>
+
+    <div class="studio-grid">
+      <div>
+        <section class="card">
+          <h2 class="step-title">1. 목 길이 &amp; 승모근 조건 <span class="step-num">REQUIRED</span></h2>
+          <div class="option-grid" id="neckGroup"></div>
+
+          <h2 class="step-title" style="margin-top:18px;">2. 오늘의 헤어스타일 <span class="step-num">REQUIRED</span></h2>
+          <div class="option-grid" id="hairGroup"></div>
+
+          <h2 class="step-title" style="margin-top:18px;">3. 추구하는 무드 <span class="step-num">REQUIRED</span></h2>
+          <div class="option-grid" id="moodGroup"></div>
+
+          <h2 class="step-title" style="margin-top:18px;">4. 얼굴형 차별화 옵션 <span class="step-num">DIFF</span></h2>
+          <div class="option-grid" id="faceGroup"></div>
+
+          <div class="sliders">
+            <div class="slider-box">
+              <label for="exposureRange"><span>쇄골·목 노출 밸런스</span><span id="exposureVal">55%</span></label>
+              <input id="exposureRange" type="range" min="20" max="90" value="55" />
+            </div>
+            <div class="slider-box">
+              <label for="contrastRange"><span>대비·충돌 민감도</span><span id="contrastVal">60%</span></label>
+              <input id="contrastRange" type="range" min="15" max="95" value="60" />
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="step-title">실시간 황금 비율 시뮬레이터 <span class="step-num" id="compatBadge">MATCH 94%</span></h2>
+          <div class="stage-wrap">
+            <div class="stage-hud-top">
+              <span class="hud-pill" id="hudNeckline">NECK: SQUARE</span>
+              <span class="hud-pill" id="hudChain">CHAIN: 45cm</span>
+            </div>
+            <svg id="studioSvg" viewBox="0 0 400 440" width="100%" height="100%" role="img" aria-label="넥라인과 헤어 비율 시뮬레이터">
+              <defs>
+                <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f7dfd0" />
+                  <stop offset="100%" stop-color="#e7c3ad" />
+                </linearGradient>
+                <linearGradient id="topGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#3c3733" />
+                  <stop offset="100%" stop-color="#221f1d" />
+                </linearGradient>
+              </defs>
+
+              <!-- 배경 황금 비율 그리드 -->
+              <g id="guideLayer" stroke="#b9ad9c" stroke-width="1" stroke-dasharray="4 4" opacity="0.65">
+                <line x1="200" y1="24" x2="200" y2="420" />
+                <line x1="70" y1="158" x2="330" y2="158" />
+                <line x1="80" y1="224" x2="320" y2="224" />
+                <circle cx="200" cy="128" r="56" fill="none" />
+              </g>
+
+              <!-- 헤어 백 레이어 -->
+              <g id="hairBackLayer"></g>
+
+              <!-- 목 & 어깨 -->
+              <path id="shoulderPath" d="M 55 438 C 62 325, 92 272, 166 248 L 166 176 L 234 176 L 234 248 C 308 272, 338 325, 345 438 Z" fill="url(#skinGrad)" />
+
+              <!-- 쇄골 하이라이트 -->
+              <g id="collarboneLayer" stroke="#b7886d" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.72">
+                <path d="M 145 244 Q 172 232 194 238" />
+                <path d="M 255 244 Q 228 232 206 238" />
+              </g>
+
+              <!-- 얼굴 -->
+              <path id="facePath" d="M 143 118 C 143 68, 257 68, 257 118 C 257 166, 232 202, 200 206 C 168 202, 143 166, 143 118 Z" fill="url(#skinGrad)" />
+
+              <!-- 헤어 프론트 레이어 -->
+              <g id="hairFrontLayer"></g>
+
+              <!-- 상의 실루엣 (넥라인 컷아웃) -->
+              <g id="topLayer"></g>
+
+              <!-- 네크리스 레이어 -->
+              <g id="necklaceLayer"></g>
+
+              <!-- 시선 흐름선 -->
+              <g id="flowLayer" opacity="0.88"></g>
+            </svg>
+          </div>
+          <div class="stage-toggles">
+            <button type="button" class="chip-toggle is-on" data-layer="guideLayer">비율 가이드</button>
+            <button type="button" class="chip-toggle is-on" data-layer="collarboneLayer">쇄골 라인</button>
+            <button type="button" class="chip-toggle is-on" data-layer="flowLayer">시선 흐름선</button>
+            <button type="button" class="chip-toggle is-on" data-layer="necklaceLayer">네크리스</button>
+          </div>
+        </section>
+      </div>
+
+      <div>
+        <section class="card" id="resultCard">
+          <div class="rx-head">
+            <div>
+              <div class="rx-code" id="rxCode">CODE · NH-0000</div>
+              <h2 class="rx-title" id="rxTitle">처방 결과 로딩 중</h2>
+            </div>
+            <span class="score-pill" id="rxScore">조화 지수 94점</span>
+          </div>
+
+          <div class="metrics" id="metricsGrid"></div>
+
+          <div class="step-title" style="margin-bottom:8px;">넥라인 프리뷰 전환 <span class="step-num">COMPARE</span></div>
+          <div class="neck-picker" id="neckPicker"></div>
+
+          <div class="rx-boxes">
+            <div class="rx-box best">
+              <h3>인생 넥라인 처방</h3>
+              <p id="bestNeckText"></p>
+            </div>
+            <div class="rx-box worst">
+              <h3>절대 피해야 할 워스트 넥라인 경고</h3>
+              <p id="worstNeckText"></p>
+            </div>
+            <div class="rx-box chain">
+              <h3>쇄골 여백 네크리스 처방</h3>
+              <p id="chainText"></p>
+            </div>
+          </div>
+
+          <div class="step-title" style="margin-bottom:6px;">3단계 스타일링 SOP</div>
+          <ol class="sop-list" id="sopList"></ol>
+
+          <div class="cta-row">
+            <button type="button" class="btn" id="copySummaryBtn">처방 요약 복사</button>
+            <button type="button" class="btn" id="copyJsonBtn">JSON 스펙 복사</button>
+            <button type="button" class="btn" id="shareUrlBtn">조합 링크 복사</button>
+          </div>
+
+          <aside class="aff-card" aria-label="추천 스타일링 아이템">
+            <p class="aff-disc">.aff-disc · 제휴/큐레이션 안내: 본 추천 슬롯은 넥라인 여백 보완을 위한 참고 큐레이션입니다.</p>
+            <p class="aff-title" id="affTitle">추천 아이템</p>
+            <p class="aff-desc" id="affDesc"></p>
+          </aside>
+        </section>
+      </div>
+    </div>
+
+    <article class="seo-guide-box">
+      <h2>목선·쇄골·어깨와 헤어스타일의 황금 비율 매칭 가이드</h2>
+      <p>같은 상의라도 헤어 볼륨이 쇄골 위에 겹치면 목이 짧아 보이고, 반대로 목선이 과하게 드러나면 어깨 프레임이 넓어 보일 수 있습니다. 목이 짧고 승모근이 도드라질 때는 세로 시선을 끌어내리는 랩 V넥이나 스퀘어넥을, 목이 길고 쇄골이 선명할 때는 보트넥이나 홀터넥으로 가로 여백을 채우는 전략이 유효합니다.</p>
+      <p>Neckline &amp; Hair Studio는 3대 상체 조건과 얼굴형, 노출 밸런스를 조합해 사용자마다 다른 처방 코드와 네크리스 체인 길이를 계산합니다. 생성된 PNG 카드는 옷장 캡슐 기록이나 당일 출근·모임 룩 체크리스트로 활용할 수 있습니다.</p>
+    </article>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const NECK_CONDITIONS = [
+      { id: 'short-trap', label: '목 짧음 · 승모근 고민', sub: '세로 시선·여백 확보 필수', neckScale: 0.86, trapBoost: 1.25 },
+      { id: 'long-collar', label: '목 길고 쇄골 드러남', sub: '가로선·레이어드 조화', neckScale: 1.15, trapBoost: 0.82 },
+      { id: 'narrow-round', label: '어깨 좁고 둥근 편', sub: '프레임 확장·각 정리', neckScale: 1.0, trapBoost: 1.08 }
+    ];
+
+    const HAIR_STYLES = [
+      { id: 'updo', label: '깔끔한 포니테일·번', sub: '목선 100% 오픈', volume: 0.25 },
+      { id: 'wave', label: '어깨 덮는 굵은 웨이브', sub: '사이드 볼륨 풍부', volume: 0.9 },
+      { id: 'bob', label: '턱선 단발·레이어드 컷', sub: '턱선 프레이밍', volume: 0.58 }
+    ];
+
+    const MOODS = [
+      { id: 'pure', label: '여리여리 청순 무드', sub: '소프트 곡선·투명감', topColor: '#dfd3c7', accent: '#9c6b50' },
+      { id: 'chic', label: '도시적 시크 무드', sub: '직선 컷·대비 강조', topColor: '#232220', accent: '#3d3935' },
+      { id: 'office', label: '단정한 오피스 무드', sub: '정돈된 균형·신뢰감', topColor: '#3a4d5c', accent: '#283642' }
+    ];
+
+    const FACE_SHAPES = [
+      { id: 'oval', label: '계란형', rx: 52, ry: 68 },
+      { id: 'round', label: '둥근형', rx: 58, ry: 62 },
+      { id: 'square', label: '각진형', rx: 56, ry: 65 },
+      { id: 'long', label: '긴형', rx: 48, ry: 74 }
+    ];
+
+    const NECKLINES = [
+      { id: 'square', name: '스퀘어넥', short: 'SQUARE', tag: '쇄골 프레임 정돈' },
+      { id: 'boat', name: '보트넥', short: 'BOAT', tag: '가로선·어깨 확장' },
+      { id: 'wrap-v', name: '랩 V넥', short: 'WRAP-V', tag: '수직 연장·소두 효과' },
+      { id: 'halter', name: '홀터넥', short: 'HALTER', tag: '어깨·쇄골 집중' },
+      { id: 'scoop', name: '딥 스쿱넥', short: 'SCOOP', tag: '부드러운 곡선 여백' }
+    ];
+
+    const state = {
+      neck: NECK_CONDITIONS[0].id,
+      hair: HAIR_STYLES[0].id,
+      mood: MOODS[0].id,
+      face: FACE_SHAPES[0].id,
+      exposure: 55,
+      contrast: 60,
+      previewNeck: 'wrap-v'
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    function computeHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16).toUpperCase().padStart(4, '0').slice(0, 4);
+    }
+
+    function evaluatePrescription() {
+      const neckObj = NECK_CONDITIONS.find((x) => x.id === state.neck);
+      const hairObj = HAIR_STYLES.find((x) => x.id === state.hair);
+      const moodObj = MOODS.find((x) => x.id === state.mood);
+      const faceObj = FACE_SHAPES.find((x) => x.id === state.face);
+
+      let bestNeck = 'wrap-v';
+      let worstNeck = 'boat';
+      let chain = '45cm (쇄골 중앙 터치)';
+      let affTitle = '6~8cm 딥 랩 V넥 니트 + 45cm 팬던트';
+      let affDesc = '승모근 부담을 덜고 목선을 길어 보이게 하는 세로 비율 조합입니다.';
+
+      if (state.neck === 'short-trap') {
+        bestNeck = state.hair === 'wave' ? 'square' : 'wrap-v';
+        worstNeck = 'boat';
+        chain = state.mood === 'chic' ? '52cm (세미롱 드롭)' : '45cm (미니멀 드롭)';
+        affTitle = '스퀘어·랩 V넥 톱 + 슬림 52cm 드롭 네크리스';
+        affDesc = '목둘레를 조이는 하이넥·보트넥 대신 수직 라인으로 상체 무게를 분산합니다.';
+      } else if (state.neck === 'long-collar') {
+        bestNeck = state.hair === 'updo' ? 'boat' : 'halter';
+        worstNeck = 'scoop';
+        chain = state.mood === 'pure' ? '38cm (초커·타이트)' : '42cm + 55cm 레이어드';
+        affTitle = '보트넥·홀터넥 실루엣 + 38~42cm 초커 레이어드';
+        affDesc = '길어진 목선의 여백을 가로선과 레이어드로 채워 우아한 균형을 만듭니다.';
+      } else {
+        bestNeck = state.hair === 'bob' ? 'square' : 'boat';
+        worstNeck = 'halter';
+        chain = '45cm (로제트·코인 체인)';
+        affTitle = '어깨 프레임을 살리는 보트넥·스퀘어넥 + 코인 체인';
+        affDesc = '좁은 어깨선을 보완하고 단발·업스타일 모두와 안정적으로 맞물립니다.';
+      }
+
+      const seedStr = `${state.neck}|${state.hair}|${state.mood}|${state.face}|${state.exposure}|${state.contrast}`;
+      const code = `NH-${computeHash(seedStr)}`;
+      const expFactor = (state.exposure - 50) * 0.14;
+      const conFactor = (state.contrast - 50) * 0.1;
+
+      const petiteScore = Math.min(99, Math.max(76, Math.round(86 + expFactor * 0.5 + (neckObj.trapBoost > 1 ? 5 : 2))));
+      const airyScore = Math.min(99, Math.max(74, Math.round(84 + (1 - hairObj.volume) * 9 + conFactor * 0.3)));
+      const clashScore = Math.min(99, Math.max(78, Math.round(88 + (state.previewNeck === bestNeck ? 8 : state.previewNeck === worstNeck ? -10 : 1))));
+      const chainScore = Math.min(99, Math.max(77, Math.round(85 + Math.abs(expFactor) * 0.4 + 4)));
+      const totalScore = Math.round((petiteScore + airyScore + clashScore + chainScore) / 4);
+
+      const bestObj = NECKLINES.find((n) => n.id === bestNeck);
+      const worstObj = NECKLINES.find((n) => n.id === worstNeck);
+
+      const sops = [
+        `${hairObj.label} 상태에서 ${bestObj.name}을 매치해 쇄골 삼각존을 확보하세요.`,
+        `${worstObj.name}은 ${neckObj.label} 조건과 겹칠 때 시선이 정체되므로 이너 컬러를 어둡게 낮추거나 피하세요.`,
+        `네크리스는 ${chain} 길이로 고정해 ${faceObj.label} 턱선과 ${moodObj.label}의 온도를 연결하세요.`
+      ];
+
+      return {
+        code,
+        totalScore,
+        bestNeck,
+        worstNeck,
+        chain,
+        neckObj,
+        hairObj,
+        moodObj,
+        faceObj,
+        bestObj,
+        worstObj,
+        metrics: [
+          { label: '소두 체감 지수', val: `${petiteScore}%`, pct: petiteScore },
+          { label: '여리 실루엣 지수', val: `${airyScore}%`, pct: airyScore },
+          { label: '충돌 회피 지수', val: `${clashScore}%`, pct: clashScore },
+          { label: '주얼리 밸런스', val: `${chainScore}%`, pct: chainScore }
+        ],
+        sops,
+        affTitle,
+        affDesc
+      };
+    }
+
+    function renderOptionGroup(containerId, items, activeKey, onSelect) {
+      const el = $(containerId);
+      el.innerHTML = items.map((item) => `
+        <button type="button" class="opt-btn ${item.id === activeKey ? 'is-active' : ''}" data-id="${item.id}">
+          <span class="opt-title">${item.label}</span>
+          <span class="opt-sub">${item.sub}</span>
+        </button>
+      `).join('');
+      el.querySelectorAll('.opt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => onSelect(btn.dataset.id));
+      });
+    }
+
+    function renderSvg(rx) {
+      const { faceObj, hairObj, moodObj } = rx;
+      const neckObj = NECKLINES.find((n) => n.id === state.previewNeck) || NECKLINES[0];
+
+      $('topGrad').children[0].setAttribute('stop-color', moodObj.topColor);
+      $('topGrad').children[1].setAttribute('stop-color', moodObj.accent);
+
+      const cx = 200;
+      const cy = 132;
+      const rxF = faceObj.rx;
+      const ryF = faceObj.ry;
+      $('facePath').setAttribute(
+        'd',
+        `M ${cx - rxF} ${cy} C ${cx - rxF} ${cy - ryF * 0.85}, ${cx + rxF} ${cy - ryF * 0.85}, ${cx + rxF} ${cy} C ${cx + rxF} ${cy + ryF * 0.65}, ${cx + rxF * 0.48} ${cy + ryF}, ${cx} ${cy + ryF * 1.04} C ${cx - rxF * 0.48} ${cy + ryF}, ${cx - rxF} ${cy + ryF * 0.65}, ${cx - rxF} ${cy} Z`
+      );
+
+      let backSvg = '';
+      let frontSvg = '';
+      if (state.hair === 'updo') {
+        backSvg = `<circle cx="200" cy="56" r="30" fill="#2a2421" />`;
+        frontSvg = `<path d="M 146 112 C 152 68, 248 68, 254 112 C 234 92, 166 92, 146 112 Z" fill="#2a2421" />`;
+      } else if (state.hair === 'wave') {
+        backSvg = `<path d="M 122 104 C 95 190, 92 310, 128 386 L 272 386 C 308 310, 305 190, 278 104 Z" fill="#2a2421" />`;
+        frontSvg = `<path d="M 142 118 C 134 176, 122 232, 134 294 M 258 118 C 266 176, 278 232, 266 294" stroke="#2a2421" stroke-width="18" fill="none" stroke-linecap="round" />`;
+      } else {
+        backSvg = `<path d="M 132 108 C 122 178, 128 228, 146 242 L 254 242 C 272 228, 278 178, 268 108 Z" fill="#2a2421" />`;
+        frontSvg = `<path d="M 143 118 C 148 80, 252 80, 257 118 L 252 212 C 242 204, 234 188, 234 166 M 157 118 C 162 84, 238 84, 243 118" stroke="#2a2421" stroke-width="10" fill="none" stroke-linecap="round" />`;
+      }
+      $('hairBackLayer').innerHTML = backSvg;
+      $('hairFrontLayer').innerHTML = frontSvg;
+
+      const drop = 248 + (state.exposure - 20) * 0.92;
+      let cutout = '';
+      if (state.previewNeck === 'square') {
+        cutout = `M 146 250 L 146 ${drop} L 254 ${drop} L 254 250`;
+      } else if (state.previewNeck === 'boat') {
+        cutout = `M 98 264 Q 200 ${drop - 18} 302 264`;
+      } else if (state.previewNeck === 'wrap-v') {
+        cutout = `M 132 252 L 200 ${drop + 32} L 268 252`;
+      } else if (state.previewNeck === 'halter') {
+        cutout = `M 176 238 L 200 ${drop + 16} L 224 238`;
+      } else {
+        cutout = `M 140 250 Q 200 ${drop + 44} 260 250`;
+      }
+
+      const topPath = `M 56 438 C 64 326, 94 272, 166 248 ${cutout.replace(/^M\s+[\d.]+\s+[\d.]+/, '')} C 308 272, 336 326, 344 438 Z`;
+      $('topLayer').innerHTML = `<path d="${topPath}" fill="url(#topGrad)" stroke="#171614" stroke-width="2" />`;
+
+      const chainY = state.previewNeck === 'wrap-v' ? drop - 6 : drop - 16;
+      $('necklaceLayer').innerHTML = `
+        <path d="M 152 248 Q 200 ${chainY + 46} 248 248" fill="none" stroke="#d4af6a" stroke-width="2.6" />
+        <circle cx="200" cy="${chainY + 46}" r="6" fill="#e6c47e" stroke="#8c5a3c" stroke-width="1.2" />
+      `;
+
+      const flowStroke = state.previewNeck === rx.worstNeck ? '#dc2626' : '#26614d';
+      $('flowLayer').innerHTML = `
+        <path d="M 200 208 L 200 ${drop + 12}" stroke="${flowStroke}" stroke-width="2.2" stroke-dasharray="5 4" />
+        <polygon points="200,${drop + 20} 195,${drop + 8} 205,${drop + 8}" fill="${flowStroke}" />
+      `;
+
+      $('hudNeckline').textContent = `NECK: ${neckObj.short}`;
+      $('hudChain').textContent = `CHAIN: ${rx.chain.split(' ')[0]}`;
+      $('compatBadge').textContent = `MATCH ${rx.totalScore}%`;
+    }
+
+    function renderAll() {
+      renderOptionGroup('neckGroup', NECK_CONDITIONS, state.neck, (id) => { state.neck = id; renderAll(); });
+      renderOptionGroup('hairGroup', HAIR_STYLES, state.hair, (id) => { state.hair = id; renderAll(); });
+      renderOptionGroup('moodGroup', MOODS, state.mood, (id) => { state.mood = id; renderAll(); });
+      renderOptionGroup('faceGroup', FACE_SHAPES, state.face, (id) => { state.face = id; renderAll(); });
+
+      $('exposureVal').textContent = `${state.exposure}%`;
+      $('contrastVal').textContent = `${state.contrast}%`;
+
+      const rx = evaluatePrescription();
+      if (!NECKLINES.some((n) => n.id === state.previewNeck)) state.previewNeck = rx.bestNeck;
+
+      $('rxCode').textContent = `CODE · ${rx.code}`;
+      $('rxTitle').textContent = `${rx.faceObj.label} × ${rx.bestObj.name} 처방`;
+      $('rxScore').textContent = `조화 지수 ${rx.totalScore}점`;
+
+      $('metricsGrid').innerHTML = rx.metrics.map((m) => `
+        <div class="metric">
+          <div class="metric-label">${m.label}</div>
+          <div class="metric-val">${m.val}</div>
+          <div class="bar"><i style="width:${m.pct}%"></i></div>
+        </div>
+      `).join('');
+
+      $('neckPicker').innerHTML = NECKLINES.map((n) => {
+        const mark = n.id === rx.bestNeck ? ' ★' : n.id === rx.worstNeck ? ' ⚠' : '';
+        return `<button type="button" class="neck-chip ${n.id === state.previewNeck ? 'is-active' : ''}" data-neck="${n.id}">${n.name}${mark}</button>`;
+      }).join('');
+      $('neckPicker').querySelectorAll('.neck-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.previewNeck = btn.dataset.neck;
+          renderAll();
+        });
+      });
+
+      $('bestNeckText').textContent = `${rx.bestObj.name} (${rx.bestObj.tag}) — ${rx.neckObj.label}와 ${rx.hairObj.label}의 균형을 가장 깔끔하게 잡아줍니다.`;
+      $('worstNeckText').textContent = `${rx.worstObj.name} (${rx.worstObj.tag}) — 현재 조합에서 목선·어깨 비율이 뭉개질 수 있습니다.`;
+      $('chainText').textContent = `${rx.chain} · ${rx.moodObj.label}에 맞춘 금속 톤과 펜던트 무게를 권장합니다.`;
+      $('sopList').innerHTML = rx.sops.map((s) => `<li>${s}</li>`).join('');
+      $('affTitle').textContent = rx.affTitle;
+      $('affDesc').textContent = rx.affDesc;
+
+      renderSvg(rx);
+
+      const params = new URLSearchParams({
+        neck: state.neck,
+        hair: state.hair,
+        mood: state.mood,
+        face: state.face,
+        exp: String(state.exposure),
+        con: String(state.contrast),
+        view: state.previewNeck
+      });
+      history.replaceState(null, '', `?${params.toString()}`);
+    }
+
+    function downloadPngCard() {
+      const rx = evaluatePrescription();
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#f6f4f0';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#171614';
+      ctx.font = '900 44px "Noto Sans KR", sans-serif';
+      ctx.fillText('NECKLINE & HAIR STUDIO', 72, 110);
+
+      ctx.fillStyle = '#8c5a3c';
+      ctx.font = '700 28px "Noto Sans KR", sans-serif';
+      ctx.fillText(`${rx.code}  ·  조화 지수 ${rx.totalScore}점`, 72, 165);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(72, 210, 936, 980);
+
+      ctx.fillStyle = '#171614';
+      ctx.font = '900 40px "Noto Sans KR", sans-serif';
+      ctx.fillText(`${rx.faceObj.label} · ${rx.neckObj.label}`, 116, 295);
+
+      ctx.font = '700 30px "Noto Sans KR", sans-serif';
+      ctx.fillText(`헤어: ${rx.hairObj.label}`, 116, 355);
+      ctx.fillText(`무드: ${rx.moodObj.label}`, 116, 405);
+
+      ctx.fillStyle = '#26614d';
+      ctx.fillText(`인생 넥라인: ${rx.bestObj.name}`, 116, 505);
+
+      ctx.fillStyle = '#b43b2a';
+      ctx.fillText(`워스트 경고: ${rx.worstObj.name}`, 116, 565);
+
+      ctx.fillStyle = '#8c5a3c';
+      ctx.fillText(`네크리스: ${rx.chain}`, 116, 625);
+
+      ctx.fillStyle = '#171614';
+      ctx.font = '700 26px "Noto Sans KR", sans-serif';
+      rx.sops.forEach((line, idx) => {
+        ctx.fillText(`${idx + 1}. ${line.slice(0, 44)}`, 116, 740 + idx * 72);
+      });
+
+      ctx.fillStyle = '#625d55';
+      ctx.font = '500 24px "Noto Sans KR", sans-serif';
+      ctx.fillText('DailyCube · neckline-hair-studio', 72, 1265);
+
+      const link = document.createElement('a');
+      link.download = `neckline-hair-${rx.code.toLowerCase()}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('PNG 비율 카드를 저장했습니다.');
+    }
+
+    $('exposureRange').addEventListener('input', (e) => { state.exposure = Number(e.target.value); renderAll(); });
+    $('contrastRange').addEventListener('input', (e) => { state.contrast = Number(e.target.value); renderAll(); });
+
+    $('randomBtn').addEventListener('click', () => {
+      state.neck = NECK_CONDITIONS[Math.floor(Math.random() * NECK_CONDITIONS.length)].id;
+      state.hair = HAIR_STYLES[Math.floor(Math.random() * HAIR_STYLES.length)].id;
+      state.mood = MOODS[Math.floor(Math.random() * MOODS.length)].id;
+      state.face = FACE_SHAPES[Math.floor(Math.random() * FACE_SHAPES.length)].id;
+      state.exposure = 30 + Math.floor(Math.random() * 55);
+      state.contrast = 25 + Math.floor(Math.random() * 65);
+      const rx = evaluatePrescription();
+      state.previewNeck = rx.bestNeck;
+      $('exposureRange').value = state.exposure;
+      $('contrastRange').value = state.contrast;
+      renderAll();
+      showToast('새로운 비율 조합을 생성했습니다.');
+    });
+
+    $('downloadPngBtn').addEventListener('click', downloadPngCard);
+
+    $('copySummaryBtn').addEventListener('click', async () => {
+      const rx = evaluatePrescription();
+      const text = `[${rx.code}] ${rx.faceObj.label} × ${rx.bestObj.name} (조화 ${rx.totalScore}점)\n- 조건: ${rx.neckObj.label} / ${rx.hairObj.label} / ${rx.moodObj.label}\n- 워스트 경고: ${rx.worstObj.name}\n- 네크리스: ${rx.chain}`;
+      await navigator.clipboard.writeText(text);
+      showToast('처방 요약을 복사했습니다.');
+    });
+
+    $('copyJsonBtn').addEventListener('click', async () => {
+      const rx = evaluatePrescription();
+      const payload = JSON.stringify({
+        code: rx.code,
+        score: rx.totalScore,
+        input: { ...state },
+        bestNeckline: rx.bestNeck,
+        worstNeckline: rx.worstNeck,
+        necklace: rx.chain,
+        metrics: rx.metrics
+      }, null, 2);
+      await navigator.clipboard.writeText(payload);
+      showToast('JSON 스펙을 복사했습니다.');
+    });
+
+    $('shareUrlBtn').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(location.href);
+      showToast('조합 링크를 복사했습니다.');
+    });
+
+    document.querySelectorAll('.chip-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('is-on');
+        const layer = $(btn.dataset.layer);
+        if (layer) layer.style.display = btn.classList.contains('is-on') ? '' : 'none';
+      });
+    });
+
+    (() => {
+      const q = new URLSearchParams(location.search);
+      if (NECK_CONDITIONS.some((x) => x.id === q.get('neck'))) state.neck = q.get('neck');
+      if (HAIR_STYLES.some((x) => x.id === q.get('hair'))) state.hair = q.get('hair');
+      if (MOODS.some((x) => x.id === q.get('mood'))) state.mood = q.get('mood');
+      if (FACE_SHAPES.some((x) => x.id === q.get('face'))) state.face = q.get('face');
+      if (q.get('exp')) state.exposure = Math.min(90, Math.max(20, Number(q.get('exp')) || 55));
+      if (q.get('con')) state.contrast = Math.min(95, Math.max(15, Number(q.get('con')) || 60));
+      if (NECKLINES.some((x) => x.id === q.get('view'))) state.previewNeck = q.get('view');
+      $('exposureRange').value = state.exposure;
+      $('contrastRange').value = state.contrast;
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
