@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>아우터 레이어드 온도계 | 3단 겹쳐 입기 공식 시뮬레이터 (outer-layering-lab)</title>
+  <meta name="description" content="일교차 큰 환절기, 한겨울 실내외, 에어컨 초여름 실내까지! 겉옷을 벗었을 때와 입었을 때 모두 핏이 망가지지 않는 이너·미들·아우터 3단 레이어링 공식과 컬러 밸런스 카드를 처방해 드립니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2543168889330434" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f5f2eb;
+      --paper: #ffffff;
+      --paper-soft: #faf8f4;
+      --ink: #17191f;
+      --muted: #5d6473;
+      --line: #e4dfd4;
+      --accent: #2c4f6b;
+      --accent-soft: #edf3f7;
+      --warm: #b45309;
+      --warm-soft: #fff7ed;
+      --good: #0f766e;
+      --good-soft: #f0fdfa;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --shadow: 0 14px 36px rgba(23, 25, 31, 0.06);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 4%, #e5eef5 0%, transparent 40%),
+        radial-gradient(circle at 92% 0%, #f3e8d9 0%, transparent 38%),
+        var(--bg);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 상단 헤더 (홈 버튼 간섭 방지 여백 포함) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 13px 20px 13px 136px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 0.98rem;
+    }
+    .brand-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      letter-spacing: 0.04em;
+    }
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #213c52; border-color: #213c52; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 20px 72px;
+    }
+
+    /* 히어로 */
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 28px 30px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      line-height: 1.22;
+      letter-spacing: -0.03em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 680px;
+    }
+    .hero-mini-card {
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: grid;
+      gap: 8px;
+    }
+    .mini-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+    }
+    .mini-row span { color: var(--muted); font-weight: 600; }
+    .mini-row strong { color: var(--ink); font-weight: 800; }
+
+    /* 워크스페이스 2컬럼 */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(23, 25, 31, 0.03);
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .step-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .panel-sub {
+      margin: 0 0 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* 온도대 카드 */
+    .climate-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .climate-btn {
+      text-align: left;
+      border: 1.5px solid var(--line);
+      background: var(--paper-soft);
+      border-radius: 16px;
+      padding: 13px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+    .climate-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .climate-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .climate-emoji { font-size: 1.25rem; display: block; margin-bottom: 4px; }
+    .climate-temp {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: #fff;
+      border: 1px solid #d5e2ec;
+      border-radius: 999px;
+      padding: 1px 7px;
+      margin-bottom: 6px;
+    }
+    .climate-name { display: block; font-size: 0.9rem; font-weight: 800; color: var(--ink); line-height: 1.25; }
+    .climate-desc { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
+
+    /* 시간대 & 체감 온도 슬라이더 */
+    .slot-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 14px 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chip:hover { border-color: var(--accent); }
+    .chip.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .range-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* 3단 아이템 선택 그리드 */
+    .layer-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .layer-tab {
+      border: 1px solid var(--line);
+      background: var(--paper-soft);
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .layer-tab.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+    .item-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .item-card {
+      text-align: left;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      padding: 11px 12px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .item-card:hover { border-color: var(--accent); }
+    .item-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .item-name { font-size: 0.9rem; font-weight: 800; color: var(--ink); }
+    .thick-dots { display: inline-flex; gap: 3px; }
+    .thick-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #d8d4ca;
+    }
+    .thick-dot.on { background: var(--accent); }
+    .item-meta { font-size: 0.76rem; color: var(--muted); margin-top: 3px; display: block; }
+
+    /* 컬러 밸런스 팔레트 */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .pal-btn {
+      text-align: left;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pal-btn:hover { border-color: var(--accent); }
+    .pal-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .swatches {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+    .swatch {
+      height: 16px;
+      flex: 1;
+      border-radius: 6px;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .pal-name { font-size: 0.85rem; font-weight: 800; color: var(--ink); display: block; }
+    .pal-sub { font-size: 0.75rem; color: var(--muted); display: block; }
+
+    /* 우측 결과 스테이지 */
+    .stage-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      position: sticky;
+      top: 78px;
+      box-shadow: var(--shadow);
+    }
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .view-toggle {
+      display: inline-flex;
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .toggle-btn.active {
+      background: var(--ink);
+      color: #fff;
+    }
+    .status-pill {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--good-soft);
+      color: var(--good);
+    }
+    .status-pill.warn { background: var(--warm-soft); color: var(--warm); }
+    .status-pill.bad { background: var(--danger-soft); color: var(--danger); }
+
+    /* 온도계 게이지 */
+    .thermo-box {
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .thermo-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 7px;
+    }
+    .thermo-track {
+      position: relative;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3b82f6 0%, #22c55e 48%, #f59e0b 78%, #ef4444 100%);
+      overflow: visible;
+    }
+    .thermo-marker {
+      position: absolute;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #fff;
+      border: 3px solid var(--ink);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.22);
+      transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .thermo-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* SVG 레이어드 스테이지 */
+    .svg-stage {
+      background: linear-gradient(180deg, #f8fafc 0%, #eef1f4 100%);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .svg-stage svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      transition: transform 0.25s ease;
+    }
+    .svg-layer {
+      transition: opacity 0.28s ease, transform 0.28s ease, fill 0.28s ease;
+    }
+
+    /* 점수 및 처방 박스 */
+    .score-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .score-cell {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      background: var(--paper-soft);
+    }
+    .score-cell span { display: block; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+    .score-cell strong { display: block; font-size: 1.05rem; font-weight: 900; color: var(--ink); margin-top: 2px; }
+
+    .recipe-box {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+      background: #fff;
+      margin-bottom: 10px;
+    }
+    .recipe-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .recipe-line {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 4px;
+    }
+    .recipe-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .warn-box {
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      background: var(--good-soft);
+      border: 1px solid #99f6e4;
+      color: #115e59;
+    }
+    .warn-box.warn {
+      background: var(--warm-soft);
+      border-color: #fed7aa;
+      color: #9a3412;
+    }
+    .warn-box.bad {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    /* 체크리스트 & 타임라인 */
+    .extra-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 8px;
+    }
+    .timeline {
+      display: grid;
+      gap: 8px;
+    }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 76px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: var(--paper-soft);
+      font-size: 0.83rem;
+    }
+    .tl-time { font-weight: 800; color: var(--accent); }
+    .tl-action { font-weight: 700; color: var(--ink); }
+    .tl-temp { font-weight: 800; color: var(--muted); }
+
+    .check-list {
+      display: grid;
+      gap: 8px;
+    }
+    .check-item {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: var(--paper-soft);
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+    .check-item input { margin-top: 3px; accent-color: var(--accent); }
+
+    /* SEO 가이드 & 제휴 슬롯 */
+    .seo-guide-box {
+      margin-top: 24px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .seo-guide-box h2 {
+      margin: 0 0 8px;
+      font-size: 1.06rem;
+      color: var(--ink);
+    }
+    .aff-card {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .aff-disc {
+      font-size: 0.74rem;
+      color: #94a3b8;
+      margin-top: 6px;
+    }
+    body.hide-aff .aff-card { display: none; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+      z-index: 9999;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .workspace { grid-template-columns: 1fr; }
+      .stage-card { position: static; }
+      .extra-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 12px 14px 12px 128px; }
+      .climate-grid { grid-template-columns: 1fr; }
+      .item-grid { grid-template-columns: 1fr; }
+      .palette-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="hide-aff">
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    background: rgba(15, 23, 42, 0.88);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span>OUTER LAYERING LAB</span>
+        <span class="brand-badge">THERMO FIT</span>
+      </a>
+      <div class="top-actions">
+        <button type="button" class="btn" id="autoFitBtn">온도 맞춤 자동 조합</button>
+        <button type="button" class="btn" id="randomBtn">랜덤 코디</button>
+        <button type="button" class="btn btn-primary" id="saveCardBtn">PNG 레시피 저장</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">3-LAYER TEMPERATURE &amp; SILHOUETTE STUDIO</span>
+        <h1>가디건·자켓·코트 겹쳐 입기 공식!<br />아우터 레이어드 온도계 시뮬레이터</h1>
+        <p>아침저녁 일교차가 큰 환절기부터 실내외 온도 차가 심한 한겨울, 에어컨 바람 부는 초여름 실내까지. <strong>겉옷을 입었을 때</strong>는 부해 보이지 않고, <strong>벗어서 팔에 걸쳤을 때</strong>도 세련돼 보이는 3단 레이어링 레시피를 처방합니다.</p>
+      </div>
+      <div class="hero-mini-card">
+        <div class="mini-row"><span>현재 온도 프리셋</span><strong id="heroPreset">일교차 환절기</strong></div>
+        <div class="mini-row"><span>외출 · 실내 온도</span><strong id="heroTemp">13°C / 22°C</strong></div>
+        <div class="mini-row"><span>소재 두께 합계</span><strong id="heroThick">6 / 10 (적정)</strong></div>
+        <div class="mini-row"><span>팔에 걸친 컬러</span><strong id="heroDrape">토프 &amp; 네이비</strong></div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <!-- 좌측 컨트롤 패널 -->
+      <div>
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">1. 외출 시간대 &amp; 체감 온도 선택</h2>
+            <span class="step-badge">STEP 1</span>
+          </div>
+          <p class="panel-sub">오늘의 날씨 환경을 고르면 목표 보온 지수와 추천 소재 두께가 자동으로 맞춰집니다.</p>
+
+          <div class="climate-grid" id="climateGrid">
+            <button type="button" class="climate-btn active" data-climate="mid">
+              <span class="climate-emoji">🍂</span>
+              <span class="climate-temp">10 ~ 17°C</span>
+              <span class="climate-name">일교차 큰 환절기</span>
+              <span class="climate-desc">아침엔 쌀쌀, 낮엔 따뜻한 3단 탈착 필수 구간</span>
+            </button>
+            <button type="button" class="climate-btn" data-climate="winter">
+              <span class="climate-emoji">❄️</span>
+              <span class="climate-temp">0 ~ 8°C</span>
+              <span class="climate-name">한겨울 실내외 온도차</span>
+              <span class="climate-desc">외부는 칼바람, 실내 난방은 23°C 이상</span>
+            </button>
+            <button type="button" class="climate-btn" data-climate="summer">
+              <span class="climate-emoji">🌬️</span>
+              <span class="climate-temp">20 ~ 25°C</span>
+              <span class="climate-name">에어컨 초여름 실내</span>
+              <span class="climate-desc">낮엔 덥지만 지하철·사무실 냉방이 강한 날</span>
+            </button>
+          </div>
+
+          <div class="slot-label">
+            <span>외출 시간대</span>
+            <span id="timeNote">아침 출근 → 낮 외출 → 저녁 귀가</span>
+          </div>
+          <div class="chip-row" id="timeChips">
+            <button type="button" class="chip active" data-time="commute">아침 출근 &amp; 저녁 귀가</button>
+            <button type="button" class="chip" data-time="day">낮 외출 · 카페</button>
+            <button type="button" class="chip" data-time="night">저녁 약속 · 야간</button>
+          </div>
+
+          <div class="slot-label">
+            <span>외부 체감 온도 미세 조절</span>
+            <span id="tempVal">13°C</span>
+          </div>
+          <input type="range" id="tempSlider" min="0" max="26" step="1" value="13" />
+          <div class="range-scale"><span>0°C 한겨울</span><span>13°C 환절기</span><span>26°C 초여름</span></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">2. 3단 레이어링 소재·아이템 조합</h2>
+            <span class="step-badge">STEP 2</span>
+          </div>
+          <p class="panel-sub">부해 보이지 않게 안쪽은 얇고 매끈하게, 바깥쪽은 형태감이 잡힌 소재로 배분하세요.</p>
+
+          <div class="layer-tabs" id="layerTabs">
+            <button type="button" class="layer-tab active" data-tab="inner">① 이너웨어</button>
+            <button type="button" class="layer-tab" data-tab="mid">② 미들웨어</button>
+            <button type="button" class="layer-tab" data-tab="outer">③ 아우터</button>
+          </div>
+          <div class="item-grid" id="itemGrid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">3. 겉옷을 벗었을 때도 세련된 컬러 밸런스</h2>
+            <span class="step-badge">STEP 3</span>
+          </div>
+          <p class="panel-sub">아우터를 팔에 걸쳤을 때 안감·겉감과 이너의 명도 대비가 살아나는 조합입니다.</p>
+          <div class="palette-grid" id="paletteGrid"></div>
+        </section>
+      </div>
+
+      <!-- 우측 실시간 시뮬레이터 스테이지 -->
+      <aside class="stage-card">
+        <div class="stage-top">
+          <div class="view-toggle" id="viewToggle" role="tablist" aria-label="착용 상태 전환">
+            <button type="button" class="toggle-btn active" data-view="on">겉옷 착용 ON</button>
+            <button type="button" class="toggle-btn" data-view="off">팔에 걸침 OFF</button>
+          </div>
+          <span class="status-pill" id="fitStatus">적정 온도 · 핏 안정</span>
+        </div>
+
+        <div class="thermo-box">
+          <div class="thermo-head">
+            <span>아우터 레이어드 온도계</span>
+            <span id="thermoLabel">보온 지수 6.2 / 적정 6.0</span>
+          </div>
+          <div class="thermo-track">
+            <div class="thermo-marker" id="thermoMarker" style="left: 52%;"></div>
+          </div>
+          <div class="thermo-foot">
+            <span>시원 · 통기</span>
+            <span>쾌적 골든존</span>
+            <span>답답 · 과보온</span>
+          </div>
+        </div>
+
+        <div class="svg-stage">
+          <svg id="outfitSvg" viewBox="0 0 320 340" role="img" aria-label="3단 레이어링 시뮬레이션">
+            <!-- 배경 가이드 -->
+            <ellipse cx="160" cy="316" rx="88" ry="12" fill="#cbd5e1" opacity="0.45" />
+            <!-- 머리 & 목 -->
+            <circle cx="160" cy="40" r="21" fill="#e2e8f0" stroke="#334155" stroke-width="1.8" />
+            <rect x="150" y="59" width="20" height="22" rx="6" fill="#cbd5e1" />
+
+            <!-- ① 이너웨어 -->
+            <g id="svgInnerGroup" class="svg-layer">
+              <path id="svgInner" d="M126,80 L194,80 L204,228 L116,228 Z" fill="#f8fafc" stroke="#334155" stroke-width="1.8" />
+              <path d="M144,80 Q160,96 176,80" fill="none" stroke="#64748b" stroke-width="1.6" />
+            </g>
+
+            <!-- ② 미들웨어 -->
+            <g id="svgMidGroup" class="svg-layer">
+              <path id="svgMidL" d="M114,82 L152,82 L146,232 L104,232 L92,164 L106,158 Z" fill="#9ca3af" stroke="#334155" stroke-width="1.6" />
+              <path id="svgMidR" d="M168,82 L206,82 L214,158 L228,164 L216,232 L174,232 Z" fill="#9ca3af" stroke="#334155" stroke-width="1.6" />
+            </g>
+
+            <!-- ③ 아우터 (착용 ON) -->
+            <g id="svgOuterOn" class="svg-layer">
+              <path id="svgOuterL" d="M98,84 L145,84 L138,278 L86,278 L70,180 L88,170 Z" fill="#334155" stroke="#0f172a" stroke-width="1.8" />
+              <path id="svgOuterR" d="M175,84 L222,84 L232,170 L250,180 L234,278 L182,278 Z" fill="#334155" stroke="#0f172a" stroke-width="1.8" />
+              <path d="M145,84 L134,126 L142,130" fill="none" stroke="#e2e8f0" stroke-width="1.5" opacity="0.6" />
+              <path d="M175,84 L186,126 L178,130" fill="none" stroke="#e2e8f0" stroke-width="1.5" opacity="0.6" />
+            </g>
+
+            <!-- ③ 아우터 (팔에 걸침 OFF) -->
+            <g id="svgOuterOff" class="svg-layer" style="opacity: 0; pointer-events: none;">
+              <path id="svgDrape" d="M196,174 Q236,168 250,206 L256,286 Q230,296 206,286 L202,216 Z" fill="#334155" stroke="#0f172a" stroke-width="1.8" />
+              <path id="svgDrapeFold" d="M214,178 L216,284" stroke="#f8fafc" stroke-opacity="0.35" stroke-width="2" />
+            </g>
+
+            <text x="160" y="320" text-anchor="middle" font-size="11.5" font-weight="800" fill="#475569" id="svgCaption">ON VIEW · 두께 6 / 10</text>
+          </svg>
+        </div>
+
+        <div class="score-strip">
+          <div class="score-cell">
+            <span>종합 핏 점수</span>
+            <strong id="fitScore">94점</strong>
+          </div>
+          <div class="score-cell">
+            <span>부피(벌키) 지수</span>
+            <strong id="bulkScore">슬림</strong>
+          </div>
+          <div class="score-cell">
+            <span>탈착 세련도</span>
+            <strong id="drapeScore">최상</strong>
+          </div>
+        </div>
+
+        <div class="recipe-box">
+          <span class="recipe-title">처방된 3단 레이어링 레시피</span>
+          <p class="recipe-line" id="recipeFormula">-</p>
+          <p class="recipe-sub" id="recipeTip">-</p>
+        </div>
+
+        <div class="warn-box" id="collisionBox"></div>
+      </aside>
+    </div>
+
+    <!-- 하단 실전 타임라인 & 외출 체크리스트 -->
+    <div class="extra-grid">
+      <section class="panel" style="margin-bottom:0;">
+        <div class="panel-head">
+          <h2 class="panel-title">하루 온도 변화 &amp; 탈착 타임라인</h2>
+          <span class="step-badge">GUIDE</span>
+        </div>
+        <p class="panel-sub">현재 선택한 시간대와 온도에 맞춘 실전 착장 가이드입니다.</p>
+        <div class="timeline" id="timelineList"></div>
+      </section>
+
+      <section class="panel" style="margin-bottom:0;">
+        <div class="panel-head">
+          <h2 class="panel-title">출근·외출 전 10초 레이어드 체크</h2>
+          <span class="step-badge">CHECK</span>
+        </div>
+        <p class="panel-sub">체크하면서 팔과 어깨 핏이 뭉치지 않는지 점검해 보세요.</p>
+        <div class="check-list">
+          <label class="check-item"><input type="checkbox" /> <span>이너 소매가 미들·아우터 밖으로 0.5~1cm 살짝 보이게 정리했나요?</span></label>
+          <label class="check-item"><input type="checkbox" /> <span>겨드랑이(암홀)가 좁은 아우터 안에 두꺼운 미들웨어를 끼우지 않았나요?</span></label>
+          <label class="check-item"><input type="checkbox" /> <span>겉옷을 벗어 팔에 걸쳤을 때 안감 색상과 이너 톤이 어색하지 않나요?</span></label>
+        </div>
+      </section>
+    </div>
+
+    <article class="seo-guide-box">
+      <h2>3단 레이어링이 무너지지 않는 핵심 공식</h2>
+      <p>환절기와 겨울철 레이어링의 핵심은 옷을 많이 껴입는 것이 아니라 <strong>소재의 두께·마찰감·기장</strong>을 안쪽에서 바깥쪽으로 정돈하는 것입니다. 안쪽 이너에는 텐셀·코튼·메리노울처럼 피부에 매끈하게 감기는 얇은 소재를 두고, 중간 미들웨어는 슬림 가디건·하프집 니트·얇은 경량 베스트로 보온층을 만든 뒤, 바깥 아우터는 드레이프나 구조감이 잡힌 테일러드 코트·트렌치·자켓으로 마무리하면 겉옷을 벗었을 때도 흐트러지지 않는 룩이 완성됩니다.</p>
+      <div class="aff-card">
+        추천 아우터·이너 레이어링 아이템 슬롯 (AdSense 심사 후 활성화)
+        <div class="aff-disc">일부 제휴 링크가 포함될 수 있습니다.</div>
+      </div>
+    </article>
+  </main>
+
+  <div class="toast" id="toast">저장 완료</div>
+
+  <script>
+    const CLIMATES = {
+      mid: {
+        name: '일교차 환절기',
+        range: '10 ~ 17°C',
+        defaultTemp: 13,
+        indoorTemp: 22,
+        targetWarmth: 6.2,
+        preset: { inner: 'tencel-long', mid: 'slim-cardigan', outer: 'tailored-coat', palette: 'oat-navy' }
+      },
+      winter: {
+        name: '한겨울 실내외',
+        range: '0 ~ 8°C',
+        defaultTemp: 4,
+        indoorTemp: 23,
+        targetWarmth: 8.6,
+        preset: { inner: 'heat-mock', mid: 'merino-vest', outer: 'wool-mac', palette: 'charcoal-cream' }
+      },
+      summer: {
+        name: '에어컨 초여름 실내',
+        range: '20 ~ 25°C',
+        defaultTemp: 22,
+        indoorTemp: 19,
+        targetWarmth: 3.4,
+        preset: { inner: 'silky-tee', mid: 'linen-shirt', outer: 'unlined-blazer', palette: 'ivory-sage' }
+      }
+    };
+
+    const LAYERS = {
+      inner: [
+        { id: 'tencel-long', name: '얇은 텐셀 긴팔 티', meta: '매끈한 드레이프 · 마찰 적음', thick: 1, warmth: 1.4, bulk: 1 },
+        { id: 'silky-tee', name: '실키 코튼 반팔/민소매', meta: '통기성 우수 · 여름 냉방 대비', thick: 1, warmth: 0.9, bulk: 1 },
+        { id: 'cotton-oxford', name: '고밀도 코튼 셔츠', meta: '깔끔한 카라 · 탈착 시 정돈감', thick: 2, warmth: 1.8, bulk: 2 },
+        { id: 'heat-mock', name: '발열 모크넥 이너', meta: '목 보온 · 한겨울 필수 베이스', thick: 2, warmth: 2.6, bulk: 1 },
+        { id: 'ribbed-knit', name: '골지 슬림 니트 탑', meta: '체형 정리 · 단독 착용도 세련', thick: 2, warmth: 2.2, bulk: 2 }
+      ],
+      mid: [
+        { id: 'slim-cardigan', name: '슬림 울 가디건', meta: '단추 조절로 온도 미세 제어', thick: 2, warmth: 2.2, bulk: 2 },
+        { id: 'linen-shirt', name: '오픈 리넨/코튼 셔츠', meta: '에어컨 바람막이 · 가벼운 결', thick: 1, warmth: 1.2, bulk: 1 },
+        { id: 'merino-vest', name: '메리노울 니트 베스트', meta: '암홀 뭉침 제로 · 보온 효율 최고', thick: 2, warmth: 2.4, bulk: 1 },
+        { id: 'light-down-vest', name: '초경량 패딩 조끼', meta: '코트 속 숨은 난방기', thick: 2, warmth: 3.1, bulk: 2 },
+        { id: 'chunky-knit', name: '두꺼운 케이블 니트', meta: '포근하지만 아우터 암홀 주의', thick: 4, warmth: 3.6, bulk: 4 }
+      ],
+      outer: [
+        { id: 'unlined-blazer', name: '언라인드 린넨 블레이저', meta: '팔에 걸쳤을 때 가장 가벼운 핏', thick: 2, warmth: 1.5, bulk: 2 },
+        { id: 'trench-coat', name: '클래식 트렌치 코트', meta: '방풍 + 우아한 실루엣', thick: 2, warmth: 2.3, bulk: 2 },
+        { id: 'tailored-coat', name: '테일러드 싱글 코트', meta: '직선 핏 · 출근/데이트 만능', thick: 3, warmth: 2.8, bulk: 2 },
+        { id: 'wool-mac', name: '헤비 울 맥시 코트', meta: '바람 차단 · 수직 비율 극대화', thick: 4, warmth: 3.4, bulk: 3 },
+        { id: 'short-blouson', name: '숏 패딩 / 울 블루종', meta: '경쾌한 기장 · 하의 볼륨 강조', thick: 4, warmth: 3.6, bulk: 4 }
+      ]
+    };
+
+    const PALETTES = [
+      { id: 'oat-navy', name: '오트밀 · 토프 · 네이비', sub: '가장 실패 없는 도시적 대비', inner: '#f4f0e8', mid: '#b8a99a', outer: '#1e3a5f', drape: '토프 & 네이비' },
+      { id: 'charcoal-cream', name: '크림 · 그레이 · 차콜', sub: '겨울철 미니멀 모노톤 레이어', inner: '#faf9f5', mid: '#94a3b8', outer: '#272c35', drape: '크림 & 차콜' },
+      { id: 'ivory-sage', name: '아이보리 · 세이지 · 베이지', sub: '여름 냉방 실내 청량 밸런스', inner: '#ffffff', mid: '#9fb3a2', outer: '#c9bba5', drape: '세이지 & 베이지' },
+      { id: 'white-camel', name: '화이트 · 모카 · 카멜', sub: '부드럽고 고급스러운 웜톤 조합', inner: '#f8fafc', mid: '#7c6252', outer: '#b08968', drape: '모카 & 카멜' }
+    ];
+
+    const state = {
+      climate: 'mid',
+      time: 'commute',
+      temp: 13,
+      activeTab: 'inner',
+      inner: 'tencel-long',
+      mid: 'slim-cardigan',
+      outer: 'tailored-coat',
+      palette: 'oat-navy',
+      view: 'on'
+    };
+
+    const toastEl = document.getElementById('toast');
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 1900);
+    }
+
+    function getItem(layer, id) {
+      return LAYERS[layer].find(i => i.id === id) || LAYERS[layer][0];
+    }
+
+    function getPalette() {
+      return PALETTES.find(p => p.id === state.palette) || PALETTES[0];
+    }
+
+    function calculate() {
+      const inner = getItem('inner', state.inner);
+      const mid = getItem('mid', state.mid);
+      const outer = getItem('outer', state.outer);
+      const climate = CLIMATES[state.climate];
+
+      const totalWarmth = Number((inner.warmth + mid.warmth + outer.warmth).toFixed(1));
+      const totalThick = inner.thick + mid.thick + outer.thick;
+      const totalBulk = inner.bulk + mid.bulk + outer.bulk;
+
+      // 슬라이더 온도 기준 이상 보온 지수 보정
+      const target = Number(Math.max(2.6, Math.min(9.5, 9.6 - state.temp * 0.28)).toFixed(1));
+      const diff = totalWarmth - target;
+
+      let score = 96;
+      score -= Math.round(Math.abs(diff) * 7.5);
+      if (mid.bulk >= 4 && outer.bulk <= 2) score -= 14; // 암홀 끼임
+      if (totalBulk >= 9) score -= 10; // 전체 부피 과다
+      score = Math.max(48, Math.min(99, score));
+
+      let statusText = '적정 온도 · 핏 안정';
+      let statusCls = '';
+      if (mid.bulk >= 4 && outer.bulk <= 2) {
+        statusText = '암홀 끼임 주의';
+        statusCls = 'bad';
+      } else if (diff > 1.3) {
+        statusText = '다소 더움 · 두께 감량';
+        statusCls = 'warn';
+      } else if (diff < -1.3) {
+        statusText = '다소 추움 · 보온 보강';
+        statusCls = 'warn';
+      }
+
+      let warning = `안정적인 3단 배분입니다. 겉옷을 벗어 팔에 걸쳤을 때 '${inner.name} + ${mid.name}' 조합의 실루엣이 깔끔하게 유지됩니다.`;
+      if (mid.bulk >= 4 && outer.bulk <= 2) {
+        warning = `부피 충돌 경고: '${mid.name}'처럼 두꺼운 미들웨어를 '${outer.name}' 안에 입으면 어깨·암홀이 뭉쳐 보입니다. 메리노울 베스트나 슬림 가디건으로 교체하세요.`;
+      } else if (diff > 1.3) {
+        warning = `과보온 주의: 현재 ${state.temp}°C 대비 총 보온 지수(${totalWarmth})가 높습니다. 실내에서 답답할 수 있으니 이너나 미들웨어 두께를 1단계 낮추세요.`;
+      } else if (diff < -1.3) {
+        warning = `보온 부족 주의: 현재 ${state.temp}°C 외부 환경에서 한기를 느낄 수 있습니다. 발열 모크넥이나 경량 패딩 조끼 추가를 권장합니다.`;
+      }
+
+      const bulkLabel = totalBulk <= 5 ? '슬림' : totalBulk <= 7 ? '적정' : '벌키';
+      const drapeLabel = (inner.thick <= 2 && mid.thick <= 2) ? '최상' : mid.thick <= 3 ? '양호' : '무거움';
+
+      return { inner, mid, outer, climate, totalWarmth, totalThick, totalBulk, target, diff, score, statusText, statusCls, warning, bulkLabel, drapeLabel };
+    }
+
+    function renderItemGrid() {
+      const list = LAYERS[state.activeTab];
+      const currentId = state[state.activeTab];
+      document.getElementById('itemGrid').innerHTML = list.map(item => {
+        const dots = [1, 2, 3, 4].map(n => `<span class="thick-dot ${n <= item.thick ? 'on' : ''}"></span>`).join('');
+        return `
+          <button type="button" class="item-card ${item.id === currentId ? 'active' : ''}" data-item="${item.id}">
+            <div class="item-top">
+              <span class="item-name">${item.name}</span>
+              <span class="thick-dots" title="두께 ${item.thick}/4">${dots}</span>
+            </div>
+            <span class="item-meta">${item.meta}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function renderPalettes() {
+      document.getElementById('paletteGrid').innerHTML = PALETTES.map(p => `
+        <button type="button" class="pal-btn ${p.id === state.palette ? 'active' : ''}" data-pal="${p.id}">
+          <div class="swatches">
+            <span class="swatch" style="background:${p.inner}"></span>
+            <span class="swatch" style="background:${p.mid}"></span>
+            <span class="swatch" style="background:${p.outer}"></span>
+          </div>
+          <span class="pal-name">${p.name}</span>
+          <span class="pal-sub">${p.sub}</span>
+        </button>`).join('');
+    }
+
+    function renderTimeline(data) {
+      const morning = Math.max(0, state.temp - 3);
+      const noon = Math.min(28, state.temp + 5);
+      const eve = Math.max(0, state.temp - 2);
+      const items = state.time === 'day'
+        ? [
+            { t: '12:00', a: `${data.inner.name} + ${data.mid.name} (아우터 OFF)`, deg: `${noon}°C` },
+            { t: '15:00', a: `실내 카페 · ${data.outer.name} 팔에 걸치기`, deg: `${data.climate.indoorTemp}°C` },
+            { t: '18:30', a: `바람 불기 시작 · ${data.outer.name} ON`, deg: `${eve}°C` }
+          ]
+        : [
+            { t: '08:00', a: `출근/외출 · 3단 풀 착장 ON`, deg: `${morning}°C` },
+            { t: '13:00', a: `낮 시간 · ${data.outer.name} 벗고 ${data.mid.name} 유지`, deg: `${noon}°C` },
+            { t: '19:30', a: `귀가/저녁 · ${data.outer.name} 다시 착용`, deg: `${eve}°C` }
+          ];
+      document.getElementById('timelineList').innerHTML = items.map(i => `
+        <div class="tl-item">
+          <span class="tl-time">${i.t}</span>
+          <span class="tl-action">${i.a}</span>
+          <span class="tl-temp">${i.deg}</span>
+        </div>`).join('');
+    }
+
+    function render() {
+      const data = calculate();
+      const pal = getPalette();
+
+      document.getElementById('heroPreset').textContent = data.climate.name;
+      document.getElementById('heroTemp').textContent = `${state.temp}°C / ${data.climate.indoorTemp}°C`;
+      document.getElementById('heroThick').textContent = `${data.totalThick} / 12 (${data.bulkLabel})`;
+      document.getElementById('heroDrape').textContent = pal.drape;
+
+      document.getElementById('tempVal').textContent = `${state.temp}°C`;
+      document.getElementById('thermoLabel').textContent = `보온 지수 ${data.totalWarmth} / 적정 ${data.target}`;
+
+      // 온도계 마커 위치 (diff: -3 ~ +3 -> 10% ~ 90%)
+      const pct = Math.max(8, Math.min(92, 50 + data.diff * 13));
+      document.getElementById('thermoMarker').style.left = `${pct}%`;
+
+      const statusEl = document.getElementById('fitStatus');
+      statusEl.textContent = data.statusText;
+      statusEl.className = `status-pill ${data.statusCls}`;
+
+      document.getElementById('fitScore').textContent = `${data.score}점`;
+      document.getElementById('bulkScore').textContent = data.bulkLabel;
+      document.getElementById('drapeScore').textContent = data.drapeLabel;
+
+      document.getElementById('recipeFormula').textContent = `${data.inner.name} + ${data.mid.name} + ${data.outer.name}`;
+      document.getElementById('recipeTip').textContent = `컬러 밸런스: ${pal.name} (${pal.sub})`;
+
+      const warnEl = document.getElementById('collisionBox');
+      warnEl.textContent = data.warning;
+      warnEl.className = `warn-box ${data.statusCls}`;
+
+      // SVG 컬러 및 ON/OFF 전환
+      document.getElementById('svgInner').setAttribute('fill', pal.inner);
+      document.getElementById('svgMidL').setAttribute('fill', pal.mid);
+      document.getElementById('svgMidR').setAttribute('fill', pal.mid);
+      document.getElementById('svgOuterL').setAttribute('fill', pal.outer);
+      document.getElementById('svgOuterR').setAttribute('fill', pal.outer);
+      document.getElementById('svgDrape').setAttribute('fill', pal.outer);
+
+      const outerOn = document.getElementById('svgOuterOn');
+      const outerOff = document.getElementById('svgOuterOff');
+      if (state.view === 'on') {
+        outerOn.style.opacity = '1';
+        outerOff.style.opacity = '0';
+        document.getElementById('svgCaption').textContent = `ON VIEW · 보온 ${data.totalWarmth} / 두께 ${data.totalThick}`;
+      } else {
+        outerOn.style.opacity = '0';
+        outerOff.style.opacity = '1';
+        document.getElementById('svgCaption').textContent = `OFF VIEW (팔에 걸침) · ${pal.drape}`;
+      }
+
+      renderItemGrid();
+      renderPalettes();
+      renderTimeline(data);
+    }
+
+    // 이벤트 바인딩
+    document.getElementById('climateGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-climate]');
+      if (!btn) return;
+      state.climate = btn.dataset.climate;
+      const c = CLIMATES[state.climate];
+      state.temp = c.defaultTemp;
+      state.inner = c.preset.inner;
+      state.mid = c.preset.mid;
+      state.outer = c.preset.outer;
+      state.palette = c.preset.palette;
+      document.getElementById('tempSlider').value = state.temp;
+      document.querySelectorAll('.climate-btn').forEach(b => b.classList.toggle('active', b.dataset.climate === state.climate));
+      render();
+      showToast(`${c.name} 레시피 적용`);
+    });
+
+    document.getElementById('timeChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-time]');
+      if (!btn) return;
+      state.time = btn.dataset.time;
+      const notes = {
+        commute: '아침 출근 → 낮 외출 → 저녁 귀가',
+        day: '정오 외출 → 실내 카페 → 초저녁 귀가',
+        night: '퇴근 직후 → 야간 이동 → 늦은 귀가'
+      };
+      document.getElementById('timeNote').textContent = notes[state.time];
+      document.querySelectorAll('#timeChips .chip').forEach(b => b.classList.toggle('active', b.dataset.time === state.time));
+      render();
+    });
+
+    document.getElementById('tempSlider').addEventListener('input', (e) => {
+      state.temp = Number(e.target.value);
+      render();
+    });
+
+    document.getElementById('layerTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-tab]');
+      if (!btn) return;
+      state.activeTab = btn.dataset.tab;
+      document.querySelectorAll('.layer-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === state.activeTab));
+      renderItemGrid();
+    });
+
+    document.getElementById('itemGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-item]');
+      if (!btn) return;
+      state[state.activeTab] = btn.dataset.item;
+      render();
+    });
+
+    document.getElementById('paletteGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pal]');
+      if (!btn) return;
+      state.palette = btn.dataset.pal;
+      render();
+    });
+
+    document.getElementById('viewToggle').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-view]');
+      if (!btn) return;
+      state.view = btn.dataset.view;
+      document.querySelectorAll('#viewToggle .toggle-btn').forEach(b => b.classList.toggle('active', b.dataset.view === state.view));
+      render();
+    });
+
+    document.getElementById('autoFitBtn').addEventListener('click', () => {
+      const p = CLIMATES[state.climate].preset;
+      state.inner = p.inner;
+      state.mid = p.mid;
+      state.outer = p.outer;
+      state.palette = p.palette;
+      render();
+      showToast('현재 온도에 최적화된 3단 조합을 맞췄습니다');
+    });
+
+    document.getElementById('randomBtn').addEventListener('click', () => {
+      const pick = arr => arr[Math.floor(Math.random() * arr.length)].id;
+      state.inner = pick(LAYERS.inner);
+      state.mid = pick(LAYERS.mid);
+      state.outer = pick(LAYERS.outer);
+      state.palette = pick(PALETTES);
+      render();
+      showToast('새로운 3단 레이어드 조합 생성');
+    });
+
+    document.getElementById('saveCardBtn').addEventListener('click', () => {
+      const data = calculate();
+      const pal = getPalette();
+      const c = document.createElement('canvas');
+      c.width = 960;
+      c.height = 560;
+      const ctx = c.getContext('2d');
+
+      ctx.fillStyle = '#f5f2eb';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(36, 36, 888, 488);
+
+      ctx.fillStyle = '#2c4f6b';
+      ctx.font = 'bold 20px "Noto Sans KR", sans-serif';
+      ctx.fillText('OUTER LAYERING LAB · 3단 레이어링 레시피 카드', 74, 96);
+
+      ctx.fillStyle = '#17191f';
+      ctx.font = '900 38px "Noto Sans KR", sans-serif';
+      ctx.fillText(`${data.climate.name} (${state.temp}°C) · ${data.score}점`, 74, 160);
+
+      ctx.fillStyle = '#334155';
+      ctx.font = '700 24px "Noto Sans KR", sans-serif';
+      ctx.fillText(`① ${data.inner.name}`, 74, 232);
+      ctx.fillText(`② ${data.mid.name}`, 74, 276);
+      ctx.fillText(`③ ${data.outer.name}`, 74, 320);
+
+      // 컬러 스와치
+      [pal.inner, pal.mid, pal.outer].forEach((hex, idx) => {
+        ctx.fillStyle = hex;
+        ctx.fillRect(74 + idx * 116, 364, 102, 44);
+        ctx.strokeStyle = 'rgba(0,0,0,0.15)';
+        ctx.strokeRect(74 + idx * 116, 364, 102, 44);
+      });
+
+      ctx.fillStyle = '#475569';
+      ctx.font = '600 19px "Noto Sans KR", sans-serif';
+      ctx.fillText(`컬러 밸런스: ${pal.name}  |  보온 ${data.totalWarmth} / 적정 ${data.target}`, 74, 452);
+      ctx.fillStyle = '#64748b';
+      ctx.font = '500 16px "Noto Sans KR", sans-serif';
+      ctx.fillText('dailycube.kr/outer-layering-lab/', 74, 492);
+
+      const a = document.createElement('a');
+      a.download = 'outer-layering-recipe.png';
+      a.href = c.toDataURL('image/png');
+      a.click();
+      showToast('PNG 레시피 카드가 저장되었습니다');
+    });
+
+    render();
+  </script>
+</body>
+</html>
