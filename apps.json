@@ -910,6 +910,19 @@
   "path": "./pill-vitamin-lab/"
   },
   {
+  "id": "scam-shield-check",
+  "title": "🛡️ 이체 전 3초 안전 확인! '금융 사기·스미싱 문자 & 계좌 안전' 자가 점검기",
+  "description": "택배·청첩장·가족 사칭·저금리 대환대출 등 스미싱 수법을 체크리스트로 진단하고, 1분 면역력 퀴즈와 긴급 신고(112·1332·118)를 한눈에 확인합니다.",
+  "category": "tool",
+  "categoryLabel": "🛠️ 1분 두뇌 · 실용 툴",
+  "duration": "1분",
+  "tag": "금융사기예방",
+  "emoji": "🛡️",
+  "accentBg": "#162235",
+  "featured": false,
+  "path": "./scam-shield-check/"
+  },
+  {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",
