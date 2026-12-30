@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pill &amp; Vitamin Lab | 내 손안의 약통 &amp; 복용 시너지 판독기</title>
+  <meta name="description" content="유산균, 비타민C, 오메가3, 마그네슘, 철분, 루테인 등 영양제 12종의 최적 복용 시간대(공복·식후·취침 전)를 자동 배분하고, 상극 조합 경고와 시너지 팁, 복용 루틴 체크까지 한 번에 확인하는 실용 툴입니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2543168889330434" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --paper: #ffffff;
+      --paper-soft: #f8fafd;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #dbe3ee;
+      --accent: #0f766e;
+      --accent-soft: #e6f6f4;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 0%, #ccfbf1 0%, transparent 38%),
+        radial-gradient(circle at 92% 4%, #dbeafe 0%, transparent 36%),
+        var(--bg);
+      line-height: 1.56;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 상단 헤더 (홈 버튼 간섭 방지 여백) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 13px 20px 13px 136px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+    }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #115e59; border-color: #115e59; }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 26px 20px 72px; }
+
+    /* 히어로 */
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 26px 30px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.38fr 0.62fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.48rem, 3vw, 2.15rem);
+      line-height: 1.22;
+      letter-spacing: -0.03em;
+    }
+    .hero p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .summary-card {
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px 20px;
+    }
+    .summary-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+    .summary-row span { font-size: 0.82rem; font-weight: 800; color: var(--muted); }
+    .summary-row strong { font-size: 1.45rem; font-weight: 900; color: var(--accent); }
+    .summary-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .badge-ok { background: var(--accent-soft); color: var(--accent); }
+    .badge-warn { background: var(--danger-soft); color: var(--danger); }
+
+    /* 워크스페이스 */
+    .workspace {
+      display: grid;
+      grid-template-columns: 430px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.03);
+    }
+    .panel-title { margin: 0 0 10px; font-size: 1rem; font-weight: 900; }
+    .panel-sub { margin: 0 0 12px; font-size: 0.82rem; color: var(--muted); }
+
+    /* 영양제 12종 그리드 */
+    .pill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .pill-btn {
+      text-align: left;
+      border: 1.5px solid var(--line);
+      background: var(--paper-soft);
+      border-radius: 14px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+    .pill-btn:hover { border-color: var(--accent); }
+    .pill-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .pill-name { display: block; font-size: 0.87rem; font-weight: 800; color: var(--ink); }
+    .pill-time { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+    /* 경고 & 시너지 박스 */
+    .alert-stack { display: grid; gap: 8px; margin-bottom: 16px; }
+    .alert-box {
+      border-radius: 16px;
+      padding: 12px 15px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .alert-conflict { background: var(--danger-soft); border-color: #fecaca; color: #991b1b; }
+    .alert-synergy { background: var(--accent-soft); border-color: #99f6e4; color: #115e59; }
+    .alert-empty { background: var(--paper-soft); border-color: var(--line); color: var(--muted); }
+
+    /* 타임테이블 4칸 */
+    .time-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .slot-card {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .slot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .slot-head h3 { margin: 0; font-size: 0.96rem; font-weight: 900; }
+    .slot-clock { font-size: 0.74rem; font-weight: 800; color: var(--blue); background: var(--blue-soft); padding: 3px 8px; border-radius: 999px; }
+
+    .dose-list { display: grid; gap: 7px; }
+    .dose-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .dose-item.taken { opacity: 0.58; text-decoration: line-through; background: #f1f5f9; }
+    .dose-left { display: flex; align-items: center; gap: 8px; }
+    .dose-check {
+      width: 18px; height: 18px; border-radius: 6px;
+      border: 2px solid var(--accent);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; color: #fff; flex-shrink: 0;
+    }
+    .dose-item.taken .dose-check { background: var(--accent); }
+    .dose-tip { font-size: 0.72rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
+
+    /* 오늘의 복용률 바 */
+    .routine-bar-wrap {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+    }
+    .routine-top { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 800; margin-bottom: 6px; }
+    .track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0f766e, #2563eb); transition: width 0.25s ease; }
+
+    /* SEO 가이드 & 제휴 슬롯 */
+    .seo-guide-box {
+      margin-top: 24px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .seo-guide-box h2 { margin: 0 0 8px; font-size: 1.04rem; color: var(--ink); }
+    .note-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .aff-card {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .aff-disc { font-size: 0.74rem; color: #94a3b8; margin-top: 6px; }
+    body.hide-aff .aff-card { display: none; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      z-index: 9999;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 980px) {
+      .hero, .workspace, .time-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 12px 14px 12px 128px; }
+    }
+  </style>
+</head>
+<body class="hide-aff">
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    background: rgba(15, 23, 42, 0.88);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span>PILL &amp; VITAMIN LAB</span>
+        <span class="brand-tag">SYNERGY</span>
+      </a>
+      <div class="top-actions">
+        <button type="button" class="btn" id="resetTodayBtn">오늘 체크 초기화</button>
+        <button type="button" class="btn btn-primary" id="copyPlanBtn">타임테이블 복사</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">SUPPLEMENT TIMETABLE &amp; INTERACTION</span>
+        <h1>약 먹을 시간·영양제 궁합 1분 체크!<br />내 손안의 약통 &amp; 복용 시너지 판독기</h1>
+        <p>여러 영양제를 한꺼번에 털어 넣다가 속쓰림이나 흡수 방해를 겪지 않도록, <strong>복용 중인 12종 중 해당하는 항목만 담으면</strong> 공복·식후·취침 전 최적 시간대와 <strong>상극 경고·시너지 조합</strong>을 자동으로 판독해 줍니다.</p>
+      </div>
+      <div class="summary-card">
+        <div class="summary-row">
+          <span>내 약통 영양제</span>
+          <strong id="pillCount">0종</strong>
+        </div>
+        <div class="summary-badges" id="statusBadges"></div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <!-- 좌측 12종 선택 -->
+      <aside class="panel">
+        <h2 class="panel-title">1. 현재 챙겨 먹는 영양제 담기 (12종)</h2>
+        <p class="panel-sub">터치하면 내 약통에 담기고 우측 타임테이블이 자동 갱신됩니다.</p>
+        <div class="pill-grid" id="pillGrid"></div>
+
+        <div class="routine-bar-wrap">
+          <div class="routine-top">
+            <span>오늘 복용 루틴 달성률</span>
+            <span id="routinePct">0%</span>
+          </div>
+          <div class="track"><div class="fill" id="routineFill"></div></div>
+        </div>
+      </aside>
+
+      <!-- 우측 궁합 경고 & 타임테이블 -->
+      <section>
+        <div class="alert-stack" id="alertStack"></div>
+        <div class="time-grid" id="timeGrid"></div>
+      </section>
+    </div>
+
+    <article class="seo-guide-box">
+      <h2>영양제 흡수율을 높이는 기본 시간 배분 원칙</h2>
+      <p><strong>수용성 비타민(B·C)과 유산균</strong>은 기상 직후 공복이나 오전 식사와 함께, <strong>지용성(오메가3·비타민D·루테인)</strong>은 지방이 포함된 점심·저녁 식사 직후에 섭취하면 흡수율이 높아집니다. 반대로 <strong>철분과 칼슘·아연</strong>은 서로 흡수를 방해하므로 2시간 이상 간격을 두는 것이 안전합니다.</p>
+      <div class="note-box">
+        ※ 본 도구는 일반적인 영양제 복용 정보 정리용이며 의학적 진단·처방을 대체하지 않습니다. 처방약 복용 중이거나 지병이 있다면 의사·약사와 상의하세요.
+      </div>
+      <div class="aff-card">
+        추천 주간 약통 · 휴대용 필케이스 · 데일리 워터보틀 슬롯 (AdSense 심사 후 활성화)
+        <div class="aff-disc">일부 제휴 링크가 포함될 수 있습니다.</div>
+      </div>
+    </article>
+  </main>
+
+  <div class="toast" id="toast">복사 완료</div>
+
+  <script>
+    const SUPPLEMENTS = [
+      { id: 'probiotic', name: '🦠 유산균', slot: 'morning_empty', tip: '물과 함께' },
+      { id: 'iron', name: '🩸 철분', slot: 'morning_empty', tip: '비타민C와 굿' },
+      { id: 'vit_b', name: '⚡ 비타민B군', slot: 'morning_meal', tip: '활력 오전' },
+      { id: 'vit_c', name: '🍋 비타민C', slot: 'morning_meal', tip: '속쓰림 시 식후' },
+      { id: 'multivit', name: '💊 종합비타민', slot: 'morning_meal', tip: '식사 직후' },
+      { id: 'omega3', name: '🐟 오메가3', slot: 'lunch_meal', tip: '기름진 식사 후' },
+      { id: 'vit_d', name: '☀️ 비타민D', slot: 'lunch_meal', tip: '지용성' },
+      { id: 'lutein', name: '👁️ 루테인', slot: 'lunch_meal', tip: '식사 직후' },
+      { id: 'zinc', name: '🛡️ 아연', slot: 'dinner_meal', tip: '공복 울렁거림 주의' },
+      { id: 'milkthistle', name: '🌿 밀크씨슬', slot: 'dinner_meal', tip: '저녁 식후' },
+      { id: 'calcium', name: '🦴 칼슘', slot: 'bedtime', tip: '철분과 분리' },
+      { id: 'magnesium', name: '🌙 마그네슘', slot: 'bedtime', tip: '이완·숙면' }
+    ];
+
+    const SLOTS = [
+      { id: 'morning_empty', title: '🌅 기상 직후 (공복)', clock: '07:00 - 08:00' },
+      { id: 'morning_meal', title: '🍳 아침 식사 직후', clock: '08:00 - 09:00' },
+      { id: 'lunch_meal', title: '☀️ 점심 식사 직후', clock: '12:30 - 13:30' },
+      { id: 'dinner_meal', title: '🌙 저녁 식사 직후', clock: '19:00 - 20:00' },
+      { id: 'bedtime', title: '😴 취침 전', clock: '22:30 - 23:30' }
+    ];
+
+    const CONFLICTS = [
+      { a: 'iron', b: 'calcium', msg: '⚠️ 상극 주의: 철분 + 칼슘은 흡수 경로가 겹쳐 서로 흡수를 방해합니다. 최소 2시간 이상 띄워 복용하세요.' },
+      { a: 'iron', b: 'zinc', msg: '⚠️ 상극 주의: 철분 + 아연은 고용량으로 함께 먹으면 흡수율이 떨어집니다. 아침/저녁으로 분리하세요.' },
+      { a: 'calcium', b: 'zinc', msg: '⚠️ 상극 주의: 칼슘 + 아연은 장 내 흡수 경쟁이 생깁니다. 식사 시간대를 나누는 것이 좋습니다.' }
+    ];
+
+    const SYNERGIES = [
+      { a: 'iron', b: 'vit_c', msg: '✨ 시너지 추천: 철분 + 비타민C는 철분 흡수율을 높여 줍니다.' },
+      { a: 'calcium', b: 'vit_d', msg: '✨ 시너지 추천: 비타민D는 칼슘의 체내 흡수와 뼈 건강 활용을 돕습니다.' },
+      { a: 'calcium', b: 'magnesium', msg: '✨ 시너지 추천: 칼슘 + 마그네슘은 저녁·취침 전 균형 섭취 조합으로 많이 쓰입니다.' },
+      { a: 'omega3', b: 'lutein', msg: '✨ 시너지 추천: 오메가3 + 루테인은 지용성이라 점심 식사 직후 함께 먹기 좋습니다.' }
+    ];
+
+    const STORAGE_KEY = 'pill_vitamin_lab_v1';
+    let state = {
+      selected: ['probiotic', 'vit_c', 'omega3', 'vit_d', 'magnesium', 'iron'],
+      taken: {}
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved && Array.isArray(saved.selected)) state = { ...state, ...saved };
+    } catch {}
+
+    function save() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    const toastEl = document.getElementById('toast');
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 1800);
+    }
+
+    function render() {
+      // 좌측 12종 버튼
+      document.getElementById('pillGrid').innerHTML = SUPPLEMENTS.map(s => {
+        const active = state.selected.includes(s.id);
+        const slotObj = SLOTS.find(x => x.id === s.slot);
+        return `
+          <button type="button" class="pill-btn ${active ? 'active' : ''}" data-id="${s.id}">
+            <span class="pill-name">${s.name}</span>
+            <span class="pill-time">${slotObj ? slotObj.title.replace(/^[^ ]+ /, '') : ''}</span>
+          </button>`;
+      }).join('');
+
+      document.getElementById('pillCount').textContent = `${state.selected.length}종`;
+
+      // 상극/시너지 판독
+      const activeConflicts = CONFLICTS.filter(c => state.selected.includes(c.a) && state.selected.includes(c.b));
+      const activeSynergies = SYNERGIES.filter(c => state.selected.includes(c.a) && state.selected.includes(c.b));
+
+      document.getElementById('statusBadges').innerHTML = `
+        <span class="badge ${activeConflicts.length ? 'badge-warn' : 'badge-ok'}">
+          ${activeConflicts.length ? `상극 주의 ${activeConflicts.length}건` : '상극 충돌 없음'}
+        </span>
+        <span class="badge badge-ok">시너지 ${activeSynergies.length}건</span>
+      `;
+
+      const alertHtml = [];
+      activeConflicts.forEach(c => alertHtml.push(`<div class="alert-box alert-conflict">${c.msg}</div>`));
+      activeSynergies.forEach(s => alertHtml.push(`<div class="alert-box alert-synergy">${s.msg}</div>`));
+      if (!alertHtml.length) {
+        alertHtml.push('<div class="alert-box alert-empty">영양제를 2종 이상 선택하면 상극 경고와 시너지 조합이 자동으로 표시됩니다.</div>');
+      }
+      document.getElementById('alertStack').innerHTML = alertHtml.join('');
+
+      // 타임테이블 렌더
+      let total = 0, done = 0;
+      document.getElementById('timeGrid').innerHTML = SLOTS.map(slot => {
+        const items = SUPPLEMENTS.filter(s => s.slot === slot.id && state.selected.includes(s.id));
+        items.forEach(it => { total += 1; if (state.taken[it.id]) done += 1; });
+        return `
+          <article class="slot-card">
+            <div class="slot-head">
+              <h3>${slot.title}</h3>
+              <span class="slot-clock">${slot.clock}</span>
+            </div>
+            <div class="dose-list">
+              ${items.length ? items.map(it => {
+                const isTaken = !!state.taken[it.id];
+                return `
+                  <div class="dose-item ${isTaken ? 'taken' : ''}" data-take="${it.id}">
+                    <span class="dose-left">
+                      <span class="dose-check">${isTaken ? '✓' : ''}</span>
+                      <span>${it.name}</span>
+                    </span>
+                    <span class="dose-tip">${it.tip}</span>
+                  </div>`;
+              }).join('') : '<div style="font-size:0.8rem; color:var(--muted); padding:6px;">배치된 영양제가 없습니다.</div>'}
+            </div>
+          </article>`;
+      }).join('');
+
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('routinePct').textContent = `${pct}% (${done}/${total})`;
+      document.getElementById('routineFill').style.width = `${pct}%`;
+    }
+
+    document.getElementById('pillGrid').addEventListener('click', e => {
+      const btn = e.target.closest('[data-id]'); if (!btn) return;
+      const id = btn.dataset.id;
+      if (state.selected.includes(id)) state.selected = state.selected.filter(x => x !== id);
+      else state.selected.push(id);
+      save(); render();
+    });
+
+    document.getElementById('timeGrid').addEventListener('click', e => {
+      const row = e.target.closest('[data-take]'); if (!row) return;
+      const id = row.dataset.take;
+      state.taken[id] = !state.taken[id];
+      save(); render();
+    });
+
+    document.getElementById('resetTodayBtn').addEventListener('click', () => {
+      state.taken = {}; save(); render(); showToast('오늘 복용 체크 초기화 완료');
+    });
+
+    document.getElementById('copyPlanBtn').addEventListener('click', async () => {
+      const lines = ['[내 손안의 약통 · 최적 복용 타임테이블]'];
+      SLOTS.forEach(slot => {
+        const items = SUPPLEMENTS.filter(s => s.slot === slot.id && state.selected.includes(s.id));
+        if (items.length) lines.push(`${slot.title}: ${items.map(i => i.name.replace(/^[^ ]+ /, '')).join(', ')}`);
+      });
+      try { await navigator.clipboard.writeText(lines.join('\n')); showToast('타임테이블 복사 완료'); }
+      catch { showToast('복사 권한을 확인해 주세요'); }
+    });
+
+    render();
+  </script>
+</body>
+</html>
