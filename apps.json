@@ -845,6 +845,19 @@
   "path": "./split-bill-lab/"
   },
   {
+  "id": "text-speech-meter",
+  "title": "🎙️ 글자 수·공백·원고지·말하기 시간까지! '자소서·발표 대본' 스마트 텍스트 분석기",
+  "description": "자소서·공모전·면접 1분 자기소개·유튜브 쇼츠 대본을 위한 실시간 글자 수, 공백 제외, 200자 원고지, 바이트, 낭독 시간 예측기, 반복 단어 분석기입니다.",
+  "category": "tool",
+  "categoryLabel": "🛠️ 1분 두뇌 · 실용 툴",
+  "duration": "1분",
+  "tag": "대본분석",
+  "emoji": "🎙️",
+  "accentBg": "#eff6ff",
+  "featured": false,
+  "path": "./text-speech-meter/"
+  },
+  {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",
