@@ -806,6 +806,19 @@
   "path": "./unit-price-xray/"
   },
   {
+  "id": "eye-care-check",
+  "title": "👁️ 시력·난시·집중력 1분 셀프 체크! '눈 피로도 & 아스티그마티즘' 스크린 점검기",
+  "description": "난시 방사선 차트, 4단계 미세 명암 대비 숫자 찾기, 시신경 초점 전환 속도 테스트, 20-20-20 눈 휴식 타이머로 내 눈 피로도를 1분 만에 점검합니다.",
+  "category": "tool",
+  "categoryLabel": "🛠️ 1분 두뇌 · 실용 툴",
+  "duration": "1분",
+  "tag": "눈건강",
+  "emoji": "👁️",
+  "accentBg": "#e6f6f3",
+  "featured": false,
+  "path": "./eye-care-check/"
+  },
+  {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",
