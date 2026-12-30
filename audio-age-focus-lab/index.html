@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audio Age &amp; Focus Lab | 청각 나이 주파수 테스트 &amp; 집중력 노이즈 믹서</title>
+  <meta name="description" content="Web Audio API 순수 주파수(8,000Hz~17,500Hz)로 귀 나이를 점검하고, 빗소리·모닥불·카페·파도·딥 로우파스 믹서와 25분 뽀모도로 타이머로 몰입 환경을 만드는 사운드 체크기입니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2543168889330434" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #0c1218;
+      --paper: #131c26;
+      --paper-soft: #182330;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --line: #253446;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --sky: #38bdf8;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --shadow: 0 18px 44px rgba(0, 0, 0, 0.34);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(45, 212, 191, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 90% 6%, rgba(56, 189, 248, 0.14) 0%, transparent 38%),
+        var(--bg);
+      line-height: 1.56;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 상단 헤더 (홈 버튼 간섭 방지 여백) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: rgba(12, 18, 24, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 13px 20px 13px 136px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #06221e;
+    }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--paper-soft);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #05201c; }
+    .btn-danger { background: rgba(251, 113, 133, 0.16); border-color: rgba(251, 113, 133, 0.45); color: #fda4af; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 26px 20px 72px; }
+
+    /* 히어로 */
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 26px 30px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.38fr 0.62fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.48rem, 3vw, 2.15rem);
+      line-height: 1.22;
+      letter-spacing: -0.03em;
+    }
+    .hero p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .age-card {
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.18), rgba(56, 189, 248, 0.14));
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .age-card span { font-size: 0.78rem; color: var(--accent); font-weight: 800; }
+    .age-big { font-size: 2.1rem; font-weight: 900; margin: 4px 0 4px; }
+    .age-sub { font-size: 0.82rem; color: var(--muted); }
+
+    /* 탭 */
+    .tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 1.5px solid var(--line);
+      background: var(--paper);
+      color: var(--muted);
+      border-radius: 14px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #05201c; }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: none;
+    }
+    .panel.active { display: block; }
+
+    /* 1단계: 주파수 테스트 */
+    .freq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .freq-btn {
+      border: 1.5px solid var(--line);
+      background: var(--paper-soft);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 14px 12px;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .freq-btn:hover { border-color: var(--accent); }
+    .freq-btn.playing { border-color: var(--amber); background: rgba(251, 191, 36, 0.14); }
+    .freq-btn.heard { border-color: var(--accent); background: var(--accent-soft); }
+    .freq-btn strong { display: block; font-size: 1.05rem; font-weight: 900; }
+    .freq-btn span { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    .test-ctrl {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+    .vol-wrap { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+    input[type="range"] { accent-color: var(--accent); cursor: pointer; }
+
+    /* 2단계: BGM 믹서 & 뽀모도로 */
+    .mixer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip {
+      border: 1.5px solid var(--line);
+      background: var(--paper-soft);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--sky); border-color: var(--sky); color: #061826; }
+
+    .track-card {
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .track-head { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 800; margin-bottom: 6px; }
+    .track-head span:last-child { color: var(--accent); }
+    .track-card input[type="range"] { width: 100%; }
+
+    .pomo-card {
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+      text-align: center;
+    }
+    .pomo-clock { font-size: 3.4rem; font-weight: 900; color: var(--accent); line-height: 1.08; margin: 10px 0; }
+    .pomo-mode { font-size: 0.82rem; font-weight: 800; color: var(--sky); }
+
+    /* SEO 가이드 & 제휴 슬롯 */
+    .seo-guide-box {
+      margin-top: 24px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .seo-guide-box h2 { margin: 0 0 8px; font-size: 1.04rem; color: var(--ink); }
+    .warn-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .aff-card {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px dashed var(--line);
+      background: var(--paper-soft);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .aff-disc { font-size: 0.74rem; color: #64748b; margin-top: 6px; }
+    body.hide-aff .aff-card { display: none; }
+
+    @media (max-width: 920px) {
+      .hero, .mixer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 12px 14px 12px 128px; }
+    }
+  </style>
+</head>
+<body class="hide-aff">
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    background: rgba(15, 23, 42, 0.92);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.32);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span>AUDIO AGE &amp; FOCUS LAB</span>
+        <span class="brand-tag">WEB AUDIO</span>
+      </a>
+      <div class="top-actions">
+        <button type="button" class="btn btn-danger" id="stopToneBtn">소리 끄기</button>
+        <button type="button" class="btn btn-primary" id="toMixerBtn">2단계 집중 믹서로</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">HEARING CHECK &amp; AMBIENT MIXER</span>
+        <h1>청각 나이 몇 살일까?<br />가청 주파수 &amp; 집중력 화이트노이즈 사운드 체크기</h1>
+        <p>이어폰 사용이 잦은 현대인을 위한 <strong>Web Audio API 순수 주파수 청각 나이 테스트</strong>와, 테스트 후 바로 이어지는 <strong>빗소리·모닥불·카페·파도·딥 로우파스 믹서 + 25분 뽀모도로 타이머</strong>를 제공합니다.</p>
+      </div>
+      <div class="age-card">
+        <span>추정 귀 컨디션 나이</span>
+        <div class="age-big" id="audioAgeLabel">측정 대기</div>
+        <div class="age-sub" id="maxFreqLabel">최고 가청 주파수: 미확인</div>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="test">1단계 · 귀 나이 주파수 테스트</button>
+      <button type="button" class="tab-btn" data-tab="mixer">2단계 · 집중 BGM 믹서 &amp; 뽀모도로</button>
+    </div>
+
+    <!-- 1단계 -->
+    <section class="panel active" id="tab-test">
+      <h2 style="margin:0 0 6px; font-size:1.25rem;">① 8,000Hz ~ 17,500Hz 가청 주파수 스캔</h2>
+      <p style="margin:0 0 16px; color:var(--muted); font-size:0.9rem;">주파수 버튼을 눌러 소리가 들리면 <strong>“들렸어요 (최고 음역 기록)”</strong>을 누르세요. 낮은 볼륨에서 시작하는 것을 권장합니다.</p>
+
+      <div class="freq-grid" id="freqGrid"></div>
+
+      <div class="test-ctrl">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="heardBtn">✅ 이 소리 들렸어요</button>
+          <button type="button" class="btn" id="autoScanBtn">▶ 자동 스캔 (1.5초 간격)</button>
+        </div>
+        <div class="vol-wrap">
+          <span>테스트 볼륨</span>
+          <input type="range" id="testVol" min="0.01" max="0.22" step="0.01" value="0.06" />
+          <span id="testVolVal">6%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2단계 -->
+    <section class="panel" id="tab-mixer">
+      <h2 style="margin:0 0 6px; font-size:1.25rem;">② 나만의 집중 BGM 믹서 &amp; 25분 뽀모도로</h2>
+      <p style="margin:0 0 14px; color:var(--muted); font-size:0.9rem;">외부 음원 없이 브라우저 내장 노이즈·필터 엔진으로 빗소리, 모닥불, 카페 소음, 파도, 딥 로우파스 파동을 조합합니다.</p>
+
+      <div class="preset-row" id="mixPresets">
+        <button type="button" class="chip active" data-preset="rain">☔ 비 오는 밤 독서</button>
+        <button type="button" class="chip" data-preset="fire">🔥 모닥불 캠핑 몰입</button>
+        <button type="button" class="chip" data-preset="cafe">☕ 조용한 카페 코딩</button>
+        <button type="button" class="chip" data-preset="wave">🌊 깊은 바다 휴식</button>
+      </div>
+
+      <div class="mixer-grid">
+        <div>
+          <div class="track-card"><div class="track-head"><span>🌧️ 빗소리 (Bandpass Rain)</span><span id="v-rain">45%</span></div><input type="range" id="s-rain" min="0" max="100" value="45" /></div>
+          <div class="track-card"><div class="track-head"><span>🔥 모닥불 (Crackling Warm)</span><span id="v-fire">25%</span></div><input type="range" id="s-fire" min="0" max="100" value="25" /></div>
+          <div class="track-card"><div class="track-head"><span>☕ 카페 웅성거림 (Pink Ambience)</span><span id="v-cafe">15%</span></div><input type="range" id="s-cafe" min="0" max="100" value="15" /></div>
+          <div class="track-card"><div class="track-head"><span>🌊 파도 소리 (Slow Swell)</span><span id="v-wave">20%</span></div><input type="range" id="s-wave" min="0" max="100" value="20" /></div>
+          <div class="track-card"><div class="track-head"><span>🌀 딥 로우파스 파동 (Brown Drone)</span><span id="v-deep">35%</span></div><input type="range" id="s-deep" min="0" max="100" value="35" /></div>
+        </div>
+
+        <div class="pomo-card">
+          <div class="pomo-mode" id="pomoMode">POMODORO · 집중 세션</div>
+          <div class="pomo-clock" id="pomoClock">25:00</div>
+          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:8px;">
+            <button type="button" class="btn btn-primary" id="pomoStartBtn">믹서 + 타이머 시작</button>
+            <button type="button" class="btn" id="pomoPauseBtn">일시정지</button>
+            <button type="button" class="btn" id="pomoResetBtn">25분 리셋</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <article class="seo-guide-box">
+      <h2>고주파 청각 체크와 노이즈 믹싱 활용법</h2>
+      <p>고주파 가청 범위는 연령·기기·볼륨에 따라 달라지며, 이어폰 최대 볼륨의 60% 이하로 60분 이내 청취하는 습관이 중요합니다. 작업 시에는 날카로운 고음보다 <strong>핑크·브라운 노이즈(빗소리·로우파스)</strong>가 시선·청각 피로를 줄이는 데 유리합니다.</p>
+      <div class="warn-box">
+        ※ 고주파 테스트는 청력 보호를 위해 낮은 볼륨으로 시작하세요. 의학적 청력 검사를 대체하지 않으며 이명·난청 증상이 있으면 이비인후과 진료를 받으세요.
+      </div>
+      <div class="aff-card">
+        추천 오픈형 이어폰 · 노이즈캔슬링 헤드셋 · 수면 사운드바 슬롯 (AdSense 심사 후 활성화)
+        <div class="aff-disc">일부 제휴 링크가 포함될 수 있습니다.</div>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const FREQS = [
+      { hz: 8000, age: '60대+' },
+      { hz: 10000, age: '50대' },
+      { hz: 12000, age: '40대' },
+      { hz: 14000, age: '30대' },
+      { hz: 15500, age: '20대' },
+      { hz: 16500, age: '20대 초반' },
+      { hz: 17500, age: '10대' }
+    ];
+
+    let ctx = null;
+    let osc = null;
+    let oscGain = null;
+    let currentHz = null;
+    let maxHeardHz = null;
+    let autoTimer = null;
+
+    // 믹서 노드
+    let mixNodes = null;
+
+    function ensureCtx() {
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+    }
+
+    function stopTone() {
+      clearInterval(autoTimer);
+      autoTimer = null;
+      if (osc) { try { osc.stop(); osc.disconnect(); } catch {} osc = null; }
+      if (oscGain) { try { oscGain.disconnect(); } catch {} oscGain = null; }
+      currentHz = null;
+      document.querySelectorAll('.freq-btn').forEach(b => b.classList.remove('playing'));
+    }
+
+    function playFreq(hz) {
+      ensureCtx();
+      stopTone();
+      const vol = Number(document.getElementById('testVol').value) || 0.06;
+      osc = ctx.createOscillator();
+      oscGain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = hz;
+      oscGain.gain.value = vol;
+      osc.connect(oscGain).connect(ctx.destination);
+      osc.start();
+      currentHz = hz;
+      const btn = document.querySelector(`.freq-btn[data-hz="${hz}"]`);
+      if (btn) btn.classList.add('playing');
+    }
+
+    // 주파수 버튼 렌더
+    const freqGrid = document.getElementById('freqGrid');
+    freqGrid.innerHTML = FREQS.map(f => `
+      <button type="button" class="freq-btn" data-hz="${f.hz}" data-age="${f.age}">
+        <strong>${f.hz.toLocaleString('ko-KR')} Hz</strong>
+        <span>기준 ${f.age}</span>
+      </button>`).join('');
+
+    freqGrid.addEventListener('click', e => {
+      const btn = e.target.closest('[data-hz]'); if (!btn) return;
+      const hz = Number(btn.dataset.hz);
+      if (currentHz === hz) stopTone();
+      else playFreq(hz);
+    });
+
+    document.getElementById('testVol').addEventListener('input', e => {
+      const v = Number(e.target.value);
+      document.getElementById('testVolVal').textContent = `${Math.round(v * 100)}%`;
+      if (oscGain && ctx) oscGain.gain.setTargetAtTime(v, ctx.currentTime, 0.05);
+    });
+
+    document.getElementById('heardBtn').addEventListener('click', () => {
+      const hz = currentHz || maxHeardHz || 14000;
+      maxHeardHz = maxHeardHz ? Math.max(maxHeardHz, hz) : hz;
+      const info = FREQS.find(f => f.hz === maxHeardHz) || { age: '20대' };
+      document.querySelectorAll('.freq-btn').forEach(b => {
+        b.classList.toggle('heard', Number(b.dataset.hz) <= maxHeardHz);
+      });
+      document.getElementById('audioAgeLabel').textContent = `${info.age} 추정`;
+      document.getElementById('maxFreqLabel').textContent = `최고 가청 주파수: ${maxHeardHz.toLocaleString('ko-KR')} Hz`;
+    });
+
+    document.getElementById('autoScanBtn').addEventListener('click', () => {
+      let idx = 0;
+      clearInterval(autoTimer);
+      playFreq(FREQS[idx].hz);
+      autoTimer = setInterval(() => {
+        idx += 1;
+        if (idx >= FREQS.length) { stopTone(); return; }
+        playFreq(FREQS[idx].hz);
+      }, 1500);
+    });
+
+    // 노이즈 버퍼 생성
+    function createNoiseBuffer(audioCtx, sec = 3) {
+      const len = audioCtx.sampleRate * sec;
+      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < len; i++) {
+        const white = Math.random() * 2 - 1;
+        data[i] = (last + 0.04 * white) / 1.04;
+        last = data[i];
+        data[i] *= 2.4;
+      }
+      return buf;
+    }
+
+    function ensureMixer() {
+      ensureCtx();
+      if (mixNodes) return mixNodes;
+      const buf = createNoiseBuffer(ctx, 4);
+
+      const makeTrack = (type, freq, q) => {
+        const src = ctx.createBufferSource();
+        src.buffer = buf; src.loop = true;
+        const filter = ctx.createBiquadFilter();
+        filter.type = type; filter.frequency.value = freq; filter.Q.value = q;
+        const gain = ctx.createGain(); gain.gain.value = 0;
+        src.connect(filter).connect(gain).connect(ctx.destination);
+        src.start();
+        return gain;
+      };
+
+      mixNodes = {
+        rain: makeTrack('bandpass', 1100, 0.7),
+        fire: makeTrack('highpass', 1800, 1.2),
+        cafe: makeTrack('bandpass', 550, 0.5),
+        wave: makeTrack('lowpass', 420, 0.9),
+        deep: makeTrack('lowpass', 160, 1.4)
+      };
+      syncMixerVolumes();
+      return mixNodes;
+    }
+
+    function syncMixerVolumes() {
+      const keys = ['rain', 'fire', 'cafe', 'wave', 'deep'];
+      const vals = {};
+      keys.forEach(k => {
+        const v = Number(document.getElementById(`s-${k}`).value) || 0;
+        document.getElementById(`v-${k}`).textContent = `${v}%`;
+        vals[k] = (v / 100) * 0.25;
+      });
+      if (mixNodes && ctx) {
+        keys.forEach(k => mixNodes[k].gain.setTargetAtTime(vals[k], ctx.currentTime, 0.08));
+      }
+    }
+
+    ['rain', 'fire', 'cafe', 'wave', 'deep'].forEach(k => {
+      document.getElementById(`s-${k}`).addEventListener('input', () => { ensureMixer(); syncMixerVolumes(); });
+    });
+
+    const MIX_PRESETS = {
+      rain: { rain: 65, fire: 10, cafe: 5, wave: 15, deep: 40 },
+      fire: { rain: 15, fire: 65, cafe: 0, wave: 10, deep: 45 },
+      cafe: { rain: 10, fire: 0, cafe: 55, wave: 5, deep: 25 },
+      wave: { rain: 20, fire: 0, cafe: 0, wave: 75, deep: 50 }
+    };
+
+    document.getElementById('mixPresets').addEventListener('click', e => {
+      const btn = e.target.closest('[data-preset]'); if (!btn) return;
+      const p = MIX_PRESETS[btn.dataset.preset]; if (!p) return;
+      Object.entries(p).forEach(([k, v]) => { document.getElementById(`s-${k}`).value = v; });
+      document.querySelectorAll('#mixPresets .chip').forEach(b => b.classList.toggle('active', b === btn));
+      ensureMixer();
+      syncMixerVolumes();
+    });
+
+    // 탭 전환
+    function switchTab(name) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`tab-${name}`).classList.add('active');
+      if (name === 'mixer') { ensureMixer(); syncMixerVolumes(); }
+    }
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.getElementById('toMixerBtn').addEventListener('click', () => switchTab('mixer'));
+    document.getElementById('stopToneBtn').addEventListener('click', () => {
+      stopTone();
+      if (mixNodes && ctx) Object.values(mixNodes).forEach(g => g.gain.setTargetAtTime(0, ctx.currentTime, 0.06));
+    });
+
+    // 뽀모도로
+    let pomoSec = 25 * 60;
+    let pomoId = null;
+    function renderPomo() {
+      const m = Math.floor(pomoSec / 60);
+      const s = pomoSec % 60;
+      document.getElementById('pomoClock').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+    document.getElementById('pomoStartBtn').addEventListener('click', () => {
+      ensureMixer();
+      syncMixerVolumes();
+      if (pomoId) return;
+      pomoId = setInterval(() => {
+        pomoSec = Math.max(0, pomoSec - 1);
+        renderPomo();
+        if (pomoSec <= 0) { clearInterval(pomoId); pomoId = null; document.getElementById('pomoMode').textContent = '세션 완료! 5분 휴식하세요'; }
+      }, 1000);
+    });
+    document.getElementById('pomoPauseBtn').addEventListener('click', () => { clearInterval(pomoId); pomoId = null; });
+    document.getElementById('pomoResetBtn').addEventListener('click', () => { clearInterval(pomoId); pomoId = null; pomoSec = 25 * 60; renderPomo(); });
+    renderPomo();
+  </script>
+</body>
+</html>

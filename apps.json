@@ -858,6 +858,19 @@
   "path": "./text-speech-meter/"
   },
   {
+  "id": "audio-age-focus-lab",
+  "title": "🎧 청각 나이 몇 살일까? '가청 주파수 & 집중력 화이트노이즈' 사운드 체크기",
+  "description": "Web Audio API 순수 주파수(8,000Hz~17,500Hz)로 귀 나이를 점검하고, 빗소리·모닥불·카페·파도·딥 로우파스 믹서와 25분 뽀모도로 타이머를 제공합니다.",
+  "category": "tool",
+  "categoryLabel": "🛠️ 1분 두뇌 · 실용 툴",
+  "duration": "1분",
+  "tag": "청각체크",
+  "emoji": "🎧",
+  "accentBg": "#131c26",
+  "featured": false,
+  "path": "./audio-age-focus-lab/"
+  },
+  {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",
