@@ -819,6 +819,19 @@
   "path": "./eye-care-check/"
   },
   {
+  "id": "smart-pack-lab",
+  "title": "🧳 자취·이사·여행 짐 싸기 0% 누락! '상황별 스마트 체크리스트' 생성기",
+  "description": "국내 1박2일·해외여행·출장·캠핑부터 자취·이사, 병원 입원까지 목적·계절·동행·옵션을 고르면 누락 0% 체크리스트를 즉시 생성하고 카톡 복사·PNG 저장을 지원합니다.",
+  "category": "tool",
+  "categoryLabel": "🛠️ 1분 두뇌 · 실용 툴",
+  "duration": "1분",
+  "tag": "체크리스트",
+  "emoji": "🧳",
+  "accentBg": "#f0fdfa",
+  "featured": false,
+  "path": "./smart-pack-lab/"
+  },
+  {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",
