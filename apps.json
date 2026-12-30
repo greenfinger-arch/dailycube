@@ -871,6 +871,19 @@
   "path": "./audio-age-focus-lab/"
   },
   {
+  "id": "privacy-photo-guard",
+  "title": "🛡️ 이 사진 올려도 될까? 'SNS 사진 개인정보·메타데이터 & 모자이크' 안전 점검기",
+  "description": "서버 전송 0% 로컬 보안 툴! 사진 속 GPS 위치정보·촬영일시·기기(EXIF)를 진단하고, 원클릭 EXIF 제거 + 터치 블러/픽셀 모자이크로 안전하게 저장합니다.",
+  "category": "tool",
+  "categoryLabel": "🛠️ 1분 두뇌 · 실용 툴",
+  "duration": "1분",
+  "tag": "개인정보보호",
+  "emoji": "🛡️",
+  "accentBg": "#121a24",
+  "featured": false,
+  "path": "./privacy-photo-guard/"
+  },
+  {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",

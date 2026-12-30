@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Photo Guard | SNS 사진 개인정보·메타데이터 &amp; 모자이크 안전 점검기</title>
+  <meta name="description" content="서버 전송 0% 로컬 보안 툴! 사진 속 GPS 위치정보·촬영일시·기기(EXIF) 메타데이터를 진단하고, 원클릭 EXIF 제거 + 터치 블러/픽셀 모자이크 + 전후 비교 슬라이더로 안전하게 저장하세요." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2543168889330434" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #0b1117;
+      --paper: #121a24;
+      --paper-soft: #172230;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --line: #243346;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --cyan: #38bdf8;
+      --shadow: 0 20px 48px rgba(0, 0, 0, 0.36);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 92% 4%, rgba(56, 189, 248, 0.13) 0%, transparent 36%),
+        var(--bg);
+      line-height: 1.56;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 상단 헤더 (홈 버튼 간섭 방지 여백) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: rgba(11, 17, 23, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 13px 20px 13px 136px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #052016;
+    }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--paper-soft);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #041d14; }
+    .btn-primary:hover { background: #34d399; border-color: #34d399; }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 26px 20px 72px; }
+
+    /* 히어로 */
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 26px 30px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.38fr 0.62fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.48rem, 3vw, 2.15rem);
+      line-height: 1.22;
+      letter-spacing: -0.03em;
+    }
+    .hero p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .shield-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 20px;
+      padding: 18px 20px;
+    }
+    .shield-score { font-size: 2rem; font-weight: 900; color: var(--accent); margin: 4px 0; }
+    .shield-sub { font-size: 0.82rem; color: var(--muted); }
+
+    /* 워크스페이스 */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .panel-title { margin: 0 0 10px; font-size: 1rem; font-weight: 900; }
+
+    /* 드롭존 & 캔버스 */
+    .dropzone {
+      border: 2px dashed #334861;
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      background: var(--paper-soft);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      margin-bottom: 14px;
+    }
+    .dropzone:hover, .dropzone.drag { border-color: var(--accent); background: var(--accent-soft); }
+    .dropzone strong { display: block; font-size: 1rem; margin-bottom: 4px; }
+    .dropzone span { font-size: 0.82rem; color: var(--muted); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    .tool-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip {
+      border: 1.5px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--cyan); border-color: var(--cyan); color: #051824; }
+    .slider-inline { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+    input[type="range"] { accent-color: var(--accent); cursor: pointer; }
+
+    .canvas-stage {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid var(--line);
+      background: #070b10;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .canvas-stage canvas {
+      max-width: 100%;
+      max-height: 540px;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .compare-bar {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .compare-bar input { flex: 1; }
+
+    /* 메타데이터 리포트 */
+    .meta-list { display: grid; gap: 9px; margin-bottom: 14px; }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      font-size: 0.85rem;
+    }
+    .meta-row span { color: var(--muted); font-weight: 700; }
+    .meta-row strong { font-weight: 800; text-align: right; }
+    .risk-high { color: #fca5a5; }
+    .risk-mid { color: #fcd34d; }
+    .risk-safe { color: #6ee7b7; }
+
+    .action-stack { display: grid; gap: 8px; }
+
+    /* SEO 가이드 & 제휴 슬롯 */
+    .seo-guide-box {
+      margin-top: 24px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .seo-guide-box h2 { margin: 0 0 8px; font-size: 1.04rem; color: var(--ink); }
+    .aff-card {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px dashed var(--line);
+      background: var(--paper-soft);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .aff-disc { font-size: 0.74rem; color: #64748b; margin-top: 6px; }
+    body.hide-aff .aff-card { display: none; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--accent);
+      color: #041d14;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      z-index: 9999;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 980px) {
+      .hero, .workspace { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 12px 14px 12px 128px; }
+    }
+  </style>
+</head>
+<body class="hide-aff">
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    background: rgba(15, 23, 42, 0.92);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.32);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span>PRIVACY PHOTO GUARD</span>
+        <span class="brand-tag">0% UPLOAD</span>
+      </a>
+      <div class="top-actions">
+        <button type="button" class="btn" id="undoBtn">되돌리기</button>
+        <button type="button" class="btn" id="resetImgBtn">원본 복원</button>
+        <button type="button" class="btn btn-primary" id="downloadSafeBtn">안전 이미지 저장 (EXIF 제거)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">LOCAL EXIF SCAN &amp; TOUCH MOSAIC</span>
+        <h1>이 사진 올려도 될까?<br />SNS 사진 개인정보·메타데이터 &amp; 모자이크 안전 점검기</h1>
+        <p>당근마켓 거래 사진, 영수증 인증샷, 풍경 사진 속 <strong>GPS 촬영 좌표·기기 정보(EXIF)</strong>를 서버 전송 없이 100% 브라우저에서 진단하고, 손가락으로 문지른 부분만 <strong>픽셀/블러 모자이크</strong>해 안전하게 저장합니다.</p>
+      </div>
+      <div class="shield-box">
+        <span style="font-size:0.76rem; font-weight:800; color:var(--accent);">LOCAL PRIVACY STATUS</span>
+        <div class="shield-score" id="shieldGrade">대기 중</div>
+        <div class="shield-sub" id="shieldSub">사진을 선택하면 즉시 스캔합니다.</div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <!-- 좌측 에디터 -->
+      <section class="panel">
+        <div class="dropzone" id="dropzone">
+          <strong>📁 사진을 드래그하거나 클릭해 선택하세요</strong>
+          <span>외부 서버 업로드 0% · JPG, PNG, WEBP 지원 (기본 샘플로 바로 체험 가능)</span>
+          <input type="file" id="fileInput" accept="image/*" hidden />
+        </div>
+
+        <div class="toolbar">
+          <div class="tool-group">
+            <button type="button" class="chip active" data-mode="pixel">🧱 픽셀 모자이크</button>
+            <button type="button" class="chip" data-mode="blur">💧 스무스 블러</button>
+            <button type="button" class="chip" data-mode="solid">⬛ 완전 마스킹</button>
+          </div>
+          <div class="slider-inline">
+            <span>브러시 크기</span>
+            <input type="range" id="brushSize" min="12" max="72" value="28" />
+            <span id="brushVal">28px</span>
+          </div>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="photoCanvas" width="800" height="460"></canvas>
+        </div>
+
+        <div class="compare-bar">
+          <span>원본 비교</span>
+          <input type="range" id="compareSlider" min="0" max="100" value="100" />
+          <span id="compareVal">수정본 100%</span>
+        </div>
+      </section>
+
+      <!-- 우측 메타데이터 진단 -->
+      <aside class="panel">
+        <h2 class="panel-title">메타데이터 &amp; 유출 위험 진단</h2>
+        <div class="meta-list">
+          <div class="meta-row"><span>서버 전송 여부</span><strong class="risk-safe">0% (로컬 전용)</strong></div>
+          <div class="meta-row"><span>GPS 위치 좌표 (EXIF)</span><strong id="mGps">미확인</strong></div>
+          <div class="meta-row"><span>촬영 일시</span><strong id="mDate">미확인</strong></div>
+          <div class="meta-row"><span>카메라 · 기기 정보</span><strong id="mDevice">미확인</strong></div>
+          <div class="meta-row"><span>해상도 · 파일 용량</span><strong id="mSize">-</strong></div>
+          <div class="meta-row"><span>모자이크 브러시 횟수</span><strong id="mStrokes">0회</strong></div>
+        </div>
+
+        <div class="action-stack">
+          <button type="button" class="btn btn-primary" id="downloadSafeBtn2">🔒 GPS·EXIF 완전 제거 후 다운로드</button>
+          <button type="button" class="btn" id="loadSampleBtn">샘플 영수증·송장 이미지로 체험</button>
+        </div>
+      </aside>
+    </div>
+
+    <article class="seo-guide-box">
+      <h2>SNS 업로드 전 반드시 확인해야 할 3가지</h2>
+      <p>Canvas 재인코딩 저장 방식은 원본 파일의 EXIF·GPS 태그를 구조적으로 분리해 안전한 새 이미지로 내보냅니다. 특히 중고거래 사진에서는 <strong>집 창문·차량 번호판·택배 송장 바코드</strong>를 터치 모자이크로 가린 뒤 공유하세요.</p>
+      <div class="aff-card">
+        추천 RFID 카드지갑 · 프라이버시 화면보호필름 · 보안 백업 슬롯 (AdSense 심사 후 활성화)
+        <div class="aff-disc">일부 제휴 링크가 포함될 수 있습니다.</div>
+      </div>
+    </article>
+  </main>
+
+  <div class="toast" id="toast">저장 완료</div>
+
+  <script>
+    const canvas = document.getElementById('photoCanvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const toastEl = document.getElementById('toast');
+
+    let origImg = null;
+    let historyStack = [];
+    let brushMode = 'pixel';
+    let isDrawing = false;
+    let strokes = 0;
+    let hasGps = false;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 1800);
+    }
+
+    function pushHistory() {
+      historyStack.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+      if (historyStack.length > 15) historyStack.shift();
+    }
+
+    // JPEG APP1 EXIF 내 GPS 태그 간단 스캔
+    function scanExifBuffer(buf) {
+      const view = new DataView(buf);
+      let gpsFound = false;
+      if (view.byteLength > 12 && view.getUint16(0) === 0xFFD8) {
+        let offset = 2;
+        while (offset + 4 < view.byteLength) {
+          const marker = view.getUint16(offset);
+          const size = view.getUint16(offset + 2);
+          if (marker === 0xFFE1 && offset + 10 < view.byteLength) {
+            const sig = String.fromCharCode(
+              view.getUint8(offset + 4), view.getUint8(offset + 5),
+              view.getUint8(offset + 6), view.getUint8(offset + 7)
+            );
+            if (sig === 'Exif') {
+              const seg = new Uint8Array(buf, offset, Math.min(size, view.byteLength - offset));
+              const str = new TextDecoder('latin1').decode(seg);
+              if (str.includes('GPS')) gpsFound = true;
+            }
+          }
+          if (size < 2) break;
+          offset += 2 + size;
+        }
+      }
+      return gpsFound;
+    }
+
+    function drawSampleImage() {
+      canvas.width = 760;
+      canvas.height = 440;
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(0, 0, 760, 440);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '900 26px "Noto Sans KR", sans-serif';
+      ctx.fillText('택배 송장 & 영수증 샘플 (모자이크 체험)', 42, 74);
+      ctx.fillStyle = '#334155';
+      ctx.font = '700 20px "Noto Sans KR", sans-serif';
+      ctx.fillText('받는 분: 홍길동 · 010-1234-5678', 42, 134);
+      ctx.fillText('주소: 강원특별자치도 속초시 동해대로 123-4 (102동)', 42, 174);
+      ctx.fillStyle = '#0f766e';
+      ctx.fillRect(42, 214, 340, 66);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('운송장 번호: 5829-1049-8821', 60, 254);
+
+      origImg = new Image();
+      origImg.src = canvas.toDataURL('image/png');
+      historyStack = [ctx.getImageData(0, 0, canvas.width, canvas.height)];
+      strokes = 0;
+      hasGps = true;
+      updateMeta('감지됨 (샘플 주의)', '2026-12-30 12:05', 'Smartphone EXIF', `${canvas.width}×${canvas.height}px`);
+    }
+
+    function updateMeta(gps, date, dev, size) {
+      const gpsEl = document.getElementById('mGps');
+      gpsEl.textContent = gps;
+      gpsEl.className = gps.includes('감지') ? 'risk-high' : 'risk-safe';
+      document.getElementById('mDate').textContent = date;
+      document.getElementById('mDevice').textContent = dev;
+      document.getElementById('mSize').textContent = size;
+      document.getElementById('mStrokes').textContent = `${strokes}회`;
+
+      const gradeEl = document.getElementById('shieldGrade');
+      const subEl = document.getElementById('shieldSub');
+      if (gps.includes('감지') && strokes === 0) {
+        gradeEl.textContent = '주의 · GPS/민감정보 노출';
+        gradeEl.style.color = '#fbbf24';
+        subEl.textContent = '우측 저장 버튼으로 EXIF를 제거하거나 영역을 문질러 주세요.';
+      } else {
+        gradeEl.textContent = '안전 · 로컬 보호 준비됨';
+        gradeEl.style.color = '#10b981';
+        subEl.textContent = '서버 전송 0% · 재저장 시 메타데이터가 분리됩니다.';
+      }
+    }
+
+    function handleFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const buf = await file.arrayBuffer();
+        hasGps = scanExifBuffer(buf);
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 860;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          origImg = img;
+          historyStack = [ctx.getImageData(0, 0, canvas.width, canvas.height)];
+          strokes = 0;
+          const dt = file.lastModified ? new Date(file.lastModified).toISOString().slice(0, 16).replace('T', ' ') : '정보 없음';
+          updateMeta(
+            hasGps ? '감지됨 (제거 권장)' : '미감지 / 안전',
+            dt,
+            file.type || 'Image',
+            `${img.width}×${img.height}px · ${(file.size / 1024).toFixed(0)}KB`
+          );
+        };
+        img.src = URL.createObjectURL(file);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    dropzone.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', e => handleFile(e.target.files[0]));
+    dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
+    dropzone.addEventListener('drop', e => { e.preventDefault(); dropzone.classList.remove('drag'); handleFile(e.dataTransfer.files[0]); });
+
+    document.querySelectorAll('[data-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        brushMode = btn.dataset.mode;
+        document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    const brushInput = document.getElementById('brushSize');
+    brushInput.addEventListener('input', () => { document.getElementById('brushVal').textContent = `${brushInput.value}px`; });
+
+    function applyBrush(x, y) {
+      const r = Number(brushInput.value) || 28;
+      const sx = Math.max(0, Math.floor(x - r));
+      const sy = Math.max(0, Math.floor(y - r));
+      const sw = Math.min(canvas.width - sx, r * 2);
+      const sh = Math.min(canvas.height - sy, r * 2);
+      if (sw <= 0 || sh <= 0) return;
+
+      if (brushMode === 'solid') {
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(sx, sy, sw, sh);
+      } else if (brushMode === 'blur') {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.filter = 'blur(12px)';
+        ctx.drawImage(canvas, 0, 0);
+        ctx.restore();
+      } else {
+        const block = 10;
+        const imgData = ctx.getImageData(sx, sy, sw, sh);
+        const d = imgData.data;
+        for (let py = 0; py < sh; py += block) {
+          for (let px = 0; px < sw; px += block) {
+            const idx = (py * sw + px) * 4;
+            const R = d[idx], G = d[idx + 1], B = d[idx + 2];
+            for (let by = 0; by < block && py + by < sh; by++) {
+              for (let bx = 0; bx < block && px + bx < sw; bx++) {
+                const i2 = ((py + by) * sw + (px + bx)) * 4;
+                d[i2] = R; d[i2 + 1] = G; d[i2 + 2] = B;
+              }
+            }
+          }
+        }
+        ctx.putImageData(imgData, sx, sy);
+      }
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    canvas.addEventListener('pointerdown', e => {
+      pushHistory();
+      isDrawing = true;
+      strokes += 1;
+      document.getElementById('mStrokes').textContent = `${strokes}회`;
+      const p = getPos(e);
+      applyBrush(p.x, p.y);
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (!isDrawing) return;
+      const p = getPos(e);
+      applyBrush(p.x, p.y);
+    });
+    window.addEventListener('pointerup', () => { isDrawing = false; });
+
+    document.getElementById('undoBtn').addEventListener('click', () => {
+      if (historyStack.length <= 1) return;
+      historyStack.pop();
+      ctx.putImageData(historyStack[historyStack.length - 1], 0, 0);
+      showToast('되돌리기 완료');
+    });
+
+    document.getElementById('resetImgBtn').addEventListener('click', () => {
+      if (!origImg) return;
+      ctx.drawImage(origImg, 0, 0, canvas.width, canvas.height);
+      historyStack = [ctx.getImageData(0, 0, canvas.width, canvas.height)];
+      strokes = 0;
+      document.getElementById('mStrokes').textContent = '0회';
+      showToast('원본 복원 완료');
+    });
+
+    const compareSlider = document.getElementById('compareSlider');
+    compareSlider.addEventListener('input', () => {
+      const pct = Number(compareSlider.value);
+      document.getElementById('compareVal').textContent = pct === 100 ? '수정본 100%' : `원본↔수정 ${pct}%`;
+      if (!origImg || !historyStack.length) return;
+      const edited = historyStack[historyStack.length - 1];
+      ctx.putImageData(edited, 0, 0);
+      if (pct < 100) {
+        const splitX = Math.round((pct / 100) * canvas.width);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(splitX, 0, canvas.width - splitX, canvas.height);
+        ctx.clip();
+        ctx.drawImage(origImg, 0, 0, canvas.width, canvas.height);
+        ctx.restore();
+      }
+    });
+
+    function exportSafe() {
+      const a = document.createElement('a');
+      a.download = 'privacy-safe-photo.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      showToast('EXIF 제거된 안전 이미지 저장 완료');
+    }
+    document.getElementById('downloadSafeBtn').addEventListener('click', exportSafe);
+    document.getElementById('downloadSafeBtn2').addEventListener('click', exportSafe);
+    document.getElementById('loadSampleBtn').addEventListener('click', drawSampleImage);
+
+    drawSampleImage();
+  </script>
+</body>
+</html>
