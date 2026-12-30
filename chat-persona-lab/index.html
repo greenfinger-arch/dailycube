@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat Persona Lab | 카톡 읽씹·답장 속도·이모티콘으로 보는 나의 메신저 페르소나</title>
+  <meta name="description" content="안 읽은 숫자 99+ 방치 지수, 짧은 연타 vs 장문, 단톡방 침묵 대응 등 14문항으로 애착·사회적 에너지·동기·인지 스타일 기반 16가지 메신저 페르소나와 궁합표를 판독합니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2543168889330434" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f5f3ff;
+      --paper: #ffffff;
+      --paper-soft: #faf8ff;
+      --ink: #17132b;
+      --muted: #585273;
+      --line: #e2daf5;
+      --accent: #6d28d9;
+      --accent-soft: #ede9fe;
+      --pink: #db2777;
+      --pink-soft: #fce7f3;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --shadow: 0 18px 44px rgba(23, 19, 43, 0.08);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%, #ddd6fe 0%, transparent 40%),
+        radial-gradient(circle at 92% 6%, #fbcfe8 0%, transparent 36%),
+        var(--bg);
+      line-height: 1.56;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 상단 헤더 (홈 버튼 간섭 방지 여백) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 13px 20px 13px 136px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+    }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #5b21b6; border-color: #5b21b6; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 26px 20px 72px; }
+
+    /* 히어로 */
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.48rem, 3vw, 2.15rem);
+      line-height: 1.22;
+      letter-spacing: -0.03em;
+    }
+    .hero p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .axis-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .axis-pill {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    /* 퀴즈 카드 */
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .progress-wrap { margin-bottom: 18px; }
+    .progress-top { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
+    .track { height: 10px; background: var(--accent-soft); border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--pink)); transition: width 0.25s ease; }
+
+    .q-axis { font-size: 0.78rem; font-weight: 900; color: var(--pink); margin-bottom: 6px; }
+    .q-title { margin: 0 0 18px; font-size: 1.32rem; font-weight: 900; line-height: 1.35; }
+    .choices { display: grid; gap: 10px; }
+    .choice-btn {
+      text-align: left;
+      border: 1.5px solid var(--line);
+      background: var(--paper-soft);
+      border-radius: 16px;
+      padding: 15px 18px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .choice-btn:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateX(3px); }
+
+    /* 결과 카드 */
+    .hidden { display: none; }
+    .result-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+    .type-code {
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+    }
+    .result-title { margin: 6px 0 4px; font-size: 1.75rem; font-weight: 900; letter-spacing: -0.03em; }
+    .result-sub { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    .meter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .meter-box { background: var(--paper-soft); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+    .meter-labels { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 800; margin-bottom: 6px; }
+    .meter-bar { height: 8px; background: #e9d5ff; border-radius: 999px; overflow: hidden; }
+    .meter-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+
+    .chem-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .chem-card { border-radius: 18px; padding: 16px 18px; border: 1.5px solid var(--line); }
+    .chem-card.match { background: var(--teal-soft); border-color: #5eead4; }
+    .chem-card.clash { background: var(--pink-soft); border-color: #f9a8d4; }
+    .chem-card small { display: block; font-size: 0.76rem; font-weight: 900; margin-bottom: 4px; }
+    .chem-card strong { font-size: 1.05rem; }
+    .chem-card p { margin: 4px 0 0; font-size: 0.83rem; color: var(--muted); }
+
+    .psych-box {
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .psych-box h3 { margin: 0 0 6px; font-size: 0.96rem; color: var(--ink); }
+
+    /* 16유형 도감 */
+    .atlas-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .atlas-item {
+      border: 1px solid var(--line);
+      background: var(--paper-soft);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .atlas-item:hover, .atlas-item.current { border-color: var(--accent); background: var(--accent-soft); }
+    .atlas-item strong { display: block; font-size: 0.84rem; color: var(--accent); }
+    .atlas-item span { display: block; font-size: 0.82rem; font-weight: 800; margin-top: 2px; }
+
+    /* SEO 가이드 & 제휴 슬롯 */
+    .seo-guide-box {
+      margin-top: 24px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .seo-guide-box h2 { margin: 0 0 8px; font-size: 1.04rem; color: var(--ink); }
+    .aff-card {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .aff-disc { font-size: 0.74rem; color: #94a3b8; margin-top: 6px; }
+    body.hide-aff .aff-card { display: none; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      z-index: 9999;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .atlas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .meter-grid, .chem-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 12px 14px 12px 128px; }
+    }
+  </style>
+</head>
+<body class="hide-aff">
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    background: rgba(15, 23, 42, 0.88);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span>CHAT PERSONA LAB</span>
+        <span class="brand-tag">16유형</span>
+      </a>
+      <div class="top-actions">
+        <button type="button" class="btn" id="viewAtlasBtn">16유형 도감</button>
+        <button type="button" class="btn btn-primary" id="restartBtn">다시 진단</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">MESSENGER PSYCHOLOGY &amp; 16-PERSONA</span>
+      <h1>카톡 읽씹·답장 속도·이모티콘으로 보는<br />나의 메신저 페르소나 판독기</h1>
+      <p>안 읽은 숫자 99+ 방치 지수, 짧은 연타 vs 장문, 단톡방 침묵 대응 등 <strong>14문항</strong>으로 사회적 에너지·애착/경계·표현/인지 4축을 분석해 <strong>16가지 단톡방 캐릭터 칭호와 궁합표</strong>를 제공합니다.</p>
+      <div class="axis-pills">
+        <span class="axis-pill">E/I 실시간 반응 vs 여백·동굴</span>
+        <span class="axis-pill">S/N 팩트·일정 vs 맥락·밈</span>
+        <span class="axis-pill">F/T 공감·리액션 vs 핵심·해결</span>
+        <span class="axis-pill">J/P 즉각 정리 vs 느긋한 방치</span>
+      </div>
+    </section>
+
+    <!-- 퀴즈 -->
+    <section id="quizCard" class="card">
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="qCounter">문항 1 / 14</span>
+          <span id="qPct">0%</span>
+        </div>
+        <div class="track"><div class="fill" id="progressFill"></div></div>
+      </div>
+      <div class="q-axis" id="qAxis"></div>
+      <h2 class="q-title" id="qTitle"></h2>
+      <div class="choices" id="choices"></div>
+    </section>
+
+    <!-- 결과 -->
+    <section id="resultCard" class="card hidden">
+      <div class="result-head">
+        <div>
+          <span class="type-code" id="resCode">ESTJ</span>
+          <h2 class="result-title" id="resTitle">1초 컷 실시간 관제탑</h2>
+          <p class="result-sub" id="resSub"></p>
+        </div>
+        <button type="button" class="btn btn-primary" id="shareResultBtn">단톡방 공유용 복사</button>
+      </div>
+
+      <div class="meter-grid" id="meterGrid"></div>
+
+      <div class="chem-grid">
+        <div class="chem-card match">
+          <small>💚 환상의 짝꿍 유형</small>
+          <strong id="matchName"></strong>
+          <p id="matchDesc"></p>
+        </div>
+        <div class="chem-card clash">
+          <small>⚡ 피해야 할 천적 유형</small>
+          <strong id="clashName"></strong>
+          <p id="clashDesc"></p>
+        </div>
+      </div>
+
+      <div class="psych-box">
+        <h3>심리학 베이스 해석</h3>
+        <p id="resPsych" style="margin:0;"></p>
+      </div>
+    </section>
+
+    <!-- 16유형 도감 -->
+    <section id="atlasCard" class="card">
+      <h2 style="margin:0 0 4px; font-size:1.12rem; font-weight:900;">16가지 단톡방 페르소나 도감</h2>
+      <p style="margin:0 0 12px; font-size:0.84rem; color:var(--muted);">카드를 누르면 해당 캐릭터의 궁합표와 심리 해석을 미리 볼 수 있습니다.</p>
+      <div class="atlas-grid" id="atlasGrid"></div>
+    </section>
+
+    <article class="seo-guide-box">
+      <h2>메신저 습관과 관계 심리</h2>
+      <p>답장 속도는 호감도만으로 결정되지 않습니다. <strong>애착 이론(안전·회피·불안 경향)</strong>, <strong>인지부하 관리</strong>, <strong>비동기 커뮤니케이션 선호</strong>가 복합적으로 작용하므로, 단톡방에서는 서로의 “여백 기준”을 존중하는 것이 갈등을 줄입니다.</p>
+      <div class="aff-card">
+        추천 집중 모드 타이머·독서등·노이즈 캔슬링 슬롯 (AdSense 심사 후 활성화)
+        <div class="aff-disc">일부 제휴 링크가 포함될 수 있습니다.</div>
+      </div>
+    </article>
+  </main>
+
+  <div class="toast" id="toast">결과 복사 완료</div>
+
+  <script>
+    const QUESTIONS = [
+      { axis: 'EI', label: '사회적 에너지 · 반응 속도', q: '친한 친구에게 카톡이 울렸을 때 내 첫 반응은?', a: [{ t: '1초 컷 확인! 바로 답장해야 마음이 편하다', s: { E: 2 } }, { t: '알림창 미리보기로 파악 후 에너지가 될 때 답한다', s: { I: 2 } }] },
+      { axis: 'EI', label: '사회적 에너지 · 반응 속도', q: '단톡방에 15분째 어색한 침묵이 흐를 때 나는?', a: [{ t: '썰이나 밈을 던져 공기를 살려본다', s: { E: 2 } }, { t: '조용히 눈팅하며 누군가 총대를 메길 기다린다', s: { I: 2 } }] },
+      { axis: 'EI', label: '사회적 에너지 · 반응 속도', q: '연속으로 5통 이상 카톡이 쌓이면?', a: [{ t: '오히려 대화 흐름이 살아나서 신난다', s: { E: 1 } }, { t: '숨이 턱 막히고 비행기 모드를 켜고 싶어진다', s: { I: 2 } }] },
+      { axis: 'SN', label: '정보 처리 · 메시지 구조', q: '약속 장소를 공유할 때 더 편한 방식은?', a: [{ t: '주소·주차비·영업시간·지도 링크까지 한 번에', s: { S: 2 } }, { t: '“거기 감성 카페 골목 어때?” 분위기 위주', s: { N: 2 } }] },
+      { axis: 'SN', label: '정보 처리 · 메시지 구조', q: '긴 이야기를 할 때 나의 전송 스타일은?', a: [{ t: '핵심 결론과 사실 위주로 단정하게 정리', s: { S: 2 } }, { t: '비유·복선·TMI를 섞어 스토리처럼 풀어냄', s: { N: 2 } }] },
+      { axis: 'SN', label: '정보 처리 · 메시지 구조', q: '상대의 애매한 “응...” 한 글자를 보면?', a: [{ t: '배터리가 없거나 바쁜가 보다 하고 넘긴다', s: { S: 1 } }, { t: '무슨 일 있나? 숨은 맥락을 곱씹어 본다', s: { N: 2 } }] },
+      { axis: 'FT', label: '관계 조율 · 리액션', q: '친구가 “오늘 상사한테 깨졌어 ㅠㅠ”라고 보낼 때', a: [{ t: '하트·토닥 이모티콘 연타하며 내 편부터 든다', s: { F: 2 } }, { t: '“녹음해 뒀어? 규정상 그건 좀…” 해결책 제시', s: { T: 2 } }] },
+      { axis: 'FT', label: '관계 조율 · 리액션', q: '내 이모티콘·리액션 비중은?', a: [{ t: '말보다 이모티콘·움짤 하나로 감정 전달', s: { F: 2 } }, { t: '텍스트·숫자·체크표시가 훨씬 명확하다', s: { T: 2 } }] },
+      { axis: 'FT', label: '관계 조율 · 리액션', q: '단톡방에서 의견이 갈릴 때 내가 신경 쓰는 건?', a: [{ t: '서로 상처 안 받고 분위기가 안 깨지는지', s: { F: 2 } }, { t: '논리와 기준이 일관되게 맞는지', s: { T: 2 } }] },
+      { axis: 'JP', label: '여백 관리 · 숫자 99+', q: '안 읽은 숫자 99+ 방치 지수는?', a: [{ t: '빨간 숫자 1만 떠도 못 참고 바로 지운다', s: { J: 2 } }, { t: '99+는 훈장, 중요한 사람만 핀 고정한다', s: { P: 2 } }] },
+      { axis: 'JP', label: '여백 관리 · 숫자 99+', q: '주말 여행 단톡방의 이상적인 모습은?', a: [{ t: '시간표·예산·체크리스트가 미리 확정됨', s: { J: 2 } }, { t: '현장 날씨와 기분 보고 즉흥으로 결정', s: { P: 2 } }] },
+      { axis: 'JP', label: '여백 관리 · 숫자 99+', q: '장문 질문을 받았을 때 나의 처리법은?', a: [{ t: '1·2·3 번호를 매겨 깔끔하게 회신한다', s: { J: 1 } }, { t: '생각나는 대로 3~4줄 나눠 띄엄띄엄 보낸다', s: { P: 2 } }] },
+      { axis: 'EI', label: '사회적 에너지 · 반응 속도', q: '통화 전환에 대한 내 감각은?', a: [{ t: '타자 치느니 30초 전화로 끝내는 게 낫다', s: { E: 1 } }, { t: '갑작스러운 전화 벨소리는 심장이 철렁한다', s: { I: 1 } }] },
+      { axis: 'JP', label: '여백 관리 · 숫자 99+', q: '읽씹(확인 후 미답장)이 생겼을 때 나는?', a: [{ t: '나중에 답하려다 까먹을까 봐 메모·알람을 건다', s: { J: 1 } }, { t: '“나중에 생각나면 그때 해야지” 하고 흘려보낸다', s: { P: 1 } }] }
+    ];
+
+    const PERSONAS = {
+      ESTJ: { name: '1초 컷 실시간 관제탑', sub: '단톡방 일정·공지·정산의 총괄 매니저', match: 'ISFP', clash: 'INFP', psych: '높은 책임감과 구조화 욕구가 결합된 유형으로, 불확실성을 줄이기 위해 빠르게 응답합니다.' },
+      ESTP: { name: '현장 중계 밈 스나이퍼', sub: '실시간 타이밍과 한 줄 드립의 승부사', match: 'ISFJ', clash: 'INFJ', psych: '현재 감각과 즉흥적 유머에 민감해 대화의 텐션을 빠르게 끌어올립니다.' },
+      ESFJ: { name: '단톡방 온기 큐레이터', sub: '안부·생일·리액션을 놓치지 않는 분위기 메이커', match: 'ISTP', clash: 'INTP', psych: '관계 유지 동기가 강해 상대의 정서적 안전감을 확인하는 답장을 우선합니다.' },
+      ESFP: { name: '이모티콘 봇 리액션 장인', sub: '움짤과 감탄사로 화면을 가득 채우는 에너지', match: 'ISTJ', clash: 'INTJ', psych: '비언어적 신호와 정서적 공명을 활용해 친밀감을 빠르게 형성합니다.' },
+      ENTJ: { name: '결론 직행 브리핑 봇', sub: '불필요한 미사여구 없이 3줄로 끝내는 전략가', match: 'INFP', clash: 'ISFP', psych: '인지 효율을 중시하며 비동기 메신저를 의사결정 도구로 가장 잘 활용합니다.' },
+      ENTP: { name: '관점 전환 토론 촉발자', sub: '“근데 반대로 생각하면…”으로 판을 키우는 기획자', match: 'INFJ', clash: 'ISFJ', psych: '아이디어 탐색 욕구가 커서 정형화된 안부보다 흥미로운 주제에 반응합니다.' },
+      ENFJ: { name: '맞춤형 케어 컨시어지', sub: '사람별 온도를 맞춰 답장 길이를 조절하는 조율자', match: 'INTP', clash: 'ISTP', psych: '타인의 맥락을 빠르게 읽어 갈등을 예방하는 고감도 소통 성향을 보입니다.' },
+      ENFP: { name: '스토리 폭격 연타러', sub: '감정선과 TMI가 쉼 없이 이어지는 아이디어 뱅크', match: 'INTJ', clash: 'ISTJ', psych: '연상력이 풍부해 짧은 답장 하나에도 여러 가능성과 여운을 담아냅니다.' },
+      ISTJ: { name: '팩트 체크 아카이브', sub: '숫자 0을 사수하며 기록과 약속을 지키는 금고', match: 'ESFP', clash: 'ENFP', psych: '예측 가능성과 신뢰를 중시해 모호한 약속보다 명확한 확인을 선호합니다.' },
+      ISTP: { name: '용건만 간단 닌자', sub: '필요할 때만 등장해 핵심만 남기고 사라지는 고수', match: 'ESFJ', clash: 'ENFJ', psych: '자율성과 에너지 보존을 중시하며 과도한 상시 연결을 피로로 느낍니다.' },
+      ISFJ: { name: '조용한 수호천사', sub: '말수는 적어도 결정적 순간에 챙기는 배려왕', match: 'ESTP', clash: 'ENTP', psych: '안정적 애착 기반의 세심함을 지니며 상대의 부담을 덜어주는 방식으로 표현합니다.' },
+      ISFP: { name: '여백 감성 관찰자', sub: '기분이 통할 때만 깊게 반응하는 무드 메이커', match: 'ESTJ', clash: 'ENTJ', psych: '정서적 진정성을 중요하게 여겨 형식적 답장보다 마음의 준비를 우선합니다.' },
+      INTJ: { name: '비동기 전략가', sub: '99+도 설계된 우선순위로 처리하는 조용한 두뇌', match: 'ENFP', clash: 'ESFP', psych: '깊은 몰입을 보호하기 위해 알림을 통제하고 숙고된 답변을 선호합니다.' },
+      INTP: { name: '사유 중독 팩트러버', sub: '답장 3시간 지연 후 갑자기 심층 분석을 투하', match: 'ENFJ', clash: 'ESFJ', psych: '내적 모델링이 활발해 즉각 반응보다 정확한 이해가 끝난 뒤 말문을 엽니다.' },
+      INFJ: { name: '행간 읽는 메신저 시인', sub: '짧은 침묵 속 마음까지 헤아리는 통찰자', match: 'ENTP', clash: 'ESTP', psych: '관계의 의미와 정서적 결을 중시해 피상적 단톡방 소음에서는 한 걸음 물러납니다.' },
+      INFP: { name: '알림창 미리보기 닌자', sub: '마음속으로 열 번 답장하고 현실엔 여운만 남김', match: 'ENTJ', clash: 'ESTJ', psych: '내면의 감수성과 자기보호 경계가 함께 작동해 에너지가 찰 때 진심을 전합니다.' }
+    };
+
+    let idx = 0;
+    let scores = { E: 0, I: 0, S: 0, N: 0, F: 0, T: 0, J: 0, P: 0 };
+    let currentCode = 'INFP';
+
+    const toastEl = document.getElementById('toast');
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 1800);
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[idx];
+      const pct = Math.round((idx / QUESTIONS.length) * 100);
+      document.getElementById('qCounter').textContent = `문항 ${idx + 1} / ${QUESTIONS.length}`;
+      document.getElementById('qPct').textContent = `${pct}%`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+      document.getElementById('qAxis').textContent = `${q.axis} · ${q.label}`;
+      document.getElementById('qTitle').textContent = q.q;
+      document.getElementById('choices').innerHTML = q.a.map((opt, i) => `
+        <button type="button" class="choice-btn" data-idx="${i}">${opt.t}</button>`).join('');
+    }
+
+    function computeCode() {
+      return [
+        scores.E >= scores.I ? 'E' : 'I',
+        scores.S >= scores.N ? 'S' : 'N',
+        scores.F >= scores.T ? 'F' : 'T',
+        scores.J >= scores.P ? 'J' : 'P'
+      ].join('');
+    }
+
+    function renderResult(code) {
+      currentCode = code;
+      const p = PERSONAS[code] || PERSONAS.INFP;
+      const matchP = PERSONAS[p.match];
+      const clashP = PERSONAS[p.clash];
+
+      document.getElementById('quizCard').classList.add('hidden');
+      document.getElementById('resultCard').classList.remove('hidden');
+
+      document.getElementById('resCode').textContent = code;
+      document.getElementById('resTitle').textContent = p.name;
+      document.getElementById('resSub').textContent = p.sub;
+      document.getElementById('resPsych').textContent = p.psych;
+
+      document.getElementById('matchName').textContent = `${p.match} · ${matchP.name}`;
+      document.getElementById('matchDesc').textContent = matchP.sub;
+      document.getElementById('clashName').textContent = `${p.clash} · ${clashP.name}`;
+      document.getElementById('clashDesc').textContent = clashP.sub;
+
+      const pairs = [
+        ['E (실시간 반응)', 'I (여백·동굴)', scores.E, scores.I],
+        ['S (팩트·일정)', 'N (맥락·밈)', scores.S, scores.N],
+        ['F (공감·리액션)', 'T (핵심·해결)', scores.F, scores.T],
+        ['J (즉각 정리)', 'P (느긋한 방치)', scores.J, scores.P]
+      ];
+      document.getElementById('meterGrid').innerHTML = pairs.map(([l, r, a, b]) => {
+        const tot = Math.max(1, a + b);
+        const pct = Math.round((a / tot) * 100);
+        return `
+          <div class="meter-box">
+            <div class="meter-labels"><span>${l} ${pct}%</span><span>${r} ${100 - pct}%</span></div>
+            <div class="meter-bar"><div class="meter-fill" style="width:${pct}%"></div></div>
+          </div>`;
+      }).join('');
+
+      renderAtlas();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderAtlas() {
+      document.getElementById('atlasGrid').innerHTML = Object.entries(PERSONAS).map(([code, info]) => `
+        <div class="atlas-item ${code === currentCode ? 'current' : ''}" data-code="${code}">
+          <strong>${code}</strong>
+          <span>${info.name}</span>
+        </div>`).join('');
+    }
+
+    document.getElementById('choices').addEventListener('click', e => {
+      const btn = e.target.closest('[data-idx]'); if (!btn) return;
+      const opt = QUESTIONS[idx].a[Number(btn.dataset.idx)];
+      Object.entries(opt.s).forEach(([k, v]) => { scores[k] += v; });
+      if (idx + 1 < QUESTIONS.length) {
+        idx += 1; renderQuestion();
+      } else {
+        document.getElementById('progressFill').style.width = '100%';
+        renderResult(computeCode());
+      }
+    });
+
+    document.getElementById('atlasGrid').addEventListener('click', e => {
+      const item = e.target.closest('[data-code]'); if (!item) return;
+      const code = item.dataset.code;
+      // 균형 점수 세팅 후 미리보기
+      scores = {
+        E: code[0] === 'E' ? 4 : 1, I: code[0] === 'I' ? 4 : 1,
+        S: code[1] === 'S' ? 4 : 1, N: code[1] === 'N' ? 4 : 1,
+        F: code[2] === 'F' ? 4 : 1, T: code[2] === 'T' ? 4 : 1,
+        J: code[3] === 'J' ? 4 : 1, P: code[3] === 'P' ? 4 : 1
+      };
+      renderResult(code);
+    });
+
+    document.getElementById('viewAtlasBtn').addEventListener('click', () => {
+      document.getElementById('atlasCard').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('restartBtn').addEventListener('click', () => {
+      idx = 0;
+      scores = { E: 0, I: 0, S: 0, N: 0, F: 0, T: 0, J: 0, P: 0 };
+      document.getElementById('resultCard').classList.add('hidden');
+      document.getElementById('quizCard').classList.remove('hidden');
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('shareResultBtn').addEventListener('click', async () => {
+      const p = PERSONAS[currentCode];
+      const txt = `[나의 메신저 페르소나: ${currentCode} · ${p.name}]\n${p.sub}\n💚 환상의 짝꿍: ${p.match} (${PERSONAS[p.match].name})\n⚡ 천적: ${p.clash} (${PERSONAS[p.clash].name})`;
+      try { await navigator.clipboard.writeText(txt); showToast('단톡방 공유용 복사 완료'); }
+      catch { showToast('복사 권한을 확인해 주세요'); }
+    });
+
+    renderQuestion();
+    renderAtlas();
+  </script>
+</body>
+</html>
