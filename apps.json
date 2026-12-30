@@ -923,6 +923,19 @@
   "path": "./scam-shield-check/"
   },
   {
+  "id": "desk-posture-lab",
+  "title": "🦒 운동 초보·직장인 3분 컷! '거북목·라운드숄더 & 손목' 데스크 스트레칭 타이머",
+  "description": "거북목·라운드숄더·허리/골반·손목 중 뻐근한 부위를 고르면 Web Audio 차임벨·음성 가이드·호흡 원 애니메이션과 함께 3단계 루틴을 진행하고 PNG 스탬프를 발급합니다.",
+  "category": "tool",
+  "categoryLabel": "🛠️ 1분 두뇌 · 실용 툴",
+  "duration": "3분",
+  "tag": "자세교정",
+  "emoji": "🦒",
+  "accentBg": "#ccfbf1",
+  "featured": false,
+  "path": "./desk-posture-lab/"
+  },
+  {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",

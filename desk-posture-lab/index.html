@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desk Posture Lab | 거북목·라운드숄더 &amp; 손목 3분 데스크 스트레칭 타이머</title>
+  <meta name="description" content="모니터 앞 장시간 근무자를 위한 3분 데스크 스트레칭 타이머! 거북목·라운드숄더·허리/골반·손목 중 뻐근한 부위를 고르면 Web Audio 차임벨·음성 가이드·호흡 원 애니메이션과 함께 3단계 루틴을 진행하고, 완료 스탬프(PNG)를 발급합니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2543168889330434" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #eef7f4;
+      --paper: #ffffff;
+      --paper-soft: #f5fbf9;
+      --ink: #0f2420;
+      --muted: #49655f;
+      --line: #d4e6e0;
+      --accent: #0d9488;
+      --accent-soft: #ccfbf1;
+      --sky: #0284c7;
+      --amber: #d97706;
+      --shadow: 0 18px 42px rgba(15, 36, 32, 0.07);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 0%, #99f6e4 0%, transparent 40%),
+        radial-gradient(circle at 90% 6%, #bae6fd 0%, transparent 36%),
+        var(--bg);
+      line-height: 1.56;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 상단 헤더 (홈 버튼 간섭 방지 여백) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 13px 20px 13px 136px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+    }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #0f766e; border-color: #0f766e; }
+
+    .container { max-width: 1220px; margin: 0 auto; padding: 26px 20px 72px; }
+
+    /* 히어로 */
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 26px 30px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.38fr 0.62fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.48rem, 3vw, 2.15rem);
+      line-height: 1.22;
+      letter-spacing: -0.03em;
+    }
+    .hero p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .streak-card {
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px 20px;
+    }
+    .streak-num { font-size: 2rem; font-weight: 900; color: var(--accent); margin: 2px 0; }
+    .streak-sub { font-size: 0.82rem; color: var(--muted); }
+
+    /* 부위 선택 */
+    .zone-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .zone-btn {
+      border: 1.5px solid var(--line);
+      background: var(--paper);
+      border-radius: 18px;
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .zone-btn:hover { border-color: var(--accent); }
+    .zone-btn.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+    .zone-btn strong { display: block; font-size: 0.96rem; }
+    .zone-btn span { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    /* 스테이지 */
+    .stage {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .breath-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .breath-circle {
+      width: 210px;
+      height: 210px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(13, 148, 136, 0.22) 0%, rgba(2, 132, 199, 0.14) 70%, transparent 100%);
+      border: 3px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 1s ease-in-out;
+    }
+    .breath-circle.expand { transform: scale(1.12); }
+    .step-badge { font-size: 0.78rem; font-weight: 900; color: var(--accent); }
+    .sec-big { font-size: 3.1rem; font-weight: 900; line-height: 1.05; margin: 2px 0; }
+    .breath-cue { font-size: 0.84rem; font-weight: 800; color: var(--sky); }
+
+    .step-list { display: grid; gap: 9px; margin-bottom: 16px; }
+    .step-row {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--paper-soft);
+      border: 1.5px solid var(--line);
+    }
+    .step-row.active { border-color: var(--accent); background: var(--accent-soft); }
+    .step-row strong { display: block; font-size: 0.92rem; }
+    .step-row span { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+    .ctrl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .toggle-lbl { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; color: var(--muted); cursor: pointer; }
+
+    /* 스탬프 모달/영역 */
+    .stamp-panel {
+      margin-top: 20px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .stamp-panel canvas { border-radius: 18px; border: 1px solid var(--line); max-width: 100%; }
+
+    /* SEO 가이드 & 제휴 슬롯 */
+    .seo-guide-box {
+      margin-top: 24px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .seo-guide-box h2 { margin: 0 0 8px; font-size: 1.04rem; color: var(--ink); }
+    .aff-card {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .aff-disc { font-size: 0.74rem; color: #94a3b8; margin-top: 6px; }
+    body.hide-aff .aff-card { display: none; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      z-index: 9999;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .hero, .stage { grid-template-columns: 1fr; }
+      .zone-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 12px 14px 12px 128px; }
+      .zone-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="hide-aff">
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    background: rgba(15, 23, 42, 0.88);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span>DESK POSTURE LAB</span>
+        <span class="brand-tag">3분 루틴</span>
+      </a>
+      <div class="top-actions">
+        <button type="button" class="btn" id="downloadStampBtn">스탬프 PNG 저장</button>
+        <button type="button" class="btn btn-primary" id="startBtn">3분 스트레칭 시작</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">OFFICE ERGONOMICS &amp; 3-MIN TIMER</span>
+        <h1>운동 초보·직장인 3분 컷!<br />거북목·라운드숄더 &amp; 손목 데스크 스트레칭 타이머</h1>
+        <p>의자에 앉은 채로 지금 가장 뻐근한 부위를 고르면 <strong>Web Audio 차임벨·음성 가이드·호흡 원 애니메이션</strong>에 맞춰 3단계 루틴(동작당 30초×3 또는 1분 순환)을 진행하고, 완료 후 <strong>자세 교정 스탬프(PNG)</strong>를 발급합니다.</p>
+      </div>
+      <div class="streak-card">
+        <span style="font-size:0.78rem; font-weight:800; color:var(--muted);">오늘 자세 교정 완료</span>
+        <div class="streak-num" id="doneCount">0회</div>
+        <div class="streak-sub" id="lastZoneLabel">누적 기록이 자동 저장됩니다.</div>
+      </div>
+    </section>
+
+    <div class="zone-grid" id="zoneGrid">
+      <button type="button" class="zone-btn active" data-zone="neck"><strong>🦒 거북목·뒷목 땡김</strong><span>턱 당기기·측면 사선 스트레칭</span></button>
+      <button type="button" class="zone-btn" data-zone="shoulder"><strong>🪽 말린 어깨·날개뼈</strong><span>W-암 리프트·가슴 열기</span></button>
+      <button type="button" class="zone-btn" data-zone="back"><strong>🪑 뻐근한 허리·골반</strong><span>시팅 트위스트·골반 기울이기</span></button>
+      <button type="button" class="zone-btn" data-zone="wrist"><strong>🖱️ 마우스 손목 피로</strong><span>손목 굴곡·신전·손가락 펴기</span></button>
+    </div>
+
+    <section class="stage">
+      <div class="breath-wrap">
+        <div class="breath-circle" id="breathCircle">
+          <div class="step-badge" id="stepBadge">STEP 1 / 3</div>
+          <div class="sec-big" id="secBig">30</div>
+          <div class="breath-cue" id="breathCue">코로 들이마시고 길게 내쉬세요</div>
+        </div>
+        <div class="ctrl-row" style="margin-top:18px;">
+          <button type="button" class="btn btn-primary" id="playPauseBtn">▶ 시작</button>
+          <button type="button" class="btn" id="skipBtn">다음 동작</button>
+          <button type="button" class="btn" id="resetBtn">리셋</button>
+          <label class="toggle-lbl"><input type="checkbox" id="voiceToggle" checked /> 음성 안내</label>
+        </div>
+      </div>
+
+      <div>
+        <h2 style="margin:0 0 10px; font-size:1.08rem; font-weight:900;" id="routineTitle">거북목·뒷목 3단계 루틴</h2>
+        <div class="step-list" id="stepList"></div>
+      </div>
+    </section>
+
+    <section class="stamp-panel">
+      <div>
+        <h2 style="margin:0 0 4px; font-size:1rem; font-weight:900;">오늘의 자세 교정 스탬프</h2>
+        <p style="margin:0; font-size:0.84rem; color:var(--muted);">루틴을 완료하면 날짜·부위·회차가 찍힌 스탬프가 갱신됩니다.</p>
+      </div>
+      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+        <canvas id="stampCanvas" width="320" height="130"></canvas>
+        <button type="button" class="btn btn-primary" id="downloadStampBtn2">PNG 다운로드</button>
+      </div>
+    </section>
+
+    <article class="seo-guide-box">
+      <h2>통증 없이 3분을 지키는 데스크 원칙</h2>
+      <p>스트레칭은 “아프게 당기기”가 아니라 <strong>뻐근함이 살짝 느껴지는 지점에서 호흡을 유지</strong>하는 것이 핵심입니다. 1시간마다 1분씩 눈·어깨·손목을 풀어주면 퇴근 후 피로도가 크게 줄어듭니다.</p>
+      <div class="aff-card">
+        추천 모니터 암 · 인체공학 손목 쿠션 · 허리 지지대 슬롯 (AdSense 심사 후 활성화)
+        <div class="aff-disc">일부 제휴 링크가 포함될 수 있습니다.</div>
+      </div>
+    </article>
+  </main>
+
+  <div class="toast" id="toast">스탬프 저장 완료</div>
+
+  <script>
+    const ROUTINES = {
+      neck: {
+        title: '거북목·뒷목 3단계 루틴',
+        steps: [
+          { name: '1. 턱 당기기 (친턱)', desc: '시선은 정면 유지, 턱을 목 뒤쪽으로 가볍게 당깁니다.' },
+          { name: '2. 오른쪽 사선 목 늘리기', desc: '오른손으로 머리 옆을 가볍게 감싸고 45도 아래로 호흡합니다.' },
+          { name: '3. 왼쪽 사선 목 늘리기', desc: '반대쪽도 동일하게 어깨 힘을 빼고 천천히 이완합니다.' }
+        ]
+      },
+      shoulder: {
+        title: '말린 어깨·날개뼈 3단계 루틴',
+        steps: [
+          { name: '1. 깍지 낀 가슴 열기', desc: '양손을 뒤로 깍지 끼고 날개뼈를 중앙으로 모읍니다.' },
+          { name: '2. W-암 리프트', desc: '팔꿈치를 갈비뼈 옆에 붙인 채 외회전하며 W자를 만듭니다.' },
+          { name: '3. 어깨 으쓱 & 드롭', desc: '들이마시며 어깨를 올리고 내쉬며 툭 떨어뜨립니다.' }
+        ]
+      },
+      back: {
+        title: '뻐근한 허리·골반 3단계 루틴',
+        steps: [
+          { name: '1. 의자 시팅 트위스트', desc: '골반은 고정하고 등받이를 잡은 채 상체를 오른쪽으로 회전합니다.' },
+          { name: '2. 반대쪽 트위스트', desc: '천천히 중앙으로 돌아와 왼쪽으로 상체를 회전합니다.' },
+          { name: '3. 골반 앞뒤 기울이기', desc: '허리를 살짝 둥글게 말았다가 펴며 좌골 압력을 분산합니다.' }
+        ]
+      },
+      wrist: {
+        title: '마우스 손목 3단계 루틴',
+        steps: [
+          { name: '1. 손목 젖히기 (신전)', desc: '팔을 뻗고 손바닥을 앞으로 향하게 한 뒤 손끝을 당깁니다.' },
+          { name: '2. 손목 굽히기 (굴곡)', desc: '손등을 바깥쪽으로 향하게 하고 손끝을 몸쪽으로 당깁니다.' },
+          { name: '3. 손가락 활짝 펴기', desc: '주먹을 꽉 쥐었다가 5초간 손가락을 넓게 벌립니다.' }
+        ]
+      }
+    };
+
+    const STORAGE_KEY = 'desk_posture_lab_v1';
+    let stats = { count: 0, lastZone: 'neck' };
+    try { const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); if (s) stats = { ...stats, ...s }; } catch {}
+
+    let zone = stats.lastZone || 'neck';
+    let stepIdx = 0;
+    let secLeft = 30;
+    let timerId = null;
+    let audioCtx = null;
+
+    const toastEl = document.getElementById('toast');
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 1800);
+    }
+
+    function chime(freq = 660) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine'; osc.frequency.value = freq;
+        g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+        osc.connect(g).connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.36);
+      } catch {}
+    }
+
+    function speak(text) {
+      if (!document.getElementById('voiceToggle').checked || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'ko-KR'; u.rate = 1.05;
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+
+    function drawStamp() {
+      const c = document.getElementById('stampCanvas');
+      const cx = c.getContext('2d');
+      cx.fillStyle = '#0f2420';
+      cx.fillRect(0, 0, c.width, c.height);
+      cx.strokeStyle = '#2dd4bf';
+      cx.lineWidth = 3;
+      cx.strokeRect(8, 8, c.width - 16, c.height - 16);
+
+      const today = new Date().toISOString().slice(0, 10);
+      const rName = ROUTINES[zone].title.split(' ')[0] || '자세교정';
+      cx.fillStyle = '#99f6e4';
+      cx.font = '800 13px "Noto Sans KR", sans-serif';
+      cx.fillText(`DESK POSTURE STAMP · ${today}`, 24, 38);
+
+      cx.fillStyle = '#ffffff';
+      cx.font = '900 24px "Noto Sans KR", sans-serif';
+      cx.fillText(`오늘 ${stats.count}회 완료`, 24, 76);
+
+      cx.fillStyle = '#cbd5e1';
+      cx.font = '700 14px "Noto Sans KR", sans-serif';
+      cx.fillText(`집중 부위: ${rName}`, 24, 106);
+    }
+
+    function render() {
+      document.querySelectorAll('#zoneGrid .zone-btn').forEach(b => b.classList.toggle('active', b.dataset.zone === zone));
+      const r = ROUTINES[zone];
+      document.getElementById('routineTitle').textContent = r.title;
+      document.getElementById('stepBadge').textContent = `STEP ${stepIdx + 1} / 3`;
+      document.getElementById('secBig').textContent = String(secLeft);
+      document.getElementById('breathCue').textContent = secLeft % 6 >= 3 ? '코로 천천히 들이마시기' : '어깨 힘 빼고 내쉬기';
+      document.getElementById('breathCircle').classList.toggle('expand', secLeft % 6 >= 3);
+
+      document.getElementById('stepList').innerHTML = r.steps.map((s, i) => `
+        <div class="step-row ${i === stepIdx ? 'active' : ''}">
+          <strong>${s.name}</strong>
+          <span>${s.desc}</span>
+        </div>`).join('');
+
+      document.getElementById('doneCount').textContent = `${stats.count}회`;
+      document.getElementById('lastZoneLabel').textContent = `최근 부위: ${r.title.split(' ')[0]}`;
+      document.getElementById('playPauseBtn').textContent = timerId ? '⏸ 일시정지' : '▶ 시작';
+      drawStamp();
+    }
+
+    function nextStep() {
+      if (stepIdx < 2) {
+        stepIdx += 1;
+        secLeft = 30;
+        chime(740);
+        speak(ROUTINES[zone].steps[stepIdx].name);
+        render();
+      } else {
+        clearInterval(timerId); timerId = null;
+        stats.count += 1; stats.lastZone = zone;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(stats)); } catch {}
+        chime(880);
+        speak('3분 스트레칭 완료! 스탬프가 발급되었습니다.');
+        showToast('3분 루틴 완료 · 스탬프 발급!');
+        stepIdx = 0; secLeft = 30;
+        render();
+      }
+    }
+
+    function togglePlay() {
+      if (timerId) { clearInterval(timerId); timerId = null; render(); return; }
+      chime(660);
+      speak(ROUTINES[zone].steps[stepIdx].name);
+      timerId = setInterval(() => {
+        secLeft -= 1;
+        if (secLeft <= 0) nextStep();
+        else render();
+      }, 1000);
+      render();
+    }
+
+    document.getElementById('zoneGrid').addEventListener('click', e => {
+      const btn = e.target.closest('[data-zone]'); if (!btn) return;
+      clearInterval(timerId); timerId = null;
+      zone = btn.dataset.zone; stepIdx = 0; secLeft = 30;
+      stats.lastZone = zone;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(stats)); } catch {}
+      render();
+    });
+
+    document.getElementById('playPauseBtn').addEventListener('click', togglePlay);
+    document.getElementById('startBtn').addEventListener('click', () => { if (!timerId) togglePlay(); });
+    document.getElementById('skipBtn').addEventListener('click', nextStep);
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      clearInterval(timerId); timerId = null; stepIdx = 0; secLeft = 30; render();
+    });
+
+    function saveStamp() {
+      drawStamp();
+      const a = document.createElement('a');
+      a.download = `desk-posture-stamp-${new Date().toISOString().slice(0, 10)}.png`;
+      a.href = document.getElementById('stampCanvas').toDataURL('image/png');
+      a.click();
+      showToast('스탬프 PNG 저장 완료');
+    }
+    document.getElementById('downloadStampBtn').addEventListener('click', saveStamp);
+    document.getElementById('downloadStampBtn2').addEventListener('click', saveStamp);
+
+    render();
+  </script>
+</body>
+</html>
