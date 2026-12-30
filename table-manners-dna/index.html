@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Table Manners DNA | 밥상머리 눈치 &amp; 배려 온도계 테스트</title>
+  <meta name="description" content="수저 세팅, 메뉴 결정권, 마지막 만두 1개 눈치싸움, 계산대 타이밍 등 14문항으로 16가지 밥상머리 포지션과 배려 온도계, 심리학적 근거, PNG 결과 카드를 발급합니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2543168889330434" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #fff7ed;
+      --paper: #ffffff;
+      --paper-soft: #fffbf5;
+      --ink: #24170f;
+      --muted: #6c5546;
+      --line: #f1dec9;
+      --accent: #ea580c;
+      --accent-soft: #ffedd5;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --shadow: 0 18px 44px rgba(36, 23, 15, 0.08);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 0%, #fed7aa 0%, transparent 40%),
+        radial-gradient(circle at 92% 6%, #fecdd3 0%, transparent 36%),
+        var(--bg);
+      line-height: 1.56;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 상단 헤더 (홈 버튼 간섭 방지 여백) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 13px 20px 13px 136px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+    }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #c2410c; border-color: #c2410c; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 26px 20px 72px; }
+
+    /* 히어로 */
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.48rem, 3vw, 2.15rem);
+      line-height: 1.22;
+      letter-spacing: -0.03em;
+    }
+    .hero p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .axis-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .axis-pill {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    /* 퀴즈 카드 */
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .progress-wrap { margin-bottom: 18px; }
+    .progress-top { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
+    .track { height: 10px; background: var(--accent-soft); border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--rose)); transition: width 0.25s ease; }
+
+    .q-axis { font-size: 0.78rem; font-weight: 900; color: var(--rose); margin-bottom: 6px; }
+    .q-title { margin: 0 0 18px; font-size: 1.32rem; font-weight: 900; line-height: 1.35; }
+    .choices { display: grid; gap: 10px; }
+    .choice-btn {
+      text-align: left;
+      border: 1.5px solid var(--line);
+      background: var(--paper-soft);
+      border-radius: 16px;
+      padding: 15px 18px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .choice-btn:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateX(3px); }
+
+    /* 결과 */
+    .hidden { display: none; }
+    .result-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+    .type-code {
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+    }
+    .result-title { margin: 6px 0 4px; font-size: 1.75rem; font-weight: 900; letter-spacing: -0.03em; }
+    .result-sub { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    .temp-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-radius: 18px;
+      background: var(--accent-soft);
+      border: 1px solid #fdba74;
+      margin-bottom: 18px;
+    }
+    .temp-val { font-size: 1.65rem; font-weight: 900; color: var(--accent); }
+
+    .meter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .meter-box { background: var(--paper-soft); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+    .meter-labels { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 800; margin-bottom: 6px; }
+    .meter-bar { height: 8px; background: #fed7aa; border-radius: 999px; overflow: hidden; }
+    .meter-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+
+    .chem-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .chem-card { border-radius: 18px; padding: 16px 18px; border: 1.5px solid var(--line); }
+    .chem-card.match { background: var(--teal-soft); border-color: #5eead4; }
+    .chem-card.clash { background: var(--rose-soft); border-color: #fda4af; }
+    .chem-card small { display: block; font-size: 0.76rem; font-weight: 900; margin-bottom: 4px; }
+    .chem-card strong { font-size: 1.05rem; }
+    .chem-card p { margin: 4px 0 0; font-size: 0.83rem; color: var(--muted); }
+
+    .card-export {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .card-export canvas { border-radius: 16px; border: 1px solid var(--line); max-width: 100%; }
+
+    .psych-box {
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .psych-box h3 { margin: 0 0 6px; font-size: 0.96rem; color: var(--ink); }
+
+    /* 16유형 도감 */
+    .atlas-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .atlas-item {
+      border: 1px solid var(--line);
+      background: var(--paper-soft);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .atlas-item:hover, .atlas-item.current { border-color: var(--accent); background: var(--accent-soft); }
+    .atlas-item strong { display: block; font-size: 0.84rem; color: var(--accent); }
+    .atlas-item span { display: block; font-size: 0.82rem; font-weight: 800; margin-top: 2px; }
+
+    /* SEO 가이드 & 제휴 슬롯 */
+    .seo-guide-box {
+      margin-top: 24px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .seo-guide-box h2 { margin: 0 0 8px; font-size: 1.04rem; color: var(--ink); }
+    .aff-card {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .aff-disc { font-size: 0.74rem; color: #94a3b8; margin-top: 6px; }
+    body.hide-aff .aff-card { display: none; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      z-index: 9999;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .atlas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .meter-grid, .chem-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 12px 14px 12px 128px; }
+    }
+  </style>
+</head>
+<body class="hide-aff">
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    background: rgba(15, 23, 42, 0.88);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span>TABLE MANNERS DNA</span>
+        <span class="brand-tag">16포지션</span>
+      </a>
+      <div class="top-actions">
+        <button type="button" class="btn" id="viewAtlasBtn">16포지션 도감</button>
+        <button type="button" class="btn btn-primary" id="restartBtn">다시 테스트</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">SOCIAL SIGNALING &amp; DINING PSYCHOLOGY</span>
+      <h1>식당 수저 세팅부터 메뉴 고르기까지!<br />‘밥상머리 눈치 &amp; 배려 온도계’ 테스트</h1>
+      <p>메뉴 결정권이 넘어왔을 때, 마지막 남은 만두 1개 앞에서의 눈치싸움, 계산대 타이밍 등 <strong>14문항</strong>으로 <strong>16가지 밥상머리 포지션</strong>과 <strong>배려 온도계</strong>, <strong>심리학적 근거</strong>, <strong>PNG 결과 카드</strong>를 발급합니다.</p>
+      <div class="axis-pills">
+        <span class="axis-pill">E/I 주도 세팅 vs 조용한 착석</span>
+        <span class="axis-pill">S/N 팩트·가성비 vs 무드·신메뉴</span>
+        <span class="axis-pill">F/T 배려·양보 vs 효율·합리</span>
+        <span class="axis-pill">J/P 사전 예약 vs 현장 직관</span>
+      </div>
+    </section>
+
+    <!-- 퀴즈 -->
+    <section id="quizCard" class="card">
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="qCounter">문항 1 / 14</span>
+          <span id="qPct">0%</span>
+        </div>
+        <div class="track"><div class="fill" id="progressFill"></div></div>
+      </div>
+      <div class="q-axis" id="qAxis"></div>
+      <h2 class="q-title" id="qTitle"></h2>
+      <div class="choices" id="choices"></div>
+    </section>
+
+    <!-- 결과 -->
+    <section id="resultCard" class="card hidden">
+      <div class="result-head">
+        <div>
+          <span class="type-code" id="resCode">ESTJ</span>
+          <h2 class="result-title" id="resTitle">수저·물티슈 자동 세팅 AI</h2>
+          <p class="result-sub" id="resSub"></p>
+        </div>
+        <button type="button" class="btn btn-primary" id="shareBtn">결과 텍스트 복사</button>
+      </div>
+
+      <div class="temp-banner">
+        <div>
+          <small style="font-weight:900; color:var(--muted);">나의 밥상머리 배려 온도계</small>
+          <div class="temp-val" id="tempVal">38.4℃</div>
+        </div>
+        <div style="font-size:0.86rem; color:var(--ink); font-weight:700;" id="tempComment"></div>
+      </div>
+
+      <div class="meter-grid" id="meterGrid"></div>
+
+      <div class="chem-grid">
+        <div class="chem-card match">
+          <small>🍽️ 환상의 식사 짝꿍</small>
+          <strong id="matchName"></strong>
+          <p id="matchDesc"></p>
+        </div>
+        <div class="chem-card clash">
+          <small>🥢 메뉴 합의 난이도 높음</small>
+          <strong id="clashName"></strong>
+          <p id="clashDesc"></p>
+        </div>
+      </div>
+
+      <div class="card-export">
+        <canvas id="resultCanvas" width="440" height="170"></canvas>
+        <button type="button" class="btn btn-primary" id="downloadPngBtn">결과 카드 PNG 저장</button>
+      </div>
+
+      <div class="psych-box">
+        <h3>심리학적 근거 (공감·사회적 신호·집단 의사결정)</h3>
+        <p id="resPsych" style="margin:0;"></p>
+      </div>
+    </section>
+
+    <!-- 16포지션 도감 -->
+    <section id="atlasCard" class="card">
+      <h2 style="margin:0 0 4px; font-size:1.12rem; font-weight:900;">16가지 밥상머리 포지션 도감</h2>
+      <p style="margin:0 0 12px; font-size:0.84rem; color:var(--muted);">포지션을 클릭하면 배려 온도계와 PNG 결과 카드를 미리 볼 수 있습니다.</p>
+      <div class="atlas-grid" id="atlasGrid"></div>
+    </section>
+
+    <article class="seo-guide-box">
+      <h2>“아무거나”가 길어지는 이유</h2>
+      <p>집단 식사에서 “아무거나”가 반복되는 것은 <strong>사회적 바람직성 편향</strong>과 <strong>손실 회피(타인이 실망할까 봐 결정을 미루는 경향)</strong>가 맞물린 결과입니다. 가장 먹고 싶은 메뉴 1개와 못 먹는 메뉴 1개만 밝혀도 합의 속도가 크게 빨라집니다.</p>
+      <div class="aff-card">
+        추천 휴대용 젓가락·보온 도시락·식사 기록 노트 슬롯 (AdSense 심사 후 활성화)
+        <div class="aff-disc">일부 제휴 링크가 포함될 수 있습니다.</div>
+      </div>
+    </article>
+  </main>
+
+  <div class="toast" id="toast">복사 완료</div>
+
+  <script>
+    const QUESTIONS = [
+      { axis: 'EI', label: '좌석·세팅 주도권', q: '식당 자리에 앉자마자 내 첫 행동은?', a: [{ t: '물티슈·수저·앞접시를 쫙 깔고 직원 호출 벨을 누른다', s: { E: 2 } }, { t: '가방 정리 후 옆 사람이 세팅하는 리듬에 맞춘다', s: { I: 2 } }] },
+      { axis: 'EI', label: '좌석·세팅 주도권', q: '메뉴 결정권이 넘어왔을 때 나는?', a: [{ t: '“여기 XX 맛집이래, 이걸로 가자!” 바로 리드한다', s: { E: 2 } }, { t: '“아무거나 좋아~”라고 하지만 속으론 2개 골라둠', s: { I: 2 } }] },
+      { axis: 'EI', label: '좌석·세팅 주도권', q: '고기집에서 불판 위 집게를 잡는 빈도는?', a: [{ t: '내 손이 먼저 가고 익힘 정도까지 관리한다', s: { E: 2 } }, { t: '굽는 사람에게 감사 인사·쌈 싸주기로 보답한다', s: { I: 2 } }] },
+      { axis: 'SN', label: '메뉴 선택 기준', q: '메뉴판을 볼 때 가장 먼저 눈에 들어오는 건?', a: [{ t: '대표 메뉴·양·가격·원산지 등 팩트 정보', s: { S: 2 } }, { t: '사진 비주얼·시즌 한정·처음 보는 조합', s: { N: 2 } }] },
+      { axis: 'SN', label: '메뉴 선택 기준', q: '사이드 메뉴(계란찜·볶음밥) 추가 타이밍은?', a: [{ t: '처음 주문할 때 인원수대로 계산해 시킨다', s: { S: 2 } }, { t: '먹어보고 흐름이 무르익을 때 삘대로 추가', s: { N: 2 } }] },
+      { axis: 'SN', label: '메뉴 선택 기준', q: '맛집 웨이팅이 30분 걸린다면?', a: [{ t: '근처 검증된 대체 식당으로 바로 이동', s: { S: 1 } }, { t: '“여기까지 왔는데 기다려 보자” 서사 중시', s: { N: 2 } }] },
+      { axis: 'FT', label: '배려·양보 코드', q: '접시에 마지막 남은 만두 1개! 내 선택은?', a: [{ t: '“다들 드셨어요?” 권하다가 조용히 양보한다', s: { F: 2 } }, { t: '“누가 먹을 사람?” 묻고 손 없으면 깔끔히 마무리', s: { T: 2 } }] },
+      { axis: 'FT', label: '배려·양보 코드', q: '누군가 음식을 쏟거나 실수했을 때 반응은?', a: [{ t: '“괜찮아, 나도 자주 그래!” 휴지부터 건넨다', s: { F: 2 } }, { t: '옷·테이블 피해부터 빠르게 수습하고 원인 파악', s: { T: 2 } }] },
+      { axis: 'FT', label: '배려·양보 코드', q: '맛이 살짝 애매할 때 테이블 분위기는?', a: [{ t: '장점 위주로 말하며 식사 기분을 살린다', s: { F: 2 } }, { t: '다음엔 안 올 리스트로 솔직하게 공유한다', s: { T: 2 } }] },
+      { axis: 'JP', label: '동선·정산 루틴', q: '점심 약속의 예약·동선 준비도는?', a: [{ t: '브레이크타임·주차·메뉴까지 미리 확인해 둔다', s: { J: 2 } }, { t: '골목 걸으면서 끌리는 간판 보고 들어간다', s: { P: 2 } }] },
+      { axis: 'JP', label: '동선·정산 루틴', q: '계산대 앞에서 지갑·폰을 꺼내는 타이밍은?', a: [{ t: '식사 끝나기 전부터 N분의 1 정산표를 머릿속에 계산', s: { J: 2 } }, { t: '분위기 보고 자연스럽게 총무·더치페이에 합류', s: { P: 2 } }] },
+      { axis: 'JP', label: '동선·정산 루틴', q: '식사 후 카페 이동 계획은?', a: [{ t: '좌석 넉넉한 곳으로 이미 찍어둔 후보가 있다', s: { J: 1 } }, { t: '나와서 대화 텐션 보고 즉흥 결정', s: { P: 2 } }] },
+      { axis: 'EI', label: '좌석·세팅 주도권', q: '혼밥 vs 여럿이 식사, 에너지 소모는?', a: [{ t: '여럿이 먹으며 수다 떨 때가 진짜 충전이다', s: { E: 1 } }, { t: '맛있는 식사 후엔 혼자 산책할 시간이 필요하다', s: { I: 1 } }] },
+      { axis: 'FT', label: '배려·양보 코드', q: '남이 고기를 덜어줄 때 내 마음은?', a: [{ t: '고맙고 따뜻해서 리액션을 크게 한다', s: { F: 1 } }, { t: '내 페이스와 부위 취향이 있어서 살짝 부담스럽기도', s: { T: 1 } }] }
+    ];
+
+    const POSITIONS = {
+      ESTJ: { name: '수저·물티슈 자동 세팅 AI', sub: '예약·동선·정산까지 오차 없는 테이블 총괄', match: 'ISFP', clash: 'INFP', temp: 37.8, psych: '역할 구조화(Role Structuring) 성향이 강해 모임의 불확실성과 대기 스트레스를 줄입니다.' },
+      ESTP: { name: '집게를 놓지 않는 묵언의 고기 장인', sub: '타이밍 기가 막힌 굽기·추가 주문 타이밍 마스터', match: 'ISFJ', clash: 'INFJ', temp: 37.4, psych: '상황 인지(Situational Awareness)와 행동 반응 속도가 빨라 현장 만족도를 끌어올립니다.' },
+      ESFJ: { name: '만두 1개 양보 수호천사', sub: '모두의 취향·알레르기·잔 상태를 챙기는 호스트', match: 'ISTP', clash: 'INTP', temp: 39.2, psych: '친화성(Agreeableness)과 사회적 동조가 높아 집단 내 소속감을 극대화합니다.' },
+      ESFP: { name: '식탁 위 리액션 치어리더', sub: '“여기 미쳤다!” 한 마디로 메뉴를 명품으로 만드는 재능', match: 'ISTJ', clash: 'INTJ', temp: 38.7, psych: '정서 전염(Emotional Contagion)을 긍정적으로 활용해 식사 경험의 기억 강도를 높입니다.' },
+      ENTJ: { name: '결론 직행 맛집 커맨더', sub: '웨이팅·메뉴·N빵을 3분 안에 끝내는 효율 대장', match: 'INFP', clash: 'ISFP', temp: 36.9, psych: '목표 지향적 의사결정이 우세해 군더더기 없는 모임 운영에 탁월합니다.' },
+      ENTP: { name: '신메뉴 실험실 큐레이터', sub: '“이 조합 어떨까?”로 테이블을 토론장으로 바꾸는 설계자', match: 'INFJ', clash: 'ISFJ', temp: 37.6, psych: '경험 개방성이 높아 새로운 자극을 통해 대화의 외연을 넓힙니다.' },
+      ENFJ: { name: '분위기 조율 만능 MC', sub: '말없는 사람의 접시까지 자연스럽게 채워주는 배려왕', match: 'INTP', clash: 'ISTP', temp: 39.4, psych: '관점 수용(Perspective Taking) 능력이 뛰어나 다인원 식사에서 갈등을 예방합니다.' },
+      ENFP: { name: 'TMI 맛집 스토리텔러', sub: '음식 나오기 전 20분을 에피소드로 채우는 엔진', match: 'INTJ', clash: 'ISTJ', temp: 38.5, psych: '연상력과 표현력이 풍부해 식사를 하나의 문화적 이벤트로 전환합니다.' },
+      ISTJ: { name: 'N분의 1 정산 마스터', sub: '영수증·포인트·거스름돈까지 흐트러짐 없는 회계사', match: 'ESFP', clash: 'ENFP', temp: 37.2, psych: '공정성 규범(Equity Norm)에 민감해 금전적 오해가 생길 여지를 원천 차단합니다.' },
+      ISTP: { name: '조용한 쌈 싸기 고수', sub: '말수는 적지만 필요한 순간에 정확히 움직이는 실무형', match: 'ESFJ', clash: 'ENFJ', temp: 37.0, psych: '과잉 개입을 피하고 실질적 기여로 호의를 표현하는 경향이 있습니다.' },
+      ISFJ: { name: '휴지·물컵 리필 요정', sub: '남들 모르게 테이블 주변을 정돈하는 세심한 배려가', match: 'ESTP', clash: 'ENTP', temp: 39.0, psych: '전통적 예의와 타인 보호 동기가 결합되어 안정적인 식사 분위기를 만듭니다.' },
+      ISFP: { name: '무드 감별 미식가', sub: '소란스러운 자리보다 취향 맞는 한 끼에 진심인 감성파', match: 'ESTJ', clash: 'ENTJ', temp: 38.1, psych: '감각적 조화와 심리적 안전감을 중시하며 강요된 식사 자리에선 조용히 거리를 둡니다.' },
+      INTJ: { name: '데이터 기반 맛집 설계자', sub: '리뷰·동선·시간대를 계산해 최적의 한 끼를 뽑아냄', match: 'ENFP', clash: 'ESFP', temp: 36.8, psych: '사전 시뮬레이션으로 시행착오를 줄이며 불필요한 사회적 소모를 아낍니다.' },
+      INTP: { name: '메뉴판 10분 정독 신중파', sub: '“이 메뉴랑 저 메뉴의 차이점이…” 분석하다 주문 놓침', match: 'ENFJ', clash: 'ESFJ', temp: 37.1, psych: '선택 과부하(Choice Overload)를 깊이 검토하는 성향으로, 옵션이 적을수록 만족도가 높습니다.' },
+      INFJ: { name: '눈치 코치 심리학자', sub: '상대의 “괜찮아” 속 진짜 먹고 싶은 메뉴를 읽어내는 촉', match: 'ENTP', clash: 'ESTP', temp: 38.9, psych: '비언어적 미세 신호를 포착하는 공감 정확도가 높아 관계의 결을 세심하게 지킵니다.' },
+      INFP: { name: '“아무거나” 속 숨은 로망러', sub: '양보는 하지만 마음속엔 확실한 최애 메뉴가 있는 낭만파', match: 'ENTJ', clash: 'ESTJ', temp: 38.6, psych: '자기표현 유보와 내적 가치 사이의 균형을 찾으며, 안전한 관계에서만 솔직해집니다.' }
+    };
+
+    let idx = 0;
+    let scores = { E: 0, I: 0, S: 0, N: 0, F: 0, T: 0, J: 0, P: 0 };
+    let currentCode = 'INFP';
+
+    const toastEl = document.getElementById('toast');
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 1800);
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[idx];
+      const pct = Math.round((idx / QUESTIONS.length) * 100);
+      document.getElementById('qCounter').textContent = `문항 ${idx + 1} / ${QUESTIONS.length}`;
+      document.getElementById('qPct').textContent = `${pct}%`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+      document.getElementById('qAxis').textContent = `${q.axis} · ${q.label}`;
+      document.getElementById('qTitle').textContent = q.q;
+      document.getElementById('choices').innerHTML = q.a.map((opt, i) => `
+        <button type="button" class="choice-btn" data-idx="${i}">${opt.t}</button>`).join('');
+    }
+
+    function computeCode() {
+      return [
+        scores.E >= scores.I ? 'E' : 'I',
+        scores.S >= scores.N ? 'S' : 'N',
+        scores.F >= scores.T ? 'F' : 'T',
+        scores.J >= scores.P ? 'J' : 'P'
+      ].join('');
+    }
+
+    function drawCard(code) {
+      const p = POSITIONS[code] || POSITIONS.INFP;
+      const c = document.getElementById('resultCanvas');
+      const cx = c.getContext('2d');
+      cx.fillStyle = '#24170f';
+      cx.fillRect(0, 0, c.width, c.height);
+      cx.strokeStyle = '#fb923c';
+      cx.lineWidth = 3;
+      cx.strokeRect(10, 10, c.width - 20, c.height - 20);
+
+      cx.fillStyle = '#fed7aa';
+      cx.font = '800 13px "Noto Sans KR", sans-serif';
+      cx.fillText(`TABLE MANNERS DNA · ${code} · ${p.temp.toFixed(1)}℃`, 28, 44);
+
+      cx.fillStyle = '#ffffff';
+      cx.font = '900 22px "Noto Sans KR", sans-serif';
+      cx.fillText(p.name, 28, 88);
+
+      cx.fillStyle = '#fdba74';
+      cx.font = '700 14px "Noto Sans KR", sans-serif';
+      cx.fillText(p.sub, 28, 122);
+
+      cx.fillStyle = '#a8a29e';
+      cx.font = '600 12px "Noto Sans KR", sans-serif';
+      cx.fillText(`짝꿍: ${p.match} · 합의난이도 주의: ${p.clash}`, 28, 150);
+    }
+
+    function renderResult(code) {
+      currentCode = code;
+      const p = POSITIONS[code] || POSITIONS.INFP;
+      const matchP = POSITIONS[p.match];
+      const clashP = POSITIONS[p.clash];
+
+      document.getElementById('quizCard').classList.add('hidden');
+      document.getElementById('resultCard').classList.remove('hidden');
+
+      document.getElementById('resCode').textContent = code;
+      document.getElementById('resTitle').textContent = p.name;
+      document.getElementById('resSub').textContent = p.sub;
+      document.getElementById('tempVal').textContent = `${p.temp.toFixed(1)}℃`;
+      document.getElementById('tempComment').textContent = p.temp >= 38.5 ? '따뜻한 배려 만렙 · 테이블의 온도를 높이는 타입' : '담백하고 균형 잡힌 식사 매너 · 효율과 예의의 조화';
+      document.getElementById('resPsych').textContent = p.psych;
+
+      document.getElementById('matchName').textContent = `${p.match} · ${matchP.name}`;
+      document.getElementById('matchDesc').textContent = matchP.sub;
+      document.getElementById('clashName').textContent = `${p.clash} · ${clashP.name}`;
+      document.getElementById('clashDesc').textContent = clashP.sub;
+
+      const pairs = [
+        ['E (주도 세팅)', 'I (조용한 착석)', scores.E, scores.I],
+        ['S (팩트·가성비)', 'N (무드·신메뉴)', scores.S, scores.N],
+        ['F (배려·양보)', 'T (효율·합리)', scores.F, scores.T],
+        ['J (사전 예약)', 'P (현장 직관)', scores.J, scores.P]
+      ];
+      document.getElementById('meterGrid').innerHTML = pairs.map(([l, r, a, b]) => {
+        const tot = Math.max(1, a + b);
+        const pct = Math.round((a / tot) * 100);
+        return `
+          <div class="meter-box">
+            <div class="meter-labels"><span>${l} ${pct}%</span><span>${r} ${100 - pct}%</span></div>
+            <div class="meter-bar"><div class="meter-fill" style="width:${pct}%"></div></div>
+          </div>`;
+      }).join('');
+
+      drawCard(code);
+      renderAtlas();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderAtlas() {
+      document.getElementById('atlasGrid').innerHTML = Object.entries(POSITIONS).map(([code, info]) => `
+        <div class="atlas-item ${code === currentCode ? 'current' : ''}" data-code="${code}">
+          <strong>${code} · ${info.temp.toFixed(1)}℃</strong>
+          <span>${info.name}</span>
+        </div>`).join('');
+    }
+
+    document.getElementById('choices').addEventListener('click', e => {
+      const btn = e.target.closest('[data-idx]'); if (!btn) return;
+      const opt = QUESTIONS[idx].a[Number(btn.dataset.idx)];
+      Object.entries(opt.s).forEach(([k, v]) => { scores[k] += v; });
+      if (idx + 1 < QUESTIONS.length) {
+        idx += 1; renderQuestion();
+      } else {
+        document.getElementById('progressFill').style.width = '100%';
+        renderResult(computeCode());
+      }
+    });
+
+    document.getElementById('atlasGrid').addEventListener('click', e => {
+      const item = e.target.closest('[data-code]'); if (!item) return;
+      const code = item.dataset.code;
+      scores = {
+        E: code[0] === 'E' ? 4 : 1, I: code[0] === 'I' ? 4 : 1,
+        S: code[1] === 'S' ? 4 : 1, N: code[1] === 'N' ? 4 : 1,
+        F: code[2] === 'F' ? 4 : 1, T: code[2] === 'T' ? 4 : 1,
+        J: code[3] === 'J' ? 4 : 1, P: code[3] === 'P' ? 4 : 1
+      };
+      renderResult(code);
+    });
+
+    document.getElementById('viewAtlasBtn').addEventListener('click', () => {
+      document.getElementById('atlasCard').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('restartBtn').addEventListener('click', () => {
+      idx = 0;
+      scores = { E: 0, I: 0, S: 0, N: 0, F: 0, T: 0, J: 0, P: 0 };
+      document.getElementById('resultCard').classList.add('hidden');
+      document.getElementById('quizCard').classList.remove('hidden');
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      const p = POSITIONS[currentCode];
+      const txt = `[나의 밥상머리 포지션: ${currentCode} · ${p.name} (${p.temp.toFixed(1)}℃)]\n${p.sub}\n🍽️ 환상의 짝꿍: ${p.match} (${POSITIONS[p.match].name})`;
+      try { await navigator.clipboard.writeText(txt); showToast('결과 텍스트 복사 완료'); }
+      catch { showToast('복사 권한을 확인해 주세요'); }
+    });
+
+    document.getElementById('downloadPngBtn').addEventListener('click', () => {
+      drawCard(currentCode);
+      const a = document.createElement('a');
+      a.download = `table-manners-${currentCode.toLowerCase()}.png`;
+      a.href = document.getElementById('resultCanvas').toDataURL('image/png');
+      a.click();
+      showToast('PNG 결과 카드 저장 완료');
+    });
+
+    renderQuestion();
+    renderAtlas();
+  </script>
+</body>
+</html>

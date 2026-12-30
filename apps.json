@@ -949,6 +949,19 @@
   "path": "./chat-persona-lab/"
   },
   {
+  "id": "table-manners-dna",
+  "title": "🥢 식당 수저 세팅부터 메뉴 고르기까지! '밥상머리 눈치 & 배려 온도계' 테스트",
+  "description": "메뉴 결정권, 마지막 만두 1개 눈치싸움, 계산대 타이밍 등 14문항으로 16가지 밥상머리 포지션과 배려 온도계, PNG 결과 카드를 발급합니다.",
+  "category": "mind",
+  "categoryLabel": "🧠 심리 · 성향 진단",
+  "duration": "2분",
+  "tag": "식사심리",
+  "emoji": "🥢",
+  "accentBg": "#ffedd5",
+  "featured": false,
+  "path": "./table-manners-dna/"
+  },
+  {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",
