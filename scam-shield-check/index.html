@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Scam Shield Check | 이체 전 3초 안전 확인 · 금융 사기·스미싱 자가 점검기</title>
-  <meta name="description" content="택배 주소지 오류, 청첩장 링크, 가족 사칭, 저금리 대환대출 등 스미싱·보이스피싱 수법을 체크리스트로 30초 만에 진단하고, 1분 면역력 퀴즈와 긴급 대처 번호까지 확인하는 디지털 보안 유틸리티입니다." />
+  <meta name="description" content="택배 주소지 오류, 청첩장 링크, 가족 사칭, 저금리 대환대출 등 스미싱·보이스피싱 수법을 체크리스트로 30초 만에 진단하고, 10문항 면역력 퀴즈와 실제 사례 아카이브·긴급 신고 번호까지 확인하는 디지털 보안 유틸리티입니다." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -223,7 +223,7 @@
 
     /* 퀴즈 영역 */
     .hidden { display: none; }
-    .quiz-wrap { max-width: 780px; margin: 0 auto; }
+    .quiz-wrap { max-width: 820px; margin: 0 auto; }
     .sms-bubble {
       background: #0b1320;
       border: 1.5px solid var(--line);
@@ -256,6 +256,54 @@
       font-size: 0.88rem;
       display: none;
     }
+
+    /* 사례 아카이브 */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip {
+      border: 1.5px solid var(--line);
+      background: var(--paper-soft);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--cyan); border-color: var(--cyan); color: #051824; }
+    .cases-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .case-card {
+      background: var(--paper-soft);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .case-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .case-badge {
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .case-badge.scam { background: var(--danger-soft); color: #fca5a5; }
+    .case-badge.safe { background: var(--safe-soft); color: #6ee7b7; }
+    .case-cat { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+    .case-title { margin: 6px 0 6px; font-size: 1rem; font-weight: 900; }
+    .case-msg {
+      background: #0b1320;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      white-space: pre-line;
+    }
+    .case-point { font-size: 0.81rem; color: var(--muted); }
+    .case-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     /* SEO 가이드 & 제휴 슬롯 */
     .seo-guide-box {
@@ -299,7 +347,7 @@
     .toast.show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 920px) {
-      .hero, .workspace { grid-template-columns: 1fr; }
+      .hero, .workspace, .cases-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .topbar-inner { padding: 12px 14px 12px 128px; }
@@ -349,7 +397,7 @@
       <div>
         <span class="eyebrow">ANTI-SMISHING &amp; ACCOUNT SAFETY</span>
         <h1>이체 전 3초 안전 확인!<br />금융 사기·스미싱 문자 &amp; 계좌 안전 자가 점검기</h1>
-        <p>택배 주소지 오류, 모바일 청첩장, 가족 사칭, 저금리 대환대출 등 <strong>의심 연락의 유형을 체크하면 즉시 위험도 등급과 대처 순서</strong>를 알려 드리며, 1분 면역력 퀴즈로 부모님·가족과 함께 훈련할 수 있습니다.</p>
+        <p>택배 주소지 오류, 모바일 청첩장, 가족 사칭, 저금리 대환대출 등 <strong>의심 연락의 유형을 체크하면 즉시 위험도 등급과 대처 순서</strong>를 안내하며, <strong>10문항 면역력 퀴즈</strong>와 <strong>실제 사례 10종 아카이브</strong>로 가족과 함께 훈련할 수 있습니다.</p>
       </div>
       <div class="sos-box">
         <div class="sos-title">🚨 이미 송금·눌렀을 때 원터치 긴급 신고</div>
@@ -363,7 +411,8 @@
 
     <div class="mode-tabs">
       <button type="button" class="mode-tab active" data-tab="check">1. 의심 문자·상황 즉시 진단</button>
-      <button type="button" class="mode-tab" data-tab="quiz">2. 1분 스미싱 면역력 테스트 (5문항)</button>
+      <button type="button" class="mode-tab" data-tab="quiz">2. 1분 스미싱 면역력 테스트 (10문항)</button>
+      <button type="button" class="mode-tab" data-tab="cases">3. 실제 사례 아카이브 (10종)</button>
     </div>
 
     <!-- 탭 1: 진단 -->
@@ -393,7 +442,7 @@
     <section id="quizView" class="panel quiz-wrap hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <h2 class="panel-title" style="margin:0;">1분 스미싱 면역력 테스트</h2>
-        <span style="font-size:0.84rem; font-weight:800; color:var(--cyan);" id="quizProgress">1 / 5</span>
+        <span style="font-size:0.84rem; font-weight:800; color:var(--cyan);" id="quizProgress">1 / 10</span>
       </div>
       <div id="quizBody">
         <div class="sms-bubble">
@@ -414,6 +463,21 @@
         <p id="quizScoreDesc" style="color:var(--muted); margin:8px 0 16px;"></p>
         <button type="button" class="btn btn-primary" id="restartQuizBtn">다시 풀기</button>
       </div>
+    </section>
+
+    <!-- 탭 3: 사례 아카이브 -->
+    <section id="casesView" class="panel hidden">
+      <h2 class="panel-title">실제 수법 &amp; 정상 알림 비교 아카이브 (10종)</h2>
+      <p class="panel-sub">유형별로 필터링해 보고, “진단에 불러오기”를 누르면 해당 위험 패턴이 1번 탭에 자동 체크됩니다.</p>
+      <div class="filter-row" id="caseFilters">
+        <button type="button" class="chip active" data-cat="all">전체 (10)</button>
+        <button type="button" class="chip" data-cat="택배·링크">택배·링크</button>
+        <button type="button" class="chip" data-cat="가족·지인">가족·지인</button>
+        <button type="button" class="chip" data-cat="금융·대출">금융·대출</button>
+        <button type="button" class="chip" data-cat="기관·경조사">기관·경조사</button>
+        <button type="button" class="chip" data-cat="정상알림">정상 알림</button>
+      </div>
+      <div class="cases-grid" id="casesGrid"></div>
     </section>
 
     <article class="seo-guide-box">
@@ -438,36 +502,106 @@
       { id: 'loan', score: 3, title: '기존 대출 상환 후 저금리 재대출 안내', desc: '정부 지원 특별 대출 등 선입금·수수료 요구' }
     ];
 
-    const QUIZZES = [
+    const CASES = [
       {
+        id: 'parcel-url',
+        cat: '택배·링크',
+        type: 'scam',
         sender: '[Web발신] 010-XXXX-8291',
-        text: '[CJ대한통운] 주소지 불명확으로 배송이 보류되었습니다. 본인 확인 후 변경: http://bit.ly/3xK9...',
-        answer: 'scam',
-        why: '택배 주소지 변경 명목으로 단축 URL을 보내 악성 APK 설치를 유도하는 대표적인 스미싱입니다.'
+        title: '택배 주소지 불명확 · 반송 안내',
+        msg: '[CJ대한통운] 주소지 불명확으로 배송이 보류되었습니다. 본인 확인 후 변경: http://bit.ly/3xK9...',
+        point: '단축 URL 클릭 시 악성 APK 설치로 이어지는 대표 스미싱',
+        patterns: ['url']
       },
       {
+        id: 'mom-phone',
+        cat: '가족·지인',
+        type: 'scam',
         sender: '엄마 (새 번호)',
-        text: '아들, 엄마 폰 액정 깨져서 수리 맡겼어. 지금 당장 결제할 게 있는데 급해서 그래, 48만원만 이 계좌로 보내줄 수 있어?',
-        answer: 'scam',
-        why: '폰 파손을 핑계로 지인·가족을 사칭해 급한 송금을 요구하는 메신저피싱입니다. 반드시 원래 번호로 전화 확인하세요.'
+        title: '액정 파손 · 급한 결제 송금 요구',
+        msg: '아들, 엄마 폰 액정 깨져서 수리 맡겼어. 지금 당장 결제할 게 있는데 급해서 그래, 48만원만 이 계좌로 보내줄 수 있어?',
+        point: '기존 저장 번호가 아닌 새 번호로 급한 금전 요구 시 즉시 차단',
+        patterns: ['money']
       },
       {
+        id: 'bank-ok',
+        cat: '정상알림',
+        type: 'safe',
         sender: '[KB국민은행 공식 안내]',
-        text: '[Web발신] 고객님, 2026년 12월 30일 15:10 카드 승인 24,500원 (본인 미승인 시 공식 앱 또는 대표번호 1588-9999 확인)',
-        answer: 'safe',
-        why: '외부 단축 링크나 개인 휴대폰 번호가 없고 공식 대표번호와 앱 확인만 안내하는 정상 승인 알림 형태입니다.'
+        title: '정상 카드 승인 문자',
+        msg: '[Web발신] 고객님, 2026년 12월 30일 15:10 카드 승인 24,500원 (본인 미승인 시 공식 앱 또는 대표번호 1588-9999 확인)',
+        point: '외부 단축 링크·개인 번호 없이 공식 앱/대표번호만 안내',
+        patterns: []
       },
       {
+        id: 'loan-fee',
+        cat: '금융·대출',
+        type: 'scam',
         sender: '[Web발신] 010-XXXX-1104',
-        text: '[정부지원] 최저 2.9% 저금리 대환대출 승인! 기존 대출 상환용 보증금 입금 시 즉시 실행됩니다. 상담 앱 설치 →',
-        answer: 'scam',
-        why: '금융기관은 문자 링크로 앱 설치나 선입금·보증금을 요구하지 않습니다.'
+        title: '정부지원 저금리 대환대출 보증금',
+        msg: '[정부지원] 최저 2.9% 저금리 대환대출 승인! 기존 대출 상환용 보증금 입금 시 즉시 실행됩니다. 상담 앱 설치 →',
+        point: '대출 실행 전 보증금·수수료 입금이나 앱 설치 요구는 사기',
+        patterns: ['loan', 'remote']
       },
       {
+        id: 'funeral-link',
+        cat: '기관·경조사',
+        type: 'scam',
         sender: '[Web발신] 010-XXXX-4402',
-        text: '삼가 고인의 명복을 빕니다. 부고장 확인하기 https://bogo-view.xyz/2049',
-        answer: 'scam',
-        why: '지인의 마음을 이용한 부고장·청첩장 사칭 스미싱 링크입니다. 누르기 전 발신자에게 직접 연락해 확인하세요.'
+        title: '부고장 · 모바일 청첩장 사칭',
+        msg: '삼가 고인의 명복을 빕니다. 부고장 확인하기 https://bogo-view.xyz/2049',
+        point: '경조사 링크는 지인에게 직접 전화·기존 대화방으로 확인',
+        patterns: ['url']
+      },
+      {
+        id: 'prosecutor-apk',
+        cat: '기관·경조사',
+        type: 'scam',
+        sender: '02-XXXX-7710',
+        title: '검찰·금감원 명의도용 수사 & 원격앱',
+        msg: '귀하의 명의가 대포통장에 연루되었습니다. 자산 보호를 위해 보안앱(apk)을 설치하고 주변에 알리지 마세요.',
+        point: '수사기관은 메신저·문자로 앱 설치나 비밀 유지를 요구하지 않음',
+        patterns: ['authority', 'remote']
+      },
+      {
+        id: 'card-otp',
+        cat: '금융·대출',
+        type: 'scam',
+        sender: '010-XXXX-5519',
+        title: '해외결제 취소 · 신분증·인증번호',
+        msg: '해외에서 89만원 결제가 시도되었습니다. 취소 접수를 위해 신분증 앞면 사진과 인증번호 6자리를 회신하세요.',
+        point: '신분증 사진·OTP·비밀번호 요구는 계좌 탈취 직결 신호',
+        patterns: ['otp']
+      },
+      {
+        id: 'giftcard-boss',
+        cat: '가족·지인',
+        type: 'scam',
+        sender: '대표님 (임시 번호)',
+        title: '거래처 상품권 대리 구매 요청',
+        msg: '지금 회의 중이라 통화가 어려워. 거래처 답례로 문화상품권 30만원 핀번호만 먼저 찍어 보내줄 수 있나?',
+        point: '상품권 핀번호·기프티콘 요구는 전형적인 메신저피싱 변형',
+        patterns: ['money']
+      },
+      {
+        id: 'fine-gov',
+        cat: '택배·링크',
+        type: 'scam',
+        sender: '[Web발신] 010-XXXX-9921',
+        title: '교통법규 위반 과태료 고지 링크',
+        msg: '[경찰청민원] 주정차 위반 과태료 전자고지서 확인 및 납부: https://gov-pay-kr.cc/check',
+        point: '공공기관 도메인이 아닌 단축·변조 주소는 즉시 삭제',
+        patterns: ['url']
+      },
+      {
+        id: 'delivery-ok',
+        cat: '정상알림',
+        type: 'safe',
+        sender: '[우체국택배]',
+        title: '정상 배송 완료 안내',
+        msg: '[우체국택배] 고객님의 소포가 경비실에 배송 완료되었습니다. (외부 링크 없음 · 문의 1588-1300)',
+        point: '클릭을 유도하는 URL이 없고 대표번호만 기재된 안내',
+        patterns: []
       }
     ];
 
@@ -503,7 +637,7 @@
         card.className = 'verdict-card safe';
         level.textContent = '위험도: 낮음';
         title.textContent = '현재 선택된 위험 신호가 없습니다';
-        desc.textContent = '의심되는 항목을 왼쪽에서 선택하면 즉시 등급과 대처 순서를 안내합니다.';
+        desc.textContent = '의심되는 항목을 왼쪽에서 선택하거나 3번 탭 사례를 불러와 확인해 보세요.';
         steps.innerHTML = '<li>모르는 번호의 문자 링크(URL)는 누르지 말고 바로 삭제하세요.</li><li>기관·가족 사칭 시 기존에 저장된 공식 번호로 직접 전화해 확인하세요.</li>';
       } else if (score <= 4) {
         card.className = 'verdict-card warn';
@@ -538,22 +672,23 @@
     });
 
     // 탭 전환
+    function switchTab(name) {
+      document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      document.getElementById('checkView').classList.toggle('hidden', name !== 'check');
+      document.getElementById('quizView').classList.toggle('hidden', name !== 'quiz');
+      document.getElementById('casesView').classList.toggle('hidden', name !== 'cases');
+    }
     document.querySelectorAll('.mode-tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b === btn));
-        const isCheck = btn.dataset.tab === 'check';
-        document.getElementById('checkView').classList.toggle('hidden', !isCheck);
-        document.getElementById('quizView').classList.toggle('hidden', isCheck);
-      });
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    // 퀴즈 로직
+    // 퀴즈 로직 (10문항)
     let qIdx = 0, qScore = 0, qAnswered = false;
     function renderQuiz() {
-      const q = QUIZZES[qIdx];
-      document.getElementById('quizProgress').textContent = `${qIdx + 1} / ${QUIZZES.length}`;
-      document.getElementById('quizSender').textContent = q.sender;
-      document.getElementById('quizText').textContent = q.text;
+      const q = CASES[qIdx];
+      document.getElementById('quizProgress').textContent = `${qIdx + 1} / ${CASES.length}`;
+      document.getElementById('quizSender').textContent = `${q.sender} · ${q.title}`;
+      document.getElementById('quizText').textContent = q.msg;
       document.getElementById('quizFeedback').style.display = 'none';
       document.getElementById('nextQuizBtn').classList.add('hidden');
       qAnswered = false;
@@ -562,27 +697,27 @@
     function answerQuiz(choice) {
       if (qAnswered) return;
       qAnswered = true;
-      const q = QUIZZES[qIdx];
-      const ok = choice === q.answer;
+      const q = CASES[qIdx];
+      const ok = choice === q.type;
       if (ok) qScore += 1;
       const fb = document.getElementById('quizFeedback');
       fb.style.display = 'block';
-      fb.innerHTML = `<strong style="color:${ok ? '#6ee7b7' : '#fca5a5'};">${ok ? '정답입니다! 🎯' : '주의하세요! 오답입니다.'}</strong><div style="margin-top:4px; color:var(--muted);">${q.why}</div>`;
+      fb.innerHTML = `<strong style="color:${ok ? '#6ee7b7' : '#fca5a5'};">${ok ? '정답입니다! 🎯' : '주의하세요! 오답입니다.'}</strong><div style="margin-top:4px; color:var(--muted);">${q.point}</div>`;
       document.getElementById('nextQuizBtn').classList.remove('hidden');
     }
 
     document.getElementById('ansSafeBtn').addEventListener('click', () => answerQuiz('safe'));
     document.getElementById('ansScamBtn').addEventListener('click', () => answerQuiz('scam'));
     document.getElementById('nextQuizBtn').addEventListener('click', () => {
-      if (qIdx + 1 < QUIZZES.length) {
+      if (qIdx + 1 < CASES.length) {
         qIdx += 1; renderQuiz();
       } else {
         document.getElementById('quizBody').classList.add('hidden');
         document.getElementById('quizResult').classList.remove('hidden');
-        document.getElementById('quizScoreText').textContent = `${qScore} / ${QUIZZES.length} 정답`;
-        document.getElementById('quizScoreDesc').textContent = qScore >= 4
-          ? '훌륭합니다! 스미싱·피싱 면역력이 높으시네요. 부모님·지인에게도 공유해 주세요.'
-          : '교묘한 사칭 수법에 주의가 필요합니다. 상단의 긴급 번호(112·1332·118)를 꼭 기억해 두세요.';
+        document.getElementById('quizScoreText').textContent = `${qScore} / ${CASES.length} 정답`;
+        document.getElementById('quizScoreDesc').textContent = qScore >= 8
+          ? '훌륭합니다! 10가지 실제 사례를 잘 구분하셨어요. 부모님·가족 단톡방에도 공유해 주세요.'
+          : '교묘한 사칭 수법에 주의가 필요합니다. 3번 탭 사례 아카이브와 긴급 번호(112·1332·118)를 확인해 두세요.';
       }
     });
     document.getElementById('restartQuizBtn').addEventListener('click', () => {
@@ -592,8 +727,60 @@
       renderQuiz();
     });
 
+    // 사례 아카이브 렌더
+    let activeCat = 'all';
+    function renderCases() {
+      const list = activeCat === 'all' ? CASES : CASES.filter(c => c.cat === activeCat);
+      document.getElementById('casesGrid').innerHTML = list.map(c => `
+        <article class="case-card">
+          <div>
+            <div class="case-top">
+              <span class="case-badge ${c.type}">${c.type === 'scam' ? '🚨 사기·스미싱' : '✅ 정상 알림'}</span>
+              <span class="case-cat">${c.cat} · ${c.sender}</span>
+            </div>
+            <h3 class="case-title">${c.title}</h3>
+            <div class="case-msg">${c.msg}</div>
+            <div class="case-point" style="margin-top:8px;">💡 ${c.point}</div>
+          </div>
+          <div class="case-actions">
+            ${c.patterns.length ? `<button type="button" class="btn btn-primary load-case" data-id="${c.id}">진단에 불러오기</button>` : ''}
+            <button type="button" class="btn copy-case" data-id="${c.id}">사례 복사</button>
+          </div>
+        </article>`).join('');
+    }
+
+    document.getElementById('caseFilters').addEventListener('click', e => {
+      const btn = e.target.closest('[data-cat]'); if (!btn) return;
+      activeCat = btn.dataset.cat;
+      document.querySelectorAll('#caseFilters .chip').forEach(b => b.classList.toggle('active', b === btn));
+      renderCases();
+    });
+
+    document.getElementById('casesGrid').addEventListener('click', async e => {
+      const loadBtn = e.target.closest('.load-case');
+      if (loadBtn) {
+        const c = CASES.find(x => x.id === loadBtn.dataset.id);
+        if (!c) return;
+        selected.clear();
+        c.patterns.forEach(p => selected.add(p));
+        renderChecks();
+        switchTab('check');
+        showToast(`"${c.title}" 패턴을 진단에 반영했습니다`);
+        return;
+      }
+      const copyBtn = e.target.closest('.copy-case');
+      if (copyBtn) {
+        const c = CASES.find(x => x.id === copyBtn.dataset.id);
+        if (!c) return;
+        const txt = `[${c.type === 'scam' ? '주의·스미싱' : '정상'} 사례] ${c.title}\n${c.msg}\n핵심: ${c.point}`;
+        try { await navigator.clipboard.writeText(txt); showToast('사례 복사 완료'); }
+        catch { showToast('복사 권한을 확인해 주세요'); }
+      }
+    });
+
     renderChecks();
     renderQuiz();
+    renderCases();
   </script>
 </body>
 </html>
