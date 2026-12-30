@@ -962,6 +962,19 @@
   "path": "./table-manners-dna/"
   },
   {
+  "id": "mental-age-radar",
+  "title": "🧾 나는 몇 살 감성일까? '일상 습관으로 보는 실제 정신연령 & 꼰대력' 판독기",
+  "description": "신조어 검색 여부, 아아 고집 지수, 영양제 개수, '나 때는...' 충동 등 8가지 현실 습관으로 정신연령 영수증과 꼰대 방어력 등급을 발급합니다.",
+  "category": "mind",
+  "categoryLabel": "🧠 심리 · 성향 진단",
+  "duration": "1분",
+  "tag": "정신연령",
+  "emoji": "🧾",
+  "accentBg": "#f5efea",
+  "featured": false,
+  "path": "./mental-age-radar/"
+  },
+  {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",
