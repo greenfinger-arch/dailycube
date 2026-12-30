@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Split Bill Lab | 카페·회식·여행 정산 3초 컷! N분의 1 &amp; 차등 정산 영수증 메이커</title>
+  <meta name="description" content="회식·카페·1박2일 여행 총무 정산 3초 컷! 사이다파 할인(20~40%), 2차 합류 인원, 지각·조기퇴장 비율, 100원 단위 올림/내림 보정, 단톡방 복사 문구와 PNG 정산 영수증 카드를 발급합니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2543168889330434" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f5f4f0;
+      --paper: #ffffff;
+      --paper-soft: #faf9f6;
+      --ink: #14171f;
+      --muted: #5a6270;
+      --line: #e4e0d8;
+      --accent: #0f766e;
+      --accent-soft: #e8f5f3;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --violet: #5b21b6;
+      --violet-soft: #f3e8ff;
+      --shadow: 0 16px 40px rgba(20, 23, 31, 0.06);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 0%, #d9f2ee 0%, transparent 40%),
+        radial-gradient(circle at 92% 4%, #f7e9cf 0%, transparent 36%),
+        var(--bg);
+      line-height: 1.56;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 상단 헤더 (홈 버튼 간섭 방지 여백) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 13px 20px 13px 136px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+    }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #115e59; border-color: #115e59; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 26px 20px 72px; }
+
+    /* 히어로 */
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 26px 30px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.38fr 0.62fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.48rem, 3vw, 2.15rem);
+      line-height: 1.22;
+      letter-spacing: -0.03em;
+    }
+    .hero p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .preset-card {
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 15px 17px;
+    }
+    .preset-card strong { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .preset-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* 워크스페이스 */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(20, 23, 31, 0.03);
+    }
+    .panel-title { margin: 0 0 12px; font-size: 1.02rem; font-weight: 900; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field input, .field select {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--paper-soft);
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--accent); background: #fff; }
+
+    .slider-box {
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
+    }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .slider-head span:last-child { color: var(--accent); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+    /* 영수증 카드 (우측) */
+    .receipt {
+      background: #fffdf9;
+      border: 1.5px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 78px;
+    }
+    .receipt-head {
+      text-align: center;
+      border-bottom: 2px dashed var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+    .receipt-code { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; color: var(--amber); }
+    .receipt-title { margin: 4px 0 2px; font-size: 1.25rem; font-weight: 900; }
+    .receipt-sub { font-size: 0.8rem; color: var(--muted); }
+
+    .tier-list { display: grid; gap: 9px; margin-bottom: 16px; }
+    .tier-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+    }
+    .tier-name { font-size: 0.88rem; font-weight: 800; }
+    .tier-meta { font-size: 0.75rem; color: var(--muted); display: block; }
+    .tier-amt { font-size: 1.12rem; font-weight: 900; color: var(--accent); text-align: right; }
+
+    .sum-box {
+      border-top: 2px dashed var(--line);
+      padding-top: 12px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+    .sum-row { display: flex; justify-content: space-between; }
+    .sum-row span { color: var(--muted); font-weight: 700; }
+    .sum-row strong { color: var(--ink); font-weight: 800; }
+
+    .kakao-box {
+      background: #fef9e7;
+      border: 1px solid #f3e2a9;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.8rem;
+      color: #4a3b12;
+      white-space: pre-line;
+      max-height: 190px;
+      overflow: auto;
+    }
+
+    /* SEO 가이드 & 제휴 슬롯 */
+    .seo-guide-box {
+      margin-top: 24px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .seo-guide-box h2 { margin: 0 0 8px; font-size: 1.04rem; color: var(--ink); }
+    .aff-card {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .aff-disc { font-size: 0.74rem; color: #94a3b8; margin-top: 6px; }
+    body.hide-aff .aff-card { display: none; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      z-index: 9999;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .hero, .workspace { grid-template-columns: 1fr; }
+      .receipt { position: static; }
+    }
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 12px 14px 12px 128px; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="hide-aff">
+  <a href="../" aria-label="데일리큐브 홈으로 이동" style="
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    background: rgba(15, 23, 42, 0.88);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span>SPLIT BILL LAB</span>
+        <span class="brand-tag">3SEC SETTLE</span>
+      </a>
+      <div class="top-actions">
+        <button type="button" class="btn" id="copyKakaoBtn">단톡방 공지 복사</button>
+        <button type="button" class="btn btn-primary" id="savePngBtn">PNG 영수증 저장</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">FAIR SPLIT &amp; RECEIPT MAKER</span>
+        <h1>카페·회식·여행 정산 3초 컷!<br />N분의 1 &amp; 술자리 차등 정산 영수증 메이커</h1>
+        <p>술을 마신 사람과 안 마신 사람, 1차만 가고 먼저 들어간 사람 때문에 총무가 머리를 싸맬 필요가 없습니다. <strong>비음주자(사이다파) 할인 비율</strong>과 <strong>2차 합류 인원</strong>을 조절하면 단톡방 복사용 정산 공지와 영수증 카드가 즉시 생성됩니다.</p>
+      </div>
+      <div class="preset-card">
+        <strong>실전 모임 프리셋</strong>
+        <div class="preset-row">
+          <button type="button" class="preset-btn" data-preset="dinner">직장 회식 (1·2차)</button>
+          <button type="button" class="preset-btn" data-preset="cafe">카페 브런치 N/1</button>
+          <button type="button" class="preset-btn" data-preset="trip">1박2일 여행 총무</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <!-- 좌측 입력 -->
+      <div>
+        <section class="panel">
+          <h2 class="panel-title">1. 총금액 · 인원 · 총무 계좌</h2>
+          <div class="grid-2">
+            <div class="field">
+              <label for="titleInput">모임 이름</label>
+              <input type="text" id="titleInput" value="금요일 팀 회식" />
+            </div>
+            <div class="field">
+              <label for="accountInput">총무 계좌 (복사 문구용)</label>
+              <input type="text" id="accountInput" value="카카오뱅크 3333-01-1234567 김총무" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="totalAmt">총 결제 금액 (원)</label>
+              <input type="number" id="totalAmt" min="0" step="1000" value="340000" />
+            </div>
+            <div class="field">
+              <label for="totalHead">전체 참여 인원 (명)</label>
+              <input type="number" id="totalHead" min="1" max="100" value="6" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="sojuHead">음주자 (명)</label>
+              <input type="number" id="sojuHead" min="0" max="100" value="4" />
+            </div>
+            <div class="field">
+              <label for="roundMode">100원 단위 보정</label>
+              <select id="roundMode">
+                <option value="ceil100" selected>100원 단위 올림 (총무 손해 방지)</option>
+                <option value="round100">100원 단위 반올림</option>
+                <option value="exact">10원 단위 계산</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">2. 차등 정산 슬라이더 (사이다파 · 2차 합류)</h2>
+
+          <div class="slider-box">
+            <div class="slider-head">
+              <span>비음주자(사이다파) 할인 비율</span>
+              <span id="soberDiscLabel">30% 차감</span>
+            </div>
+            <input type="range" id="soberDisc" min="0" max="50" step="5" value="30" />
+          </div>
+
+          <div class="slider-box">
+            <div class="slider-head">
+              <span>2차 합류 인원 (1차만 참석자 제외)</span>
+              <span id="round2Label">3명 (가중치 +25%)</span>
+            </div>
+            <input type="range" id="round2Head" min="0" max="6" step="1" value="3" />
+          </div>
+
+          <div class="field">
+            <label>공지 말투 선택</label>
+            <div class="chip-row" id="toneChips">
+              <button type="button" class="chip active" data-tone="polite">정중·깔끔형</button>
+              <button type="button" class="chip" data-tone="friendly">친근·단톡방형</button>
+              <button type="button" class="chip" data-tone="short">초간단 계좌형</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 우측 정산 영수증 -->
+      <aside class="receipt">
+        <div class="receipt-head">
+          <span class="receipt-code">SPLIT BILL RECEIPT</span>
+          <h2 class="receipt-title" id="rxTitle">금요일 팀 회식</h2>
+          <div class="receipt-sub" id="rxMeta">총 340,000원 · 6명 정산</div>
+        </div>
+
+        <div class="tier-list" id="tierList"></div>
+
+        <div class="sum-box">
+          <div class="sum-row"><span>실제 걷히는 합계</span><strong id="sumCollected">0원</strong></div>
+          <div class="sum-row"><span>총무 보정 차액 (잔돈/여유)</span><strong id="sumDiff">0원</strong></div>
+        </div>
+
+        <div class="kakao-box" id="kakaoPreview"></div>
+      </aside>
+    </div>
+
+    <article class="seo-guide-box">
+      <h2>총무 분쟁을 줄이는 차등 정산 원칙</h2>
+      <p>완전한 1/N 정산은 비음주자나 1차만 참석한 인원의 불만을 키우고, 영수증을 쪼개서 일일이 계산하면 총무의 피로도가 급증합니다. <strong>비음주자 20~40% 차감</strong>과 <strong>100원 단위 올림</strong>을 미리 공지하면 오해를 줄이면서 잔돈 부족 문제도 동시에 해결할 수 있습니다.</p>
+      <div class="aff-card">
+        추천 모임 경비 · 여행 공금 관리 슬롯 (AdSense 심사 후 활성화)
+        <div class="aff-disc">일부 제휴 링크가 포함될 수 있습니다.</div>
+      </div>
+    </article>
+  </main>
+
+  <div class="toast" id="toast">복사 완료</div>
+
+  <script>
+    const state = { tone: 'polite' };
+    const toastEl = document.getElementById('toast');
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 1800);
+    }
+
+    function roundAmt(val, mode) {
+      if (mode === 'ceil100') return Math.ceil(val / 100) * 100;
+      if (mode === 'round100') return Math.round(val / 100) * 100;
+      return Math.round(val / 10) * 10;
+    }
+
+    function calc() {
+      const title = document.getElementById('titleInput').value.trim() || '모임 정산';
+      const account = document.getElementById('accountInput').value.trim() || '계좌 미입력';
+      const totalAmt = Math.max(0, Number(document.getElementById('totalAmt').value) || 0);
+      const totalHead = Math.max(1, Number(document.getElementById('totalHead').value) || 1);
+      const sojuHead = Math.min(totalHead, Math.max(0, Number(document.getElementById('sojuHead').value) || 0));
+      const soberHead = totalHead - sojuHead;
+      const soberDisc = Number(document.getElementById('soberDisc').value) || 0;
+      const round2Head = Math.min(totalHead, Number(document.getElementById('round2Head').value) || 0);
+      const roundMode = document.getElementById('roundMode').value;
+
+      document.getElementById('soberDiscLabel').textContent = `${soberDisc}% 차감`;
+      document.getElementById('round2Label').textContent = `${round2Head}명 (가중치 +25%)`;
+
+      const soberWeight = Math.max(0.4, 1 - soberDisc / 100);
+      const round2Bonus = round2Head * 0.25;
+      const totalWeight = sojuHead + soberHead * soberWeight + round2Bonus;
+      const baseUnit = totalWeight > 0 ? totalAmt / totalWeight : totalAmt / totalHead;
+
+      const drinkerPay = roundAmt(baseUnit, roundMode);
+      const soberPay = soberHead > 0 ? roundAmt(baseUnit * soberWeight, roundMode) : 0;
+      const round2Extra = round2Head > 0 ? roundAmt(baseUnit * 0.25, roundMode) : 0;
+
+      const collected = drinkerPay * sojuHead + soberPay * soberHead + round2Extra * round2Head;
+      const diff = collected - totalAmt;
+
+      document.getElementById('rxTitle').textContent = title;
+      document.getElementById('rxMeta').textContent = `총 ${totalAmt.toLocaleString('ko-KR')}원 · ${totalHead}명 정산`;
+
+      const tiers = [
+        { name: `음주자 (${sojuHead}명)`, meta: '1차 기준가 적용', amt: drinkerPay },
+        ...(soberHead > 0 ? [{ name: `비음주자·사이다파 (${soberHead}명)`, meta: `${soberDisc}% 차감 적용`, amt: soberPay }] : []),
+        ...(round2Head > 0 ? [{ name: `2차 추가 합류 (${round2Head}명)`, meta: '1차 금액에 추가 입금', amt: round2Extra }] : [])
+      ];
+
+      document.getElementById('tierList').innerHTML = tiers.map(t => `
+        <div class="tier-row">
+          <div><span class="tier-name">${t.name}</span><span class="tier-meta">${t.meta}</span></div>
+          <div class="tier-amt">${t.amt.toLocaleString('ko-KR')}원</div>
+        </div>`).join('');
+
+      document.getElementById('sumCollected').textContent = `${collected.toLocaleString('ko-KR')}원`;
+      document.getElementById('sumDiff').textContent = `${diff >= 0 ? '+' : ''}${diff.toLocaleString('ko-KR')}원`;
+
+      const lines = [];
+      if (state.tone === 'short') {
+        lines.push(`[${title}] 총 ${totalAmt.toLocaleString('ko-KR')}원`);
+        lines.push(`음주 ${drinkerPay.toLocaleString('ko-KR')}원 / 사이다파 ${soberPay.toLocaleString('ko-KR')}원`);
+        lines.push(`입금: ${account}`);
+      } else if (state.tone === 'friendly') {
+        lines.push(`🧾 ${title} 정산 안내해 드려요!`);
+        lines.push(`• 음주자: ${drinkerPay.toLocaleString('ko-KR')}원`);
+        if (soberHead > 0) lines.push(`• 사이다파(${soberDisc}% 할인): ${soberPay.toLocaleString('ko-KR')}원`);
+        if (round2Head > 0) lines.push(`• 2차 합류 추가: +${round2Extra.toLocaleString('ko-KR')}원`);
+        lines.push(`💳 ${account}`);
+      } else {
+        lines.push(`[정산 공지] ${title} (총 ${totalAmt.toLocaleString('ko-KR')}원 / ${totalHead}명)`);
+        lines.push(`- 음주자 1인당: ${drinkerPay.toLocaleString('ko-KR')}원`);
+        if (soberHead > 0) lines.push(`- 비음주자(${soberDisc}% 차감): ${soberPay.toLocaleString('ko-KR')}원`);
+        if (round2Head > 0) lines.push(`- 2차 합류 추가분: ${round2Extra.toLocaleString('ko-KR')}원`);
+        lines.push(`- 입금 계좌: ${account}`);
+      }
+
+      const text = lines.join('\n');
+      document.getElementById('kakaoPreview').textContent = text;
+      return { title, totalAmt, collected, drinkerPay, soberPay, text };
+    }
+
+    ['titleInput', 'accountInput', 'totalAmt', 'totalHead', 'sojuHead', 'roundMode', 'soberDisc', 'round2Head'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calc);
+      document.getElementById(id).addEventListener('change', calc);
+    });
+
+    document.getElementById('toneChips').addEventListener('click', e => {
+      const btn = e.target.closest('[data-tone]'); if (!btn) return;
+      state.tone = btn.dataset.tone;
+      document.querySelectorAll('#toneChips .chip').forEach(b => b.classList.toggle('active', b.dataset.tone === state.tone));
+      calc();
+    });
+
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.preset;
+        if (k === 'cafe') {
+          document.getElementById('titleInput').value = '주말 브런치 카페';
+          document.getElementById('totalAmt').value = 96000;
+          document.getElementById('totalHead').value = 4;
+          document.getElementById('sojuHead').value = 0;
+          document.getElementById('soberDisc').value = 0;
+          document.getElementById('round2Head').value = 0;
+        } else if (k === 'trip') {
+          document.getElementById('titleInput').value = '1박2일 속초 여행 공금';
+          document.getElementById('totalAmt').value = 580000;
+          document.getElementById('totalHead').value = 5;
+          document.getElementById('sojuHead').value = 3;
+          document.getElementById('soberDisc').value = 25;
+          document.getElementById('round2Head').value = 2;
+        } else {
+          document.getElementById('titleInput').value = '금요일 팀 회식';
+          document.getElementById('totalAmt').value = 340000;
+          document.getElementById('totalHead').value = 6;
+          document.getElementById('sojuHead').value = 4;
+          document.getElementById('soberDisc').value = 30;
+          document.getElementById('round2Head').value = 3;
+        }
+        calc();
+        showToast('프리셋 적용 완료');
+      });
+    });
+
+    document.getElementById('copyKakaoBtn').addEventListener('click', async () => {
+      const r = calc();
+      try { await navigator.clipboard.writeText(r.text); showToast('단톡방 공지 복사 완료'); }
+      catch { showToast('복사 권한을 확인해 주세요'); }
+    });
+
+    document.getElementById('savePngBtn').addEventListener('click', () => {
+      const r = calc();
+      const c = document.createElement('canvas'); c.width = 960; c.height = 540;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#f5f4f0'; ctx.fillRect(0, 0, 960, 540);
+      ctx.fillStyle = '#fffdf9'; ctx.fillRect(36, 36, 888, 468);
+      ctx.fillStyle = '#0f766e'; ctx.font = 'bold 20px "Noto Sans KR", sans-serif';
+      ctx.fillText('SPLIT BILL LAB · 정산 영수증 카드', 74, 94);
+      ctx.fillStyle = '#14171f'; ctx.font = '900 38px "Noto Sans KR", sans-serif';
+      ctx.fillText(`${r.title} · ${r.totalAmt.toLocaleString('ko-KR')}원`, 74, 156);
+      ctx.fillStyle = '#334155'; ctx.font = '700 24px "Noto Sans KR", sans-serif';
+      ctx.fillText(`음주자: ${r.drinkerPay.toLocaleString('ko-KR')}원   |   비음주자: ${r.soberPay.toLocaleString('ko-KR')}원`, 74, 240);
+      ctx.fillStyle = '#5a6270'; ctx.font = '600 20px "Noto Sans KR", sans-serif';
+      ctx.fillText(`실제 걷히는 합계: ${r.collected.toLocaleString('ko-KR')}원`, 74, 304);
+      ctx.fillStyle = '#64748b'; ctx.font = '500 16px "Noto Sans KR", sans-serif';
+      ctx.fillText('dailycube.kr/split-bill-lab/', 74, 462);
+      const a = document.createElement('a'); a.download = 'split-bill-receipt.png'; a.href = c.toDataURL('image/png'); a.click();
+      showToast('PNG 영수증 저장 완료');
+    });
+
+    calc();
+  </script>
+</body>
+</html>

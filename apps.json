@@ -832,6 +832,19 @@
   "path": "./smart-pack-lab/"
   },
   {
+  "id": "split-bill-lab",
+  "title": "🧾 카페·회식·여행 정산 3초 컷! 'N분의 1 & 술자리 차등 정산' 영수증 메이커",
+  "description": "회식·카페·1박2일 여행 총무 정산 3초 컷! 사이다파 할인(20~40%), 2차 합류 인원, 100원 단위 올림 보정, 단톡방 복사 문구와 PNG 영수증 카드를 발급합니다.",
+  "category": "tool",
+  "categoryLabel": "🛠️ 1분 두뇌 · 실용 툴",
+  "duration": "1분",
+  "tag": "정산메이커",
+  "emoji": "🧾",
+  "accentBg": "#e8f5f3",
+  "featured": false,
+  "path": "./split-bill-lab/"
+  },
+  {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",
