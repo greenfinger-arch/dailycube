@@ -793,6 +793,19 @@
   "path": "./TPO-dresscode-lab/"
   },
   {
+  "id": "unit-price-xray",
+  "title": "🔍 할인율 함정 판독기! '1+1 vs 2+1 vs 30% 할인' 진짜 최저가 계산기",
+  "description": "마트·편의점·온라인 쇼핑몰의 1+1, 2+1, 쿠폰 중복 할인과 용량 차이를 3초 만에 투시해 100g/1개당 진짜 단가와 연간 절약 금액을 계산합니다.",
+  "category": "tool",
+  "categoryLabel": "🛠️ 1분 두뇌 · 실용 툴",
+  "duration": "1분",
+  "tag": "최저가",
+  "emoji": "🔍",
+  "accentBg": "#eff6ff",
+  "featured": false,
+  "path": "./unit-price-xray/"
+  },
+  {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",
