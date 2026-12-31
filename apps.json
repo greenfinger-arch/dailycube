@@ -1001,6 +1001,19 @@
   "path": "./room-light-atelier/"
   },
   {
+  "id": "life-cinema-lab",
+  "title": "🎬 인생 장르 & 오프닝 OST 판독기 (Life Cinema Lab)",
+  "description": "12가지 감각적 선택으로 60가지 가상 영화 포스터 중 하나를 생성하고 PNG 포스터 카드로 저장합니다.",
+  "category": "mind",
+  "categoryLabel": "🧠 심리 · 성향 진단",
+  "duration": "2분",
+  "tag": "영화포스터",
+  "emoji": "🎬",
+  "accentBg": "#f5efea",
+  "featured": false,
+  "path": "./life-cinema-lab/"
+  },
+  {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",
