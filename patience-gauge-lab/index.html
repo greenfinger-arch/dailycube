@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>분노 임계점 &amp; 참을 인 폭발 게이지 정밀 측정기 · Patience Gauge Lab | DailyCube</title>
+  <meta name="description" content="일상 속 미세 짜증 유발 버튼 12선으로 나만의 역린, 분노 폭발 온도, 조용한 손절 시그널, 10초 진정 처방전을 정밀 측정하는 확장형 심리 진단 앱입니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --text-main: #1C1917;
+      --text-sub: #57534E;
+      --text-muted: #A8A29E;
+      --border-soft: #E7E5E4;
+      --accent: #7C5C43;
+      --accent-light: #F5EFEA;
+      --danger: #991B1B;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 16px 46px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 540px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px -15px rgba(28, 25, 23, 0.08);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 4px;
+      background: #F5F5F4;
+      display: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.35s ease;
+    }
+
+    .screen {
+      display: none;
+      padding: 34px 24px 30px;
+      animation: fadeUp 0.38s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .brand-eyebrow {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .intro-title {
+      font-size: 1.62rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .intro-desc {
+      font-size: 0.91rem;
+      color: var(--text-sub);
+      text-align: center;
+      word-break: keep-all;
+      margin-bottom: 18px;
+    }
+
+    .gauge-hero {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, #F5EFEA 0%, transparent 72%);
+      border-radius: 50%;
+    }
+
+    .meta-pills {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .meta-pill {
+      font-size: 0.77rem;
+      font-weight: 500;
+      color: var(--text-sub);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 22px;
+      background: var(--text-main);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 16px;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .q-step {
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .btn-back {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .btn-back:hover {
+      color: var(--text-main);
+    }
+
+    .q-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      line-height: 1.42;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .q-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .live-gauge-strip {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .live-gauge-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .live-gauge-track {
+      flex: 1;
+      height: 8px;
+      background: #E7E5E4;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .live-gauge-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #7C5C43 0%, #B45309 65%, #991B1B 100%);
+      transition: width 0.35s ease;
+    }
+
+    .live-gauge-val {
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 15px;
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .option-btn:hover {
+      background: #FFFFFF;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .opt-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .opt-icon {
+      font-size: 1.2rem;
+      line-height: 1.25;
+      flex-shrink: 0;
+    }
+
+    .opt-text-wrap strong {
+      display: block;
+      font-size: 0.91rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+      word-break: keep-all;
+    }
+
+    .opt-text-wrap span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    .opt-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .loading-wrap {
+      text-align: center;
+      padding: 58px 24px;
+    }
+
+    .gauge-loader {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      border: 2px solid var(--border-soft);
+      border-top-color: var(--accent);
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-title {
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .loading-sub {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+
+    #screenResult {
+      padding: 0;
+    }
+
+    .result-banner {
+      padding: 32px 24px 24px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .result-mode {
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .result-name {
+      font-size: 1.52rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .result-tagline {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    .result-body {
+      padding: 22px 22px 30px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .kpi-card small {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .kpi-card strong {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .kpi-card span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-sub);
+      margin-top: 2px;
+      word-break: keep-all;
+    }
+
+    .section-label {
+      font-size: 0.77rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .panel-box {
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 15px 16px;
+      background: #FFFFFF;
+      margin-bottom: 16px;
+    }
+
+    .top-triggers {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .trigger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-cream);
+      border-radius: 12px;
+      font-size: 0.84rem;
+    }
+
+    .trigger-row strong {
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .signal-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 15px 16px;
+      margin-bottom: 16px;
+      font-size: 0.87rem;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    .signal-box h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    .calm-card {
+      border: 1.5px solid #D6C7B8;
+      background: #FFFDF9;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .calm-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .calm-top h3 {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .calm-timer-pill {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .calm-steps {
+      padding-left: 18px;
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+
+    .calm-steps li {
+      margin-bottom: 4px;
+    }
+
+    .calm-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--accent);
+      background: #FFFFFF;
+      color: var(--accent);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .calm-btn.running {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 14px;
+      background: var(--bg-cream);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-main);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text-main);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .aff-card,
+    .aff-disc {
+      display: none !important;
+    }
+
+    .seo-guide-box {
+      width: 100%;
+      max-width: 540px;
+      margin-top: 24px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 24px 22px;
+      color: #334155;
+      font-size: 0.88rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box h2 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .home-fab {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 99999;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s ease;
+    }
+
+    .home-fab:hover {
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 460px) {
+      .screen { padding: 30px 18px 26px; }
+      .intro-title { font-size: 1.44rem; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .action-group { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <a href="../" class="home-fab" aria-label="데일리큐브 홈으로 이동">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="app-shell">
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- 인트로 -->
+    <section class="screen active" id="screenIntro">
+      <p class="brand-eyebrow">Patience Gauge Lab · Extended Edition</p>
+      <h1 class="intro-title">분노 임계점 &amp; 참을 인(忍)<br />폭발 게이지 정밀 측정기</h1>
+      <p class="intro-desc">평소엔 순둥이처럼 넘기다가도 특정 버튼만 눌리면 차갑게 돌변하는 나만의 역린 12선을 스캔하고, 폭발 온도·손절 시그널·10초 진정 처방전을 발급합니다.</p>
+      <div class="gauge-hero" aria-hidden="true">
+        <svg width="104" height="104" viewBox="0 0 104 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="52" cy="52" r="42" stroke="#E7E5E4" stroke-width="6" />
+          <path d="M52 10 A42 42 0 1 1 16 74" stroke="#7C5C43" stroke-width="6" stroke-linecap="round" />
+          <circle cx="52" cy="52" r="8" fill="#7C5C43" />
+          <line x1="52" y1="52" x2="78" y2="28" stroke="#1C1917" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="meta-pills">
+        <span class="meta-pill">⚡ 미세 짜증 12선 정밀 스캔</span>
+        <span class="meta-pill">🌡️ 폭발 온도 &amp; 손절 시그널</span>
+        <span class="meta-pill">🫁 10초 진정 타이머 처방</span>
+      </div>
+      <button type="button" class="btn-primary" id="btnStart">역린 스캔 시작하기</button>
+    </section>
+
+    <!-- 질문 (12선) -->
+    <section class="screen" id="screenQuiz">
+      <div class="q-header">
+        <span class="q-step" id="qStep">TRIGGER 01 / 12</span>
+        <button type="button" class="btn-back" id="btnPrev">← 이전 버튼</button>
+      </div>
+      <h2 class="q-title" id="qTitle">짜증 유발 상황</h2>
+      <p class="q-sub" id="qSub">이 버튼이 눌렸을 때 내 안의 게이지는 얼마나 치솟나요?</p>
+      <div class="live-gauge-strip">
+        <span class="live-gauge-label">실시간 게이지</span>
+        <div class="live-gauge-track"><div class="live-gauge-fill" id="liveGaugeFill"></div></div>
+        <span class="live-gauge-val" id="liveGaugeVal">0%</span>
+      </div>
+      <div class="options-list" id="optionsList"></div>
+    </section>
+
+    <!-- 로딩 -->
+    <section class="screen" id="screenLoading">
+      <div class="loading-wrap">
+        <div class="gauge-loader" aria-hidden="true"></div>
+        <h2 class="loading-title">역린 좌표와 손절 시그널을 분석 중입니다...</h2>
+        <p class="loading-sub">12개 트리거의 누적 온도와 10초 진정 처방전을 산출하고 있습니다.</p>
+      </div>
+    </section>
+
+    <!-- 결과 -->
+    <section class="screen" id="screenResult">
+      <div class="result-banner" id="resultBanner">
+        <p class="result-mode" id="resMode">SIGNAL TYPE</p>
+        <h2 class="result-name" id="resName"></h2>
+        <p class="result-tagline" id="resTagline"></p>
+      </div>
+
+      <div class="result-body">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <small>폭발 온도</small>
+            <strong id="kpiTemp">78°C</strong>
+            <span id="kpiTempSub"></span>
+          </div>
+          <div class="kpi-card">
+            <small>손절 임계점</small>
+            <strong id="kpiCutoff">82%</strong>
+            <span id="kpiCutoffSub"></span>
+          </div>
+          <div class="kpi-card">
+            <small>참을 인 잔량</small>
+            <strong id="kpiPatience">24%</strong>
+            <span id="kpiPatienceSub"></span>
+          </div>
+        </div>
+
+        <p class="section-label">Top 3 역린 트리거 · 가장 참기 힘든 항목</p>
+        <div class="panel-box">
+          <div class="top-triggers" id="topTriggers"></div>
+        </div>
+
+        <div class="signal-box">
+          <h3 id="signalHeading">손절 시그널 리포트</h3>
+          <p id="signalBody"></p>
+        </div>
+
+        <div class="calm-card">
+          <div class="calm-top">
+            <h3 id="calmTitle">🫁 10초 진정 처방전</h3>
+            <span class="calm-timer-pill" id="calmTimer">10.0s</span>
+          </div>
+          <ol class="calm-steps" id="calmSteps"></ol>
+          <button type="button" class="calm-btn" id="btnCalm">10초 진정 타이머 시작</button>
+        </div>
+
+        <div class="action-group">
+          <button type="button" class="btn-secondary" id="btnCopy">🔗 리포트 복사</button>
+          <button type="button" class="btn-primary" id="btnRetry">다시 측정하기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <article class="seo-guide-box">
+    <h2>“조용한 손절”이 찾아오기 전의 미세 신호</h2>
+    <p>사람은 화를 내는 데도 에너지가 들기 때문에, 관계의 기대치를 접은 사람일수록 오히려 차분해집니다. 12개 트리거 중 상위 3개 항목이 반복될 때는 감정 폭발보다 <strong>경계선 요청(예: “지금은 10분만 정리할 시간이 필요해”)</strong>을 먼저 꺼내는 편이 관계 소모를 줄입니다.</p>
+  </article>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const TRIGGERS = [
+      { id: "late", icon: "⏰", title: "약속 시간 15분 지각하고 연락 없음", sub: "상대의 시간 감각과 배려 온도를 비추는 첫 번째 버튼" },
+      { id: "stuff", icon: "📦", title: "내 물건 말없이 만지고 제자리에 안 둠", sub: "개인 공간·동선 질서가 무너질 때의 반응" },
+      { id: "interrupt", icon: "🗣️", title: "대화 중 자기 말만 하고 내 말 끊음", sub: "존중 결핍이 감지될 때 올라오는 열기" },
+      { id: "menu", icon: "🍽️", title: "배고픈데 메뉴 결정 안 됨", sub: "혈당 저하 + 선택 피로가 겹치는 순간" },
+      { id: "read_no_reply", icon: "💬", title: "급한 질문 읽씹 후 딴 얘기부터 꺼냄", sub: "소통 우선순위 어긋남에 대한 체감" },
+      { id: "spoiler", icon: "🎬", title: "스포일러를 “아 맞다 깜빡했다”며 투척", sub: "기대감이 깨질 때의 미세한 타격" },
+      { id: "volume", icon: "🔊", title: "이어폰 없이 영상 소리 최대 재생", sub: "공용 공간 청각 스트레스 지수" },
+      { id: "credit", icon: "🧾", title: "내가 정리한 자료를 남이 내 것처럼 발표", sub: "기여도 왜곡에 대한 즉각적 경보" },
+      { id: "door", icon: "🚪", title: "문·뚜껑·지퍼를 끝까지 안 닫고 감", sub: "마무리 강박과 잔여 스트레스" },
+      { id: "plan_change", icon: "🗓️", title: "당일 약속을 가볍게 미루거나 번복", sub: "스케줄 재배치 피로도" },
+      { id: "tone", icon: "😒", title: "“그냥 해본 말이야~” 식의 책임 회피", sub: "말꼬리·태도 방어 기제 작동 여부" },
+      { id: "battery", icon: "🔋", title: "중요한 순간에 충전 케이블·저장 누락", sub: "통제 불능 상황에서 치솟는 순간 온도" }
+    ];
+
+    const INTENSITY_OPTIONS = [
+      { label: "미풍", title: "허허 웃고 넘긴다", desc: "게이지 거의 안 오름", heat: 2, silent: 1, loud: 0 },
+      { label: "미열", title: "속으로 한 번 슥 본다", desc: "기억 메모장에만 저장", heat: 5, silent: 3, loud: 1 },
+      { label: "경보", title: "표정이 0.5초 굳는다", desc: "말수가 확 줄어듦", heat: 8, silent: 6, loud: 3 },
+      { label: "역린", title: "순둥이 모드 즉시 해제", desc: "손절·정색 스위치 ON", heat: 12, silent: 5, loud: 7 }
+    ];
+
+    const CALM_PRESCRIPTS = {
+      silent: {
+        title: "🫁 조용한 손절형 · 10초 진정 처방전",
+        steps: [
+          "0~4초: 턱과 어깨 힘을 풀고 발바닥을 바닥에 붙입니다.",
+          "4~7초: 코로 3초 들이마시며 “지금은 판단 보류”라고 속으로 읊습니다.",
+          "7~10초: 입술을 살짝 열고 3초 내쉬며 답장 초안을 1줄만 줄입니다."
+        ]
+      },
+      loud: {
+        title: "🔥 직격 폭발형 · 10초 진정 처방전",
+        steps: [
+          "0~3초: 첫마디를 삼키고 손가락을 책상에서 뗍니다.",
+          "3~7초: “사실은 ~해서 서운했어”로 주어를 ‘나’로 고정합니다.",
+          "7~10초: 결론 1문장만 남기고 대화 종료 시점을 선언합니다."
+        ]
+      },
+      balanced: {
+        title: "⚖️ 완충 스위치형 · 10초 진정 처방전",
+        steps: [
+          "0~4초: 물 한 모금을 머금어 말속도를 강제로 늦춥니다.",
+          "4~7초: “이건 내 역린 상위권 사안”이라고 라벨링합니다.",
+          "7~10초: 지금 바로 해결할지, 내일 말할지 둘 중 하나만 고릅니다."
+        ]
+      }
+    };
+
+    let idx = 0;
+    let logs = [];
+    let timer = null;
+    let calmInterval = null;
+    let toastTimer = null;
+
+    const screenIntro = document.getElementById('screenIntro');
+    const screenQuiz = document.getElementById('screenQuiz');
+    const screenLoading = document.getElementById('screenLoading');
+    const screenResult = document.getElementById('screenResult');
+    const progressWrap = document.getElementById('progressWrap');
+    const progressBar = document.getElementById('progressBar');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
+    }
+
+    function showScreen(target) {
+      [screenIntro, screenQuiz, screenLoading, screenResult].forEach(s => s.classList.remove('active'));
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stopCalmTimer() {
+      clearInterval(calmInterval);
+      calmInterval = null;
+      const btn = document.getElementById('btnCalm');
+      btn.classList.remove('running');
+      btn.textContent = '10초 진정 타이머 시작';
+      document.getElementById('calmTimer').textContent = '10.0s';
+    }
+
+    function updateLiveGauge() {
+      const sumHeat = logs.reduce((a, b) => a + b.heat, 0);
+      const pct = Math.min(100, Math.round((sumHeat / (TRIGGERS.length * 12)) * 100));
+      document.getElementById('liveGaugeFill').style.width = `${pct}%`;
+      document.getElementById('liveGaugeVal').textContent = `${pct}%`;
+    }
+
+    function renderTrigger() {
+      const t = TRIGGERS[idx];
+      const total = TRIGGERS.length;
+      document.getElementById('qStep').textContent = `TRIGGER ${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      document.getElementById('qTitle').textContent = `${t.icon} ${t.title}`;
+      document.getElementById('qSub').textContent = t.sub;
+      progressBar.style.width = `${((idx + 1) / total) * 100}%`;
+      updateLiveGauge();
+
+      const list = document.getElementById('optionsList');
+      list.innerHTML = '';
+      INTENSITY_OPTIONS.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn';
+        btn.innerHTML = `
+          <div class="opt-left">
+            <span class="opt-icon">${t.icon}</span>
+            <div class="opt-text-wrap">
+              <strong>${opt.title}</strong>
+              <span>${opt.desc}</span>
+            </div>
+          </div>
+          <span class="opt-badge">${opt.label} +${opt.heat}</span>`;
+        btn.addEventListener('click', () => {
+          logs.push({ trigger: t, ...opt });
+          if (idx + 1 < total) {
+            idx += 1;
+            renderTrigger();
+          } else {
+            finishScan();
+          }
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function finishScan() {
+      progressWrap.style.display = 'none';
+      showScreen(screenLoading);
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        renderResult();
+        showScreen(screenResult);
+      }, 1100);
+    }
+
+    function renderResult() {
+      stopCalmTimer();
+      const totalHeat = logs.reduce((a, b) => a + b.heat, 0);
+      const maxHeat = TRIGGERS.length * 12;
+      const ratio = totalHeat / maxHeat;
+
+      const temp = Math.round(37 + ratio * 61);
+      const cutoff = Math.min(99, Math.max(25, Math.round(35 + ratio * 62)));
+      const patience = Math.max(2, 100 - Math.round(ratio * 94));
+
+      const silentSum = logs.reduce((a, b) => a + b.silent, 0);
+      const loudSum = logs.reduce((a, b) => a + b.loud, 0);
+
+      let profileKey = 'balanced';
+      let modeLabel = 'SILENT CUTOFF · 조용한 손절형';
+      let name = '말없이 마음을 닫는 조용한 손절형';
+      let tagline = '화내기보다 기대치를 내려놓는 편이라, 정색했을 땐 이미 관계가 식어 있습니다.';
+      let bannerBg = 'linear-gradient(135deg, #F3EFEA 0%, #E7E5E4 100%)';
+      let accent = '#6B4F3A';
+
+      if (loudSum - silentSum >= 8) {
+        profileKey = 'loud';
+        modeLabel = 'DIRECT ERUPTION · 직격 폭발형';
+        name = '순둥이 모드 해제 시 온도가 치솟는 직격형';
+        tagline = '참다가 한계를 넘으면 팩트와 온도가 동시에 올라가니 10초 완충이 필수입니다.';
+        bannerBg = 'linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%)';
+        accent = '#991B1B';
+      } else if (silentSum >= loudSum) {
+        profileKey = 'silent';
+      } else {
+        profileKey = 'balanced';
+        modeLabel = 'SWITCH BUFFER · 완충 스위치형';
+        name = '상황에 따라 정색과 타협을 오가는 완충형';
+        tagline = '역린을 건드려도 한 번은 숨을 고르지만, 반복되면 단호하게 선을 긋습니다.';
+        bannerBg = 'linear-gradient(135deg, #FEFCE8 0%, #FEF3C7 100%)';
+        accent = '#B45309';
+      }
+
+      document.getElementById('resultBanner').style.background = bannerBg;
+      const modeEl = document.getElementById('resMode');
+      modeEl.style.color = accent;
+      modeEl.textContent = modeLabel;
+      document.getElementById('resName').textContent = name;
+      document.getElementById('resTagline').textContent = tagline;
+
+      document.getElementById('kpiTemp').textContent = `${temp}°C`;
+      document.getElementById('kpiTempSub').textContent = temp >= 80 ? '과열 경보' : '관리 가능';
+      document.getElementById('kpiCutoff').textContent = `${cutoff}%`;
+      document.getElementById('kpiCutoffSub').textContent = cutoff >= 75 ? '선 넘기 직전' : '여유 있음';
+      document.getElementById('kpiPatience').textContent = `${patience}%`;
+      document.getElementById('kpiPatienceSub').textContent = patience <= 25 ? '보충 필요' : '양호';
+
+      const sorted = [...logs].sort((a, b) => b.heat - a.heat).slice(0, 3);
+      document.getElementById('topTriggers').innerHTML = sorted.map((item, i) => `
+        <div class="trigger-row">
+          <span><strong>#${i + 1}</strong> ${item.trigger.icon} ${item.trigger.title}</span>
+          <strong>+${item.heat}</strong>
+        </div>`).join('');
+
+      document.getElementById('signalHeading').textContent =
+        profileKey === 'silent' ? '손절 시그널 · “조용한 손절” 전조 3가지' :
+        profileKey === 'loud' ? '손절 시그널 · “직격 폭발” 전조 3가지' :
+        '손절 시그널 · “거리 두기” 전조 3가지';
+
+      document.getElementById('signalBody').textContent =
+        profileKey === 'silent'
+          ? '답장이 단답형으로 짧아지고, 농담에 웃지 않으며, “알겠어”만 남을 때 이미 임계점을 넘긴 상태입니다.'
+          : profileKey === 'loud'
+          ? '말끝이 빨라지고 과거의 유사 사례가 동시에 소환될 때입니다. 이때는 논쟁보다 10분 휴전이 먼저입니다.'
+          : '질문이 줄고 사무적인 확인만 남을 때가 경계선입니다. 작은 불만을 초기에 짧게 말하는 연습이 효과적입니다.';
+
+      const prescript = CALM_PRESCRIPTS[profileKey];
+      document.getElementById('calmTitle').textContent = prescript.title;
+      document.getElementById('calmSteps').innerHTML = prescript.steps.map(s => `<li>${s}</li>`).join('');
+    }
+
+    document.getElementById('btnStart').addEventListener('click', () => {
+      idx = 0;
+      logs = [];
+      progressWrap.style.display = 'block';
+      renderTrigger();
+      showScreen(screenQuiz);
+    });
+
+    document.getElementById('btnPrev').addEventListener('click', () => {
+      if (idx > 0) {
+        idx -= 1;
+        logs.pop();
+        renderTrigger();
+      } else {
+        progressWrap.style.display = 'none';
+        showScreen(screenIntro);
+      }
+    });
+
+    document.getElementById('btnCalm').addEventListener('click', () => {
+      if (calmInterval) {
+        stopCalmTimer();
+        showToast('진정 타이머를 멈췄습니다.');
+        return;
+      }
+      const btn = document.getElementById('btnCalm');
+      const timerEl = document.getElementById('calmTimer');
+      btn.classList.add('running');
+      btn.textContent = '진정 중... (다시 누르면 중지)';
+
+      const start = performance.now();
+      calmInterval = setInterval(() => {
+        const left = Math.max(0, 10 - (performance.now() - start) / 1000);
+        timerEl.textContent = `${left.toFixed(1)}s`;
+        if (left <= 0) {
+          stopCalmTimer();
+          showToast('10초 진정 완료! 한 박자 쉬고 말씀해 보세요.');
+        }
+      }, 100);
+    });
+
+    document.getElementById('btnCopy').addEventListener('click', async () => {
+      const name = document.getElementById('resName').textContent;
+      const temp = document.getElementById('kpiTemp').textContent;
+      const cutoff = document.getElementById('kpiCutoff').textContent;
+      const top3 = [...logs].sort((a, b) => b.heat - a.heat).slice(0, 3)
+        .map((x, i) => `${i + 1}. ${x.trigger.title} (+${x.heat})`).join(' / ');
+      const txt = `[Patience Gauge Lab 리포트]\n유형: ${name}\n폭발 온도: ${temp} · 손절 임계점: ${cutoff}\nTOP 3 역린: ${top3}`;
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast('리포트가 복사되었습니다.');
+      } catch {
+        showToast('복사 권한을 확인해 주세요.');
+      }
+    });
+
+    document.getElementById('btnRetry').addEventListener('click', () => {
+      clearTimeout(timer);
+      stopCalmTimer();
+      idx = 0;
+      logs = [];
+      progressBar.style.width = '0%';
+      progressWrap.style.display = 'none';
+      showScreen(screenIntro);
+    });
+  </script>
+</body>
+</html>

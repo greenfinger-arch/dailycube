@@ -988,6 +988,19 @@
     "featured": false
   },
   {
+  "id": "patience-gauge-lab",
+  "title": "🌡️ 분노 임계점 & 참을 인(忍) 폭발 게이지 정밀 측정기 (Patience Gauge Lab)",
+  "description": "일상 속 미세 짜증 유발 버튼 12선으로 나만의 역린, 분노 폭발 온도, 조용한 손절 시그널, 10초 진정 처방전을 측정합니다.",
+  "category": "mind",
+  "categoryLabel": "🧠 심리 · 성향 진단",
+  "duration": "2분",
+  "tag": "분노게이지",
+  "emoji": "🌡️",
+  "accentBg": "#f5efea",
+  "featured": false,
+  "path": "./patience-gauge-lab/"
+  },
+  {
     "id": "silhouette-ratio-lab",
     "title": "📐 입을 옷 없는 아침 30초 컷! '상·하의 실루엣 & 기장' 황금 비율 조율실",
     "description": "주인공 아이템 1개를 고르면 X·A·I라인 파트너, 넣어 입기(풀 턱인·프렌치 턱·꺼내 입기), 최적 신발 굽 높이와 PNG 비율 카드를 처방해 드립니다.",
