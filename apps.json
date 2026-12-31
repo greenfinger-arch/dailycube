@@ -975,6 +975,19 @@
   "path": "./mental-age-radar/"
   },
   {
+  "id": "travel-sync-lab",
+  "title": "🗺️ 극한 P vs 계획 J 1박 2일 여행 성향 매칭기 (Travel Sync Lab)",
+  "description": "여행 시나리오 10문항과 1박 2일 타임라인 시뮬레이터로 나의 여행 유형, J/P 밸런스, 찰떡 메이트를 확인합니다.",
+  "category": "mind",
+  "categoryLabel": "🧠 심리 · 성향 진단",
+  "duration": "1분",
+  "tag": "여행매칭",
+  "emoji": "🗺️",
+  "accentBg": "#f5efea",
+  "featured": false,
+  "path": "./travel-sync-lab/"
+  },
+  {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",

@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>극한 P vs 계획 J 1박 2일 여행 성향 매칭기 · Travel Sync Lab | DailyCube</title>
+  <meta name="description" content="여행 시나리오 10문항과 1박 2일 타임라인 시뮬레이터로 나의 여행 유형, J/P 밸런스, 찰떡 메이트, 파트너 시너지 처방전을 확인하는 확장형 매칭기입니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --text-main: #1C1917;
+      --text-sub: #57534E;
+      --text-muted: #A8A29E;
+      --border-soft: #E7E5E4;
+      --accent: #7C5C43;
+      --accent-light: #F5EFEA;
+      --j-color: #3B5B6D;
+      --p-color: #9A5B3A;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 16px 46px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 548px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px -15px rgba(28, 25, 23, 0.08);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 4px;
+      background: #F5F5F4;
+      display: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.35s ease;
+    }
+
+    .screen {
+      display: none;
+      padding: 34px 24px 30px;
+      animation: fadeUp 0.38s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .brand-eyebrow {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .intro-title {
+      font-size: 1.6rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .intro-desc {
+      font-size: 0.91rem;
+      color: var(--text-sub);
+      text-align: center;
+      word-break: keep-all;
+      margin-bottom: 18px;
+    }
+
+    .sync-hero {
+      width: 146px;
+      height: 138px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, #F5EFEA 0%, transparent 72%);
+      border-radius: 50%;
+    }
+
+    .meta-pills {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .meta-pill {
+      font-size: 0.77rem;
+      font-weight: 500;
+      color: var(--text-sub);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 22px;
+      background: var(--text-main);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 16px;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .q-step {
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .btn-back {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .btn-back:hover {
+      color: var(--text-main);
+    }
+
+    .q-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.42;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .q-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .balance-bar-wrap {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+    }
+
+    .balance-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .balance-labels .j-lbl { color: var(--j-color); }
+    .balance-labels .p-lbl { color: var(--p-color); }
+
+    .balance-track {
+      position: relative;
+      height: 8px;
+      border-radius: 999px;
+      background: #E7E5E4;
+      overflow: hidden;
+    }
+
+    .balance-marker {
+      position: absolute;
+      top: -2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--text-main);
+      border: 2px solid #FFFFFF;
+      transform: translateX(-50%);
+      left: 50%;
+      transition: left 0.35s ease;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 15px;
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .option-btn:hover {
+      background: #FFFFFF;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .opt-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .opt-icon {
+      font-size: 1.2rem;
+      line-height: 1.25;
+      flex-shrink: 0;
+    }
+
+    .opt-text-wrap strong {
+      display: block;
+      font-size: 0.91rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+      word-break: keep-all;
+    }
+
+    .opt-text-wrap span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    .opt-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .loading-wrap {
+      text-align: center;
+      padding: 58px 24px;
+    }
+
+    .sync-loader {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      border: 2px solid var(--border-soft);
+      border-top-color: var(--accent);
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-title {
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .loading-sub {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+
+    #screenResult {
+      padding: 0;
+    }
+
+    .result-banner {
+      padding: 32px 24px 24px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .result-code {
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .result-name {
+      font-size: 1.52rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .result-tagline {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    .result-body {
+      padding: 22px 22px 30px;
+    }
+
+    .ratio-card {
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 15px 16px;
+      background: #FFFFFF;
+      margin-bottom: 16px;
+    }
+
+    .ratio-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .ratio-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--p-color);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .ratio-j {
+      background: var(--j-color);
+      height: 100%;
+      transition: width 0.5s ease;
+    }
+
+    .mate-box {
+      background: #FFFDF9;
+      border: 1.5px dashed #D6C7B8;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .mate-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .mate-top strong {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .sync-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .mate-box p {
+      font-size: 0.86rem;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    .section-label {
+      font-size: 0.77rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .sim-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sim-tab {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-cream);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+
+    .sim-tab.active {
+      background: var(--text-main);
+      color: #FFFFFF;
+      border-color: var(--text-main);
+    }
+
+    .sim-box {
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 15px 16px;
+      background: #FFFFFF;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .sim-row {
+      display: flex;
+      gap: 10px;
+      font-size: 0.84rem;
+      padding: 9px 11px;
+      background: var(--bg-cream);
+      border-radius: 12px;
+    }
+
+    .sim-time {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 56px;
+      flex-shrink: 0;
+    }
+
+    .rule-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 15px 16px;
+      margin-bottom: 18px;
+      font-size: 0.86rem;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    .rule-box h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 14px;
+      background: var(--bg-cream);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-main);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text-main);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .aff-card,
+    .aff-disc {
+      display: none !important;
+    }
+
+    .seo-guide-box {
+      width: 100%;
+      max-width: 548px;
+      margin-top: 24px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 24px 22px;
+      color: #334155;
+      font-size: 0.88rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box h2 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .home-fab {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 99999;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s ease;
+    }
+
+    .home-fab:hover {
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 460px) {
+      .screen { padding: 30px 18px 26px; }
+      .intro-title { font-size: 1.44rem; }
+      .action-group { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <a href="../" class="home-fab" aria-label="데일리큐브 홈으로 이동">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="app-shell">
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <section class="screen active" id="screenIntro">
+      <p class="brand-eyebrow">Travel Sync Lab · Extended Edition</p>
+      <h1 class="intro-title">극한 P vs 계획 J<br />1박 2일 여행 성향 매칭기</h1>
+      <p class="intro-desc">출발 전 1분 만에 여행 준비·변수 대처 온도를 맞춰보는 커플·친구 필수 공유 테스트입니다. 10가지 시나리오와 1박 2일 타임라인 시뮬레이터로 찰떡 메이트를 찾아드립니다.</p>
+      <div class="sync-hero" aria-hidden="true">
+        <svg width="112" height="104" viewBox="0 0 112 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="52" r="28" stroke="#3B5B6D" stroke-width="3" fill="#3B5B6D" fill-opacity="0.1" />
+          <circle cx="72" cy="52" r="28" stroke="#9A5B3A" stroke-width="3" fill="#9A5B3A" fill-opacity="0.1" />
+          <text x="31" y="57" fill="#3B5B6D" font-size="16" font-weight="800">J</text>
+          <text x="65" y="57" fill="#9A5B3A" font-size="16" font-weight="800">P</text>
+        </svg>
+      </div>
+      <div class="meta-pills">
+        <span class="meta-pill">🗺️ 여행 시나리오 10문항</span>
+        <span class="meta-pill">🤝 100% 찰떡 메이트 매칭</span>
+        <span class="meta-pill">📅 1박 2일 타임라인 시뮬</span>
+      </div>
+      <button type="button" class="btn-primary" id="btnStart">여행 성향 매칭 시작하기</button>
+    </section>
+
+    <section class="screen" id="screenQuiz">
+      <div class="q-header">
+        <span class="q-step" id="qStep">SCENARIO 01 / 10</span>
+        <button type="button" class="btn-back" id="btnPrev">← 이전 시나리오</button>
+      </div>
+      <h2 class="q-title" id="qTitle">질문</h2>
+      <p class="q-sub" id="qSub">설명</p>
+      <div class="balance-bar-wrap">
+        <div class="balance-labels">
+          <span class="j-lbl">PLAN J (분 단위 설계)</span>
+          <span class="p-lbl">FLOW P (골목길 즉흥)</span>
+        </div>
+        <div class="balance-track">
+          <div class="balance-marker" id="balanceMarker"></div>
+        </div>
+      </div>
+      <div class="options-list" id="optionsList"></div>
+    </section>
+
+    <section class="screen" id="screenLoading">
+      <div class="loading-wrap">
+        <div class="sync-loader" aria-hidden="true"></div>
+        <h2 class="loading-title">1박 2일 여행 케미와 시너지를 계산 중입니다...</h2>
+        <p class="loading-sub">일정표 밀도, 웨이팅 인내심, 예산 조율 스타일을 매칭하고 있습니다.</p>
+      </div>
+    </section>
+
+    <section class="screen" id="screenResult">
+      <div class="result-banner" id="resultBanner">
+        <p class="result-code" id="resCode">TRAVEL ARCHETYPE</p>
+        <h2 class="result-name" id="resName"></h2>
+        <p class="result-tagline" id="resTagline"></p>
+      </div>
+
+      <div class="result-body">
+        <div class="ratio-card">
+          <div class="ratio-head">
+            <span id="ratioJText" style="color:var(--j-color)">계획 J 50%</span>
+            <span id="ratioPText" style="color:var(--p-color)">즉흥 P 50%</span>
+          </div>
+          <div class="ratio-bar">
+            <div class="ratio-j" id="ratioJBar" style="width:50%"></div>
+          </div>
+        </div>
+
+        <div class="mate-box">
+          <div class="mate-top">
+            <strong id="mateTitle">100% 찰떡 여행 메이트</strong>
+            <span class="sync-badge" id="syncScore">SYNC 96%</span>
+          </div>
+          <p id="mateDesc"></p>
+        </div>
+
+        <p class="section-label">1박 2일 타임라인 시뮬레이터 · Day 1 / Day 2</p>
+        <div class="sim-tabs">
+          <button type="button" class="sim-tab active" id="tabDay1">DAY 1 (출발~체크인)</button>
+          <button type="button" class="sim-tab" id="tabDay2">DAY 2 (브런치~귀가)</button>
+        </div>
+        <div class="sim-box" id="simBox"></div>
+
+        <div class="rule-box">
+          <h3>출발 전 합의 룰 1줄</h3>
+          <p id="ruleText"></p>
+        </div>
+
+        <div class="action-group">
+          <button type="button" class="btn-secondary" id="btnCopy">🔗 친구에게 초대 링크 복사</button>
+          <button type="button" class="btn-primary" id="btnRetry">다시 매칭하기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <article class="seo-guide-box">
+    <h2>1박 2일 여행에서 J와 P가 싸우지 않는 30:70 규칙</h2>
+    <p>여행 갈등의 상당수는 성향 차이보다 <strong>기대치 미합의</strong>에서 옵니다. 숙소·기차·핵심 맛집 1곳(30%)만 J가 미리 고정하고, 오후 산책·카페·기념품 동선(70%)은 P에게 맡기면 양쪽 모두 피로도가 크게 줄어듭니다.</p>
+  </article>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const SCENARIOS = [
+      {
+        title: "출발 3일 전, 여행 준비 방식은?",
+        sub: "동선 설계와 설렘의 비율을 체크합니다.",
+        options: [
+          { icon: "📊", title: "엑셀·지도 핀 분 단위 일정표 완성", desc: "이동 시간·플랜B까지 백업해 둔다", j: 4, p: 0 },
+          { icon: "📌", title: "핵심 3곳만 찍고 나머지는 현지 결정", desc: "뼈대만 세워 두는 편", j: 2, p: 2 },
+          { icon: "🎒", title: "숙소·항공권만 있으면 출발 가능", desc: "현장 감각으로 루트 짜기", j: 0, p: 4 }
+        ]
+      },
+      {
+        title: "점심 맛집 앞에 웨이팅 1시간 줄이 있다면?",
+        sub: "식사 타이밍과 변수 대처 온도입니다.",
+        options: [
+          { icon: "⏳", title: "예상 시간 계산하고 끝까지 대기", desc: "여기가 메인 코스니까 기다린다", j: 4, p: 0 },
+          { icon: "📱", title: "원격 줄서기 걸고 주변 카페 산책", desc: "시간을 쪼개 쓴다", j: 2, p: 2 },
+          { icon: "🍜", title: "옆집 로컬 식당으로 바로 입장", desc: "줄 서는 에너지 아끼기", j: 0, p: 4 }
+        ]
+      },
+      {
+        title: "기념품·소품샵 쇼핑 예산 스타일은?",
+        sub: "지갑이 열리는 기준을 확인합니다.",
+        options: [
+          { icon: "🧾", title: "선물 리스트·예산 상한선 사전 확정", desc: "충동구매 최소화", j: 4, p: 0 },
+          { icon: "🛍️", title: "예산 안에서 1~2개만 골라 담기", desc: "기억에 남는 실속 픽", j: 2, p: 2 },
+          { icon: "✨", title: "“이건 지금 아니면 못 사!” 즉석 결재", desc: "여행지 무드 풀충전", j: 0, p: 4 }
+        ]
+      },
+      {
+        title: "비 예보가 뜨면 가장 먼저 하는 행동은?",
+        sub: "날씨 변수에 대한 회복 탄력성입니다.",
+        options: [
+          { icon: "🗂️", title: "미리 짜둔 실내 플랜B로 즉시 전환", desc: "당황하지 않고 탭 변경", j: 4, p: 0 },
+          { icon: "☔", title: "우산 챙기고 동선 2개만 줄임", desc: "큰 틀은 유지", j: 2, p: 2 },
+          { icon: "🌧️", title: "빗소리 들으며 숙소 호캉스·와인", desc: "일정 통째로 재해석", j: 0, p: 4 }
+        ]
+      },
+      {
+        title: "역·터미널 도착 시각, 내 기준은?",
+        sub: "출발선에서의 긴장도입니다.",
+        options: [
+          { icon: "⏱️", title: "출발 30분 전 플랫폼 대기 완료", desc: "지연 리스크 원천 차단", j: 4, p: 0 },
+          { icon: "🚶", title: "10~15분 전 도착이 딱 알맞음", desc: "여유와 스피드의 균형", j: 2, p: 2 },
+          { icon: "🏃", title: "5분 전 전력 질주도 추억이지", desc: "아슬아슬한 타이밍", j: 0, p: 4 }
+        ]
+      },
+      {
+        title: "숙소 체크인 후 첫 한 시간은?",
+        sub: "공간 적응 루틴을 봅니다.",
+        options: [
+          { icon: "🧳", title: "짐 정리·내일 옷 세팅 후 출발", desc: "정돈되어야 마음이 편함", j: 4, p: 0 },
+          { icon: "📸", title: "룸 투어 사진 찍고 20분 휴식", desc: "숨 고르기 타임", j: 2, p: 2 },
+          { icon: "🚪", title: "캐리어 그대로 두고 골목 탐험", desc: "밖의 공기가 먼저", j: 0, p: 4 }
+        ]
+      },
+      {
+        title: "사진·릴스 촬영 동선은 어떻게 맞추나요?",
+        sub: "기록 욕구와 이동 속도의 조율입니다.",
+        options: [
+          { icon: "📐", title: "구도·시간대까지 정해 둔 스팟 순회", desc: "빛 계산 완료", j: 4, p: 0 },
+          { icon: "🎞️", title: "예쁜 골목 만나면 3컷만 빠르게", desc: "흐름을 끊지 않음", j: 2, p: 2 },
+          { icon: "🙈", title: "눈으로 담고 밤에 몰아보기", desc: "카메라 최소화", j: 0, p: 4 }
+        ]
+      },
+      {
+        title: "저녁 식사 후 야간 코스 선택은?",
+        sub: "하루의 마무리를 결정합니다.",
+        options: [
+          { icon: "🗺️", title: "야경 전망대·예약 바 순서대로 이동", desc: "완벽한 엔딩", j: 4, p: 0 },
+          { icon: "🍻", title: "근처 포차·와인바 1곳만 가볍게", desc: "대화 중심", j: 2, p: 2 },
+          { icon: "🌙", title: "편의점 야식 사서 테라스 직행", desc: "노계획 힐링", j: 0, p: 4 }
+        ]
+      },
+      {
+        title: "여행 경비 정산 방식은?",
+        sub: "돈 계산에서의 투명성과 유연성입니다.",
+        options: [
+          { icon: "🧮", title: "공용 장부·더치페이 앱 실시간 입력", desc: "1원 단위 깔끔 정산", j: 4, p: 0 },
+          { icon: "💳", title: "큰 건만 나누고 소액은 번갈아 결제", desc: "대략적 균형", j: 2, p: 2 },
+          { icon: "🎁", title: "“다음에 내가 살게!” 큰손 퉁치기", desc: "분위기 우선", j: 0, p: 4 }
+        ]
+      },
+      {
+        title: "귀가 직전, 마지막 1시간을 쓰는 법은?",
+        sub: "여운을 남기는 방식입니다.",
+        options: [
+          { icon: "🚉", title: "기념품 픽업·귀가 동선 오차 0분", desc: "마무리까지 완벽", j: 4, p: 0 },
+          { icon: "☕", title: "역 근처 카페에서 여운 정리", desc: "차분한 마무리", j: 2, p: 2 },
+          { icon: "🧭", title: "지도에 없던 빵집 들렀다가 막차", desc: "끝까지 즉흥", j: 0, p: 4 }
+        ]
+      }
+    ];
+
+    const ARCHETYPES = {
+      j_lead: {
+        code: "EXTREME J · CONTROLLER",
+        name: "엑셀 분 단위 관제사",
+        tagline: "오차 없는 동선과 백업 플랜으로 일행의 불안을 지워주는 여행 총괄자",
+        bg: "linear-gradient(135deg, #EBF2F5 0%, #DCE8EE 100%)",
+        accent: "#3B5B6D",
+        mate: "골목길 즉흥 낭만파 (SYNC 94%)",
+        mateDesc: "뼈대는 당신이 세우고, 예상 밖의 골목·카페·웃음 포인트는 상대가 채워줄 때 1박 2일이 가장 풍성해집니다.",
+        rule: "“일정표의 70%만 지키고, 오후 1칸은 ‘자유 변수 슬롯’으로 비워두기”",
+        day1: [
+          ["09:30", "출발 30분 전 탑승 완료 · 좌석별 간식·충전기 세팅"],
+          ["12:00", "사전 예약/대기 동선으로 핵심 맛집 직행"],
+          ["15:30", "체크인 후 짐 정리 · 1시간 플랜B 카페 휴식"],
+          ["19:00", "야경 스팟 → 장부 정산 후 숙소 복귀"]
+        ],
+        day2: [
+          ["09:00", "조식·체크아웃 시간 엄수 · 코인락커 활용"],
+          ["11:30", "리스트 기반 기념품·선물 쇼핑 완료"],
+          ["14:00", "귀가 1시간 전 역세권 휴식 및 정산 마감"]
+        ]
+      },
+      balanced: {
+        code: "HYBRID JP · SYNC BUFFER",
+        name: "완충형 로드 매니저",
+        tagline: "계획의 안정감과 즉흥의 여유를 동시에 챙기는 1박 2일 조율사",
+        bg: "linear-gradient(135deg, #F5EFEA 0%, #E7E5E4 100%)",
+        accent: "#7C5C43",
+        mate: "완충형 로드 매니저 / 반전 낭만파 (SYNC 98%)",
+        mateDesc: "서로의 템포를 읽는 속도가 빨라 웨이팅·날씨 변수 앞에서도 감정 소모 없이 대안을 꺼냅니다.",
+        rule: "“숙소·저녁 1곳만 고정하고, 낮 동선은 투표 10초 룰로 결정하기”",
+        day1: [
+          ["10:00", "여유로운 출발 · 차창 밖 풍경 감상"],
+          ["12:30", "줄 길면 2순위 맛집으로 유연하게 전환"],
+          ["15:30", "체크인 후 20분 휴식 · 도보 산책"],
+          ["19:30", "로컬 주점 1곳에서 대화 중심 마무리"]
+        ],
+        day2: [
+          ["09:40", "브런치 카페 → 감각적인 소품샵 1곳"],
+          ["13:00", "컨디션 따라 해변/공원 선택"],
+          ["16:00", "여운을 남긴 채 귀가 이동"]
+        ]
+      },
+      p_lead: {
+        code: "EXTREME P · WANDERER",
+        name: "골목길 즉흥 낭만파",
+        tagline: "지도 밖의 골목과 우연한 만남에서 진짜 여행의 온도를 건져 올리는 탐험가",
+        bg: "linear-gradient(135deg, #FDF3EC 0%, #F7E1D2 100%)",
+        accent: "#9A5B3A",
+        mate: "엑셀 분 단위 관제사 (SYNC 94%)",
+        mateDesc: "숙소·막차 시간만 상대에게 맡기면, 당신의 감각이 1박 2일을 평생 기억할 스토리로 바꿔줍니다.",
+        rule: "“체크인·귀가 막차 알람 2개만 지키고, 중간 코스는 발길 가는 대로”",
+        day1: [
+          ["10:30", "컨디션 맞춰 출발 · 가는 길 휴게소/베이커리 픽"],
+          ["13:00", "골목 산책 중 눈에 띄는 식당 즉시 입장"],
+          ["16:00", "캐리어 맡기고 노을 포인트 탐색"],
+          ["20:30", "야식 조합으로 숙소 루프탑 파티"]
+        ],
+        day2: [
+          ["10:30", "늦잠 후 로컬 커피 한 잔"],
+          ["13:30", "예정 없던 독립서점·플리마켓 스톱"],
+          ["17:00", "막차 직전 기념품 1개 챙겨 귀가"]
+        ]
+      }
+    };
+
+    let idx = 0;
+    let scores = [];
+    let timer = null;
+    let toastTimer = null;
+    let currentDay = 1;
+    let activeArchetype = ARCHETYPES.balanced;
+
+    const screenIntro = document.getElementById('screenIntro');
+    const screenQuiz = document.getElementById('screenQuiz');
+    const screenLoading = document.getElementById('screenLoading');
+    const screenResult = document.getElementById('screenResult');
+    const progressWrap = document.getElementById('progressWrap');
+    const progressBar = document.getElementById('progressBar');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
+    }
+
+    function showScreen(target) {
+      [screenIntro, screenQuiz, screenLoading, screenResult].forEach(s => s.classList.remove('active'));
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateBalanceMarker() {
+      if (!scores.length) {
+        document.getElementById('balanceMarker').style.left = '50%';
+        return;
+      }
+      const sumJ = scores.reduce((a, b) => a + b.j, 0);
+      const sumP = scores.reduce((a, b) => a + b.p, 0);
+      const pctP = Math.round((sumP / Math.max(1, sumJ + sumP)) * 100);
+      document.getElementById('balanceMarker').style.left = `${pctP}%`;
+    }
+
+    function renderScenario() {
+      const s = SCENARIOS[idx];
+      const total = SCENARIOS.length;
+      document.getElementById('qStep').textContent = `SCENARIO ${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      document.getElementById('qTitle').textContent = s.title;
+      document.getElementById('qSub').textContent = s.sub;
+      progressBar.style.width = `${((idx + 1) / total) * 100}%`;
+      updateBalanceMarker();
+
+      const list = document.getElementById('optionsList');
+      list.innerHTML = '';
+      s.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn';
+        const tag = opt.j > opt.p ? `J +${opt.j}` : opt.p > opt.j ? `P +${opt.p}` : 'J/P 균형';
+        btn.innerHTML = `
+          <div class="opt-left">
+            <span class="opt-icon">${opt.icon}</span>
+            <div class="opt-text-wrap">
+              <strong>${opt.title}</strong>
+              <span>${opt.desc}</span>
+            </div>
+          </div>
+          <span class="opt-tag">${tag}</span>`;
+        btn.addEventListener('click', () => {
+          scores.push({ j: opt.j, p: opt.p });
+          if (idx + 1 < total) {
+            idx += 1;
+            renderScenario();
+          } else {
+            finishMatch();
+          }
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function renderDaySim(day) {
+      currentDay = day;
+      document.getElementById('tabDay1').classList.toggle('active', day === 1);
+      document.getElementById('tabDay2').classList.toggle('active', day === 2);
+      const rows = day === 1 ? activeArchetype.day1 : activeArchetype.day2;
+      document.getElementById('simBox').innerHTML = rows.map(([time, text]) => `
+        <div class="sim-row">
+          <span class="sim-time">${time}</span>
+          <span>${text}</span>
+        </div>`).join('');
+    }
+
+    function finishMatch() {
+      progressWrap.style.display = 'none';
+      showScreen(screenLoading);
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const sumJ = scores.reduce((a, b) => a + b.j, 0);
+        const sumP = scores.reduce((a, b) => a + b.p, 0);
+        const total = Math.max(1, sumJ + sumP);
+        const pctJ = Math.round((sumJ / total) * 100);
+        const pctP = 100 - pctJ;
+
+        activeArchetype = pctJ >= 62 ? ARCHETYPES.j_lead : pctP >= 62 ? ARCHETYPES.p_lead : ARCHETYPES.balanced;
+
+        document.getElementById('resultBanner').style.background = activeArchetype.bg;
+        const codeEl = document.getElementById('resCode');
+        codeEl.style.color = activeArchetype.accent;
+        codeEl.textContent = activeArchetype.code;
+        document.getElementById('resName').textContent = activeArchetype.name;
+        document.getElementById('resTagline').textContent = activeArchetype.tagline;
+
+        document.getElementById('ratioJText').textContent = `계획 J ${pctJ}%`;
+        document.getElementById('ratioPText').textContent = `즉흥 P ${pctP}%`;
+        requestAnimationFrame(() => {
+          document.getElementById('ratioJBar').style.width = `${pctJ}%`;
+        });
+
+        document.getElementById('mateTitle').textContent = activeArchetype.mate.replace(/\s*\(SYNC.*\)/, '');
+        const match = activeArchetype.mate.match(/SYNC \d+%/);
+        document.getElementById('syncScore').textContent = match ? match[0] : 'SYNC 95%';
+        document.getElementById('mateDesc').textContent = activeArchetype.mateDesc;
+        document.getElementById('ruleText').textContent = activeArchetype.rule;
+
+        renderDaySim(1);
+        showScreen(screenResult);
+      }, 1050);
+    }
+
+    document.getElementById('btnStart').addEventListener('click', () => {
+      idx = 0;
+      scores = [];
+      progressWrap.style.display = 'block';
+      renderScenario();
+      showScreen(screenQuiz);
+    });
+
+    document.getElementById('btnPrev').addEventListener('click', () => {
+      if (idx > 0) {
+        idx -= 1;
+        scores.pop();
+        renderScenario();
+      } else {
+        progressWrap.style.display = 'none';
+        showScreen(screenIntro);
+      }
+    });
+
+    document.getElementById('tabDay1').addEventListener('click', () => renderDaySim(1));
+    document.getElementById('tabDay2').addEventListener('click', () => renderDaySim(2));
+
+    document.getElementById('btnCopy').addEventListener('click', async () => {
+      const name = document.getElementById('resName').textContent;
+      const jTxt = document.getElementById('ratioJText').textContent;
+      const pTxt = document.getElementById('ratioPText').textContent;
+      const txt = `[Travel Sync Lab 1박 2일 매칭]\n내 유형: ${name} (${jTxt} / ${pTxt})\n찰떡 메이트: ${activeArchetype.mate}\n같이 테스트 해보기: ${window.location.href}`;
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast('친구 초대 링크와 결과가 복사되었습니다.');
+      } catch {
+        showToast('복사 권한을 확인해 주세요.');
+      }
+    });
+
+    document.getElementById('btnRetry').addEventListener('click', () => {
+      clearTimeout(timer);
+      idx = 0;
+      scores = [];
+      progressBar.style.width = '0%';
+      progressWrap.style.display = 'none';
+      showScreen(screenIntro);
+    });
+  </script>
+</body>
+</html>
