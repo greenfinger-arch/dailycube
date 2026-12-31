@@ -988,6 +988,19 @@
   "path": "./travel-sync-lab/"
   },
   {
+  "id": "room-light-atelier",
+  "title": "💡 방 온도 & 스탠드 조명 조색실 (Room Light Atelier)",
+  "description": "2700K~6500K 색온도와 장스탠드·단스탠드·간접등·천장등을 조합하며 미션과 공간 처방전을 체험합니다.",
+  "category": "arcade",
+  "categoryLabel": "🕹️ 아케이드 · 미니게임",
+  "duration": "2분",
+  "tag": "조명조색",
+  "emoji": "💡",
+  "accentBg": "#f5efea",
+  "featured": false,
+  "path": "./room-light-atelier/"
+  },
+  {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",
