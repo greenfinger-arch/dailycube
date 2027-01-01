@@ -1118,6 +1118,19 @@
   "path": "./adulting-level-lab/"
   },
   {
+  "id": "parenting-sense-lab",
+  "title": "🧸 슬기로운 부모력(육아 센스력) 진단기 (Parenting Sense Lab)",
+  "description": "공공장소 떼쓰기 대처, 엉뚱한 질문 반응, 육아 스트레스 해소법 등 16문항으로 4가지 부모력 유형과 16종 응원 카드(PNG)를 발급합니다.",
+  "category": "mind",
+  "categoryLabel": "🧠 심리 · 성향 진단",
+  "duration": "3분",
+  "tag": "부모력진단기",
+  "emoji": "🧸",
+  "accentBg": "#f5efea",
+  "featured": false,
+  "path": "./parenting-sense-lab/"
+  },
+  {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",
