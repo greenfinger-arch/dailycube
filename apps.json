@@ -1092,6 +1092,19 @@
   "path": "./k-neighborhood-lab/"
   },
   {
+  "id": "partner-life-lab",
+  "title": "💍 찐 결혼·동거 생활력 능력고사 (Partner Life Lab)",
+  "description": "분리수거·가전 응급처치, 경제 관념, 간호 루틴, 양가 조율 등 15문항으로 5등급 스탯 성적표(PNG)와 커플 비교 기능을 제공합니다.",
+  "category": "mind",
+  "categoryLabel": "🧠 심리 · 성향 진단",
+  "duration": "3분",
+  "tag": "생활력능력고사",
+  "emoji": "💍",
+  "accentBg": "#f5efea",
+  "featured": false,
+  "path": "./partner-life-lab/"
+  },
+  {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",

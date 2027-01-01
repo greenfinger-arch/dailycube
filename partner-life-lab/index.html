@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>찐 결혼·동거 생활력 능력고사 · Partner Life Lab | DailyCube</title>
+  <meta name="description" content="분리수거·가전 응급처치, 생활비 관리, 아플 때 간호 루틴, 양가 조율 등 15문항으로 5등급 신랑·신부 스탯 성적표(PNG)와 커플 비교 공유 기능을 제공합니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --text-main: #1C1917;
+      --text-sub: #57534E;
+      --text-muted: #A8A29E;
+      --border-soft: #E7E5E4;
+      --accent: #7C5C43;
+      --accent-light: #F5EFEA;
+      --ok: #2D6A4F;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 16px 40px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .home-fab {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 99999;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s ease;
+    }
+
+    .home-fab:hover {
+      transform: scale(1.05);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 540px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px -15px rgba(28, 25, 23, 0.08);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 4px;
+      background: #F5F5F4;
+      display: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.35s ease;
+    }
+
+    .screen {
+      display: none;
+      padding: 36px 26px 32px;
+      animation: fadeUp 0.4s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .brand-eyebrow {
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .intro-title {
+      font-size: 1.62rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .intro-desc {
+      font-size: 0.92rem;
+      color: var(--text-sub);
+      text-align: center;
+      word-break: keep-all;
+      margin-bottom: 20px;
+    }
+
+    .role-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .role-btn {
+      padding: 10px 8px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-cream);
+      color: var(--text-sub);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .role-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .hero-badge {
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, #F5EFEA 0%, transparent 72%);
+      border-radius: 50%;
+      font-size: 3.1rem;
+    }
+
+    .meta-pills {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .meta-pill {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-sub);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 16px 24px;
+      background: var(--text-main);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 16px;
+      font-family: var(--font-sans);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .q-step {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .btn-back {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .btn-back:hover {
+      color: var(--text-main);
+    }
+
+    .q-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      line-height: 1.42;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .q-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      word-break: keep-all;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 15px 16px;
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .option-btn:hover {
+      background: #FFFFFF;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .opt-icon {
+      font-size: 1.25rem;
+      line-height: 1.25;
+      flex-shrink: 0;
+    }
+
+    .opt-text-wrap strong {
+      display: block;
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+      word-break: keep-all;
+    }
+
+    .opt-text-wrap span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    .loading-wrap {
+      text-align: center;
+      padding: 56px 24px;
+    }
+
+    .drop-loader {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      border: 2px solid var(--border-soft);
+      border-top-color: var(--accent);
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .loading-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .loading-sub {
+      font-size: 0.86rem;
+      color: var(--text-sub);
+    }
+
+    #screenResult {
+      padding: 0;
+    }
+
+    .result-banner {
+      padding: 34px 24px 26px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .result-family {
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .result-name {
+      font-size: 1.52rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .result-tagline {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    .result-body {
+      padding: 24px 24px 32px;
+    }
+
+    .keyword-row {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .keyword-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+    }
+
+    .desc-box {
+      background: var(--bg-cream);
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      line-height: 1.72;
+      word-break: keep-all;
+      margin-bottom: 20px;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    .score-chart-box {
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px;
+      background: #FFFFFF;
+      margin-bottom: 20px;
+    }
+
+    .score-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .score-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .score-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .score-label-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .score-top-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .score-value {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      flex-shrink: 0;
+    }
+
+    .score-bar-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-cream);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+    }
+
+    .score-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tip-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tip-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .tip-card h4 {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .tip-card p {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-main);
+      word-break: keep-all;
+    }
+
+    .compare-box {
+      border: 1.5px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
+      background: #FFFFFF;
+    }
+
+    .compare-inputs {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .compare-input {
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      color: var(--text-main);
+    }
+
+    .btn-mini {
+      padding: 0 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .compare-card {
+      margin-top: 12px;
+      background: var(--bg-cream);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 0.84rem;
+      display: none;
+    }
+
+    .compare-card.show {
+      display: block;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 14px;
+      background: var(--bg-cream);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-main);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text-main);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .seo-guide-box {
+      width: 100%;
+      max-width: 540px;
+      margin-top: 24px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 26px 22px;
+      color: #334155;
+      font-size: 0.88rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    .seo-guide-box h2 {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .seo-guide-box h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #1e293b;
+      margin: 18px 0 6px;
+    }
+
+    .seo-guide-box p {
+      margin-bottom: 10px;
+    }
+
+    .seo-guide-box ul {
+      padding-left: 18px;
+      margin-bottom: 10px;
+    }
+
+    .seo-guide-box li {
+      margin-bottom: 5px;
+    }
+
+    @media (max-width: 420px) {
+      .screen {
+        padding: 30px 20px 26px;
+      }
+
+      .intro-title {
+        font-size: 1.44rem;
+      }
+
+      .tip-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .action-group {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a href="../" class="home-fab" aria-label="데일리큐브 홈으로 이동">
+    <span>🏠</span>
+    <span>DailyCube</span>
+  </a>
+
+  <main class="app-shell">
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <section class="screen active" id="screenIntro">
+      <p class="brand-eyebrow">Partner Life Lab · Living Test</p>
+      <h1 class="intro-title">함께 살수록 빛나는 현실 생활력!<br />찐 결혼·동거 생활력 능력고사</h1>
+      <p class="intro-desc">분리수거·가전 응급처치, 공과금·장보기 경제 관념, 아플 때 간호 루틴, 양가 조율까지 15문항으로 평생 룸메이트 생존력을 진단합니다.</p>
+
+      <div class="role-selector" role="group" aria-label="응시 모드 선택">
+        <button type="button" class="role-btn active" data-role="partner">💍 파트너 모드</button>
+        <button type="button" class="role-btn" data-role="groom">🤵 신랑력 기준</button>
+        <button type="button" class="role-btn" data-role="bride">👰 신붓감 기준</button>
+      </div>
+
+      <div class="hero-badge" aria-hidden="true">🏡</div>
+
+      <div class="meta-pills">
+        <span class="meta-pill">⏱ 소요시간 3분</span>
+        <span class="meta-pill">📋 현실 동거 15문항</span>
+        <span class="meta-pill">🏅 5등급 스탯 성적표 PNG</span>
+      </div>
+      <button type="button" class="btn-primary" id="btnStart">생활력 능력고사 시작하기</button>
+    </section>
+
+    <section class="screen" id="screenQuiz">
+      <div class="q-header">
+        <span class="q-step" id="qStep">STEP 01 / 15</span>
+        <button type="button" class="btn-back" id="btnPrev">← 이전 질문</button>
+      </div>
+      <h2 class="q-title" id="qTitle">질문</h2>
+      <p class="q-sub" id="qSub">설명</p>
+      <div class="options-list" id="optionsList"></div>
+    </section>
+
+    <section class="screen" id="screenLoading">
+      <div class="loading-wrap">
+        <div class="drop-loader" aria-hidden="true"></div>
+        <h2 class="loading-title">신랑·신부 스탯 성적표를 집계하고 있습니다...</h2>
+        <p class="loading-sub">살림·경제·케어·소통·양가 센스를 균형 있게 채점 중입니다.</p>
+      </div>
+    </section>
+
+    <section class="screen" id="screenResult">
+      <div class="result-banner" id="resultBanner">
+        <p class="result-family" id="resFamily">GRADE S · 1등급</p>
+        <h2 class="result-name" id="resName">1등 신랑감·신붓감 만렙 생존러</h2>
+        <p class="result-tagline" id="resTagline">실행력·케어·경제 감각이 모두 빛나는 평생 룸메이트</p>
+      </div>
+
+      <div class="result-body">
+        <div class="keyword-row" id="resKeywords"></div>
+        <div class="desc-box" id="resDesc"></div>
+
+        <div class="score-chart-box">
+          <p class="section-label">Partner Stat Report · 5대 생활력 스탯</p>
+          <div class="score-list" id="resScoreChart"></div>
+        </div>
+
+        <div class="tip-grid">
+          <div class="tip-card">
+            <h4>TOTAL SCORE · 종합 점수</h4>
+            <p id="resTotalScore">0점 / 100점</p>
+          </div>
+          <div class="tip-card">
+            <h4>TOP STAT · 최강 영역</h4>
+            <p id="resTopStat">살림·응급처치</p>
+          </div>
+        </div>
+
+        <div class="compare-box">
+          <p class="section-label">Couple Score Compare · 커플 점수 비교 공유</p>
+          <p style="font-size:0.8rem; color:var(--text-sub);">연인·배우자가 복사한 비교 코드(예: <code>PL-88-92-케어</code>)를 붙여넣으면 케미 지수를 계산합니다.</p>
+          <div class="compare-inputs">
+            <input type="text" class="compare-input" id="partnerCodeInput" placeholder="상대방 비교 코드 입력 (예: PL-84-90-경제)" />
+            <button type="button" class="btn-mini" id="btnCompare">비교</button>
+          </div>
+          <div class="compare-card" id="compareCard"></div>
+        </div>
+
+        <div class="action-stack">
+          <button type="button" class="btn-primary" id="btnSavePng">🏅 신랑·신부 스탯 성적표 PNG 저장</button>
+          <div class="action-group">
+            <button type="button" class="btn-secondary" id="btnCopy">🔗 비교 코드·결과 복사</button>
+            <button type="button" class="btn-secondary" id="btnRetry">다시 응시하기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="reportCanvas" width="900" height="1120" style="display:none;"></canvas>
+
+  <article class="seo-guide-box">
+    <h2>현실 동거·부부 생활력 가이드: 오래 함께 사는 룸메이트의 조건</h2>
+    <p>결혼과 동거의 만족도는 거창한 이벤트보다 매일 반복되는 사소한 루틴에서 갈립니다. 싱크대 배수구 관리, 공과금 투명성, 컨디션 난조 시의 돌봄, 갈등 후 회복 속도까지 서로의 기본값을 맞춰 두면 불필요한 마찰을 크게 줄일 수 있습니다.</p>
+    <h3>5가지 핵심 생활력 영역</h3>
+    <ul>
+      <li><strong>살림·응급처치:</strong> 분리수거, 배수구·가전 트러블 대응 등 집의 물리적 유지력입니다.</li>
+      <li><strong>경제·장보기:</strong> 공과금·카드값·식비의 균형과 불필요한 지출을 걸러내는 감각입니다.</li>
+      <li><strong>병간호·케어:</strong> 아플 때 필요한 물·약·휴식 환경을 먼저 챙기는 세심함입니다.</li>
+      <li><strong>갈등·화해 &amp; 개인시간:</strong> 다툰 뒤 감정을 끌지 않고 회복하며 각자의 숨 쉴 틈을 존중하는 힘입니다.</li>
+    </ul>
+  </article>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const LAB_DATA = {
+      statsMeta: {
+        living: { label: "살림·응급처치", color: "#6B4F3A" },
+        finance: { label: "경제·장보기", color: "#2D6A4F" },
+        care: { label: "병간호·케어", color: "#B45309" },
+        harmony: { label: "화해·개인시간", color: "#475569" },
+        family: { label: "양가·관계조율", color: "#831843" }
+      },
+      questions: [
+        {
+          title: "싱크대 배수구 물이 천천히 빠지기 시작할 때 첫 행동은?",
+          sub: "생활 속 소소한 트러블 대응력",
+          options: [
+            { icon: "🧰", title: "거름망 세척·베이킹소다+식초·뚫어뻥 순차 점검", desc: "원인부터 해결하는 현실파", scores: { living: 3, finance: 1 } },
+            { icon: "📞", title: "관리사무소·수리 기사 호출 전 사진·증상 정리", desc: "안전 우선 조율형", scores: { living: 2, harmony: 1 } },
+            { icon: "🥣", title: "일단 그릇 설거지만 옆 세면대에서 이어감", desc: "임시 우회형", scores: { living: 1, care: 1 } },
+            { icon: "😅", title: "“어? 왜 이러지?” 파트너 부를 때까지 대기", desc: "성장형 룸메이트", scores: { living: 0, harmony: 1 } }
+          ]
+        },
+        {
+          title: "화장실 변기가 막혔을 때 가장 먼저 챙기는 것은?",
+          sub: "당황하지 않는 위기관리 감각",
+          options: [
+            { icon: "🪠", title: "뚫어뻥 밀착 압박 + 물 내림 자제 안내", desc: "2차 피해 차단 만렙", scores: { living: 3, care: 1 } },
+            { icon: "🧤", title: "고무장갑·휴지 치우고 상황 공유", desc: "차분한 현장 수습", scores: { living: 2, harmony: 1 } },
+            { icon: "🛒", title: "즉시 편의점·철물점 검색 후 출동", desc: "행동파 해결사", scores: { living: 2, finance: 1 } },
+            { icon: "🙈", title: "문 닫고 조용히 다른 층 화장실 탐색", desc: "회피 본능", scores: { living: 0 } }
+          ]
+        },
+        {
+          title: "이번 달 공과금·카드값이 예상보다 높게 나왔을 때?",
+          sub: "가계 투명성과 대화 방식",
+          options: [
+            { icon: "📊", title: "항목별 청구서를 함께 보며 다음 달 예산 조정", desc: "건전한 공동재무", scores: { finance: 3, harmony: 1 } },
+            { icon: "💳", title: "원인 된 지출을 솔직히 밝히고 분담 제안", desc: "책임감 있는 직구", scores: { finance: 2, family: 1 } },
+            { icon: "☕", title: "이번 달 외식·배달만 줄여 밸런스 맞춤", desc: "실전 절약형", scores: { finance: 2, living: 1 } },
+            { icon: "🤐", title: "명세서 알림을 애써 미루며 눈치 봄", desc: "재무 회피형", scores: { finance: 0 } }
+          ]
+        },
+        {
+          title: "마트 장보기에서 ‘예정 외 품목’이 눈에 띌 때?",
+          sub: "장보기 경제 관념",
+          options: [
+            { icon: "📝", title: "단가·유통기한·냉장고 재고 확인 후 결정", desc: "냉철한 큐레이터", scores: { finance: 3, living: 1 } },
+            { icon: "🍓", title: "파트너가 좋아할 과일·간식 1개만 추가", desc: "다정한 배려 소비", scores: { finance: 1, care: 3 } },
+            { icon: "🛒", title: "1+1 행사에 끌려 대용량 충동구매", desc: "프로모션 헌터", scores: { finance: 0, living: 1 } },
+            { icon: "⏱️", title: "장바구니 사진 찍어 단톡방에 품의 올림", desc: "합의 중심형", scores: { finance: 2, harmony: 2 } }
+          ]
+        },
+        {
+          title: "배우자·연인이 열이 나고 몸살 기운이 있을 때?",
+          sub: "병간호 루틴의 디테일",
+          options: [
+            { icon: "🍵", title: "해열제·물·죽 준비 후 알림 끄고 휴식 세팅", desc: "완벽 케어 마스터", scores: { care: 3, living: 1 } },
+            { icon: "🌡️", title: "체온·증상 체크하고 병원 동행 여부 조율", desc: "체계적 보호자", scores: { care: 3, harmony: 1 } },
+            { icon: "🧸", title: "이불 덮어주고 옆에서 말없이 챙김", desc: "온기 중심 간호", scores: { care: 2, harmony: 2 } },
+            { icon: "💬", title: "“약 먹었어? 뭐 먹고 싶어?” 연타 질문", desc: "걱정 과다형", scores: { care: 1 } }
+          ]
+        },
+        {
+          title: "분리수거 날, 페트병·택배박스가 쌓여 있을 때?",
+          sub: "집안 루틴의 자발성",
+          options: [
+            { icon: "♻️", title: "라벨 제거·압축·요일 확인까지 한 번에 처리", desc: "분리수거 장인", scores: { living: 3 } },
+            { icon: "📦", title: "현관 앞에 모아두고 퇴근길에 1차 배출", desc: "동선 최적화", scores: { living: 2, finance: 1 } },
+            { icon: "🔄", title: "“내가 버릴게, 대신 설거지 부탁해” 교환", desc: "거래형 협상가", scores: { living: 2, harmony: 2 } },
+            { icon: "🏔️", title: "박스가 문 열릴 때쯤 비로소 인지", desc: "미루기 장인", scores: { living: 0 } }
+          ]
+        },
+        {
+          title: "다툰 뒤 화해의 물꼬를 트는 나만의 방식은?",
+          sub: "갈등 회복 탄력성",
+          options: [
+            { icon: "🕊️", title: "쿨다운 30분 후 핵심 사과·감정 문장 정리", desc: "성숙한 대화형", scores: { harmony: 3, care: 1 } },
+            { icon: "🍞", title: "따뜻한 차·간식 건네며 “말 걸어도 돼?” 신호", desc: "부드러운 완충제", scores: { harmony: 2, care: 3 } },
+            { icon: "✍️", title: "메신저로 서운했던 점과 해결안 짧게 공유", desc: "기록형 조율가", scores: { harmony: 2, finance: 1 } },
+            { icon: "🧊", title: "먼저 말 걸기 자존심 상해 며칠 침묵", desc: "장기전 방어형", scores: { harmony: 0 } }
+          ]
+        },
+        {
+          title: "주말 오후, 각자의 개인 시간(게임·독서·친구 약속)은?",
+          sub: "동거 속 독립성 존중",
+          options: [
+            { icon: "⏳", title: "시간대만 공유하고 죄책감 없이 각자 충전", desc: "건강한 룸메이트", scores: { harmony: 3, living: 1 } },
+            { icon: "☕", title: "오전엔 각자, 저녁엔 함께 산책·식사", desc: "하이브리드 리듬", scores: { harmony: 3, care: 1 } },
+            { icon: "📱", title: "혼자 있어도 중간중간 근황 톡 공유", desc: "연결 안심형", scores: { harmony: 2, care: 2 } },
+            { icon: "😟", title: "한쪽이 쉬면 괜히 눈치 보이고 서운함", desc: "밀착 의존형", scores: { harmony: 0 } }
+          ]
+        },
+        {
+          title: "명절·양가 부모님 방문 일정이 겹칠 때?",
+          sub: "양가 조율 센스",
+          options: [
+            { icon: "🗓️", title: "내 가족 쪽 입장을 먼저 조율해 파트너 부담 완화", desc: "양가 외교관", scores: { family: 3, harmony: 2 } },
+            { icon: "🎁", title: "선물 예산·이동 동선·휴식 시간을 미리 합의", desc: "현실 기획형", scores: { family: 3, finance: 1 } },
+            { icon: "🚗", title: "운전·짐 정리·안부 연락을 도맡아 실행", desc: "현장 서포트형", scores: { family: 2, living: 2 } },
+            { icon: "😓", title: "일정표가 나올 때까지 눈치만 봄", desc: "수동 관망형", scores: { family: 0 } }
+          ]
+        },
+        {
+          title: "냉장고 속 유통기한 임박 식재료를 발견했을 때?",
+          sub: "식비 방어 & 살림 감각",
+          options: [
+            { icon: "🍳", title: "볶음밥·국·반찬으로 바로 소진 메뉴 구성", desc: "냉장고 파먹기 고수", scores: { living: 3, finance: 2 } },
+            { icon: "🏷️", title: "앞줄로 꺼내 두고 오늘 저녁 메뉴로 제안", desc: "실용적 케어", scores: { living: 2, care: 1 } },
+            { icon: "🗑️", title: "냄새 확인 후 미련 없이 정리", desc: "위생 최우선", scores: { living: 1, care: 1 } },
+            { icon: "🙈", title: "안쪽 선반으로 살짝 밀어 둠", desc: "현실 도피형", scores: { living: 0 } }
+          ]
+        },
+        {
+          title: "출근·외출 직전 비가 쏟아질 때 가장 먼저 챙기는 것은?",
+          sub: "생활 예측력",
+          options: [
+            { icon: "☂️", title: "여분 우산·방수 신발·귀가 시간 체크", desc: "전천후 대비형", scores: { living: 2, care: 3 } },
+            { icon: "🚕", title: "지하철 지연 확인 후 택시·버스 분기 판단", desc: "동선 설계형", scores: { finance: 2, living: 1 } },
+            { icon: "🧦", title: "젖은 양말·외투 말릴 공간 미리 확보", desc: "귀가 케어러", scores: { care: 3, living: 1 } },
+            { icon: "🏃", title: "일단 뛰쳐나가고 젖은 뒤 생각", desc: "즉흥 직진형", scores: { living: 0 } }
+          ]
+        },
+        {
+          title: "부모님이 “이번 주말에 반찬 좀 가져다줄까?” 하실 때?",
+          sub: "호의와 공간 경계의 균형",
+          options: [
+            { icon: "🥗", title: "감사 인사 + 냉장고 여유·기호 맞춰 정중히 조율", desc: "센스 있는 중재자", scores: { family: 3, living: 1 } },
+            { icon: "🙏", title: "“너무 감사해요!” 받고 답례 간식·안부 준비", desc: "따뜻한 순응형", scores: { family: 2, care: 2 } },
+            { icon: "📦", title: "소분 용기 챙겨 가며 부담 덜어드림", desc: "실행력 만렙", scores: { family: 3, living: 2 } },
+            { icon: "🙅", title: "거절 멘트가 세서 분위기가 굳음", desc: "직설 과다형", scores: { family: 0, harmony: 0 } }
+          ]
+        },
+        {
+          title: "설거지·빨래가 쌓였을 때 역할 분담 기준은?",
+          sub: "공정성과 유연함",
+          options: [
+            { icon: "⚖️", title: "총량 기준 교대 + 바쁜 날엔 서로 백업", desc: "지속가능 파트너", scores: { living: 3, harmony: 3 } },
+            { icon: "🤖", title: "식기세척기·건조기 세팅은 내가 전담", desc: "장비 활용형", scores: { living: 2, finance: 1 } },
+            { icon: "🎵", title: "음악 틀고 같이 20분 컷 클리어", desc: "함께 해결형", scores: { harmony: 2, care: 2 } },
+            { icon: "📌", title: "“내 몫만 했어” 선 긋기", desc: "칼각 계산형", scores: { living: 1, harmony: 0 } }
+          ]
+        },
+        {
+          title: "여행·이사 준비 중 체크리스트가 누락됐을 때?",
+          sub: "공동 프로젝트 협업력",
+          options: [
+            { icon: "📋", title: "비난 대신 대안 루트·예비 품목부터 공유", desc: "솔루션 지향형", scores: { harmony: 3, living: 2 } },
+            { icon: "💳", title: "현지 조달 가능 품목은 예산 내 즉시 구매", desc: "유연한 대처형", scores: { finance: 2, care: 1 } },
+            { icon: "🫂", title: "“나도 같이 못 봤어” 책임 나누며 웃음", desc: "관계 보호형", scores: { harmony: 2, family: 1 } },
+            { icon: "😤", title: "누구 잘못인지 따지다 일정 지연", desc: "감정 소모형", scores: { harmony: 0 } }
+          ]
+        },
+        {
+          title: "함께 사는 집에서 ‘나만의 기준’이 어긋날 때?",
+          sub: "장기 동거의 핵심 내공",
+          options: [
+            { icon: "🌿", title: "절대 양보선 2가지만 두고 나머지는 양보", desc: "현명한 타협가", scores: { harmony: 3, family: 2, care: 1 } },
+            { icon: "🗂️", title: "수납·동선 규칙을 합의해 시각적으로 고정", desc: "시스템 설계자", scores: { living: 3, finance: 1 } },
+            { icon: "💛", title: "상대 컨디션이 좋지 않으면 한 박자 넘김", desc: "배려 우선형", scores: { care: 3, harmony: 2 } },
+            { icon: "⚡", title: "그때그때 바로 지적해 피로 누적", desc: "직설 과열형", scores: { harmony: 0 } }
+          ]
+        }
+      ],
+      grades: [
+        { min: 85, code: "GRADE S · 1등급", name: "1등 신랑감·신붓감 만렙 생존러", tagline: "살림·경제·케어·소통이 모두 탄탄한 평생 룸메이트", bg: "linear-gradient(135deg, #F3EFEA 0%, #E2D4C3 100%)", accent: "#6B4F3A", keywords: ["#만렙생존러", "#완벽한룸메이트", "#위기관리S급", "#신뢰도최상"] },
+        { min: 70, code: "GRADE A · 2등급", name: "감성 케어 특화 로맨티스트", tagline: "따뜻한 돌봄과 화해 센스로 집의 온도를 높이는 파트너", bg: "linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%)", accent: "#9F1239", keywords: ["#케어특화", "#화해장인", "#온기메이커", "#배려형동거"] },
+        { min: 55, code: "GRADE B · 3등급", name: "현실 조율형 밸런스 파트너", tagline: "핵심 규칙만 맞으면 빠르게 안정되는 실속형 동거러", bg: "linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%)", accent: "#047857", keywords: ["#밸런스형", "#합리적동거", "#성장가능성", "#실속파"] },
+        { min: 38, code: "GRADE C · 4등급", name: "직진 개성파 자유 룸메이트", tagline: "루틴보다 개성이 앞서지만 합의된 역할표가 있으면 빛나는 타입", bg: "linear-gradient(135deg, #FEFCE8 0%, #FEF08A 70%)", accent: "#B45309", keywords: ["#직진개성", "#역할표필수", "#자유로운영혼", "#대화중요"] },
+        { min: 0, code: "GRADE D · 5등급", name: "생활력은 배워가는 중! 성장형 파트너", tagline: "첫 살림·동거의 변수를 이제 막 익히는 대세 성장 캐릭터", bg: "linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%)", accent: "#475569", keywords: ["#성장형파트너", "#가전매뉴얼필독", "#응원필요", "#함께배우는중"] }
+      ]
+    };
+
+    const QUESTIONS = LAB_DATA.questions;
+    const STATS_META = LAB_DATA.statsMeta;
+    const GRADES = LAB_DATA.grades;
+
+    let roleMode = 'partner';
+    let currentIdx = 0;
+    let answers = [];
+    let resultTimer = null;
+    let toastTimer = null;
+    let lastReport = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function showScreen(target) {
+      ['screenIntro', 'screenQuiz', 'screenLoading', 'screenResult'].forEach((id) => $(id).classList.remove('active'));
+      $(target).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.role-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.role-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        roleMode = btn.dataset.role;
+      });
+    });
+
+    function resetQuiz() {
+      clearTimeout(resultTimer);
+      currentIdx = 0;
+      answers = [];
+      $('progressBar').style.width = '0%';
+      $('progressWrap').style.display = 'none';
+      showScreen('screenIntro');
+    }
+
+    $('btnStart').addEventListener('click', () => {
+      currentIdx = 0;
+      answers = [];
+      $('progressWrap').style.display = 'block';
+      renderQuestion();
+      showScreen('screenQuiz');
+    });
+
+    $('btnPrev').addEventListener('click', () => {
+      if (currentIdx > 0) {
+        currentIdx--;
+        answers.pop();
+        renderQuestion();
+      } else {
+        resetQuiz();
+      }
+    });
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIdx];
+      const total = QUESTIONS.length;
+      $('qStep').textContent = `STEP ${String(currentIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      $('qTitle').textContent = q.title;
+      $('qSub').textContent = q.sub;
+      $('progressBar').style.width = `${((currentIdx + 1) / total) * 100}%`;
+
+      const list = $('optionsList');
+      list.innerHTML = '';
+
+      q.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn';
+
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'opt-icon';
+        iconSpan.textContent = opt.icon;
+
+        const textWrap = document.createElement('div');
+        textWrap.className = 'opt-text-wrap';
+
+        const strong = document.createElement('strong');
+        strong.textContent = opt.title;
+
+        const span = document.createElement('span');
+        span.textContent = opt.desc;
+
+        textWrap.append(strong, span);
+        btn.append(iconSpan, textWrap);
+
+        btn.addEventListener('click', () => {
+          answers.push(opt.scores || {});
+          if (currentIdx < total - 1) {
+            currentIdx++;
+            renderQuestion();
+          } else {
+            finishQuiz();
+          }
+        });
+
+        list.appendChild(btn);
+      });
+    }
+
+    function finishQuiz() {
+      $('progressWrap').style.display = 'none';
+      showScreen('screenLoading');
+
+      const raw = { living: 0, finance: 0, care: 0, harmony: 0, family: 0 };
+      const maxPossible = { living: 36, finance: 27, care: 24, harmony: 30, family: 15 };
+
+      answers.forEach((sc) => {
+        Object.keys(raw).forEach((k) => { raw[k] += (sc[k] || 0); });
+      });
+
+      const pcts = {};
+      Object.keys(raw).forEach((k) => {
+        pcts[k] = Math.min(100, Math.round((raw[k] / maxPossible[k]) * 100));
+      });
+
+      const total100 = Math.round(
+        (pcts.living + pcts.finance + pcts.care + pcts.harmony + pcts.family) / 5
+      );
+
+      const grade = GRADES.find((g) => total100 >= g.min) || GRADES[GRADES.length - 1];
+      const topKey = Object.keys(pcts).sort((a, b) => pcts[b] - pcts[a])[0];
+      const roleLabel = roleMode === 'groom' ? '신랑력' : roleMode === 'bride' ? '신붓감' : '파트너';
+      const compareCode = `PL-${pcts.living}-${pcts.finance}-${STATS_META[topKey].label.slice(0, 2)}`;
+
+      clearTimeout(resultTimer);
+      resultTimer = setTimeout(() => {
+        renderResult({ total100, pcts, grade, topKey, roleLabel, compareCode });
+        showScreen('screenResult');
+      }, 950);
+    }
+
+    function renderResult(report) {
+      lastReport = report;
+      const { total100, pcts, grade, topKey, roleLabel, compareCode } = report;
+
+      $('resultBanner').style.background = grade.bg;
+      $('resFamily').style.color = grade.accent;
+      $('resFamily').textContent = `${grade.code} · ${roleLabel} 기준`;
+      $('resName').textContent = grade.name;
+      $('resTagline').textContent = grade.tagline;
+
+      $('resKeywords').innerHTML = grade.keywords.map((k) =>
+        `<span class="keyword-tag" style="color:${grade.accent};">${k}</span>`
+      ).join('');
+
+      $('resDesc').textContent =
+        `${roleLabel} 모드 기준 종합 생활력은 ${total100}점입니다. 가장 빛나는 영역은 '${STATS_META[topKey].label}(${pcts[topKey]}%)'이며, 커플 비교 코드는 ${compareCode}입니다.`;
+
+      $('resTotalScore').textContent = `${total100}점 / 100점`;
+      $('resTopStat').textContent = `${STATS_META[topKey].label} (${pcts[topKey]}%)`;
+
+      const chartEl = $('resScoreChart');
+      chartEl.innerHTML = '';
+      const barFills = [];
+
+      Object.keys(STATS_META).forEach((key) => {
+        const meta = STATS_META[key];
+        const val = pcts[key];
+        const row = document.createElement('div');
+        row.className = 'score-row';
+        row.innerHTML = `
+          <div class="score-meta">
+            <div class="score-label-wrap">
+              <span>${meta.label}</span>
+              ${key === topKey ? '<span class="score-top-badge">최강 스탯</span>' : ''}
+            </div>
+            <span class="score-value">${val}%</span>
+          </div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill" style="background:${meta.color}; width:0%;"></div>
+          </div>
+        `;
+        chartEl.appendChild(row);
+        barFills.push({ el: row.querySelector('.score-bar-fill'), width: `${val}%` });
+      });
+
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        barFills.forEach(({ el, width }) => { el.style.width = width; });
+      }));
+    }
+
+    function downloadReportPng() {
+      if (!lastReport) return;
+      const canvas = $('reportCanvas');
+      const ctx = canvas.getContext('2d');
+      const { total100, pcts, grade, roleLabel, compareCode } = lastReport;
+
+      ctx.fillStyle = '#FAF8F5';
+      ctx.fillRect(0, 0, 900, 1120);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(42, 42, 816, 1036);
+      ctx.strokeStyle = '#7C5C43';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(42, 42, 816, 1036);
+
+      ctx.fillStyle = '#7C5C43';
+      ctx.font = '700 24px "Cormorant Garamond", Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`PARTNER LIFE LAB · ${grade.code} (${roleLabel})`, 450, 122);
+
+      ctx.fillStyle = '#1C1917';
+      ctx.font = '900 42px "Noto Sans KR", sans-serif';
+      ctx.fillText(grade.name.slice(0, 22), 450, 196);
+
+      ctx.fillStyle = '#57534E';
+      ctx.font = '600 24px "Noto Sans KR", sans-serif';
+      ctx.fillText(`종합 생활력 ${total100}점 / 100점 · 코드 ${compareCode}`, 450, 252);
+
+      ctx.textAlign = 'left';
+      Object.keys(STATS_META).forEach((key, i) => {
+        const y = 360 + i * 105;
+        const meta = STATS_META[key];
+        const val = pcts[key];
+        ctx.fillStyle = '#1C1917';
+        ctx.font = '700 24px "Noto Sans KR", sans-serif';
+        ctx.fillText(`${meta.label} — ${val}%`, 96, y);
+        ctx.fillStyle = '#EAE4DC';
+        ctx.fillRect(96, y + 18, 708, 24);
+        ctx.fillStyle = meta.color;
+        ctx.fillRect(96, y + 18, Math.round(708 * (val / 100)), 24);
+      });
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#A8A29E';
+      ctx.font = '600 20px "Noto Sans KR", sans-serif';
+      ctx.fillText('dailycube.kr/partner-life-lab', 450, 1018);
+
+      const link = document.createElement('a');
+      link.download = `partner-life-report-${total100}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('신랑·신부 스탯 성적표 PNG 저장 완료!');
+    }
+
+    $('btnCompare').addEventListener('click', () => {
+      if (!lastReport) return;
+      const rawCode = $('partnerCodeInput').value.trim().toUpperCase();
+      const match = rawCode.match(/PL-(\d{1,3})-(\d{1,3})/);
+      if (!match) {
+        showToast('PL-점수-점수 형식의 코드를 입력해 주세요.');
+        return;
+      }
+      const pLiving = Math.min(100, Number(match[1]));
+      const pFinance = Math.min(100, Number(match[2]));
+      const partnerEst = Math.round((pLiving + pFinance) / 2);
+      const diff = Math.abs(lastReport.total100 - partnerEst);
+      const chem = Math.max(55, 100 - diff);
+      const card = $('compareCard');
+      card.classList.add('show');
+      card.innerHTML = `<strong>💞 커플 생활력 케미: ${chem}점</strong><br />내 점수 ${lastReport.total100}점 vs 상대 추정 ${partnerEst}점 (차이 ${diff}점)<br />${chem >= 85 ? '역할 분담과 루틴 합의가 아주 잘 맞는 콤비입니다!' : '서로의 강점 영역을 고정 분담하면 시너지가 커집니다.'}`;
+    });
+
+    $('btnSavePng').addEventListener('click', downloadReportPng);
+
+    $('btnCopy').addEventListener('click', async () => {
+      if (!lastReport) return;
+      const text = `[Partner Life Lab] ${lastReport.grade.name} (${lastReport.total100}점) · 비교코드 ${lastReport.compareCode}\n${window.location.href}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('비교 코드와 결과가 복사되었습니다.');
+      } catch {
+        showToast('복사 권한을 확인해 주세요.');
+      }
+    });
+
+    $('btnRetry').addEventListener('click', () => {
+      $('compareCard').classList.remove('show');
+      $('partnerCodeInput').value = '';
+      resetQuiz();
+    });
+  </script>
+</body>
+
+</html>
