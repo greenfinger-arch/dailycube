@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리 동네 살기 좋은 역세권·슬세권 취향 매칭기 · K-Neighborhood Lab | DailyCube</title>
+  <meta name="description" content="이사·자취·청약 전 필수! 편의점·다이소·올리브영 거리, 역세권, 배달 권역, 공원 등 15개 인프라 중 3가지를 고르고 10가지 입지 처방전과 현실 임장 체크리스트를 받아보세요." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --text-main: #1C1917;
+      --text-sub: #57534E;
+      --text-muted: #A8A29E;
+      --border-soft: #E7E5E4;
+      --accent: #7C5C43;
+      --accent-soft: #F5EFEA;
+      --ok: #2D6A4F;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background: var(--bg-cream);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 14px 48px;
+      line-height: 1.6;
+    }
+
+    .home-fab {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(28, 25, 23, 0.88);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+      backdrop-filter: blur(6px);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 640px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px -15px rgba(28, 25, 23, 0.09);
+      overflow: hidden;
+    }
+
+    .screen { display: none; padding: 30px 22px 28px; animation: fadeUp 0.28s ease forwards; }
+    .screen.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .title {
+      font-size: 1.54rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: -0.03em;
+      line-height: 1.33;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .desc {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      text-align: center;
+      margin-bottom: 20px;
+      word-break: keep-all;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .section-head h2 { font-size: 1.08rem; font-weight: 900; word-break: keep-all; }
+    .pick-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #DECBB9;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .mode-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .mode-btn {
+      padding: 10px 8px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-cream);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .mode-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+    .infra-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 520px) { .infra-grid { grid-template-columns: 1fr; } }
+
+    .infra-card {
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-cream);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .infra-card:hover { border-color: var(--accent); background: #fff; }
+    .infra-card.selected { border-color: var(--text-main); background: #fff; box-shadow: 0 8px 18px -12px rgba(28, 25, 23, 0.35); }
+    .infra-emoji { font-size: 1.25rem; flex-shrink: 0; line-height: 1.2; }
+    .infra-card strong { display: block; font-size: 0.88rem; font-weight: 800; line-height: 1.3; word-break: keep-all; }
+    .infra-card span { display: block; font-size: 0.75rem; color: var(--text-sub); margin-top: 2px; word-break: keep-all; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 16px;
+      background: var(--text-main);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--accent); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .rx-hero {
+      background: linear-gradient(155deg, #252220 0%, #6B4E3B 100%);
+      color: #FAF8F5;
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin-bottom: 14px;
+    }
+    .rx-code { font-family: var(--font-serif); font-size: 0.84rem; letter-spacing: 0.16em; opacity: 0.82; }
+    .rx-title { font-size: 1.48rem; font-weight: 900; margin: 4px 0 8px; word-break: keep-all; }
+    .rx-desc { font-size: 0.88rem; opacity: 0.92; margin-bottom: 14px; word-break: keep-all; }
+    .picked-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .picked-tag { background: rgba(255, 255, 255, 0.16); padding: 4px 10px; border-radius: 999px; font-size: 0.77rem; font-weight: 700; }
+
+    .panel {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .panel h3 { font-size: 0.9rem; font-weight: 800; color: var(--accent); margin-bottom: 10px; }
+
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.84rem;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      word-break: keep-all;
+    }
+    .check-item input { margin-top: 3px; accent-color: var(--ok); }
+
+    .action-row { display: flex; gap: 9px; }
+    .btn-sec {
+      flex: 1;
+      padding: 13px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-cream);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-sec:hover { border-color: var(--text-main); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--text-main);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 1000;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <a href="../" class="home-fab" aria-label="데일리큐브 홈으로 이동">🏠 DailyCube</a>
+
+  <main class="app-shell">
+    <section class="screen active" id="screenPick">
+      <p class="eyebrow">K-Neighborhood Lab · Curation</p>
+      <h1 class="title">이사·자취·청약 전 필수!<br />우리 동네 살기 좋은 역세권·슬세권 취향 매칭기</h1>
+      <p class="desc">편다올 거리, 초역세권, 배달 권역, 조용한 공원 등 15개 생활 인프라 중 포기 못 하는 3가지를 고르면 나만의 입지 처방전(10종)과 임장 체크리스트를 발급합니다.</p>
+
+      <div class="mode-bar" role="group" aria-label="거주 목적 선택">
+        <button type="button" class="mode-btn active" data-mode="solo">🏠 자취·1인가구</button>
+        <button type="button" class="mode-btn" data-mode="couple">💍 신혼·동거</button>
+        <button type="button" class="mode-btn" data-mode="sub">🏗️ 청약·장기거주</button>
+      </div>
+
+      <div class="section-head">
+        <h2>포기 못 하는 생활 인프라 3가지 픽</h2>
+        <span class="pick-badge" id="pickBadge">0 / 3 선택됨</span>
+      </div>
+
+      <div class="infra-grid" id="infraGrid"></div>
+
+      <button type="button" class="btn-primary" id="btnGenerate" disabled>3가지를 선택해 처방전 발급하기</button>
+    </section>
+
+    <section class="screen" id="screenResult">
+      <div class="rx-hero">
+        <div class="rx-code" id="rCode">NEIGHBORHOOD PRESCRIPTION · #01/10</div>
+        <h2 class="rx-title" id="rTitle">오피스텔 밀집 초역세권 형</h2>
+        <p class="rx-desc" id="rDesc">입지 요약</p>
+        <div class="picked-tags" id="rTags"></div>
+      </div>
+
+      <div class="panel">
+        <h3>🧭 입지 매칭 포인트</h3>
+        <p id="rMatch" style="font-size:0.86rem; color:var(--text-main); word-break:keep-all;"></p>
+      </div>
+
+      <div class="panel">
+        <h3>📋 임장 갈 때 꼭 체크할 현실 체크리스트</h3>
+        <ul class="check-list" id="rChecklist"></ul>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-sec" id="btnCopy">📋 처방전 복사</button>
+        <button type="button" class="btn-primary" style="flex:1.2;" id="btnReset">조건 다시 고르기</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const INFRA_15 = [
+      { id: "pyeondaol", emoji: "🛍️", label: "도보 3분 편다올 거리", desc: "편의점·다이소·올리브영 밀집", tags: ["conv", "life"] },
+      { id: "subway5", emoji: "🚇", label: "지하철역 도보 5분 초역세권", desc: "출퇴근 동선 최단 컷", tags: ["transit"] },
+      { id: "delivery", emoji: "🛵", label: "새벽 배송·배달 맛집 권역", desc: "집밥·야식 30분 내 해결", tags: ["conv"] },
+      { id: "park", emoji: "🌳", label: "조용한 산책로·공원", desc: "퇴근 후 환기·반려산책", tags: ["nature", "calm"] },
+      { id: "library", emoji: "📚", label: "도서관·스터디카페 인접", desc: "주말 집중·독서 루틴", tags: ["calm", "culture"] },
+      { id: "gym24", emoji: "🏋️", label: "늦게까지 여는 헬스장", desc: "23시 이후 운동 가능", tags: ["health", "conv"] },
+      { id: "clinic", emoji: "🏥", label: "야간·주말 진료 병원·약국", desc: "응급·컨디션 리스크 방어", tags: ["health", "family"] },
+      { id: "light", emoji: "💡", label: "가로등·CCTV 촘촘한 밤길", desc: "귀가 안전 최우선", tags: ["safe", "calm"] },
+      { id: "mart", emoji: "🥬", label: "대형마트·식자재마트", desc: "장보기 가성비·품목 다양성", tags: ["family", "life"] },
+      { id: "market", emoji: "🏮", label: "전통시장·동네 반찬가게", desc: "인심·제철 먹거리", tags: ["family", "life"] },
+      { id: "cafe", emoji: "☕", label: "감성 카페·베이커리 골목", desc: "주말 브런치·작업 공간", tags: ["culture", "conv"] },
+      { id: "parking", emoji: "🅿️", label: "넉넉한 주차·자차 진입로", desc: "이중주차 스트레스 제로", tags: ["car", "family"] },
+      { id: "school", emoji: "🎒", label: "학군·어린이집·키즈 인프라", desc: "장기 거주·청약 핵심", tags: ["family", "transit"] },
+      { id: "river", emoji: "🌊", label: "하천·해변 러닝 코스", desc: "탁 트인 시야와 유산소", tags: ["nature", "health"] },
+      { id: "bus", emoji: "🚌", label: "광역·공항버스 정류장 인접", desc: "장거리·출장 이동 편의", tags: ["transit", "car"] }
+    ];
+
+    const PRESCRIPTIONS_10 = [
+      { code: "Z-01", title: "오피스텔 밀집 초역세권 형", desc: "이동 시간 0분화에 최적화된 도심 압축형 입지입니다.", match: "출퇴근 피로도를 가장 크게 줄여주지만, 주말 소음과 관리비·주차 경쟁을 반드시 확인해야 합니다." },
+      { code: "Z-02", title: "조용한 주택가 숲세권 형", desc: "집 안의 회복 탄력성과 산책 루틴이 빛나는 주거형 입지입니다.", match: "퇴근 후 신경계가 빠르게 가라앉습니다. 다만 막차 시간과 야간 조명 사각지대를 보완해야 합니다." },
+      { code: "Z-03", title: "편다올 슬세권 올인원 형", desc: "신발 신고 5분 안에 일상의 구멍을 메우는 생활 밀착형입니다.", match: "자취·1인가구 만족도가 최상위권입니다. 대단지 대비 커뮤니티·주차 여백은 타협이 필요합니다." },
+      { code: "Z-04", title: "배달·야식 최적화 메가상권 형", desc: "식사·장보기·생활용품 수급이 끊기지 않는 24시간 권역입니다.", match: "야근·재택 비중이 높을수록 체감 가치가 큽니다. 골목 쓰레기 배출 시간과 소음을 체크하세요." },
+      { code: "Z-05", title: "광역·환승 허브 커뮤터 형", desc: "도심·외곽·공항 이동을 모두 품는 교통 요충지입니다.", match: "스케줄이 유동적인 직장인에게 유리합니다. 역세권 프리미엄만큼 전용면적 대비 가격을 비교하세요." },
+      { code: "Z-06", title: "웰니스·러닝 트랙 리커버리 형", desc: "운동·수면·식단 루틴을 유지하기 쉬운 건강 특화 입지입니다.", match: "번아웃 예방 효과가 큽니다. 장마·한파 시즌 실내 동선도 함께 고려하세요." },
+      { code: "Z-07", title: "신혼·맞벌이 밸런스 역세권 형", desc: "두 사람의 출근선과 주말 장보기·외식을 절충한 입지입니다.", match: "한쪽만 희생하지 않는 중간 지점(환승 1회 이내)과 1.5룸 이상 구조가 핵심입니다." },
+      { code: "Z-08", title: "청약·대단지 패밀리 코어 형", desc: "학군·병원·마트·주차가 한 블록에 묶인 장기 거주형입니다.", match: "자산 방어력과 생활 안정성이 높습니다. 초기 입주 시기엔 상가 입점 속도를 확인하세요." },
+      { code: "Z-09", title: "자차·드라이브 접근성 빌리지 형", desc: "차량 이동과 교외 휴식을 중시하는 실속형 입지입니다.", match: "세대당 주차 대수와 출퇴근 정체 구간(병목 IC)을 출근 시간대에 직접 찍어봐야 합니다." },
+      { code: "Z-10", title: "로컬 감성·작업실 공존형", desc: "카페·책방·산책길이 어우러져 집 밖이 곧 서재가 되는 입지입니다.", match: "창작·프리랜서 만족도가 높습니다. 임대료 상승률과 상권 소음 변화를 체크하세요." }
+    ];
+
+    const BASE_CHECKLIST = [
+      "평일 퇴근 시간대(18:30~20:00)와 밤 11시 이후 골목 조도·유동인구 직접 확인",
+      "수압·배수 속도, 창문 닫았을 때 도로/배기구 소음, 결로·곰팡이 흔적 점검",
+      "관리비 포함 항목(수도·난방·공용전기) 및 세대당 주차 대수·방문주차 규정 확인",
+      "분리수거장 위치와 배출 요일, 택배함 보관 용량 체크",
+      "휴대폰 통신사 수신 감도 및 5G/와이파이 라우터 위치 확인"
+    ];
+
+    let mode = "solo";
+    let selectedIds = [];
+    let toastTimer = null;
+    let lastRx = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
+    }
+
+    function showScreen(id) {
+      ['screenPick', 'screenResult'].forEach((s) => $(s).classList.remove('active'));
+      $(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderGrid() {
+      $('infraGrid').innerHTML = INFRA_15.map((item) => {
+        const active = selectedIds.includes(item.id);
+        return `
+          <button type="button" class="infra-card ${active ? 'selected' : ''}" data-id="${item.id}">
+            <span class="infra-emoji">${item.emoji}</span>
+            <div><strong>${item.label}</strong><span>${item.desc}</span></div>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.infra-card').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          if (selectedIds.includes(id)) {
+            selectedIds = selectedIds.filter((x) => x !== id);
+          } else {
+            if (selectedIds.length >= 3) {
+              showToast('최대 3가지만 선택할 수 있습니다. 기존 항목을 해제해 주세요.');
+              return;
+            }
+            selectedIds.push(id);
+          }
+          updatePickUI();
+          renderGrid();
+        });
+      });
+    }
+
+    function updatePickUI() {
+      const cnt = selectedIds.length;
+      $('pickBadge').textContent = `${cnt} / 3 선택됨`;
+      $('btnGenerate').disabled = cnt !== 3;
+      $('btnGenerate').textContent = cnt === 3
+        ? '나만의 동네 처방전 발급하기'
+        : `${3 - cnt}가지 더 선택해 처방전 발급하기`;
+    }
+
+    function generatePrescription() {
+      const chosen = INFRA_15.filter((i) => selectedIds.includes(i.id));
+      const tagScores = {};
+      chosen.forEach((c) => c.tags.forEach((t) => { tagScores[t] = (tagScores[t] || 0) + 1; }));
+
+      let idx = 2;
+      if (mode === "sub" || tagScores.family) idx = 7;
+      else if (mode === "couple" || (tagScores.transit && tagScores.life)) idx = 6;
+      else if (tagScores.car) idx = 8;
+      else if (tagScores.transit && tagScores.conv) idx = 0;
+      else if (tagScores.nature || tagScores.calm) idx = 1;
+      else if (tagScores.health) idx = 5;
+      else if (tagScores.culture) idx = 9;
+      else if (tagScores.conv) idx = 3;
+
+      const rx = PRESCRIPTIONS_10[idx];
+      const modeLabel = mode === "solo" ? "자취·1인가구" : mode === "couple" ? "신혼·동거" : "청약·장기거주";
+      const checklist = [
+        `${chosen[0].label} 실제 도보 소요 시간 스톱워치 측정`,
+        ...BASE_CHECKLIST
+      ];
+
+      lastRx = { rx, modeLabel, chosen, checklist };
+
+      $('rCode').textContent = `NEIGHBORHOOD PRESCRIPTION · ${rx.code} (${modeLabel})`;
+      $('rTitle').textContent = rx.title;
+      $('rDesc').textContent = rx.desc;
+      $('rMatch').textContent = rx.match;
+      $('rTags').innerHTML = chosen.map((c) => `<span class="picked-tag">${c.emoji} ${c.label}</span>`).join('');
+      $('rChecklist').innerHTML = checklist.map((txt, i) => `
+        <label class="check-item">
+          <input type="checkbox" id="chk_${i}" />
+          <span>${txt}</span>
+        </label>
+      `).join('');
+
+      showScreen('screenResult');
+    }
+
+    document.querySelectorAll('.mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        mode = btn.dataset.mode;
+      });
+    });
+
+    $('btnGenerate').addEventListener('click', generatePrescription);
+
+    $('btnCopy').addEventListener('click', async () => {
+      if (!lastRx) return;
+      const tags = lastRx.chosen.map((c) => c.label).join(', ');
+      const txt = `[K-Neighborhood Lab · ${lastRx.modeLabel}] ${lastRx.rx.title}\n선택 인프라: ${tags}\n${lastRx.rx.match}`;
+      try { await navigator.clipboard.writeText(txt); showToast('처방전이 복사되었습니다.'); }
+      catch { showToast('복사 권한을 확인해 주세요.'); }
+    });
+
+    $('btnReset').addEventListener('click', () => {
+      selectedIds = [];
+      updatePickUI();
+      renderGrid();
+      showScreen('screenPick');
+    });
+
+    renderGrid();
+    updatePickUI();
+  </script>
+</body>
+</html>
+```[cite: 6]
+
+Git Bash에서 바로 `k-neighborhood-lab/index.html`로 저장하려면 아래 명령을 사용하세요.
+
+```bash
+cd ~/Desktop/dailycube
+mkdir -p k-neighborhood-lab
+cat << 'EOF' > k-neighborhood-lab/index.html
+# 위 코드 복사 후 붙여넣기 → Ctrl+D
+py -3 scripts/sync_dailycube.py
+git add k-neighborhood-lab/ apps.json index.html sitemap.xml
+git commit -m "feat: add k-neighborhood-lab curation app"
+git push

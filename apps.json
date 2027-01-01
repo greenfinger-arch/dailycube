@@ -1079,6 +1079,19 @@
   "path": "./transit-seat-oracle/"
   },
   {
+  "id": "k-neighborhood-lab",
+  "title": "🏘️ 우리 동네 살기 좋은 역세권·슬세권 취향 매칭기 (K-Neighborhood Lab)",
+  "description": "편다올 거리, 초역세권, 공원 등 15개 인프라 중 3가지를 고르면 10종 입지 처방전과 임장 체크리스트를 발급합니다.",
+  "category": "curation",
+  "categoryLabel": "✨ 취향 · 라이프 큐레이션",
+  "duration": "2분",
+  "tag": "슬세권매칭",
+  "emoji": "🏘️",
+  "accentBg": "#f5efea",
+  "featured": false,
+  "path": "./k-neighborhood-lab/"
+  },
+  {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",
