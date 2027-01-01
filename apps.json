@@ -1105,6 +1105,19 @@
   "path": "./partner-life-lab/"
   },
   {
+  "id": "adulting-level-lab",
+  "title": "🧾 자취·독립 생활력(어른력) 레벨 측정기 (Adulting Level Lab)",
+  "description": "김칫국물 세탁, 전월세 계약·관리비, 냉장고 파먹기, 병원 루틴 등 15문항으로 5종 어른력 인증서(PNG)와 생활 꿀팁 3가지를 처방합니다.",
+  "category": "mind",
+  "categoryLabel": "🧠 심리 · 성향 진단",
+  "duration": "3분",
+  "tag": "어른력측정기",
+  "emoji": "🧾",
+  "accentBg": "#f5efea",
+  "featured": false,
+  "path": "./adulting-level-lab/"
+  },
+  {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",
