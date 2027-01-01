@@ -1027,6 +1027,19 @@
   "path": "./bookshop-persona/"
   },
   {
+  "id": "k-hometown-radar",
+  "title": "📡 전국 팔도 출신지 정밀 판독기 (K-Hometown Radar)",
+  "description": "부추·정구지 호칭, 순대 소스, 탕수육 부먹·찍먹 등 생활 10문항으로 지역 DNA 비율과 명예 도민증(PNG)을 발급합니다.",
+  "category": "mind",
+  "categoryLabel": "🧠 심리 · 성향 진단",
+  "duration": "2분",
+  "tag": "팔도DNA",
+  "emoji": "📡",
+  "accentBg": "#f5efea",
+  "featured": false,
+  "path": "./k-hometown-radar/"
+  },
+  {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",

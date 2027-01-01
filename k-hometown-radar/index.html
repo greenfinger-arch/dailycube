@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>전국 팔도 출신지 정밀 판독기 · K-Hometown Radar | DailyCube</title>
+  <meta name="description" content="부추·정구지 호칭, 순대 소스, 탕수육 부먹·찍먹, 술래잡기 구호, 길 안내 기준 등 한국인 리얼 생활 10문항으로 지역별 DNA 비율과 명예 도민증(PNG)을 발급합니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --text-main: #1C1917;
+      --text-sub: #57534E;
+      --text-muted: #A8A29E;
+      --border-soft: #E7E5E4;
+      --accent: #7C5C43;
+      --accent-soft: #F5EFEA;
+      --ok: #2D6A4F;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background: var(--bg-cream);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 14px 48px;
+      line-height: 1.6;
+    }
+
+    .home-fab {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(28, 25, 23, 0.88);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+      backdrop-filter: blur(6px);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 620px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px -15px rgba(28, 25, 23, 0.09);
+      overflow: hidden;
+    }
+
+    .progress-wrap { height: 4px; background: #F5F5F4; display: none; }
+    .progress-bar { height: 100%; width: 0%; background: var(--accent); transition: width 0.3s ease; }
+
+    .screen { display: none; padding: 30px 22px 28px; animation: fadeUp 0.3s ease forwards; }
+    .screen.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .title {
+      font-size: 1.56rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .desc {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      text-align: center;
+      margin-bottom: 20px;
+      word-break: keep-all;
+    }
+
+    .pills { display: flex; justify-content: center; gap: 7px; flex-wrap: wrap; margin-bottom: 20px; }
+    .pill {
+      font-size: 0.76rem;
+      color: var(--text-sub);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 16px;
+      background: var(--text-main);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .q-step { font-family: var(--font-serif); font-size: 1.04rem; font-weight: 700; color: var(--accent); }
+    .btn-back { background: none; border: none; color: var(--text-muted); font-size: 0.84rem; cursor: pointer; }
+    .btn-back:hover { color: var(--text-main); }
+
+    .q-title { font-size: 1.22rem; font-weight: 800; line-height: 1.4; margin-bottom: 6px; word-break: keep-all; }
+    .q-sub { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 16px; }
+
+    .opt-list { display: flex; flex-direction: column; gap: 9px; }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-cream);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .opt-btn:hover { background: #fff; border-color: var(--accent); transform: translateY(-1px); }
+    .opt-icon { font-size: 1.2rem; flex-shrink: 0; }
+    .opt-btn strong { display: block; font-size: 0.92rem; font-weight: 800; }
+    .opt-btn span { display: block; font-size: 0.79rem; color: var(--text-sub); }
+
+    .card-hero {
+      background: linear-gradient(150deg, #252220 0%, #5C4332 100%);
+      color: #FAF8F5;
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin-bottom: 16px;
+    }
+    .card-tag { font-family: var(--font-serif); font-size: 0.82rem; letter-spacing: 0.16em; opacity: 0.8; }
+    .card-title { font-size: 1.52rem; font-weight: 900; margin: 4px 0 6px; word-break: keep-all; }
+    .card-blend { font-size: 0.88rem; opacity: 0.92; margin-bottom: 14px; word-break: keep-all; }
+    .card-quote {
+      background: rgba(0, 0, 0, 0.25);
+      border-left: 3px solid rgba(255, 255, 255, 0.65);
+      padding: 10px 13px;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.84rem;
+    }
+
+    .radar-panel {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .radar-panel h3 { font-size: 0.9rem; font-weight: 800; margin-bottom: 10px; color: var(--accent); }
+    .dna-row { display: flex; flex-direction: column; gap: 9px; }
+    .dna-item { display: grid; grid-template-columns: 112px 1fr 46px; align-items: center; gap: 10px; font-size: 0.82rem; }
+    .dna-label { font-weight: 700; white-space: nowrap; }
+    .dna-bar-bg { height: 9px; border-radius: 999px; background: #E7E2DA; overflow: hidden; }
+    .dna-bar { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.35s ease; }
+    .dna-pct { text-align: right; font-weight: 800; color: var(--text-sub); }
+
+    .action-stack { display: flex; flex-direction: column; gap: 9px; }
+    .action-row { display: flex; gap: 9px; }
+    .btn-sec {
+      flex: 1;
+      padding: 13px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-cream);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-sec:hover { border-color: var(--text-main); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--text-main);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 1000;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <a href="../" class="home-fab" aria-label="데일리큐브 홈으로 이동">🏠 DailyCube</a>
+
+  <main class="app-shell">
+    <div class="progress-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
+
+    <section class="screen active" id="screenIntro">
+      <p class="eyebrow">K-Hometown Radar · Mind Lab</p>
+      <h1 class="title">사투리·식성·단어로 3초 만에 꿰뚫는<br />전국 팔도 출신지 정밀 판독기</h1>
+      <p class="desc">부추·정구지 호칭, 순대 소스, 탕수육 부먹·찍먹, 술래잡기 구호, 길 안내 기준 등 한국인 리얼 생활 10문항으로 지역별 DNA 비율과 명예 도민증(PNG)을 발급합니다.</p>
+      <div class="pills">
+        <span class="pill">🗣️ 생활 10문항</span>
+        <span class="pill">📡 팔도 DNA 레이더</span>
+        <span class="pill">🪪 명예 도민증 PNG</span>
+      </div>
+      <button type="button" class="btn-primary" id="btnStart">판독 스캔 시작하기</button>
+    </section>
+
+    <section class="screen" id="screenQuiz">
+      <div class="q-head">
+        <span class="q-step" id="qStep">Q 01 / 10</span>
+        <button type="button" class="btn-back" id="btnPrev">← 이전 문항</button>
+      </div>
+      <h2 class="q-title" id="qTitle">질문</h2>
+      <p class="q-sub" id="qSub">설명</p>
+      <div class="opt-list" id="optList"></div>
+    </section>
+
+    <section class="screen" id="screenResult">
+      <div class="card-hero">
+        <div class="card-tag" id="rTag">HONORARY CITIZENSHIP CARD</div>
+        <h2 class="card-title" id="rTitle">명예 도민증 타이틀</h2>
+        <p class="card-blend" id="rBlend">지역 DNA 조합 요약</p>
+        <div class="card-quote" id="rQuote">“대표 생활 코멘트”</div>
+      </div>
+
+      <div class="radar-panel">
+        <h3>📡 전국 팔도 DNA 분석표</h3>
+        <div class="dna-row" id="dnaList"></div>
+      </div>
+
+      <div class="action-stack">
+        <button type="button" class="btn-primary" id="btnPng">🪪 명예 도민증 카드 저장 (PNG)</button>
+        <div class="action-row">
+          <button type="button" class="btn-sec" id="btnCopy">📋 판독 결과 복사</button>
+          <button type="button" class="btn-sec" id="btnRetry">다시 판독하기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="certCanvas" width="1080" height="680" style="display:none;"></canvas>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const REGIONS = [
+      { key: "seoul", label: "서울·수도권", badge: "서울 깍쟁이", color: "#3B5249" },
+      { key: "busan", label: "부산·경남", badge: "부산 상남자·상여자", color: "#2C4257" },
+      { key: "daegu", label: "대구·경북", badge: "경북 단디파", color: "#7C5C43" },
+      { key: "jeolla", label: "광주·전라", badge: "전라도 미식가", color: "#4A6B5D" },
+      { key: "chung", label: "대전·충청", badge: "충청 유유자적", color: "#6D597A" },
+      { key: "gangwon", label: "강원·제주", badge: "강원·제주 자유인", color: "#355C7D" }
+    ];
+
+    const QUESTIONS = [
+      {
+        title: "국밥·전집에서 이 초록 채소를 뭐라고 부르나요?",
+        sub: "가장 먼저 입에 붙는 호칭을 고르세요.",
+        options: [
+          { icon: "🥬", label: "부추", desc: "표준·수도권 친화", w: { seoul: 3, chung: 2, gangwon: 1 } },
+          { icon: "🌿", label: "정구지", desc: "영남권 생활권 직행", w: { busan: 3, daegu: 3 } },
+          { icon: "🌱", label: "솔잎부추·달래 쪽", desc: "반찬 결이 살아있는 식탁", w: { jeolla: 2, chung: 1, seoul: 1 } }
+        ]
+      },
+      {
+        title: "순대 1인분을 시켰을 때 기본 소스는?",
+        sub: "따로 요청하지 않아도 손이 가는 조합",
+        options: [
+          { icon: "🧂", label: "소금(기름장 포함)", desc: "담백한 원물 승부", w: { seoul: 2, gangwon: 2, chung: 1 } },
+          { icon: "🫙", label: "쌈장·막장", desc: "구수한 짠맛 레이어", w: { busan: 3, daegu: 2 } },
+          { icon: "🌶️", label: "초장 (또는 초장+들깨)", desc: "새콤달콤 감칠맛", w: { jeolla: 3, busan: 1 } }
+        ]
+      },
+      {
+        title: "탕수육이 나오면 첫 젓가락 루틴은?",
+        sub: "논쟁이 아니라 생활 습관으로 답해 주세요.",
+        options: [
+          { icon: "🥣", label: "부먹 (소스 샤워)", desc: "촉촉하게 어우러진 맛", w: { daegu: 2, chung: 2, seoul: 1 } },
+          { icon: "🥢", label: "찍먹 (바삭 유지)", desc: "식감 보존 최우선", w: { seoul: 3, busan: 2 } },
+          { icon: "⚖️", label: "반반·각자 취향 존중", desc: "현장 타협형", w: { jeolla: 2, gangwon: 2 } }
+        ]
+      },
+      {
+        title: "어릴 때 술래잡기·무궁화꽃 구호는?",
+        sub: "골목길 기억을 소환해 보세요.",
+        options: [
+          { icon: "🌸", label: "무궁화 꽃이 피었습니다", desc: "정석 골목 룰", w: { seoul: 3, chung: 2 } },
+          { icon: "📣", label: "무궁화꼬치피었습니다 (빠르게)", desc: "호흡이 붙는 발음", w: { busan: 2, daegu: 3 } },
+          { icon: "🎲", label: "가위바위보·지역 변형 구호", desc: "자유형 놀이판", w: { jeolla: 2, gangwon: 3 } }
+        ]
+      },
+      {
+        title: "초행길에서 전화로 길 안내를 할 때 기준은?",
+        sub: "머릿속 지도의 좌표계입니다.",
+        options: [
+          { icon: "🚦", label: "큰길·사거리·출구 번호", desc: "교차로·역세권 내비게이션", w: { seoul: 3, chung: 1 } },
+          { icon: "⛰️", label: "산·바다·강 방향", desc: "지형 랜드마크 좌표", w: { busan: 3, gangwon: 3, daegu: 1 } },
+          { icon: "🏪", label: "동네 간판·맛집·마트", desc: "생활권 스팟 기준", w: { jeolla: 3, daegu: 2 } }
+        ]
+      },
+      {
+        title: "겨울 포장마차 붕어빵·어묵 국물 습관은?",
+        sub: "추위를 달래는 방식",
+        options: [
+          { icon: "🐟", label: "머리부터 vs 꼬리부터 논쟁 즐김", desc: "간식 철학파", w: { seoul: 2, chung: 2 } },
+          { icon: "🥣", label: "종이컵 어묵 국물 리필 필수", desc: "국물 온도 중시", w: { busan: 3, jeolla: 2 } },
+          { icon: "🔥", label: "팥·슈크림 쟁여두고 웨이팅", desc: "현장 감각파", w: { daegu: 2, gangwon: 2 } }
+        ]
+      },
+      {
+        title: "물냉면에 식초·겨자를 넣는 타이밍은?",
+        sub: "첫 한 젓가락 전후의 결단",
+        options: [
+          { icon: "🧊", label: "일단 육수 한 모금 후 조절", desc: "신중한 밸런스", w: { seoul: 2, jeolla: 2 } },
+          { icon: "🍋", label: "나오자마자 빙초산·식초 팍", desc: "선명한 산미 추구", w: { daegu: 3, chung: 2 } },
+          { icon: "🫙", label: "겨자 듬뿍·면발 탄력 중심", desc: "강렬한 한 방", w: { busan: 2, gangwon: 2 } }
+        ]
+      },
+      {
+        title: "“지금 어디쯤이야?”라는 말에 가장 자연스러운 답은?",
+        sub: "시간 감각과 거리 환산",
+        options: [
+          { icon: "⏱️", label: "“10분이면 가” (실제 18분)", desc: "수도권 탄력 시간", w: { seoul: 3, chung: 1 } },
+          { icon: "🛵", label: "“거의 다 왔어, 금방 가”", desc: "여유로운 체감 거리", w: { chung: 3, jeolla: 2 } },
+          { icon: "🗺️", label: "“OO 지나서 꺾는 중”", desc: "구간 브리핑형", w: { busan: 2, daegu: 2, gangwon: 2 } }
+        ]
+      },
+      {
+        title: "반찬이 부족할 때 가장 먼저 나오는 반응은?",
+        sub: "식탁 위의 매너와 정서",
+        options: [
+          { icon: "🙏", label: "“혹시 조금만 더 주실 수 있나요?”", desc: "정중한 요청", w: { seoul: 3, chung: 2 } },
+          { icon: "🍽️", label: "“이모, 여기 한 접시 더!”", desc: "호쾌한 직구", w: { busan: 3, daegu: 2 } },
+          { icon: "🥗", label: "기본 상차림만으로도 이미 풍성", desc: "반찬 인심 체감", w: { jeolla: 3, gangwon: 1 } }
+        ]
+      },
+      {
+        title: "명절·연휴 귀성길에 가장 설레는 순간은?",
+        sub: "마지막 판독 가중치",
+        options: [
+          { icon: "🏙️", label: "다시 일상으로 돌아오는 길", desc: "리듬 복귀", w: { seoul: 2, daegu: 1 } },
+          { icon: "🌊", label: "바다·산 능선이 보이기 시작할 때", desc: "고향 풍경 귀환", w: { busan: 2, gangwon: 3 } },
+          { icon: "🍲", label: "현관 열자마자 퍼지는 음식 냄새", desc: "식탁의 기억", w: { jeolla: 3, chung: 2 } }
+        ]
+      }
+    ];
+
+    let qIdx = 0;
+    let history = [];
+    let scores = Object.fromEntries(REGIONS.map((r) => [r.key, 1]));
+    let toastTimer = null;
+    let lastReport = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    function showScreen(id) {
+      ['screenIntro', 'screenQuiz', 'screenResult'].forEach((s) => $(s).classList.remove('active'));
+      $(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[qIdx];
+      $('qStep').textContent = `Q ${String(qIdx + 1).padStart(2, '0')} / 10`;
+      $('qTitle').textContent = q.title;
+      $('qSub').textContent = q.sub;
+      $('progressBar').style.width = `${((qIdx + 1) / QUESTIONS.length) * 100}%`;
+
+      const list = $('optList');
+      list.innerHTML = '';
+      q.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.innerHTML = `<span class="opt-icon">${opt.icon}</span><div><strong>${opt.label}</strong><span>${opt.desc}</span></div>`;
+        btn.addEventListener('click', () => {
+          history.push(opt.w);
+          Object.entries(opt.w).forEach(([k, v]) => { scores[k] += v; });
+          if (qIdx + 1 < QUESTIONS.length) {
+            qIdx += 1;
+            renderQuestion();
+          } else {
+            renderResult();
+          }
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function computePercentages() {
+      const total = Object.values(scores).reduce((a, b) => a + b, 0);
+      const raw = REGIONS.map((r) => ({ ...r, pct: Math.round((scores[r.key] / total) * 100) }));
+      raw.sort((a, b) => b.pct - a.pct);
+      const diff = 100 - raw.reduce((a, b) => a + b.pct, 0);
+      raw[0].pct += diff;
+      return raw;
+    }
+
+    function renderResult() {
+      $('progressWrap').style.display = 'none';
+      const ranked = computePercentages();
+      const top3 = ranked.slice(0, 3);
+      const blendText = top3.map((r) => `${r.badge} ${r.pct}%`).join(' + ');
+      const title = `명예 ${top3[0].label} 도민증`;
+      const quote = `“${top3[0].label} DNA가 ${top3[0].pct}%로 가장 선명하지만, 식탁과 길 찾기에서는 ${top3[1].label} 감각도 꽤 깊게 배어 있습니다.”`;
+
+      lastReport = { title, blendText, quote, ranked };
+
+      $('rTitle').textContent = title;
+      $('rBlend').textContent = blendText;
+      $('rQuote').textContent = quote;
+
+      $('dnaList').innerHTML = ranked.map((r) => `
+        <div class="dna-item">
+          <span class="dna-label">${r.label}</span>
+          <div class="dna-bar-bg"><div class="dna-bar" style="width:${r.pct}%; background:${r.color};"></div></div>
+          <span class="dna-pct">${r.pct}%</span>
+        </div>
+      `).join('');
+
+      showScreen('screenResult');
+    }
+
+    function downloadCertPng() {
+      if (!lastReport) return;
+      const canvas = $('certCanvas');
+      const ctx = canvas.getContext('2d');
+      const { title, blendText, quote, ranked } = lastReport;
+
+      const grad = ctx.createLinearGradient(0, 0, 1080, 680);
+      grad.addColorStop(0, '#23201E');
+      grad.addColorStop(1, '#6B4E3B');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 680);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(36, 36, 1008, 608);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      ctx.font = '700 22px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('K-HOMETOWN RADAR · HONORARY CITIZENSHIP CARD', 76, 104);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 54px "Noto Sans KR", sans-serif';
+      ctx.fillText(title, 76, 182);
+
+      ctx.font = '700 26px "Noto Sans KR", sans-serif';
+      ctx.fillStyle = '#F5EFEA';
+      ctx.fillText(blendText, 76, 240);
+
+      ctx.font = '500 22px "Noto Sans KR", sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.fillText(quote.slice(0, 44), 76, 305);
+
+      ranked.slice(0, 4).forEach((r, i) => {
+        const y = 385 + i * 52;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 22px "Noto Sans KR", sans-serif';
+        ctx.fillText(`${r.label}  ${r.pct}%`, 76, y);
+        ctx.fillStyle = 'rgba(255,255,255,0.22)';
+        ctx.fillRect(290, y - 18, 660, 22);
+        ctx.fillStyle = '#FFD166';
+        ctx.fillRect(290, y - 18, Math.round(660 * (r.pct / 100)), 22);
+      });
+
+      ctx.fillStyle = 'rgba(255,255,255,0.65)';
+      ctx.font = '600 20px "Noto Sans KR", sans-serif';
+      ctx.fillText('dailycube.kr/k-hometown-radar', 76, 616);
+
+      const link = document.createElement('a');
+      link.download = 'k-hometown-citizen-card.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('명예 도민증 PNG 저장 완료!');
+    }
+
+    $('btnStart').addEventListener('click', () => {
+      qIdx = 0; history = [];
+      scores = Object.fromEntries(REGIONS.map((r) => [r.key, 1]));
+      $('progressWrap').style.display = 'block';
+      renderQuestion();
+      showScreen('screenQuiz');
+    });
+
+    $('btnPrev').addEventListener('click', () => {
+      if (qIdx > 0) {
+        const prevW = history.pop();
+        if (prevW) Object.entries(prevW).forEach(([k, v]) => { scores[k] -= v; });
+        qIdx -= 1;
+        renderQuestion();
+      } else {
+        $('progressWrap').style.display = 'none';
+        showScreen('screenIntro');
+      }
+    });
+
+    $('btnPng').addEventListener('click', downloadCertPng);
+
+    $('btnCopy').addEventListener('click', async () => {
+      if (!lastReport) return;
+      const txt = `[K-Hometown Radar] ${lastReport.title}\n${lastReport.blendText}\n${lastReport.quote}`;
+      try { await navigator.clipboard.writeText(txt); showToast('판독 결과가 복사되었습니다.'); }
+      catch { showToast('복사 권한을 확인해 주세요.'); }
+    });
+
+    $('btnRetry').addEventListener('click', () => {
+      $('progressWrap').style.display = 'none';
+      showScreen('screenIntro');
+    });
+  </script>
+</body>
+</html>
