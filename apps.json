@@ -1066,6 +1066,19 @@
   "path": "./k-nunchi-lab/"
   },
   {
+  "id": "transit-seat-oracle",
+  "title": "🚇 하차 승객 예언자 능력고사 (Transit Seat Oracle)",
+  "description": "버스·지하철 승객의 하차 신호와 페이크 동작을 5초 안에 판별하는 10라운드 아케이드 미니게임입니다.",
+  "category": "arcade",
+  "categoryLabel": "🕹️ 아케이드 · 미니게임",
+  "duration": "2분",
+  "tag": "자리사수",
+  "emoji": "🚇",
+  "accentBg": "#f5efea",
+  "featured": false,
+  "path": "./transit-seat-oracle/"
+  },
+  {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",

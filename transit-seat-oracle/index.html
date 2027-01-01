@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>하차 승객 예언자 능력고사 · Transit Seat Oracle | DailyCube</title>
+  <meta name="description" content="출퇴근길 만원 버스·지하철에서 하차 신호와 페이크 동작을 제한 시간 안에 판별하는 10라운드 아케이드 미니게임! 24가지 대중교통 눈치 칭호와 자리 사수 팁을 제공합니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --text-main: #1C1917;
+      --text-sub: #57534E;
+      --text-muted: #A8A29E;
+      --border-soft: #E7E5E4;
+      --accent: #7C5C43;
+      --accent-soft: #F5EFEA;
+      --ok: #2D6A4F;
+      --danger: #9E2A2B;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background: var(--bg-cream);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 14px 48px;
+      line-height: 1.6;
+    }
+
+    .home-fab {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(28, 25, 23, 0.88);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+      backdrop-filter: blur(6px);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 620px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px -15px rgba(28, 25, 23, 0.09);
+      overflow: hidden;
+    }
+
+    .progress-wrap { height: 4px; background: #F5F5F4; display: none; }
+    .progress-bar { height: 100%; width: 0%; background: var(--accent); transition: width 0.25s ease; }
+
+    .screen { display: none; padding: 30px 22px 28px; animation: fadeUp 0.28s ease forwards; }
+    .screen.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .title {
+      font-size: 1.56rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .desc {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      text-align: center;
+      margin-bottom: 20px;
+      word-break: keep-all;
+    }
+
+    .pills { display: flex; justify-content: center; gap: 7px; flex-wrap: wrap; margin-bottom: 20px; }
+    .pill {
+      font-size: 0.76rem;
+      color: var(--text-sub);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 16px;
+      background: var(--text-main);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+    .hud-pill {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .timer-pill {
+      background: var(--accent-soft);
+      border: 1px solid #DECBB9;
+      color: var(--accent);
+      padding: 5px 12px;
+      border-radius: 999px;
+      min-width: 84px;
+      text-align: center;
+    }
+    .timer-pill.urgent { background: #FDECEC; border-color: #F3B8B8; color: var(--danger); }
+
+    .cabin-card {
+      background: linear-gradient(155deg, #232830 0%, #3F4B5B 100%);
+      color: #F8FAFC;
+      border-radius: 22px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+    }
+    .board-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.32);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      margin-bottom: 14px;
+      color: #FDE68A;
+      font-weight: 700;
+    }
+    .passenger-stage {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .avatar-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      flex-shrink: 0;
+    }
+    .cue-title { font-size: 1.15rem; font-weight: 900; line-height: 1.35; margin-bottom: 4px; word-break: keep-all; }
+    .cue-detail { font-size: 0.86rem; color: #E2E8F0; word-break: keep-all; }
+
+    .feedback-banner {
+      display: none;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+    .feedback-banner.ok { display: block; background: #EAF4EE; color: var(--ok); border: 1px solid #B7DEC8; }
+    .feedback-banner.bad { display: block; background: #FDECEC; color: var(--danger); border: 1px solid #F3B8B8; }
+
+    .choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .choice-btn {
+      padding: 16px 14px;
+      border-radius: 18px;
+      border: 2px solid var(--border-soft);
+      background: var(--bg-cream);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+    }
+    .choice-btn:hover:not(:disabled) { transform: translateY(-2px); }
+    .choice-btn.seat:hover:not(:disabled) { border-color: var(--ok); background: #F2FAF5; }
+    .choice-btn.fake:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+    .choice-btn:disabled { opacity: 0.6; cursor: default; }
+    .choice-btn strong { display: block; font-size: 1rem; font-weight: 900; }
+    .choice-btn span { display: block; font-size: 0.78rem; color: var(--text-sub); margin-top: 2px; }
+
+    .result-hero {
+      background: linear-gradient(155deg, #232830 0%, #6B4E3B 100%);
+      color: #FAF8F5;
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin-bottom: 14px;
+    }
+    .result-code { font-family: var(--font-serif); font-size: 0.84rem; letter-spacing: 0.16em; opacity: 0.82; }
+    .result-title { font-size: 1.52rem; font-weight: 900; margin: 4px 0 8px; word-break: keep-all; }
+    .result-desc { font-size: 0.89rem; opacity: 0.92; margin-bottom: 14px; word-break: keep-all; }
+
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-box { background: rgba(255, 255, 255, 0.14); border-radius: 14px; padding: 10px 8px; text-align: center; }
+    .stat-box small { display: block; font-size: 0.7rem; opacity: 0.78; font-weight: 700; }
+    .stat-box strong { font-size: 1.14rem; font-weight: 900; }
+
+    .tips-panel {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .tips-panel h3 { font-size: 0.88rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+    .tips-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.83rem; }
+    .tips-list li::before { content: "▸ "; color: var(--accent); font-weight: 900; }
+
+    .action-row { display: flex; gap: 9px; }
+    .btn-sec {
+      flex: 1;
+      padding: 13px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-cream);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-sec:hover { border-color: var(--text-main); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--text-main);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 1000;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <a href="../" class="home-fab" aria-label="데일리큐브 홈으로 이동">🏠 DailyCube</a>
+
+  <main class="app-shell">
+    <div class="progress-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
+
+    <section class="screen active" id="screenIntro">
+      <p class="eyebrow">Transit Seat Oracle · Arcade Lab</p>
+      <h1 class="title">버스·지하철에서 100% 앉아 가는<br />하차 승객 예언자 능력고사</h1>
+      <p class="desc">만원 버스·지하철에서 앉아 있는 승객의 미세한 하차 신호와 페이크 동작을 제한 시간(5초) 안에 판별하세요. 10라운드 후 24가지 대중교통 눈치 칭호를 발급합니다.</p>
+      <div class="pills">
+        <span class="pill">🚇 10라운드 실전 판별</span>
+        <span class="pill">⏱️ 라운드당 5초 제한</span>
+        <span class="pill">🏆 24종 눈치 등급표</span>
+      </div>
+      <button type="button" class="btn-primary" id="btnStart">예언 스캔 시작하기</button>
+    </section>
+
+    <section class="screen" id="screenPlay">
+      <div class="hud">
+        <span class="hud-pill" id="hudRound">ROUND 1 / 10</span>
+        <span class="hud-pill" id="hudScore">점수 0</span>
+        <span class="timer-pill" id="hudTimer">5.0s</span>
+      </div>
+
+      <article class="cabin-card">
+        <div class="board-bar">
+          <span id="stationBadge">📍 다음 역: 시청·환승역 (1정거장 전)</span>
+          <span id="lineBadge">9호선 급행</span>
+        </div>
+        <div class="passenger-stage">
+          <div class="avatar-box" id="avatarEmoji">🧳</div>
+          <div>
+            <h2 class="cue-title" id="cueTitle">가방 지퍼 닫고 무릎 위 짐 올림</h2>
+            <p class="cue-detail" id="cueDetail">발끝이 출입문 방향으로 모이고 있습니다.</p>
+          </div>
+        </div>
+      </article>
+
+      <div class="feedback-banner" id="feedbackBanner"></div>
+
+      <div class="choice-row">
+        <button type="button" class="choice-btn seat" id="btnSeat">
+          <strong>🪑 곧 내린다</strong>
+          <span>앞에서 자리 선점 대기</span>
+        </button>
+        <button type="button" class="choice-btn fake" id="btnFake">
+          <strong>🎭 페이크다</strong>
+          <span>다른 칸·자리로 이동</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="screen" id="screenResult">
+      <div class="result-hero">
+        <div class="result-code" id="rCode">SEAT ORACLE RANK · #01/24</div>
+        <h2 class="result-title" id="rTitle">9호선 급행 엉덩이 챔피언</h2>
+        <p class="result-desc" id="rDesc">판정 요약</p>
+        <div class="stats-row">
+          <div class="stat-box"><small>총점</small><strong id="sScore">0</strong></div>
+          <div class="stat-box"><small>정답률</small><strong id="sAcc">0%</strong></div>
+          <div class="stat-box"><small>최대 연타</small><strong id="sCombo">0콤보</strong></div>
+        </div>
+      </div>
+
+      <div class="tips-panel">
+        <h3>💡 실전 하차 판별 팁</h3>
+        <ul class="tips-list" id="rTips"></ul>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-sec" id="btnCopy">📋 칭호 복사</button>
+        <button type="button" class="btn-primary" style="flex:1.2;" id="btnRetry">다시 도전하기</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const ROUNDS = [
+      { line: "9호선 급행", station: "여의도 (1정거장 전)", emoji: "🎒", title: "백팩 지퍼를 끝까지 잠그고 무릎 위로 올림", detail: "시선은 문짝 위 노선도에 고정, 양발이 통로 쪽으로 정렬됨.", isExit: true, why: "지퍼 잠금 + 무릎 올림 + 시선 고정은 하차 확률 90% 이상 시그널입니다." },
+      { line: "2호선 내선", station: "강남 (2정거장 전)", emoji: "🤸", title: "양팔을 위로 쭉 뻗으며 기지개 켜기", detail: "가방은 그대로 바닥에 두고 다리를 다시 쭉 뻗음.", isExit: false, why: "짐을 안 챙긴 기지개는 전형적인 허리 스트레칭 페이크입니다." },
+      { line: "광역버스", station: "사당역 (정차 직전)", emoji: "🎧", title: "이어폰 선을 감아 파우치에 넣고 화면 끔", detail: "스마트폰을 주머니에 넣으며 손잡이를 잡음.", isExit: true, why: "오디오 종료 + 화면 소등 + 손잡이 그립은 하차 확정 루틴입니다." },
+      { line: "신분당선", station: "판교 (3정거장 전)", emoji: "🦵", title: "오른발을 왼발 위로 바꿔 꼬며 자세 교정", detail: "책장을 넘기며 커피 컵을 컵홀더에 다시 끼움.", isExit: false, why: "3정거장 남은 시점의 다리 꼬기 교체는 착석 유지 신호입니다." },
+      { line: "공항철도", station: "서울역 (종착 1정거장 전)", emoji: "👟", title: "발끝을 모으고 슬리퍼·운동화 뒤꿈치 확인", detail: "고개를 돌려 출입문 앞 빈틈을 곁눈질.", isExit: true, why: "발끝 정렬 + 출입문 스캔은 일어나기 2초 전 징후입니다." },
+      { line: "마을버스", station: "주민센터 (다음 정류장)", emoji: "📱", title: "카톡으로 “내렸어!” 보낸 뒤 화면 잠금", detail: "교통카드 꺼내 손바닥에 올려둠.", isExit: true, why: "메시지 전송 + 카드 노출은 하차 직전 콤보입니다." },
+      { line: "7호선", station: "고속터미널 (2정거장 전)", emoji: "😴", title: "고개를 옆 창문에 기대고 눈을 감음", detail: "가방 끈은 어깨에 그대로 걸려 있음.", isExit: false, why: "창문 기대기 + 눈 감기는 수면 모드 진입이지 하차 신호가 아닙니다." },
+      { line: "경의중앙선", station: "홍대입구 (환승역)", emoji: "🧥", title: "코트 단추를 채우고 목도리를 다시 여밈", detail: "무릎 위 쇼핑백을 한 손으로 감싸 쥠.", isExit: true, why: "외투 여밈 + 쇼핑백 파지는 냉기 대비 겸 하차 준비입니다." },
+      { line: "4호선", station: "명동 (4정거장 전)", emoji: "🥤", title: "텀블러 뚜껑을 닫았다가 다시 한 모금 마심", detail: "이어폰 한쪽만 빼서 귀 옆에 대고 있음.", isExit: false, why: "뚜껑 재개봉 + 한 모금 루틴은 아직 한참 더 앉아 간다는 뜻입니다." },
+      { line: "3호선", station: "경복궁 (1정거장 전)", emoji: "🧍", title: "엉덩이를 의자 끝으로 당기며 상체 전경", detail: "양손을 허벅지에 짚고 발뒤꿈치를 살짝 듦.", isExit: true, why: "무게중심 이동은 기립 1초 전 최종 카운트다운입니다." }
+    ];
+
+    const TITLES_24 = [
+      "9호선 급행 엉덩이 챔피언","환승역의 예언자","출퇴근길 자리 사수 마스터","문짝 감시자 레전드",
+      "하차 시그널 해독관","초정밀 레이더 착석러","정차 타이밍 스나이퍼","지퍼 소리 탐지기",
+      "페이크 간파 전문가","노선도 시선 추적자","급행열차 전략가","현관 앞 선점 아키비스트",
+      "기지개 내성 보유자","반사신경 통근러","미세동작 분석가","좌석 회전율 관리자",
+      "무난한 착석 생존자","초보 자리 사수러","여백 탐색가","신중한 관망파",
+      "눈치 예열 중 승객","단짠 페이크 체험단","창문가 낭만 입석러","페이크 기지개에 다 속는 순수한 만년 입석러"
+    ];
+
+    const TIPS = [
+      "‘가방 지퍼 잠금 + 발끝 정렬’이 동시에 보일 때만 한 발 앞당겨 서세요.",
+      "기지개·다리 꼬기만 보고 움직이면 2정거장 동안 입석으로 고생할 확률이 높습니다.",
+      "정차 10초 전엔 승객보다 ‘출입문 앞 하차 동선’을 먼저 확보하는 것이 안전합니다."
+    ];
+
+    let roundIdx = 0;
+    let score = 0;
+    let correctCount = 0;
+    let combo = 0;
+    let maxCombo = 0;
+    let timeLeft = 5.0;
+    let timerId = null;
+    let locked = false;
+    let toastTimer = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
+    }
+
+    function showScreen(id) {
+      ['screenIntro', 'screenPlay', 'screenResult'].forEach((s) => $(s).classList.remove('active'));
+      $(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stopTimer() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+    }
+
+    function renderRound() {
+      stopTimer();
+      locked = false;
+      timeLeft = 5.0;
+
+      const r = ROUNDS[roundIdx];
+      $('hudRound').textContent = `ROUND ${roundIdx + 1} / ${ROUNDS.length}`;
+      $('hudScore').textContent = `점수 ${score}`;
+      $('hudTimer').textContent = '5.0s';
+      $('hudTimer').classList.remove('urgent');
+      $('progressBar').style.width = `${((roundIdx + 1) / ROUNDS.length) * 100}%`;
+
+      $('lineBadge').textContent = r.line;
+      $('stationBadge').textContent = `📍 ${r.station}`;
+      $('avatarEmoji').textContent = r.emoji;
+      $('cueTitle').textContent = r.title;
+      $('cueDetail').textContent = r.detail;
+
+      const banner = $('feedbackBanner');
+      banner.className = 'feedback-banner';
+      banner.textContent = '';
+
+      $('btnSeat').disabled = false;
+      $('btnFake').disabled = false;
+
+      const started = performance.now();
+      timerId = setInterval(() => {
+        const elapsed = (performance.now() - started) / 1000;
+        timeLeft = Math.max(0, 5.0 - elapsed);
+        $('hudTimer').textContent = `${timeLeft.toFixed(1)}s`;
+        if (timeLeft <= 1.8) $('hudTimer').classList.add('urgent');
+        if (timeLeft <= 0) {
+          stopTimer();
+          handleAnswer(null);
+        }
+      }, 80);
+    }
+
+    function handleAnswer(userChoseExit) {
+      if (locked) return;
+      locked = true;
+      stopTimer();
+      $('btnSeat').disabled = true;
+      $('btnFake').disabled = true;
+
+      const r = ROUNDS[roundIdx];
+      const banner = $('feedbackBanner');
+
+      if (userChoseExit === null) {
+        combo = 0;
+        banner.className = 'feedback-banner bad';
+        banner.textContent = `⏰ 시간 초과! ${r.why}`;
+      } else if (userChoseExit === r.isExit) {
+        combo += 1;
+        maxCombo = Math.max(maxCombo, combo);
+        correctCount += 1;
+        const pts = 100 + Math.round(timeLeft * 20) + (combo - 1) * 15;
+        score += pts;
+        $('hudScore').textContent = `점수 ${score}`;
+        banner.className = 'feedback-banner ok';
+        banner.textContent = `✅ 적중! (+${pts}점) ${r.why}`;
+      } else {
+        combo = 0;
+        banner.className = 'feedback-banner bad';
+        banner.textContent = `❌ 빗나감! ${r.why}`;
+      }
+
+      setTimeout(() => {
+        if (roundIdx + 1 < ROUNDS.length) {
+          roundIdx += 1;
+          renderRound();
+        } else {
+          renderResult();
+        }
+      }, 1150);
+    }
+
+    function renderResult() {
+      $('progressWrap').style.display = 'none';
+      const acc = Math.round((correctCount / ROUNDS.length) * 100);
+      const ratio = (100 - acc) / 100;
+      const idx = Math.max(0, Math.min(TITLES_24.length - 1, Math.floor(ratio * TITLES_24.length)));
+      const title = TITLES_24[idx];
+
+      $('rCode').textContent = `SEAT ORACLE RANK · #${String(idx + 1).padStart(2, '0')}/24`;
+      $('rTitle').textContent = title;
+      $('rDesc').textContent = acc >= 80
+        ? "출퇴근길 하차 신호를 놓치지 않는 실전 착석 고수입니다."
+        : "페이크 동작에 흔들리지 않도록 짐과 발끝 정렬부터 확인해 보세요.";
+      $('sScore').textContent = `${score}점`;
+      $('sAcc').textContent = `${acc}%`;
+      $('sCombo').textContent = `${maxCombo}콤보`;
+      $('rTips').innerHTML = TIPS.map((t) => `<li>${t}</li>`).join('');
+      showScreen('screenResult');
+    }
+
+    $('btnStart').addEventListener('click', () => {
+      roundIdx = 0; score = 0; correctCount = 0; combo = 0; maxCombo = 0;
+      $('progressWrap').style.display = 'block';
+      renderRound();
+      showScreen('screenPlay');
+    });
+
+    $('btnSeat').addEventListener('click', () => handleAnswer(true));
+    $('btnFake').addEventListener('click', () => handleAnswer(false));
+
+    $('btnCopy').addEventListener('click', async () => {
+      const txt = `[Transit Seat Oracle] ${$('rTitle').textContent} · ${$('sScore').textContent} (정답률 ${$('sAcc').textContent}, 최대 ${$('sCombo').textContent})`;
+      try { await navigator.clipboard.writeText(txt); showToast('칭호가 복사되었습니다.'); }
+      catch { showToast('복사 권한을 확인해 주세요.'); }
+    });
+
+    $('btnRetry').addEventListener('click', () => {
+      stopTimer();
+      $('progressWrap').style.display = 'none';
+      showScreen('screenIntro');
+    });
+  </script>
+</body>
+</html>
+```[cite: 6]
+
+Git Bash에서 바로 파일로 쓰려면 아래 명령을 사용하세요.
+
+```bash
+cd ~/Desktop/dailycube
+mkdir -p transit-seat-oracle
+cat << 'EOF' > transit-seat-oracle/index.html
+# 위 코드 복사 후 붙여넣기 → Ctrl+D
