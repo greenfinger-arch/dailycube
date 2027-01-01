@@ -1053,6 +1053,19 @@
   "path": "./k-hurry-meter/"
   },
   {
+  "id": "k-nunchi-lab",
+  "title": "🏅 한국 사회 눈치 & 암묵적 룰 능력고사 (K-Nunchi Lab)",
+  "description": "고깃집 집게 잡는 법, 상석·말석 배치, 회식 후 카톡 골든타임 등 10문항으로 24가지 진단과 만렙 인증서를 발급합니다.",
+  "category": "mind",
+  "categoryLabel": "🧠 심리 · 성향 진단",
+  "duration": "2분",
+  "tag": "눈치능력고사",
+  "emoji": "🏅",
+  "accentBg": "#f5efea",
+  "featured": false,
+  "path": "./k-nunchi-lab/"
+  },
+  {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",

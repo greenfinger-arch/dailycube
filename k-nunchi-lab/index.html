@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>한국 사회 눈치 &amp; 암묵적 룰 능력고사 · K-Nunchi Lab | DailyCube</title>
+  <meta name="description" content="고깃집 집게 잡는 법, 상석·말석 자리 배치, 회식 후 카톡 골든타임, 단체 사진 포지션 등 10문항으로 24가지 사회생활 눈치 진단과 인증서(PNG)를 발급합니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --text-main: #1C1917;
+      --text-sub: #57534E;
+      --text-muted: #A8A29E;
+      --border-soft: #E7E5E4;
+      --accent: #7C5C43;
+      --accent-soft: #F5EFEA;
+      --ok: #2D6A4F;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background: var(--bg-cream);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 14px 48px;
+      line-height: 1.6;
+    }
+
+    .home-fab {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(28, 25, 23, 0.88);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+      backdrop-filter: blur(6px);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 620px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px -15px rgba(28, 25, 23, 0.09);
+      overflow: hidden;
+    }
+
+    .progress-wrap { height: 4px; background: #F5F5F4; display: none; }
+    .progress-bar { height: 100%; width: 0%; background: var(--accent); transition: width 0.3s ease; }
+
+    .screen { display: none; padding: 30px 22px 28px; animation: fadeUp 0.3s ease forwards; }
+    .screen.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .title {
+      font-size: 1.56rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .desc {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      text-align: center;
+      margin-bottom: 20px;
+      word-break: keep-all;
+    }
+
+    .pills { display: flex; justify-content: center; gap: 7px; flex-wrap: wrap; margin-bottom: 20px; }
+    .pill {
+      font-size: 0.76rem;
+      color: var(--text-sub);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 16px;
+      background: var(--text-main);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .q-step { font-family: var(--font-serif); font-size: 1.04rem; font-weight: 700; color: var(--accent); }
+    .btn-back { background: none; border: none; color: var(--text-muted); font-size: 0.84rem; cursor: pointer; }
+    .btn-back:hover { color: var(--text-main); }
+
+    .q-title { font-size: 1.22rem; font-weight: 800; line-height: 1.4; margin-bottom: 6px; word-break: keep-all; }
+    .q-sub { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 16px; }
+
+    .opt-list { display: flex; flex-direction: column; gap: 9px; }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-cream);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .opt-btn:hover { background: #fff; border-color: var(--accent); transform: translateY(-1px); }
+    .opt-icon { font-size: 1.2rem; flex-shrink: 0; }
+    .opt-btn strong { display: block; font-size: 0.92rem; font-weight: 800; }
+    .opt-btn span { display: block; font-size: 0.79rem; color: var(--text-sub); }
+
+    /* 사회생활 만렙 인증서 */
+    .cert-card {
+      background: linear-gradient(160deg, #FAF6F0 0%, #FFFFFF 48%, #F4ECE3 100%);
+      border: 2px solid #C8B59E;
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin-bottom: 16px;
+      position: relative;
+      box-shadow: inset 0 0 0 4px rgba(124, 92, 67, 0.1);
+    }
+    .cert-top {
+      text-align: center;
+      border-bottom: 1px solid #DFD3C3;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+    .cert-seal {
+      display: inline-block;
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #DECBB9;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .cert-title { font-size: 1.48rem; font-weight: 900; color: var(--text-main); word-break: keep-all; }
+    .cert-sub { font-size: 0.85rem; color: var(--text-sub); margin-top: 4px; }
+
+    .score-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .score-cell {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .score-cell small { display: block; font-size: 0.7rem; color: var(--text-muted); font-weight: 700; }
+    .score-cell strong { font-size: 1.15rem; color: var(--accent); font-weight: 900; }
+
+    .dim-grid { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .dim-row { display: grid; grid-template-columns: 96px 1fr 44px; align-items: center; gap: 8px; font-size: 0.8rem; }
+    .dim-label { font-weight: 700; }
+    .dim-bg { height: 8px; border-radius: 999px; background: #EAE4DC; overflow: hidden; }
+    .dim-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.35s ease; }
+    .dim-val { text-align: right; font-weight: 800; color: var(--text-sub); }
+
+    .tips-box {
+      background: #fff;
+      border: 1px solid #E7DDD0;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .tips-box h3 { font-size: 0.84rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+    .tips-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; color: var(--text-main); }
+    .tips-list li::before { content: "· "; color: var(--accent); font-weight: 900; }
+
+    .cert-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      border-top: 1px solid #DFD3C3;
+      padding-top: 10px;
+    }
+    .stamp {
+      color: #9E2A2B;
+      border: 1.5px solid #9E2A2B;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.7rem;
+      transform: rotate(-4deg);
+    }
+
+    .action-stack { display: flex; flex-direction: column; gap: 9px; }
+    .action-row { display: flex; gap: 9px; }
+    .btn-sec {
+      flex: 1;
+      padding: 13px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-cream);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-sec:hover { border-color: var(--text-main); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--text-main);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 1000;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <a href="../" class="home-fab" aria-label="데일리큐브 홈으로 이동">🏠 DailyCube</a>
+
+  <main class="app-shell">
+    <div class="progress-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
+
+    <section class="screen active" id="screenIntro">
+      <p class="eyebrow">K-Nunchi Lab · Mind Lab</p>
+      <h1 class="title">고깃집·회식·단톡방에서 살아남는<br />한국 사회 눈치 &amp; 암묵적 룰 능력고사</h1>
+      <p class="desc">삼겹살 집게 잡는 법, 상석·말석 배치, 단체 사진 포지션, 회식 후 카톡 골든타임 등 10문항으로 24가지 사회생활 진단과 만렙 인증서(PNG)를 발급합니다.</p>
+      <div class="pills">
+        <span class="pill">🥩 실전 눈치 10문항</span>
+        <span class="pill">🏅 24종 사회생활 진단</span>
+        <span class="pill">📜 인증서 PNG 저장</span>
+      </div>
+      <button type="button" class="btn-primary" id="btnStart">능력고사 응시하기</button>
+    </section>
+
+    <section class="screen" id="screenQuiz">
+      <div class="q-head">
+        <span class="q-step" id="qStep">Q 01 / 10</span>
+        <button type="button" class="btn-back" id="btnPrev">← 이전 문항</button>
+      </div>
+      <h2 class="q-title" id="qTitle">질문</h2>
+      <p class="q-sub" id="qSub">설명</p>
+      <div class="opt-list" id="optList"></div>
+    </section>
+
+    <section class="screen" id="screenResult">
+      <article class="cert-card" aria-live="polite">
+        <div class="cert-top">
+          <span class="cert-seal" id="rCode">K-NUNCHI CERTIFICATE · #01/24</span>
+          <h2 class="cert-title" id="rTitle">눈치 100단 프로 사회생활러</h2>
+          <p class="cert-sub" id="rSub">한 줄 총평</p>
+        </div>
+
+        <div class="score-strip">
+          <div class="score-cell"><small>눈치 점수</small><strong id="kScore">0점</strong></div>
+          <div class="score-cell"><small>상위 백분위</small><strong id="kPct">0%</strong></div>
+          <div class="score-cell"><small>성향 코드</small><strong id="kStyle">BAL</strong></div>
+        </div>
+
+        <div class="dim-grid" id="dimList"></div>
+
+        <div class="tips-box">
+          <h3>💡 상황별 실전 센스 팁</h3>
+          <ul class="tips-list" id="rTips"></ul>
+        </div>
+
+        <div class="cert-foot">
+          <span id="rNo">CERT NO. 2027-0000</span>
+          <span class="stamp">만렙 판정</span>
+        </div>
+      </article>
+
+      <div class="action-stack">
+        <button type="button" class="btn-primary" id="btnPng">📜 사회생활 인증서 PNG 저장</button>
+        <div class="action-row">
+          <button type="button" class="btn-sec" id="btnCopy">📋 진단 결과 복사</button>
+          <button type="button" class="btn-sec" id="btnRetry">다시 응시하기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="certCanvas" width="1080" height="720" style="display:none;"></canvas>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        title: "고깃집에서 가장 막내일 때 집게·가위 잡는 법은?",
+        sub: "불판 위 고기 회전율과 육즙 사수",
+        options: [
+          { icon: "🥩", label: "집게는 오른손·가위는 왼손, 익은 점만 먼저", desc: "현장 지휘형 센스", nunchi: 95, direct: 75, cat: "dining" },
+          { icon: "👀", label: "고기 굽는 고수 옆에서 불판·접시 세팅", desc: "보조 역할 최적화", nunchi: 86, direct: 45, cat: "dining" },
+          { icon: "🔄", label: "생고기 상태인데도 일단 자주 뒤집음", desc: "열정 과다형", nunchi: 42, direct: 88, cat: "dining" },
+          { icon: "🥢", label: "익을 때까지 내 접시만 기다림", desc: "순수 직진형", nunchi: 24, direct: 94, cat: "dining" }
+        ]
+      },
+      {
+        title: "회식 자리에서 상석·말석 배치 판단 기준은?",
+        sub: "출입문·TV·상무님 시선 좌표",
+        options: [
+          { icon: "🪑", label: "출입문 먼 안쪽이 상석, 문 근처가 말석", desc: "정석 좌석 감각", nunchi: 94, direct: 60, cat: "dining" },
+          { icon: "🙋", label: "“편하신 데 앉으세요” 후 빈자리 스캔", desc: "유연한 눈치", nunchi: 78, direct: 50, cat: "dining" },
+          { icon: "⚡", label: "콘센트·와이파이 잘 되는 자리 선점", desc: "실용 우선", nunchi: 36, direct: 92, cat: "dining" },
+          { icon: "❓", label: "상석 개념을 크게 의식 안 함", desc: "평등주의 직진", nunchi: 20, direct: 96, cat: "dining" }
+        ]
+      },
+      {
+        title: "회식 끝난 뒤 ‘조심히 들어가세요’ 카톡 골든타임은?",
+        sub: "해산 직후 ~ 귀가 완료 사이",
+        options: [
+          { icon: "📲", label: "지하철·택시 타자마자 10분 내 전송", desc: "타이밍 장인", nunchi: 96, direct: 65, cat: "chat" },
+          { icon: "🏠", label: "집 도착 후 단톡방에 인증 1줄", desc: "담백한 마무리", nunchi: 82, direct: 58, cat: "chat" },
+          { icon: "😴", label: "다음 날 아침 “어제 즐거웠습니다”", desc: "여운 숙성형", nunchi: 58, direct: 52, cat: "chat" },
+          { icon: "🙈", label: "해산했으니 카톡도 종료", desc: "칼퇴 여운", nunchi: 25, direct: 90, cat: "chat" }
+        ]
+      },
+      {
+        title: "단체 사진 찍을 때 내 포지션은?",
+        sub: "1열·2열·구석의 암묵적 심리",
+        options: [
+          { icon: "📸", label: "가운데 빈틈 채우거나 반 보폭 뒤로", desc: "구도 배려러", nunchi: 92, direct: 54, cat: "social" },
+          { icon: "📷", label: "“제가 찍어드릴게요!” 셔터 자원", desc: "현장 구원투수", nunchi: 88, direct: 68, cat: "social" },
+          { icon: "🎯", label: "렌즈 왜곡 적은 중앙 사수", desc: "자기애 직진", nunchi: 38, direct: 93, cat: "social" },
+          { icon: "🍃", label: "끝자락에서 브이만 살짝", desc: "조용한 여백", nunchi: 62, direct: 35, cat: "social" }
+        ]
+      },
+      {
+        title: "카페에서 다 마신 쟁반을 치우는 타이밍은?",
+        sub: "퇴점 직전 테이블 매너",
+        options: [
+          { icon: "🍽️", label: "컵·냅킨·빨대 분리 후 즉시 반납", desc: "만렙 매너", nunchi: 94, direct: 70, cat: "social" },
+          { icon: "👀", label: "일어나면서 한 번에 들고 반납", desc: "기본 센스", nunchi: 76, direct: 64, cat: "social" },
+          { icon: "☕", label: "“직원분 계시니까 괜찮겠지” 두고 퇴장", desc: "여유 과다", nunchi: 32, direct: 80, cat: "social" },
+          { icon: "💬", label: "대화 몰입하다 쟁반 존재 잊음", desc: "순수 몰입형", nunchi: 26, direct: 86, cat: "social" }
+        ]
+      },
+      {
+        title: "축의금·경조사비 봉투 센스에서 가장 신경 쓰는 것은?",
+        sub: "관계 거리와 금액의 균형",
+        options: [
+          { icon: "✉️", label: "홀수 금액·단정한 필기·직접 전달 여부", desc: "예의 격식파", nunchi: 96, direct: 52, cat: "etiquette" },
+          { icon: "💳", label: "모바일 송금 시 짧은 메시지 첨부", desc: "현대적 센스", nunchi: 78, direct: 68, cat: "etiquette" },
+          { icon: "🔢", label: "내 통장 잔고와 참석 여부 기준 계산", desc: "현실 직구", nunchi: 46, direct: 92, cat: "etiquette" },
+          { icon: "🤔", label: "봉투 앞뒷면 표기 항상 검색", desc: "신중 초보", nunchi: 66, direct: 44, cat: "etiquette" }
+        ]
+      },
+      {
+        title: "단톡방에서 아무도 선뜻 총무·예약을 안 할 때?",
+        sub: "공백을 메우는 사회생활 감각",
+        options: [
+          { icon: "📋", label: "후보 2곳 링크 올리고 투표 유도", desc: "부담 없는 리드", nunchi: 92, direct: 82, cat: "chat" },
+          { icon: "🙌", label: "“제가 예약할게요” 바로 선언", desc: "결단력 만렙", nunchi: 84, direct: 94, cat: "chat" },
+          { icon: "🤫", label: "누군가 나서겠지 하며 조용히 관망", desc: "눈치 관전자", nunchi: 60, direct: 28, cat: "chat" },
+          { icon: "👍", label: "확정되면 “오케이!”만 투척", desc: "수동 팔로워", nunchi: 35, direct: 74, cat: "chat" }
+        ]
+      },
+      {
+        title: "상사·선배가 “오늘 점심 뭐 먹을까?”라고 물을 때?",
+        sub: "열린 질문의 숨은 의도 해독",
+        options: [
+          { icon: "🧭", label: "어제 메뉴·컨디션 고려해 2지선다 제시", desc: "고도화된 눈치", nunchi: 97, direct: 62, cat: "dining" },
+          { icon: "🍜", label: "평소 좋아하시던 메뉴 1개 추천", desc: "맞춤형 센스", nunchi: 85, direct: 70, cat: "dining" },
+          { icon: "🎲", label: "“아무거나 좋아요!” (진짜 아무거나)", desc: "무난한 직진", nunchi: 44, direct: 85, cat: "dining" },
+          { icon: "🥗", label: "“저는 샐러드 먹으려고요” 솔직 고백", desc: "마이웨이 선언", nunchi: 22, direct: 98, cat: "dining" }
+        ]
+      },
+      {
+        title: "엘리베이터·문 앞에서 타인이 짐을 들었을 때?",
+        sub: "0.5초 반응 속도",
+        options: [
+          { icon: "🚪", label: "먼저 문 잡고 “천천히 오세요”", desc: "생활 예의 마스터", nunchi: 95, direct: 76, cat: "etiquette" },
+          { icon: "🔘", label: "열림 버튼 누른 채 시선 맞춤", desc: "정석 배려", nunchi: 82, direct: 60, cat: "etiquette" },
+          { icon: "📱", label: "뒤늦게 알아채고 머쓱하게 미소", desc: "허당 눈치러", nunchi: 54, direct: 50, cat: "etiquette" },
+          { icon: "🚶", label: "내 동선만 밟고 통과", desc: "초집중 직진", nunchi: 18, direct: 92, cat: "etiquette" }
+        ]
+      },
+      {
+        title: "모임에서 내 얘기가 길어졌다고 느낄 때?",
+        sub: "화자 교체 타이밍",
+        options: [
+          { icon: "🎤", label: "핵심만 닫고 옆 사람에게 토스", desc: "대화 설계자", nunchi: 96, direct: 72, cat: "social" },
+          { icon: "😅", label: "“아, TMI였죠?” 웃음으로 마무리", desc: "완충제 화법", nunchi: 80, direct: 68, cat: "social" },
+          { icon: "🔥", label: "결론까지 끝까지 밀어붙임", desc: "서사 고집형", nunchi: 30, direct: 95, cat: "social" },
+          { icon: "🤐", label: "아예 말수를 줄여 안전운전", desc: "과잉 눈치 방어", nunchi: 72, direct: 22, cat: "social" }
+        ]
+      }
+    ];
+
+    const TITLES_24 = [
+      "눈치 100단 프로 사회생활러", "공기 읽는 회식 마스터", "단톡방 타이밍 설계자", "불판 위의 외교관",
+      "상석·말석 내비게이터", "여백을 채우는 센스 큐레이터", "완충제 화법의 달인", "부담 없는 리드 메이커",
+      "정석 매너 아키비스트", "현장 구원투수 조율사", "조용한 실력자 눈치러", "균형 잡힌 현실 처세술사",
+      "허당기 섞인 다정파", "과몰입 눈치 방어자", "담백한 마이웨이 동료", "질문형 소통 탐험가",
+      "명랑한 실수 복구러", "핵심만 짚는 브리핑러", "여유로운 평화주의자", "솔직 담백한 팩트러",
+      "초보 눈치 수련생", "마이웨이 낭만 항해자", "역발상 아이디어 뱅크", "순수함으로 승부하는 직진형 캐릭터"
+    ];
+
+    const TIPS_BY_CAT = {
+      dining: "고기 뒤집기 전 ‘가장자리 익힘 정도’만 한 번 확인해도 테이블 신뢰도가 올라갑니다.",
+      chat: "회식 다음 날엔 길문보다 ‘어제 메뉴 잘 맞으셨어요?’ 같은 짧은 안부가 부담이 적습니다.",
+      social: "단체 사진에서는 반 보폭 뒤로 서기보다 ‘시선과 표정 통일’이 훨씬 깔끔합니다.",
+      etiquette: "경조사 봉투는 금액보다 이름·소속·날짜의 정갈함이 오래 기억됩니다."
+    };
+
+    let qIdx = 0;
+    let answers = [];
+    let toastTimer = null;
+    let lastCert = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    function showScreen(id) {
+      ['screenIntro', 'screenQuiz', 'screenResult'].forEach((s) => $(s).classList.remove('active'));
+      $(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[qIdx];
+      $('qStep').textContent = `Q ${String(qIdx + 1).padStart(2, '0')} / 10`;
+      $('qTitle').textContent = q.title;
+      $('qSub').textContent = q.sub;
+      $('progressBar').style.width = `${((qIdx + 1) / QUESTIONS.length) * 100}%`;
+
+      const list = $('optList');
+      list.innerHTML = '';
+      q.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.innerHTML = `<span class="opt-icon">${opt.icon}</span><div><strong>${opt.label}</strong><span>${opt.desc}</span></div>`;
+        btn.addEventListener('click', () => {
+          answers.push(opt);
+          if (qIdx + 1 < QUESTIONS.length) {
+            qIdx += 1;
+            renderQuestion();
+          } else {
+            renderResult();
+          }
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function renderResult() {
+      $('progressWrap').style.display = 'none';
+      const n = answers.length;
+      const avgNunchi = Math.round(answers.reduce((a, b) => a + b.nunchi, 0) / n);
+      const avgDirect = Math.round(answers.reduce((a, b) => a + b.direct, 0) / n);
+
+      const catSum = { dining: 0, chat: 0, social: 0, etiquette: 0 };
+      const catCnt = { dining: 0, chat: 0, social: 0, etiquette: 0 };
+      answers.forEach((a) => { catSum[a.cat] += a.nunchi; catCnt[a.cat] += 1; });
+
+      const dims = [
+        { label: "회식·불판 센스", val: catCnt.dining ? Math.round(catSum.dining / catCnt.dining) : avgNunchi },
+        { label: "단톡·타이밍", val: catCnt.chat ? Math.round(catSum.chat / catCnt.chat) : avgNunchi },
+        { label: "현장·포지션", val: catCnt.social ? Math.round(catSum.social / catCnt.social) : avgNunchi },
+        { label: "경조사·예의", val: catCnt.etiquette ? Math.round(catSum.etiquette / catCnt.etiquette) : avgNunchi }
+      ];
+
+      const nunchiBucket = Math.min(5, Math.floor(((100 - avgNunchi) / 100) * 6));
+      const directBucket = Math.min(3, Math.floor((avgDirect / 100) * 4));
+      const idx = Math.min(23, nunchiBucket * 4 + directBucket);
+      const title = TITLES_24[idx];
+      const topPct = Math.max(1, 100 - avgNunchi);
+      const styleCode = avgNunchi >= 75 ? (avgDirect >= 70 ? "PRO-DRV" : "PRO-CALM") : (avgDirect >= 70 ? "STR-DRV" : "RAW-FIT");
+      const certNo = `2027-${String(1000 + ((avgNunchi * 37 + avgDirect * 19 + idx * 11) % 8999))}`;
+
+      const sub = avgNunchi >= 75
+        ? "암묵적 룰의 맥락을 빠르게 읽고 관계 마찰을 줄이는 고단수 센스형입니다."
+        : "눈치 계산보다 진심과 직진 에너지가 앞서는 개성파 캐릭터입니다.";
+
+      const tips = [
+        TIPS_BY_CAT.dining,
+        TIPS_BY_CAT.chat,
+        TIPS_BY_CAT.social,
+        TIPS_BY_CAT.etiquette
+      ];
+
+      lastCert = { idx, title, sub, avgNunchi, topPct, styleCode, dims, tips, certNo };
+
+      $('rCode').textContent = `K-NUNCHI CERTIFICATE · #${String(idx + 1).padStart(2, '0')}/24`;
+      $('rTitle').textContent = title;
+      $('rSub').textContent = sub;
+      $('kScore').textContent = `${avgNunchi}점`;
+      $('kPct').textContent = `상위 ${topPct}%`;
+      $('kStyle').textContent = styleCode;
+      $('rNo').textContent = `CERT NO. ${certNo}`;
+
+      $('dimList').innerHTML = dims.map((d) => `
+        <div class="dim-row">
+          <span class="dim-label">${d.label}</span>
+          <div class="dim-bg"><div class="dim-fill" style="width:${d.val}%;"></div></div>
+          <span class="dim-val">${d.val}%</span>
+        </div>
+      `).join('');
+
+      $('rTips').innerHTML = tips.map((t) => `<li>${t}</li>`).join('');
+      showScreen('screenResult');
+    }
+
+    function downloadCertPng() {
+      if (!lastCert) return;
+      const canvas = $('certCanvas');
+      const ctx = canvas.getContext('2d');
+      const { idx, title, sub, avgNunchi, topPct, styleCode, dims, certNo } = lastCert;
+
+      ctx.fillStyle = '#FAF6F0';
+      ctx.fillRect(0, 0, 1080, 720);
+
+      ctx.strokeStyle = '#7C5C43';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(34, 34, 1012, 652);
+
+      ctx.strokeStyle = '#C8B59E';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(50, 50, 980, 620);
+
+      ctx.fillStyle = '#7C5C43';
+      ctx.font = '700 22px "Cormorant Garamond", Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`K-NUNCHI LAB · CERTIFICATE #${String(idx + 1).padStart(2, '0')}/24`, 540, 116);
+
+      ctx.fillStyle = '#1C1917';
+      ctx.font = '900 46px "Noto Sans KR", sans-serif';
+      ctx.fillText(title, 540, 192);
+
+      ctx.fillStyle = '#57534E';
+      ctx.font = '600 22px "Noto Sans KR", sans-serif';
+      ctx.fillText(sub.slice(0, 46), 540, 242);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(110, 276, 860, 84);
+      ctx.fillStyle = '#7C5C43';
+      ctx.font = '800 24px "Noto Sans KR", sans-serif';
+      ctx.fillText(`눈치 점수 ${avgNunchi}점   |   상위 ${topPct}%   |   유형 ${styleCode}`, 540, 327);
+
+      ctx.textAlign = 'left';
+      dims.forEach((d, i) => {
+        const y = 428 + i * 52;
+        ctx.fillStyle = '#1C1917';
+        ctx.font = '700 22px "Noto Sans KR", sans-serif';
+        ctx.fillText(`${d.label}  ${d.val}%`, 110, y);
+        ctx.fillStyle = '#E5DDD3';
+        ctx.fillRect(350, y - 18, 620, 22);
+        ctx.fillStyle = '#7C5C43';
+        ctx.fillRect(350, y - 18, Math.round(620 * (d.val / 100)), 22);
+      });
+
+      ctx.fillStyle = '#A8A29E';
+      ctx.font = '600 19px "Noto Sans KR", sans-serif';
+      ctx.fillText(`CERT NO. ${certNo} · dailycube.kr/k-nunchi-lab`, 110, 646);
+
+      ctx.fillStyle = '#9E2A2B';
+      ctx.font = '800 22px "Noto Sans KR", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('사회생활 만렙 인증', 970, 646);
+
+      const link = document.createElement('a');
+      link.download = `k-nunchi-cert-${certNo}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('사회생활 인증서 PNG 저장 완료!');
+    }
+
+    $('btnStart').addEventListener('click', () => {
+      qIdx = 0; answers = [];
+      $('progressWrap').style.display = 'block';
+      renderQuestion();
+      showScreen('screenQuiz');
+    });
+
+    $('btnPrev').addEventListener('click', () => {
+      if (qIdx > 0) { answers.pop(); qIdx -= 1; renderQuestion(); }
+      else { $('progressWrap').style.display = 'none'; showScreen('screenIntro'); }
+    });
+
+    $('btnPng').addEventListener('click', downloadCertPng);
+
+    $('btnCopy').addEventListener('click', async () => {
+      if (!lastCert) return;
+      const { title, avgNunchi, topPct, styleCode, tips, certNo } = lastCert;
+      const txt = `[K-Nunchi Lab · ${certNo}] ${title}\n눈치: ${avgNunchi}점 (상위 ${topPct}%) · ${styleCode}\n팁: ${tips[0]}`;
+      try { await navigator.clipboard.writeText(txt); showToast('진단 결과가 복사되었습니다.'); }
+      catch { showToast('복사 권한을 확인해 주세요.'); }
+    });
+
+    $('btnRetry').addEventListener('click', () => {
+      $('progressWrap').style.display = 'none';
+      showScreen('screenIntro');
+    });
+  </script>
+</body>
+</html>
