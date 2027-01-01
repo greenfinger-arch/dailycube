@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>한국인 특유 빨리빨리 &amp; 눈치 지수 측정기 · K-Hurry Meter | DailyCube</title>
+  <meta name="description" content="엘리베이터 닫힘 연타, 커피 픽업대 대기, 배달 앱 새로고침 등 한국인 생활 10문항으로 빨리빨리 RPM과 눈치 지수를 측정하고 12종 변별력 영수증 카드를 발급합니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --text-main: #1C1917;
+      --text-sub: #57534E;
+      --text-muted: #A8A29E;
+      --border-soft: #E7E5E4;
+      --accent: #7C5C43;
+      --accent-soft: #F5EFEA;
+      --ok: #2D6A4F;
+      --warn: #B45309;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background: var(--bg-cream);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 14px 48px;
+      line-height: 1.6;
+    }
+
+    .home-fab {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(28, 25, 23, 0.88);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+      backdrop-filter: blur(6px);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 620px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px -15px rgba(28, 25, 23, 0.09);
+      overflow: hidden;
+    }
+
+    .progress-wrap { height: 4px; background: #F5F5F4; display: none; }
+    .progress-bar { height: 100%; width: 0%; background: var(--accent); transition: width 0.3s ease; }
+
+    .screen { display: none; padding: 30px 22px 28px; animation: fadeUp 0.3s ease forwards; }
+    .screen.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .title {
+      font-size: 1.56rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .desc {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      text-align: center;
+      margin-bottom: 20px;
+      word-break: keep-all;
+    }
+
+    .pills { display: flex; justify-content: center; gap: 7px; flex-wrap: wrap; margin-bottom: 20px; }
+    .pill {
+      font-size: 0.76rem;
+      color: var(--text-sub);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 16px;
+      background: var(--text-main);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .q-step { font-family: var(--font-serif); font-size: 1.04rem; font-weight: 700; color: var(--accent); }
+    .btn-back { background: none; border: none; color: var(--text-muted); font-size: 0.84rem; cursor: pointer; }
+    .btn-back:hover { color: var(--text-main); }
+
+    .q-title { font-size: 1.22rem; font-weight: 800; line-height: 1.4; margin-bottom: 6px; word-break: keep-all; }
+    .q-sub { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 16px; }
+
+    .opt-list { display: flex; flex-direction: column; gap: 9px; }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-cream);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .opt-btn:hover { background: #fff; border-color: var(--accent); transform: translateY(-1px); }
+    .opt-icon { font-size: 1.2rem; flex-shrink: 0; }
+    .opt-btn strong { display: block; font-size: 0.92rem; font-weight: 800; }
+    .opt-btn span { display: block; font-size: 0.79rem; color: var(--text-sub); }
+
+    /* 영수증 스타일 결과지 */
+    .receipt {
+      background: #FFFDF9;
+      border: 1.5px dashed #B8A99A;
+      border-radius: 20px;
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px -18px rgba(28, 25, 23, 0.2);
+    }
+    .receipt-top {
+      text-align: center;
+      border-bottom: 1px dashed #D6CEC4;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .receipt-code { font-family: var(--font-serif); font-size: 0.82rem; letter-spacing: 0.16em; color: var(--accent); font-weight: 700; }
+    .receipt-grade { font-size: 1.44rem; font-weight: 900; margin-top: 4px; word-break: keep-all; }
+    .receipt-sub { font-size: 0.84rem; color: var(--text-sub); margin-top: 4px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .kpi-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 11px 8px;
+      text-align: center;
+    }
+    .kpi-box small { display: block; font-size: 0.7rem; color: var(--text-muted); font-weight: 700; }
+    .kpi-box strong { font-size: 1.12rem; color: var(--accent); font-weight: 900; }
+
+    .axis-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .axis-item { display: grid; grid-template-columns: 92px 1fr 44px; align-items: center; gap: 8px; font-size: 0.8rem; }
+    .axis-label { font-weight: 700; }
+    .axis-bg { height: 8px; border-radius: 999px; background: #EAE4DC; overflow: hidden; }
+    .axis-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.35s ease; }
+    .axis-val { text-align: right; font-weight: 800; color: var(--text-sub); }
+
+    .prescription-box {
+      background: var(--accent-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+    .prescription-box strong { display: block; font-size: 0.78rem; color: var(--accent); margin-bottom: 3px; }
+
+    .receipt-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      border-top: 1px dashed #D6CEC4;
+      padding-top: 10px;
+    }
+
+    .action-stack { display: flex; flex-direction: column; gap: 9px; }
+    .action-row { display: flex; gap: 9px; }
+    .btn-sec {
+      flex: 1;
+      padding: 13px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-cream);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-sec:hover { border-color: var(--text-main); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--text-main);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 1000;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <a href="../" class="home-fab" aria-label="데일리큐브 홈으로 이동">🏠 DailyCube</a>
+
+  <main class="app-shell">
+    <div class="progress-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
+
+    <section class="screen active" id="screenIntro">
+      <p class="eyebrow">K-Hurry Meter · Mind Lab</p>
+      <h1 class="title">카페·식당·엘리베이터에서 드러나는<br />한국인 특유 빨리빨리 &amp; 눈치 지수 측정기</h1>
+      <p class="desc">엘리베이터 닫힘 연타, 라면 스프 타이밍, 횡단보도 판단, 배달 앱 새로고침 등 10문항으로 빨리빨리 RPM과 눈치 지수를 측정하고 12종 변별력 영수증을 발급합니다.</p>
+      <div class="pills">
+        <span class="pill">⚡ 생활 10문항</span>
+        <span class="pill">🧾 12종 RPM 영수증</span>
+        <span class="pill">🖼️ 영수증 PNG 저장</span>
+      </div>
+      <button type="button" class="btn-primary" id="btnStart">RPM 스캔 시작하기</button>
+    </section>
+
+    <section class="screen" id="screenQuiz">
+      <div class="q-head">
+        <span class="q-step" id="qStep">Q 01 / 10</span>
+        <button type="button" class="btn-back" id="btnPrev">← 이전 문항</button>
+      </div>
+      <h2 class="q-title" id="qTitle">질문</h2>
+      <p class="q-sub" id="qSub">설명</p>
+      <div class="opt-list" id="optList"></div>
+    </section>
+
+    <section class="screen" id="screenResult">
+      <article class="receipt" aria-live="polite">
+        <div class="receipt-top">
+          <div class="receipt-code" id="rCode">K-HURRY RECEIPT · #01/12</div>
+          <h2 class="receipt-grade" id="rGrade">판정 등급</h2>
+          <p class="receipt-sub" id="rTagline">한 줄 요약</p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box"><small>생활 RPM</small><strong id="kRpm">0 RPM</strong></div>
+          <div class="kpi-box"><small>눈치 지수</small><strong id="kNunchi">0%</strong></div>
+          <div class="kpi-box"><small>여유 계수</small><strong id="kCalm">0%</strong></div>
+        </div>
+
+        <div class="axis-list" id="axisList"></div>
+
+        <div class="prescription-box">
+          <strong>현장 판독 코멘트</strong>
+          <span id="rComment">코멘트</span>
+        </div>
+        <div class="prescription-box" style="margin-bottom:0; background:#F0F5F2;">
+          <strong style="color:var(--ok);">오늘의 감속 처방</strong>
+          <span id="rRx">처방</span>
+        </div>
+
+        <div class="receipt-foot">
+          <span>DAILYCUBE · K-HURRY METER</span>
+          <span id="rSerial">NO. 0000</span>
+        </div>
+      </article>
+
+      <div class="action-stack">
+        <button type="button" class="btn-primary" id="btnPng">🧾 빨리빨리 영수증 PNG 저장</button>
+        <div class="action-row">
+          <button type="button" class="btn-sec" id="btnCopy">📋 영수증 텍스트 복사</button>
+          <button type="button" class="btn-sec" id="btnRetry">다시 측정하기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="receiptCanvas" width="760" height="1080" style="display:none;"></canvas>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        title: "엘리베이터 탑승 직후 손가락 위치는?",
+        sub: "문이 완전히 닫히기 전의 본능",
+        options: [
+          { icon: "⚡", label: "닫힘 버튼 5회 이상 연타", desc: "1초도 허투루 못 보낸다", speed: 95, nunchi: 55, zone: "elev" },
+          { icon: "👆", label: "닫힘 버튼 1~2회 후 대기", desc: "기본 예의 + 최소 대기", speed: 68, nunchi: 78, zone: "elev" },
+          { icon: "👋", label: "누군가 뛰어오면 열림 사수", desc: "눈치·배려 우선", speed: 35, nunchi: 94, zone: "elev" },
+          { icon: "🧘", label: "버튼 근처에도 안 감", desc: "자연 닫힘 신뢰", speed: 15, nunchi: 30, zone: "elev" }
+        ]
+      },
+      {
+        title: "라면 물 끓기 전 스프 넣는 타이밍은?",
+        sub: "조리 효율 vs 레시피 정석",
+        options: [
+          { icon: "🔥", label: "찬물 단계부터 스프·건더기 투하", desc: "끓는점 단축 실험", speed: 92, nunchi: 35, zone: "kitchen" },
+          { icon: "⏱️", label: "기포 올라오자마자 면·스프 동시", desc: "체감 30초 세이브", speed: 74, nunchi: 52, zone: "kitchen" },
+          { icon: "📖", label: "봉지 뒷면 순서 엄수", desc: "원작 존중형", speed: 40, nunchi: 65, zone: "kitchen" },
+          { icon: "🍵", label: "불 끄고 여유롭게 뜸 들이기", desc: "슬로우 푸드", speed: 20, nunchi: 70, zone: "kitchen" }
+        ]
+      },
+      {
+        title: "횡단보도 파란불이 깜빡이기 시작할 때?",
+        sub: "보행 신호 잔여 5초의 결단",
+        options: [
+          { icon: "🏃", label: "속보→조깅 전환, 무조건 건넌다", desc: "다음 신호는 죄악", speed: 96, nunchi: 60, zone: "street" },
+          { icon: "👀", label: "주변 사람들 뛰는지 보고 결정", desc: "집단 눈치 레이더", speed: 62, nunchi: 92, zone: "street" },
+          { icon: "🛑", label: "즉시 멈춰 다음 신호 대기", desc: "안전 최우선", speed: 25, nunchi: 58, zone: "street" },
+          { icon: "📱", label: "고개 안 들고 보폭만 유지", desc: "마이웨이 보행", speed: 45, nunchi: 22, zone: "street" }
+        ]
+      },
+      {
+        title: "식당에서 벨 누르기 전 육성 호출 여부는?",
+        sub: "홀 분위기와 테이블 타이밍",
+        options: [
+          { icon: "📣", label: "벨 + “여기요!” 콤보", desc: "확실한 신호 전달", speed: 88, nunchi: 48, zone: "dining" },
+          { icon: "🔔", label: "직원 시선 마주칠 때까지 눈치 대기", desc: "바쁜지 먼저 파악", speed: 54, nunchi: 95, zone: "dining" },
+          { icon: "✋", label: "조용히 1회 벨 후 손 대기", desc: "정석 호출", speed: 65, nunchi: 72, zone: "dining" },
+          { icon: "🪑", label: "키오스크·테이블오더만 선호", desc: "대면 눈치 회피", speed: 50, nunchi: 82, zone: "dining" }
+        ]
+      },
+      {
+        title: "카페 진동벨이 울리기 전 픽업대 동선은?",
+        sub: "아메리카노 한 잔의 대기 미학",
+        options: [
+          { icon: "☕", label: "제조 완료 3초 전부터 픽업대 서성임", desc: "선점 본능", speed: 94, nunchi: 64, zone: "cafe" },
+          { icon: "👀", label: "컵 홀더·리드 위치 미리 스캔", desc: "동선 최적화", speed: 72, nunchi: 76, zone: "cafe" },
+          { icon: "💺", label: "진동벨 울린 뒤 천천히 기립", desc: "자리 사수형", speed: 34, nunchi: 60, zone: "cafe" },
+          { icon: "🎧", label: "울려도 한 박자 늦게 인지", desc: "몰입 상태", speed: 18, nunchi: 38, zone: "cafe" }
+        ]
+      },
+      {
+        title: "배달 앱 라이더 위치 새로고침 빈도는?",
+        sub: "“조리 중 → 배달 중” 전환 구간",
+        options: [
+          { icon: "📲", label: "10초마다 지도 확대·축소", desc: "실시간 관제탑", speed: 95, nunchi: 45, zone: "delivery" },
+          { icon: "🚪", label: "도착 2분 전 현관 앞 대기", desc: "라이더 시간 배려", speed: 76, nunchi: 96, zone: "delivery" },
+          { icon: "🔔", label: "알림 울릴 때만 확인", desc: "적정 모니터링", speed: 46, nunchi: 66, zone: "delivery" },
+          { icon: "😴", label: "초인종 소리 날 때까지 잊음", desc: "무심한 미식가", speed: 16, nunchi: 32, zone: "delivery" }
+        ]
+      },
+      {
+        title: "버스 정류장에서 버스 번호가 보일 때?",
+        sub: "정차 10초 전의 움직임",
+        options: [
+          { icon: "🪪", label: "카드 미리 꺼내 손에 쥐고 전진", desc: "승차 1초 컷", speed: 92, nunchi: 85, zone: "street" },
+          { icon: "🙋", label: "멀리서부터 손 흔들어 의사 표시", desc: "기사님 눈치 케어", speed: 74, nunchi: 88, zone: "street" },
+          { icon: "🚶", label: "문 열릴 때쯤 지갑 찾기 시작", desc: "현장 대응형", speed: 38, nunchi: 28, zone: "street" },
+          { icon: "🚌", label: "자리가 없으면 다음 차 노림", desc: "쾌적 우선", speed: 24, nunchi: 54, zone: "street" }
+        ]
+      },
+      {
+        title: "단체 카톡방에서 답장·읽씹 눈치는?",
+        sub: "숫자 1이 사라지는 속도",
+        options: [
+          { icon: "⚡", label: "알림과 동시에 단답·이모티콘", desc: "흐름 끊기 금지", speed: 90, nunchi: 90, zone: "social" },
+          { icon: "🧠", label: "읽고 톤 맞춰 다듬다 늦어짐", desc: "과몰입 눈치러", speed: 58, nunchi: 97, zone: "social" },
+          { icon: "📌", label: "할 일 끝낸 뒤 일괄 답장", desc: "배치 처리형", speed: 52, nunchi: 46, zone: "social" },
+          { icon: "🌙", label: "방해금지 모드 상시 유지", desc: "내 리듬 사수", speed: 20, nunchi: 20, zone: "social" }
+        ]
+      },
+      {
+        title: "식사 마친 뒤 테이블 정리·퇴장 속도는?",
+        sub: "회전율에 대한 무의식적 기여",
+        options: [
+          { icon: "🧹", label: "접시·휴지 모으고 15분 내 기립", desc: "회전율 수호자", speed: 88, nunchi: 94, zone: "dining" },
+          { icon: "👀", label: "웨이팅 줄 생기면 커피잔 정리", desc: "상황 인지형", speed: 66, nunchi: 91, zone: "dining" },
+          { icon: "☕", label: "대화 끝나면 천천히 일어남", desc: "여유로운 체류", speed: 36, nunchi: 55, zone: "dining" },
+          { icon: "🛋️", label: "가게 불 꺼질 때까지 롱테이크", desc: "무중력 휴식", speed: 14, nunchi: 18, zone: "cafe" }
+        ]
+      },
+      {
+        title: "동영상·강의 재생 배속 기본값은?",
+        sub: "정보 섭취 RPM",
+        options: [
+          { icon: "⏩", label: "1.75x ~ 2.0x + 구간 스킵", desc: "초고속 요약러", speed: 98, nunchi: 42, zone: "social" },
+          { icon: "▶️", label: "1.25x ~ 1.5x 적당히", desc: "효율 균형", speed: 72, nunchi: 64, zone: "social" },
+          { icon: "🎧", label: "1.0x 정속 감상", desc: "원본 호흡", speed: 38, nunchi: 60, zone: "cafe" },
+          { icon: "⏸️", label: "메모하며 멈췄다 갔다 반복", desc: "깊이 파기형", speed: 28, nunchi: 58, zone: "kitchen" }
+        ]
+      }
+    ];
+
+    const PROFILES_12 = [
+      { code: "L-01", grade: "0.1초도 못 참는 K-광속 엔진", tagline: "생활 회전율이 곧 생존 본능인 초고속 레이서", comment: "닫힘 버튼과 픽업대 동선이 이미 근육기억에 저장되어 있습니다. 주변의 속도를 끌어올리는 추진력이 압도적입니다.", rx: "커피를 받아 든 뒤 10초만 제자리에 서서 첫 모금의 온도를 확인해 보세요." },
+      { code: "L-02", grade: "눈치 코팅 초고속 레이서", tagline: "빠르되 남에게 피해는 절대 안 주는 완벽한 K-시민", comment: "속도와 배려를 동시에 챙기는 고난도 밸런서입니다. 라이더 도착 전 현관에 서 있고 회식 계산 타이밍도 정확합니다.", rx: "타인의 눈치까지 대신 계산하느라 에너지가 샐 수 있으니 '모른 척 1분'을 허락하세요." },
+      { code: "L-03", grade: "회전율 수호자 · 프로 배려러", tagline: "내 속도보다 공간의 공기를 먼저 읽는 센스쟁이", comment: "웨이팅 줄과 직원 동선을 누구보다 먼저 파악합니다. 공동체에서는 보물이지만 혼자 있을 땐 가끔 숨이 찹니다.", rx: "식당에서 접시를 정리하기 전에 물 한 잔만 더 마시고 숨을 고르세요." },
+      { code: "L-04", grade: "효율 튜닝 실용주의자", tagline: "불필요한 대기만 쳐내는 스마트한 타이머", comment: "무작정 서두르기보다 병목 구간만 콕 짚어 줄입니다. 1.5배속과 선주문 습관이 일상을 깔끔하게 만듭니다.", rx: "주말 하루는 '최단 루트 금지' 규칙으로 낯선 골목을 돌아보세요." },
+      { code: "L-05", grade: "하이브리드 리듬 메이커", tagline: "상황에 따라 기어를 바꾸는 유연한 변속기", comment: "출근길엔 빠르게, 저녁엔 느리게 전환할 줄 압니다. 한국 사회에서 가장 오래 버티는 현실형 리듬입니다.", rx: "기어 변속 후 중립(N) 구간을 하루 5분만 확보하세요." },
+      { code: "L-06", grade: "레이더 켜진 관망자", tagline: "움직임은 차분하지만 눈치 안테나는 4K", comment: "겉으로는 느긋해 보여도 방 안의 온도 변화와 단톡방 공기를 다 읽고 있습니다.", rx: "읽고 바로 답하지 않아도 관계가 무너지지 않는다는 사실을 테스트해 보세요." },
+      { code: "L-07", grade: "정석 매뉴얼 큐레이터", tagline: "순서와 예의를 지키는 단정한 표준기", comment: "라면 조리법부터 호출 매너까지 기본기를 지킵니다. 급변하는 상황에서도 흐트러지지 않는 신뢰감을 줍니다.", rx: "가끔은 레시피를 어긴 한 그릇의 의외성도 즐겨보세요." },
+      { code: "L-08", grade: "고독한 마이웨이 크루저", tagline: "남의 시선보다 내 보폭이 우선인 독립 항해자", comment: "닫힘 버튼 연타나 눈치 경쟁에서 한 발 물러나 있습니다. 스트레스 총량이 낮아 멘탈 방어력이 높습니다.", rx: "바쁜 시간대엔 동선만 살짝 비켜 주면 마찰 없이 갈 수 있습니다." },
+      { code: "L-09", grade: "슬로우 카페 아키비스트", tagline: "여백과 온도를 놓치지 않는 감각주의자", comment: "빨리빨리 문화 속에서도 컵의 온기와 문장의 여운을 지켜냅니다.", rx: "약속 시간 5분 전 여유만 챙기면 완벽한 리듬이 됩니다." },
+      { code: "L-10", grade: "여유 만렙 산책가", tagline: "초침 대신 분침으로 사는 온화한 체류자", comment: "세상이 2배속으로 돌아가도 나만의 0.8배속을 유지하는 희귀한 템포입니다.", rx: "마감·탑승 시간만 알람으로 외부화하면 장점이 극대화됩니다." },
+      { code: "L-11", grade: "명상 모드 딥 포커서", tagline: "외부 소음이 음소거된 초집중 상태", comment: "벨 소리나 신호등보다 내면의 흐름에 깊이 잠겨 있습니다.", rx: "이동 중엔 이어폰 한쪽만 빼 두면 예상치 못한 변수에 강해집니다." },
+      { code: "L-12", grade: "한국 사회 속 멸종위기 나무늘보", tagline: "전설로만 전해지는 평화의 천연기념물", comment: "조급함이라는 바이러스가 비껴간 청정 구역입니다. 옆에 있으면 같이 있던 사람 혈압이 내려갑니다.", rx: "모임 총무나 시간 관리 역할은 과감히 동료에게 넘기세요." }
+    ];
+
+    let qIdx = 0;
+    let answers = [];
+    let toastTimer = null;
+    let lastReceipt = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    function showScreen(id) {
+      ['screenIntro', 'screenQuiz', 'screenResult'].forEach((s) => $(s).classList.remove('active'));
+      $(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[qIdx];
+      $('qStep').textContent = `Q ${String(qIdx + 1).padStart(2, '0')} / 10`;
+      $('qTitle').textContent = q.title;
+      $('qSub').textContent = q.sub;
+      $('progressBar').style.width = `${((qIdx + 1) / QUESTIONS.length) * 100}%`;
+
+      const list = $('optList');
+      list.innerHTML = '';
+      q.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.innerHTML = `<span class="opt-icon">${opt.icon}</span><div><strong>${opt.label}</strong><span>${opt.desc}</span></div>`;
+        btn.addEventListener('click', () => {
+          answers.push(opt);
+          if (qIdx + 1 < QUESTIONS.length) {
+            qIdx += 1;
+            renderQuestion();
+          } else {
+            renderResult();
+          }
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function renderResult() {
+      $('progressWrap').style.display = 'none';
+      const n = answers.length;
+      const avgSpeed = Math.round(answers.reduce((a, b) => a + b.speed, 0) / n);
+      const avgNunchi = Math.round(answers.reduce((a, b) => a + b.nunchi, 0) / n);
+      const calm = Math.max(5, 100 - avgSpeed);
+      const rpm = Math.round(320 + avgSpeed * 18.8 + (avgNunchi - 50) * 1.4);
+
+      const zoneTotals = { elev: 0, cafe: 0, dining: 0, street: 0 };
+      const zoneCounts = { elev: 0, cafe: 0, dining: 0, street: 0 };
+      answers.forEach((a) => {
+        const z = zoneTotals[a.zone] !== undefined ? a.zone : 'street';
+        zoneTotals[z] += a.speed;
+        zoneCounts[z] += 1;
+      });
+
+      const axes = [
+        { label: "엘리베이터·동선", val: zoneCounts.elev ? Math.round(zoneTotals.elev / zoneCounts.elev) : avgSpeed },
+        { label: "카페·대기", val: zoneCounts.cafe ? Math.round(zoneTotals.cafe / zoneCounts.cafe) : avgSpeed },
+        { label: "식당·회전율", val: zoneCounts.dining ? Math.round(zoneTotals.dining / zoneCounts.dining) : avgSpeed },
+        { label: "거리·배달", val: zoneCounts.street ? Math.round(zoneTotals.street / zoneCounts.street) : avgSpeed }
+      ];
+
+      const idx = Math.max(0, Math.min(PROFILES_12.length - 1,
+        Math.floor(((100 - avgSpeed) * 0.72 + (100 - avgNunchi) * 0.28) / 100 * PROFILES_12.length)
+      ));
+      const profile = PROFILES_12[idx];
+      const serial = String(1000 + ((rpm * 13 + avgNunchi * 7) % 8999));
+
+      lastReceipt = { profile, rpm, avgNunchi, calm, axes, serial };
+
+      $('rCode').textContent = `K-HURRY RECEIPT · ${profile.code} (#${idx + 1}/12)`;
+      $('rGrade').textContent = profile.grade;
+      $('rTagline').textContent = profile.tagline;
+      $('kRpm').textContent = `${rpm} RPM`;
+      $('kNunchi').textContent = `${avgNunchi}%`;
+      $('kCalm').textContent = `${calm}%`;
+      $('rComment').textContent = profile.comment;
+      $('rRx').textContent = profile.rx;
+      $('rSerial').textContent = `NO. ${serial}`;
+
+      $('axisList').innerHTML = axes.map((a) => `
+        <div class="axis-item">
+          <span class="axis-label">${a.label}</span>
+          <div class="axis-bg"><div class="axis-fill" style="width:${a.val}%;"></div></div>
+          <span class="axis-val">${a.val}%</span>
+        </div>
+      `).join('');
+
+      showScreen('screenResult');
+    }
+
+    function downloadReceiptPng() {
+      if (!lastReceipt) return;
+      const canvas = $('receiptCanvas');
+      const ctx = canvas.getContext('2d');
+      const { profile, rpm, avgNunchi, calm, axes, serial } = lastReceipt;
+
+      ctx.fillStyle = '#FFFDF9';
+      ctx.fillRect(0, 0, 760, 1080);
+
+      ctx.strokeStyle = '#7C5C43';
+      ctx.setLineDash([12, 10]);
+      ctx.lineWidth = 4;
+      ctx.strokeRect(32, 32, 696, 1016);
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#7C5C43';
+      ctx.font = '700 22px "Cormorant Garamond", Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`K-HURRY METER · ${profile.code} · NO.${serial}`, 380, 108);
+
+      ctx.fillStyle = '#1C1917';
+      ctx.font = '900 38px "Noto Sans KR", sans-serif';
+      ctx.fillText(profile.grade.slice(0, 20), 380, 176);
+
+      ctx.fillStyle = '#57534E';
+      ctx.font = '600 22px "Noto Sans KR", sans-serif';
+      ctx.fillText(profile.tagline.slice(0, 34), 380, 226);
+
+      const kpis = [
+        { l: '생활 RPM', v: `${rpm}` },
+        { l: '눈치 지수', v: `${avgNunchi}%` },
+        { l: '여유 계수', v: `${calm}%` }
+      ];
+      kpis.forEach((k, i) => {
+        const x = 84 + i * 204;
+        ctx.fillStyle = '#FAF8F5';
+        ctx.fillRect(x, 270, 184, 118);
+        ctx.fillStyle = '#7C5C43';
+        ctx.font = '700 20px "Noto Sans KR", sans-serif';
+        ctx.fillText(k.l, x + 92, 312);
+        ctx.fillStyle = '#1C1917';
+        ctx.font = '900 36px "Noto Sans KR", sans-serif';
+        ctx.fillText(k.v, x + 92, 364);
+      });
+
+      ctx.textAlign = 'left';
+      axes.forEach((a, i) => {
+        const y = 460 + i * 68;
+        ctx.fillStyle = '#1C1917';
+        ctx.font = '700 22px "Noto Sans KR", sans-serif';
+        ctx.fillText(`${a.label} (${a.val}%)`, 76, y);
+        ctx.fillStyle = '#EAE4DC';
+        ctx.fillRect(76, y + 14, 608, 18);
+        ctx.fillStyle = '#7C5C43';
+        ctx.fillRect(76, y + 14, Math.round(608 * (a.val / 100)), 18);
+      });
+
+      ctx.fillStyle = '#F5EFEA';
+      ctx.fillRect(76, 750, 608, 175);
+      ctx.fillStyle = '#1C1917';
+      ctx.font = '700 21px "Noto Sans KR", sans-serif';
+      ctx.fillText('현장 판독', 102, 792);
+      ctx.font = '500 20px "Noto Sans KR", sans-serif';
+      ctx.fillText(profile.comment.slice(0, 32), 102, 834);
+      ctx.fillText(profile.comment.slice(32, 64), 102, 868);
+      ctx.fillStyle = '#2D6A4F';
+      ctx.fillText(`처방: ${profile.rx.slice(0, 34)}`, 102, 910);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#A8A29E';
+      ctx.font = '600 18px "Noto Sans KR", sans-serif';
+      ctx.fillText('dailycube.kr/k-hurry-meter', 380, 1006);
+
+      const link = document.createElement('a');
+      link.download = `k-hurry-receipt-${serial}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('빨리빨리 영수증 PNG 저장 완료!');
+    }
+
+    $('btnStart').addEventListener('click', () => {
+      qIdx = 0; answers = [];
+      $('progressWrap').style.display = 'block';
+      renderQuestion();
+      showScreen('screenQuiz');
+    });
+
+    $('btnPrev').addEventListener('click', () => {
+      if (qIdx > 0) { answers.pop(); qIdx -= 1; renderQuestion(); }
+      else { $('progressWrap').style.display = 'none'; showScreen('screenIntro'); }
+    });
+
+    $('btnPng').addEventListener('click', downloadReceiptPng);
+
+    $('btnCopy').addEventListener('click', async () => {
+      if (!lastReceipt) return;
+      const { profile, rpm, avgNunchi, calm, serial } = lastReceipt;
+      const txt = `[K-Hurry Meter #${serial}] ${profile.grade}\nRPM: ${rpm} · 눈치: ${avgNunchi}% · 여유: ${calm}%\n${profile.comment}\n처방: ${profile.rx}`;
+      try { await navigator.clipboard.writeText(txt); showToast('영수증 텍스트가 복사되었습니다.'); }
+      catch { showToast('복사 권한을 확인해 주세요.'); }
+    });
+
+    $('btnRetry').addEventListener('click', () => {
+      $('progressWrap').style.display = 'none';
+      showScreen('screenIntro');
+    });
+  </script>
+</body>
+</html>

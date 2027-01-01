@@ -1040,6 +1040,19 @@
   "path": "./k-hometown-radar/"
   },
   {
+  "id": "k-hurry-meter",
+  "title": "⚡ 한국인 특유 빨리빨리 & 눈치 지수 측정기 (K-Hurry Meter)",
+  "description": "엘리베이터 닫힘 연타, 라면 스프 타이밍, 배달 앱 새로고침 등 10문항으로 RPM과 눈치 지수 영수증을 발급합니다.",
+  "category": "mind",
+  "categoryLabel": "🧠 심리 · 성향 진단",
+  "duration": "2분",
+  "tag": "빨리빨리RPM",
+  "emoji": "⚡",
+  "accentBg": "#f5efea",
+  "featured": false,
+  "path": "./k-hurry-meter/"
+  },
+  {
     "id": "fortune-2026",
     "title": "2026 병오년 정밀 신년운세 · 타고난 천명 분석",
     "description": "붉은 말의 해 2026년, 생년월일과 12간지 오행을 바탕으로 나의 총운·재물·애정·건강운과 수호템을 풀이해 드립니다.",
